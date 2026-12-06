@@ -50,6 +50,15 @@ let [t,x]=s.quests[i];s.xp+=x;
 if(!next)for(let k=0;k<quests.length&&!next;k++){let q=quests[s.qn++%quests.length];if(!s.quests.some(([u])=>u===q[0]))next=[q[0],q[1]]}
 s.quests[i]=next||s.quests[i];return [t,x]
 }
+// A custom world carries its own cast in the save; Dubai uses the built-in one.
+const castOf=s=>s?.cast||cast;
+const plain=['Long day. Worth it.','Who else is still up?','Small win today.','Plans changed again.','Coffee first, then the world.','Some weeks feel like a month.'];
+// w = {name, setting, goal, followers, cast:[[name,bio,firstPost,trust]], dms:[[a,text]], quests:[[text,xp]]} from Claude.
+function create(me,w){
+let n=w.cast.length,posts=w.cast.map(([,,t],i)=>({id:i,a:i,text:t,time:-5-i*23,likes:12+(i*137)%602,shares:i%31,art:null,replies:[]})),chat={};
+for(let [a,t] of w.dms)chat[a]=[[a,t]];
+return {me,name:w.name,setting:w.setting,goal:w.goal,cast:w.cast.map(c=>c.slice(0,3)),time:0,seq:n,posts,followers:w.followers,trust:w.cast.map(c=>c[3]),following:w.cast.map((_,i)=>i).slice(0,6),chat,unread:w.dms.map(([a])=>a),notes:w.dms.map(([a])=>[a,'sent you a message','chat',a]),seen:w.dms.length,memory:{},choice:null,done:false,viewed:[],log:[],xp:0,quests:w.quests.length?w.quests:quests.slice(0,3).map(([t,x])=>[t,x]),qn:3,why:{}}
+}
 function start(me){
 let posts=[1,2,3,4,0,11,...Array.from({length:24},(_,i)=>i).filter(i=>![1,2,3,4,0,11].includes(i)),...Array.from({length:26},(_,i)=>i%24)].map((a,i)=>({id:i,a,text:i<24?cast[a][2]:i<48?second[a]:['The neighbourhood has changed so much since school.','Printing a little photo book this month.'][a],time:-5-i*16,likes:12+(i*137+206)%602,shares:3+i%31,art:i%9===0?i%4:null,replies:[[(a+7)%24,['Save me a print.','I’d like to see the numbers.','Talk to the people who stayed late.','I’ll bring the hard questions.','Count me in.','Interesting timing.'][i%6]],[(a+3)%24,['That light!','You’ve been waiting to say this.','There’s more to this story.','See you there.','Sending you a message.'][i%5]]]}));
 return {me,time:0,seq:50,posts,followers:1284,trust:cast.map((_,i)=>i===0?82:i===2?18:36),following:[0,1,3,4,5,6],chat:{0:[[0,'You signed it! How did the team take the news?']],4:[[4,'Meridian rooftop, 9 pm. I can hold a seat for you. Check your invitation.']],3:[[3,'Could we talk on the record about your contract?']],1:[[1,'I took a shot of the skyline you might like.']],2:[[2,'Big announcement. Hope your team is ready.']],5:[[5,'Coffee in D3 this week?']]},unread:[4,0],notes:[[1,'followed you','person',1],[4,'invited you to Meridian','event',0]],seen:0,memory:{},choice:null,done:false,viewed:[],log:[],xp:0,quests:quests.slice(0,3).map(([t,x])=>[t,x]),qn:3,why:{}}
@@ -62,15 +71,15 @@ function add(s,a,text,likes=0,replies=[]){let p={id:s.seq++,a,text,likes,replies
 function publish(s,t,ai){
 upgrade(s);
 let hot=ai?ai.tone==='hot':/fake|lie|hate|jealous|rival|only|success|wrong|scam|fraud|steal|stole|copy|liar|betray|cancel|كذب|نجاح/i.test(t),kind=ai?ai.tone==='kind':/thank|love|proud|شكرا|grateful/i.test(t),work=/contract|launch|team|company/i.test(t),q=t.includes('?');
-let responses=ai?.reactions.length?ai.reactions:hot?[[2,'Subtle. Care to put a name to that?'],[3,'That’s quite a claim. Is there a story here?']]:kind?[[0,'We’ve come a long way from that tiny office.'],[1,'This made my day 🤍']]:work?[[4,'What’s the next milestone?'],[2,'Let’s see the results first.']]:q?[[1,'I’d ask Omar. He always has an opinion.']]:[[5,['Catch me up over coffee?','I’ll take your word for it.','You’ve been quiet lately. Good to see you here.'][s.seq%3]]];
+let n=castOf(s).length,responses=ai?.reactions.length?ai.reactions:s.cast?[[s.seq%n,plain[s.seq%plain.length]]]:hot?[[2,'Subtle. Care to put a name to that?'],[3,'That’s quite a claim. Is there a story here?']]:kind?[[0,'We’ve come a long way from that tiny office.'],[1,'This made my day 🤍']]:work?[[4,'What’s the next milestone?'],[2,'Let’s see the results first.']]:q?[[1,'I’d ask Omar. He always has an opinion.']]:[[5,['Catch me up over coffee?','I’ll take your word for it.','You’ve been quiet lately. Good to see you here.'][s.seq%3]]];
 let p=add(s,-1,t,hot?91:kind?46:9+s.seq%21,responses);
 for(let [a] of responses)note(s,a,'replied to your post','post',p.id);
-let changes=ai?ai.changes:hot?[[2,-5,'Took the jab personally.'],[0,2,'Worried about you after that post.']]:kind?[[0,3,'Felt the gratitude.'],[1,2,'Loved the warmth of it.']]:work?[[4,2,'Likes founders who talk about delivery.'],[2,-2,'Sees another threat to Sentinel.']]:[];
+let changes=ai?ai.changes:s.cast?[]:hot?[[2,-5,'Took the jab personally.'],[0,2,'Worried about you after that post.']]:kind?[[0,3,'Felt the gratitude.'],[1,2,'Loved the warmth of it.']]:work?[[4,2,'Likes founders who talk about delivery.'],[2,-2,'Sees another threat to Sentinel.']]:[];
 for(let [a,v,r] of changes)bond(s,a,v,r);
 let f=ai?ai.followers:hot?16:kind?7:2,xp=10,done=ai?ai.done:s.quests.map((_,i)=>i).filter(i=>quests.find(([q])=>q===s.quests[i][0])?.[2].test(t));
 done=done.map((i,k)=>complete(s,i,ai?.quests[k]));s.xp+=xp;
-p.out={f,xp:xp+done.reduce((n,[,x])=>n+x,0),changes,done,story:ai?.story||(hot?'The post spreads fast. Some read it as confidence, others as a dig at Sentinel.':kind?'People share it with kind words. Your circle feels a little closer.':work?'Investors take note of the update.':'A quiet post. A few friends check in.')};
-if(ai){if(ai.dm)dm(s,ai.dm[0],ai.dm[1])}
+p.out={f,xp:xp+done.reduce((n,[,x])=>n+x,0),changes,done,story:ai?.story||(s.cast?'Your post goes out. A few people react.':hot?'The post spreads fast. Some read it as confidence, others as a dig at Sentinel.':kind?'People share it with kind words. Your circle feels a little closer.':work?'Investors take note of the update.':'A quiet post. A few friends check in.')};
+if(ai){if(ai.dm)dm(s,ai.dm[0],ai.dm[1])}else if(s.cast);
 else if(hot)dm(s,0,'I saw “'+short(t)+'”. Who upset you? This stays between us.');else if(!s.posts.slice(1).some(p=>p.a===-1))dm(s,0,'Saw your first post. How are you holding up after the deal?');
 s.followers+=f;return p
 }
@@ -80,9 +89,9 @@ let h=s.chat[a]??=[],m=s.memory[a]??=[];h.push([-1,t]);let prev=m.at(-1),ans=giv
 if(ans);
 else if(/remember|recall|what did i|my secret\?|تتذكر/i.test(t))ans=prev?'You told me “'+(m.findLast(x=>/secret|between us|private|سرّي/i.test(x))||prev)+'”.':'You haven’t told me anything about that yet.';
 else if(/secret|private|between us|don.t tell|سرّي/i.test(t))ans=a===0?'You know me. This stays between us.':'Understood. I’ll keep that to myself.';
-else if(/dinner|meridian|invite/i.test(t))ans=a===4?(s.choice===null?'Your seat is still open. You can RSVP on the invitation.':s.choice===2?'Another time, then.':'See you on the terrace.'):'I heard Rami is hosting. Are you going?';
+else if(!s.cast&&/dinner|meridian|invite/i.test(t))ans=a===4?(s.choice===null?'Your seat is still open. You can RSVP on the invitation.':s.choice===2?'Another time, then.':'See you on the terrace.'):'I heard Rami is hosting. Are you going?';
 else if(/[ء-ي]/.test(t))ans=a===0?'هلا، احكيلي شو صار معك؟':'أهلًا، كيف كان يومك؟';
-else ans=([['You sound like you did the night before the pitch. Walk with me?','Okay, tell me the part you left out.','I’m listening. Want advice or just company?'],['I’d love to get that on camera.','Come by the studio later?'],['Interesting. Is that the official line?','We’ll see.'],['Can I quote you on that?','When did you first hear this?'],['What do you need from me?','Let’s talk after dinner.']][a]||['What happened next?','I’ve been thinking about that too.','Let’s pick this up over coffee.']);
+else ans=s.cast?plain:([['You sound like you did the night before the pitch. Walk with me?','Okay, tell me the part you left out.','I’m listening. Want advice or just company?'],['I’d love to get that on camera.','Come by the studio later?'],['Interesting. Is that the official line?','We’ll see.'],['Can I quote you on that?','When did you first hear this?'],['What do you need from me?','Let’s talk after dinner.']][a]||['What happened next?','I’ve been thinking about that too.','Let’s pick this up over coffee.']);
 if(Array.isArray(ans))ans=ans[m.length%ans.length];if(!/remember|recall|what did i|my secret\?|تتذكر/i.test(t))m.push(t);
 h.push([a,ans]);bond(s,a,2);return ans
 }
@@ -95,8 +104,8 @@ const postsFor=h=>Math.min(6,Math.max(1,Math.round(h/3)));
 function advance(s,h,world){
 s.time+=h*60;
 if(world?.length)for(let [a,text,replies] of world)add(s,a,text,12+s.seq*37%300,replies);
-else for(let k=postsFor(h);k--;){let a=(s.seq*7+3)%24;add(s,a,second[a]+' '+['#Dubai','#AfterHours','#CityLife'][s.seq%3],12+s.seq%40,[[(a+1)%24,'Just saw this. Call me?']])}
+else for(let k=postsFor(h),n=castOf(s).length;k--;){let a=(s.seq*7+3)%n;add(s,a,s.cast?plain[s.seq%plain.length]:second[a]+' '+['#Dubai','#AfterHours','#CityLife'][s.seq%3],12+s.seq%40,[[(a+1)%n,'Just saw this. Call me?']])}
 if(!s.done&&s.choice!==null&&s.time>=s.due){s.done=true;let [,story,msg,i,n]=outcomes[s.choice];s.followers+=n;s.log.push(story);dm(s,i,msg);bond(s,i,4,story);upgrade(s).xp+=50;add(s,11,['A new partnership may be taking shape at Meridian.','Two childhood friends stole the show at dinner.','Zaid took the final seat at Meridian tonight.'][s.choice],86);note(s,11,'covered the Meridian dinner','event',0)}
 }
 function rewind(db){if(!db.checkpoint)return;db.future=structuredClone(db.s);db.s=db.checkpoint;db.checkpoint=null}
-if(typeof module!=='undefined')module.exports={cast,start,publish,message,decide,advance,rewind,postsFor,upgrade,level,goalPct,goal};
+if(typeof module!=='undefined')module.exports={cast,castOf,create,start,publish,message,decide,advance,rewind,postsFor,upgrade,level,goalPct,goal};

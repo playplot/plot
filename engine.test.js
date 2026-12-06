@@ -40,3 +40,13 @@ test('posts give XP, finish side quests and explain relationship changes',()=>{
  assert.equal(s.quests[1][0],'Give Nadia an interview');assert.equal(p.out.done[0][0],before);assert.equal(s.xp,xp+10+p.out.done[0][1]);assert.equal(s.why[3][1],'Smells a story.');
  let old=world();for(const k of ['xp','quests','qn','why'])delete old[k];upgrade(old);assert.equal(old.xp,0);assert.equal(old.quests.length,3);publish(old,'hello?');assert.equal(old.xp,30);
 });
+test('a custom world uses its own cast offline and with Claude, and never Dubai lines',()=>{
+ const {create,castOf}=require('./engine'),{clean}=require('./ai');
+ const w={name:'London Lights',setting:'Music scene in London',goal:'Headline Wembley',followers:900,cast:Array.from({length:10},(_,i)=>['Star '+i,'Singer · London','First post '+i,i*10]),dms:[[3,'Studio tonight?']],quests:[['Drop a teaser',40]]};
+ let s=create({name:'Mo',handle:'mo',avatar:0,bio:'Artist'},w);
+ assert.equal(castOf(s).length,10);assert.deepEqual(s.trust,[0,10,20,30,40,50,60,70,80,90]);assert.deepEqual(s.chat,{3:[[3,'Studio tonight?']]});assert.equal(s.goal,'Headline Wembley');assert.deepEqual(s.quests,[['Drop a teaser',40]]);
+ let p=publish(s,'Fake friends only love success');message(s,3,'dinner at meridian?');for(let i=0;i<5;i++)advance(s,24);
+ const all=JSON.stringify(s);assert.doesNotMatch(all,/Sentinel|Meridian rooftop|Omar|Zaid|#Dubai/);assert.ok(s.posts.every(p=>p.a<10&&p.replies.every(([a])=>a<10)));assert.deepEqual(p.out.changes,[]);
+ const ai=clean({tone:'kind',reactions:[{character:9,text:'Love it'},{character:12,text:'ghost'}],dm:{character:2,text:'Proud of you'},changes:[{character:11,delta:3,reason:'x'}],done:[],quests:[]},1,castOf(s));
+ assert.deepEqual(ai.reactions,[[9,'Love it']]);assert.deepEqual(ai.changes,[]);publish(s,'thanks all',ai);assert.equal(s.chat[2].at(-1)[1],'Proud of you');
+});

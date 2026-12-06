@@ -1,7 +1,9 @@
 const $=q=>document.querySelector(q),app=$('#app'),modal=$('#modal'),key='alter.afterhours.1';
 let db={},page='home',idx=-1,tab=0,avatar=0,theme='dark',timer,volatile=false;
 try{db=JSON.parse(localStorage.getItem(key))||{};theme=localStorage.getItem('alter.theme')||'dark'}catch{volatile=true}
-let s=db.s;
+let s=db.s,others=[];
+try{others=JSON.parse(localStorage.getItem('alter.worlds'))||[]}catch{}
+const C=()=>castOf(s),wd=w=>w.cast?{name:w.name,setting:w.setting,goal:w.goal,cast:w.cast}:undefined;
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const paths={home:'M3 10L12 3L21 10V21H15V14H9V21H3Z',explore:'M21 21L16 16 M18 10A8 8 0 1 1 2 10A8 8 0 0 1 18 10',create:'M12 4V20M4 12H20',messages:'M21 4H3V18H7V22L13 18H21Z M7 9H17M7 13H13',profile:'M16 7A4 4 0 1 1 8 7A4 4 0 1 1 16 7 M4 21Q4 14 12 14T20 21',notes:'M5 10C5 0 19 0 19 10L21 17H3ZM10 20Q12 23 14 20',time:'M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M12 7V12L16 14',back:'M20 12H4M11 5L4 12L11 19',arrow:'M4 12H20M13 5L20 12L13 19',close:'M6 6L18 18M18 6L6 18',like:'M12 21L4 13C-3 5 7 0 12 7C17 0 27 5 20 13Z',repost:'M3 12V7H19L15 3M21 12V17H5L9 21',save:'M6 3H18V21L12 17L6 21Z',theme:'M20 15A9 9 0 0 1 9 3A9 9 0 1 0 20 15Z',event:'M3 5H21V21H3ZM3 10H21M8 3V7M16 3V7',rewind:'M4 4V10H10M4 10A9 9 0 1 1 5 17',send:'M2 10L22 2L14 22L11 13ZM11 13L22 2',edit:'M4 20L5 15L17 3L21 7L9 19Z',progress:'M12 3L14.5 9H21L16 13L18 20L12 16L6 20L8 13L3 9H9.5Z'};
 const icon=(n,w=21)=>`<svg aria-hidden="true" width="${w}" height="${w}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="${paths[n]}"/></svg>`;
@@ -12,8 +14,8 @@ let aiOn=false,busy=false;
 if(typeof location!=='undefined'&&location.protocol.startsWith('http'))fetch('/api/status').then(r=>r.json()).then(j=>{aiOn=!!j.ai;if(s)render()}).catch(()=>{});
 async function claude(path,body){try{let r=await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(r.ok)return await r.json()}catch{}toast('Claude unavailable · scripted reply used');return null}
 function toast(t){$('#toast').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('#toast').textContent='',3200)}
-function save(){try{localStorage.setItem(key,JSON.stringify(db));localStorage.setItem('alter.theme',theme);volatile=false}catch{volatile=true;toast('Storage unavailable. Keep this tab open.')}}
-const name=a=>a===-1?esc(s.me.name):cast[a][0],handle=a=>a===-1?esc(s.me.handle):name(a).toLowerCase().replace(' ','.'),pic=(a,w)=>face(a<0?s.me.avatar:a,w);
+function save(){try{localStorage.setItem(key,JSON.stringify(db));localStorage.setItem('alter.worlds',JSON.stringify(others));localStorage.setItem('alter.theme',theme);volatile=false}catch{volatile=true;toast('Storage unavailable. Keep this tab open.')}}
+const name=a=>a===-1?esc(s.me.name):C()[a][0],handle=a=>a===-1?esc(s.me.handle):name(a).toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'.').replace(/^\.|\.$/g,''),pic=(a,w)=>face(a<0?s.me.avatar:a,w);
 const person=(a,w=44)=>btn('person:'+a,pic(a,w),'portrait','View '+(a===-1?'your profile':name(a)));
 const row=(a,t,action='person:'+a,extra='')=>btn(action,pic(a,45)+'<span class="grow"><b>'+name(a)+'</b><small dir="auto">'+esc(t)+'</small></span>'+extra,'row');
 const clock=()=>{let t=s.time+1080;return 'Day '+(1+Math.floor(t/1440))+' · '+(Math.floor(t/60)%12||12)+':'+String(t%60).padStart(2,'0')+(t%1440>=720?' PM':' AM')};
@@ -26,7 +28,7 @@ $('#handle').oninput=e=>e.target.dataset.edited='yes'
 function pop(title,body){modal.innerHTML='<header><h3>'+title+'</h3>'+btn('close',icon('close'),'','Close')+'</header>'+body;if(!modal.open)modal.showModal();modal.querySelector('textarea')?.focus()}
 function eventCard(){return btn('event','<span class="invitepic" style="'+scene(2)+'"></span><span class="grow"><small>'+(s.done?'Dinner recap':s.choice===null?'Private invitation':'RSVP sent')+'</small><b>Meridian rooftop</b></span>'+icon('arrow',18),'invite')}
 function eventView(){pop('Meridian rooftop','<div class="art wide" style="'+scene(2)+'"></div><p>Rami has a seat for you at a private dinner above the city. Your rival Zaid is waiting for a cancellation.</p>'+(s.choice===null?'<small>A checkpoint will be saved before your choice.</small>'+outcomes.map(([t],k)=>btn('choose:'+k,t+icon('arrow',17),'option')).join(''):'<b>'+outcomes[s.choice][0]+'</b><p>'+(s.done?outcomes[s.choice][1]:'Advance three hours to see how the evening goes.')+'</p>'+btn('time',icon('time')+' Advance time','primary')+btn('rewind',icon('rewind')+' Rewind decision','option')))}
-function timeView(){pop('Your timeline','<p>'+clock()+' · Dubai</p>'+[1,3,24].map(h=>btn('advance:'+h,'Advance '+(h===24?'one day':h+' hour'+(h>1?'s':''))+icon('arrow',17),'option')).join('')+btn('event','Meridian dinner '+icon('event'),'option')+(db.checkpoint?btn('rewind',icon('rewind')+' Rewind dinner decision','option'):'')+(db.future?btn('swap','Switch to saved branch · '+(outcomes[db.future.choice]?.[0]||'Before dinner'),'option'):'')+btn('theme',icon('theme')+' Use '+(theme==='dark'?'light':'dark')+' mode','option')+'<small>'+(volatile?'Storage unavailable':'Autosaved in this browser')+' · Local simulation</small>')}
+function timeView(){pop('Your timeline','<p>'+clock()+' · Dubai</p>'+[1,3,24].map(h=>btn('advance:'+h,'Advance '+(h===24?'one day':h+' hour'+(h>1?'s':''))+icon('arrow',17),'option')).join('')+btn('worlds','Worlds · '+esc(s.name||'Dubai After Hours')+icon('arrow',17),'option')+(s.cast?'':btn('event','Meridian dinner '+icon('event'),'option'))+(db.checkpoint?btn('rewind',icon('rewind')+' Rewind dinner decision','option'):'')+(db.future?btn('swap','Switch to saved branch · '+(outcomes[db.future.choice]?.[0]||'Before dinner'),'option'):'')+btn('theme',icon('theme')+' Use '+(theme==='dark'?'light':'dark')+' mode','option')+'<small>'+(volatile?'Storage unavailable':'Autosaved in this browser')+' · Local simulation</small>')}
 function ago(p){let m=s.time-p.time;return m<1?'now':m<60?m+'m':m<1440?Math.floor(m/60)+'h':Math.floor(m/1440)+'d'}
 function post(p,open=false){
 let a=p.a,k=':'+p.id;
@@ -37,12 +39,14 @@ const bar=n=>'<div class="bar"><i style="width:'+n+'%"></i></div>',signed=v=>'<s
 function outcomeHtml(o){return '<div class="outcome"><p><b>'+signed(o.f)+' followers</b> · <b>+'+o.xp+' XP</b></p><p>'+esc(o.story)+'</p>'+o.changes.map(([a,v,r])=>row(a,r,'person:'+a,signed(v))).join('')+o.done.map(([t,x])=>'<p class="quest">✓ '+esc(t)+' <b>+'+x+' XP</b></p>').join('')+'</div>'}
 function outcomeView(p){pop('Outcome',outcomeHtml(p.out)+(db.undo?btn('undo',icon('rewind')+' Undo this post','option'):''))}
 function progress(){let known=[...new Set([...Object.keys(s.chat),...Object.keys(s.why)].map(Number))].sort((a,b)=>s.trust[b]-s.trust[a]);
-return '<div class="pad progress"><small>MAIN GOAL · LEVEL '+level(s)+'</small><h2>'+goal+'</h2>'+bar(goalPct(s))+'<p>'+goalPct(s)+'% · '+s.xp%100+' / 100 XP to level '+(level(s)+1)+'</p><h3>Side quests</h3>'+s.quests.map(([t,x])=>'<p class="quest">'+esc(t)+' <b>+'+x+' XP</b></p>').join('')+'<h3>Relationships ('+known.length+')</h3></div>'+known.map(a=>row(a,s.why[a]?.[1]||cast[a][1],'person:'+a,'<span class="trust">'+s.trust[a]+'%'+(s.why[a]?' '+signed(s.why[a][0]):'')+'</span>')).join('')}
+return '<div class="pad progress"><small>MAIN GOAL · LEVEL '+level(s)+'</small><h2>'+esc(s.goal||goal)+'</h2>'+bar(goalPct(s))+'<p>'+goalPct(s)+'% · '+s.xp%100+' / 100 XP to level '+(level(s)+1)+'</p><h3>Side quests</h3>'+s.quests.map(([t,x])=>'<p class="quest">'+esc(t)+' <b>+'+x+' XP</b></p>').join('')+'<h3>Relationships ('+known.length+')</h3></div>'+known.map(a=>row(a,s.why[a]?.[1]||C()[a][1],'person:'+a,'<span class="trust">'+s.trust[a]+'%'+(s.why[a]?' '+signed(s.why[a][0]):'')+'</span>')).join('')}
+// Your saved worlds and a form to make a new one with Claude.
+function worlds(){return '<div class="pad"><small>NOW PLAYING</small><h2>'+esc(s.name||'Dubai After Hours')+'</h2><p>Day '+(1+Math.floor((s.time+1080)/1440))+' · '+s.followers.toLocaleString()+' followers</p>'+others.map((d,k)=>btn('world:'+k,'<span class="grow"><b>'+esc(d.s.name||'Dubai After Hours')+'</b><small>'+d.s.followers.toLocaleString()+' followers</small></span>'+icon('arrow',17),'option')).join('')+'</div><form id="world" class="pad"><h3>New world</h3><label for="setting">World setting</label><textarea id="setting" required maxlength="1600" dir="auto" placeholder="Where and when it happens, who is in it, what is going on, and who you are there"></textarea><label for="goal">Main goal</label><input id="goal" maxlength="140" dir="auto" placeholder="e.g. Become the biggest artist in London" autocomplete="off"><button class="primary full">Create with Claude</button><small>'+(aiOn?'Takes about a minute. Your current world stays saved.':'Needs Claude replies: run npm run dev with a key in .env.')+'</small></form>'}
 function feed(ps){return ps.map(p=>post(p)).join('')||'<p class="empty">Nothing here yet.</p>'}
 function inputForm(id,ph){return '<form class="send" id="'+id+'"><input required maxlength="400" dir="auto" autocomplete="off" placeholder="'+ph+'" aria-label="'+ph+'"><button class="primary" aria-label="Send">'+icon('send')+'</button></form>'}
-function home(){return '<div class="stories">'+[1,4,0,3,6,5,2,7,8,9].map(a=>btn('story:'+a,'<span>'+pic(a,53)+'</span>'+name(a).split(' ')[0],s.viewed.includes(a)?'viewed':'')).join('')+'</div><div class="quick">'+person(-1,39)+btn('create','What’s happening?','grow')+btn('create',icon('edit',19),'','Write a post')+'</div><div class="mobileInvite">'+eventCard()+'</div><div class="tabs">'+['For you','Following','Saved'].map((t,i)=>btn('tab:'+i,t,tab===i?'active':'')).join('')+'</div>'+feed(s.posts.filter(p=>!tab||(tab===1?s.following.includes(p.a):p.saved)))}
-function profile(a){return '<div class="profile"><div class="art wide" style="'+scene(1)+'"></div>'+pic(a,82)+'<h2>'+name(a)+'</h2><small>@'+handle(a)+'</small><p>'+esc(a<0?s.me.bio:cast[a][1])+'</p>'+(a<0?'<b>'+s.followers.toLocaleString()+'</b> followers &nbsp; <b>'+s.following.length+'</b> following<br>'+btn('time','Timeline & settings','option')+btn('theme','Switch theme','option'): '<p>Trust '+s.trust[a]+' / 100'+(s.why[a]?'<br><small>'+signed(s.why[a][0])+' '+esc(s.why[a][1])+'</small>':'')+'</p>'+btn('chat:'+a,'Message','primary')+btn('follow:'+a,s.following.includes(a)?'Following':'Follow','secondary'))+'</div>'+feed(s.posts.filter(p=>p.a===a||a===-1&&p.shared))}
-function find(q=''){return cast.map(([n,t],i)=>(n+' '+t+' '+handle(i)).toLowerCase().includes(q.toLowerCase())?row(i,t):'').join('')||'<p class="empty">No people found.</p>'}
+function home(){return '<div class="stories">'+(s.cast?C().map((_,i)=>i).slice(0,10):[1,4,0,3,6,5,2,7,8,9]).map(a=>btn('story:'+a,'<span>'+pic(a,53)+'</span>'+name(a).split(' ')[0],s.viewed.includes(a)?'viewed':'')).join('')+'</div><div class="quick">'+person(-1,39)+btn('create','What’s happening?','grow')+btn('create',icon('edit',19),'','Write a post')+'</div>'+(s.cast?'':'<div class="mobileInvite">'+eventCard()+'</div>')+'<div class="tabs">'+['For you','Following','Saved'].map((t,i)=>btn('tab:'+i,t,tab===i?'active':'')).join('')+'</div>'+feed(s.posts.filter(p=>!tab||(tab===1?s.following.includes(p.a):p.saved)))}
+function profile(a){return '<div class="profile"><div class="art wide" style="'+scene(1)+'"></div>'+pic(a,82)+'<h2>'+name(a)+'</h2><small>@'+handle(a)+'</small><p>'+esc(a<0?s.me.bio:C()[a][1])+'</p>'+(a<0?'<b>'+s.followers.toLocaleString()+'</b> followers &nbsp; <b>'+s.following.length+'</b> following<br>'+btn('time','Timeline & settings','option')+btn('theme','Switch theme','option'): '<p>Trust '+s.trust[a]+' / 100'+(s.why[a]?'<br><small>'+signed(s.why[a][0])+' '+esc(s.why[a][1])+'</small>':'')+'</p>'+btn('chat:'+a,'Message','primary')+btn('follow:'+a,s.following.includes(a)?'Following':'Follow','secondary'))+'</div>'+feed(s.posts.filter(p=>p.a===a||a===-1&&p.shared))}
+function find(q=''){return C().map(([n,t],i)=>(n+' '+t+' '+handle(i)).toLowerCase().includes(q.toLowerCase())?row(i,t):'').join('')||'<p class="empty">No people found.</p>'}
 function content(){
 switch(page){
 case 'home':return home();
@@ -51,15 +55,16 @@ case 'profile':case 'person':return profile(idx);
 case 'messages':return Object.keys(s.chat).map(Number).sort((a,b)=>Number(s.unread.includes(b))-Number(s.unread.includes(a))).map(a=>row(a,s.chat[a].at(-1)[1],'chat:'+a,s.unread.includes(a)?'<i></i>':'')).join('');
 case 'chat':return '<div class="chat">'+row(idx,'Private conversation')+'<div class="history">'+(s.chat[idx]||[]).map(([a,t])=>'<div dir="auto" class="bubble '+(a===-1?'mine':'')+'">'+esc(t)+'</div>').join('')+'</div>'+inputForm('dm','Write a message')+'</div>';
 case 'progress':return progress();
+case 'worlds':return worlds();
 case 'notes':return s.notes.map(([a,t,d,i])=>row(a,t,d+':'+i)).join('');
 case 'post':return post(s.posts.find(p=>p.id===idx),true)+inputForm('reply','Write a reply')
 }}
-const pages={home:'Home',explore:'Explore',create:'Create',messages:'Messages',profile:'Profile',chat:'Conversation',post:'Post',person:'Profile',notes:'Notifications',progress:'Progress'};
+const pages={home:'Home',explore:'Explore',create:'Create',messages:'Messages',profile:'Profile',chat:'Conversation',post:'Post',person:'Profile',notes:'Notifications',progress:'Progress',worlds:'Worlds'};
 function render(){
 document.documentElement.dataset.theme=theme;
 if(!s)return welcome();upgrade(s);
 let nav=['home','explore','create','messages','progress','profile'].map(n=>btn(n,icon(n,23)+'<span>'+pages[n]+'</span>'+(n==='messages'&&s.unread.length?'<i></i>':''),(page===n?'selected ':'')+n,pages[n])).join('');
-app.innerHTML=`<div class="shell"><aside>${codeLogo}<nav>${nav}</nav><div class="bottom">${btn('theme',icon('theme')+'Switch theme')}${row(-1,'@'+s.me.handle,'profile')}</div></aside><section class="main"><header>${['chat','post','person','notes'].includes(page)?btn('back',icon('back'),'','Back'):''}<h3>${pages[page]}</h3>${btn('time',icon('time',16)+clock(),'clock')}${btn('notes',icon('notes')+(s.seen?'<i></i>':''),'','Notifications')}</header>${content()}</section><section class="rail"><div class="world" style="${scene()}"><small>YOUR WORLD</small><h2>Dubai After Hours</h2></div>${eventCard()}${btn('time',icon('time',18)+'Advance time','option')}${btn('progress',icon('progress',18)+'Level '+level(s)+' · Goal '+goalPct(s)+'%','option')}<h3>In your circle</h3>${[0,1,2,4].map(a=>row(a,cast[a][1].split(' ·')[0])).join('')}<small>${aiOn?'Claude replies':'Local simulation'} · ${volatile?'Session only':'Autosaved'}</small></section></div>`;
+app.innerHTML=`<div class="shell"><aside>${codeLogo}<nav>${nav}</nav><div class="bottom">${btn('theme',icon('theme')+'Switch theme')}${row(-1,'@'+s.me.handle,'profile')}</div></aside><section class="main"><header>${['chat','post','person','notes'].includes(page)?btn('back',icon('back'),'','Back'):''}<h3>${pages[page]}</h3>${btn('time',icon('time',16)+clock(),'clock')}${btn('notes',icon('notes')+(s.seen?'<i></i>':''),'','Notifications')}</header>${content()}</section><section class="rail"><div class="world" style="${scene()}"><small>YOUR WORLD</small><h2>${esc(s.name||'Dubai After Hours')}</h2></div>${s.cast?'':eventCard()}${btn('worlds',icon('explore',18)+'Worlds','option')}${btn('time',icon('time',18)+'Advance time','option')}${btn('progress',icon('progress',18)+'Level '+level(s)+' · Goal '+goalPct(s)+'%','option')}<h3>In your circle</h3>${[0,1,2,4].map(a=>row(a,C()[a][1].split(' ·')[0])).join('')}<small>${aiOn?'Claude replies':'Local simulation'} · ${volatile?'Session only':'Autosaved'}</small></section></div>`;
 if(page==='chat')$('.history').scrollTop=$('.history').scrollHeight;
 if(page==='explore')$('#search').oninput=e=>$('#people').innerHTML=find(e.target.value)
 }
@@ -74,8 +79,9 @@ if(a==='back'){let [p,k,y]=stack.pop()||['home',-1,0];page=p;idx=k;render();scro
 if(a==='create')return pop('New post','<form id="publish"><textarea required maxlength="500" dir="auto" placeholder="What’s happening?" aria-label="Post text"></textarea><button class="primary full">Publish</button></form>');
 if(a==='event')return eventView();
 if(a==='time')return timeView();
-if(a==='story'){if(!s.viewed.includes(i))s.viewed.push(i);save();render();return pop(name(i),'<div class="story" style="'+scene(i%3)+'"><strong>'+second[i]+'</strong></div>'+btn('chat:'+i,'Message '+name(i),'option'))}
+if(a==='story'){if(!s.viewed.includes(i))s.viewed.push(i);save();render();return pop(name(i),'<div class="story" style="'+scene(i%3)+'"><strong>'+esc(s.cast?C()[i][2]:second[i])+'</strong></div>'+btn('chat:'+i,'Message '+name(i),'option'))}
 if(a==='choose'){db.checkpoint=structuredClone(s);decide(s,i);save();render();return eventView()}
+if(a==='world'){let d=others.splice(i,1)[0];if(!d)return;others.push(db);db=d;s=db.s;stack=[];tab=0;go('home');toast(s.name||'Dubai After Hours');return}
 if(a==='undo'){if(db.undo){db.s=s=db.undo;db.undo=null;tab=0;go('home');toast('Post undone')}return}
 if(a==='rewind'){db.futureCheckpoint=structuredClone(db.checkpoint);rewind(db);s=db.s;tab=0;go('home');toast('Decision rewound · Previous branch saved');return}
 if(a==='swap'){[db.s,db.future]=[db.future,db.s];[db.checkpoint,db.futureCheckpoint]=[db.futureCheckpoint,db.checkpoint];s=db.s;tab=0;go('home');return}
@@ -83,7 +89,7 @@ if(a==='advance'){
  const step=world=>{let before=w.done;advance(w,i,world);tab=0;go('home');if(!before&&w.done)eventView();else toast(clock())},w=s;
  if(!aiOn)return step();
  if(busy)return toast('Waiting for a reply…');busy=true;toast('Time passes in Dubai…');
- claude('life',{hours:i,count:postsFor(i),clock:clock(),me:w.me,posts:w.posts.slice(0,20).map(p=>[p.a,p.text])}).then(r=>{busy=false;step(r?.posts)});return}
+ claude('life',{hours:i,count:postsFor(i),clock:clock(),me:w.me,posts:w.posts.slice(0,20).map(p=>[p.a,p.text]),world:wd(w)}).then(r=>{busy=false;step(r?.posts)});return}
 if(a==='theme')theme=theme==='dark'?'light':'dark';
 else if(a==='tab')tab=i;
 else if(a==='follow'){s.following=s.following.includes(i)?s.following.filter(x=>x!==i):[...s.following,i]}
@@ -94,11 +100,14 @@ save();render()
 document.addEventListener('submit',e=>{
 e.preventDefault();let f=e.target,t=f.querySelector('textarea,input').value.trim();if(!t)return toast('Enter some text first');
 if(f.id==='join'){let h=$('#handle').value;if(cast.some((_,i)=>handle(i)===h.toLowerCase()))return toast('That handle is taken');db.s=s=start({name:t,avatar,handle:h,bio:$('#bio').value});go('home');return}
+if(f.id==='world'){
+ if(!aiOn)return toast('Creating a world needs Claude replies');if(busy)return toast('Waiting for a reply…');busy=true;toast('Building your world…');
+ claude('world',{setting:t,goal:$('#goal').value,me:s.me}).then(w=>{busy=false;if(!w)return;others.push(db);db={s:create(s.me,w)};s=db.s;stack=[];tab=0;go('home');toast('Welcome to '+w.name)});return}
 if(aiOn&&(f.id==='publish'||f.id==='dm')){
  if(busy)return toast('Waiting for a reply…');busy=true;const w=s,a=idx;
- if(f.id==='publish'){modal.close();toast('Posting…');claude('react',{text:t,me:w.me,trust:w.trust,followers:w.followers,quests:w.quests.map(q=>q[0])}).then(ai=>{busy=false;db.undo=structuredClone(w);let p=publish(w,t,ai||undefined);tab=0;go('home');outcomeView(p)});return}
+ if(f.id==='publish'){modal.close();toast('Posting…');claude('react',{text:t,me:w.me,trust:w.trust,followers:w.followers,quests:w.quests.map(q=>q[0]),world:wd(w)}).then(ai=>{busy=false;db.undo=structuredClone(w);let p=publish(w,t,ai||undefined);tab=0;go('home');outcomeView(p)});return}
  f.querySelector('input').value='';$('.history').insertAdjacentHTML('beforeend','<div dir="auto" class="bubble mine">'+esc(t)+'</div>');toast(name(a)+' is typing…');
- claude('chat',{a,me:w.me,trust:w.trust[a],history:[...(w.chat[a]||[]),[-1,t]],posts:w.posts.slice(0,12).map(p=>[p.a,p.text])}).then(r=>{busy=false;message(w,a,t,r?.reply);if(r)toast('');save();render();$('#dm input')?.focus()});
+ claude('chat',{a,me:w.me,trust:w.trust[a],history:[...(w.chat[a]||[]),[-1,t]],posts:w.posts.slice(0,12).map(p=>[p.a,p.text]),world:wd(w)}).then(r=>{busy=false;message(w,a,t,r?.reply);if(r)toast('');save();render();$('#dm input')?.focus()});
  return
 }
 if(f.id==='publish'){db.undo=structuredClone(s);let p=publish(s,t);modal.close();tab=0;go('home');outcomeView(p);return}
