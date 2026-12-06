@@ -1,0 +1,2 @@
+{"name":"alter-after-hours","version":"0.1.0","private":true,"scripts":{"dev":"node build.js --serve","build":"node build.js","test":"node engine.test.js && node flow.test.js","browser":"node browser.js"}}
+

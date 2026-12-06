@@ -1,0 +1,1 @@
+Read PRODUCT.md, ARCHITECTURE.md and PROGRESS.md first. Keep the playable build offline, preserve saves and use no paid services. Run npm test, npm run build and check browser.js after UI changes. Keep generated files and credentials out of Git. Update TESTING.md and PROGRESS.md with actual results.

@@ -1,0 +1,2 @@
+# Runtime
+build.js inlines the CSS and scripts into a self-contained HTML document. art.js paints original seeded skyline scenes and SVG avatars. engine.js manages cast, posts, individual memories, trust, clock and dinner outcomes. app.js renders pages, handles events and saves a browser-local JSON object with active state, a checkpoint and one alternate branch. No network requests or cloud credentials are needed. Characters respond through a limited local phrase and keyword system. Private information is isolated in game logic, not encrypted.

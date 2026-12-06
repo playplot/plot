@@ -1,0 +1,65 @@
+const cast=[
+['Omar Saif','Childhood friend · Always has a spare seat for you','I saved you a seat at our old spot. Karak after work?'],
+['Layla Noor','Photographer · Chasing blue hour','The windows across the canal turned gold for exactly four minutes. Worth the wait.'],
+['Zaid Malik','Competitor · Founder of Sentinel','A signed contract is easy. Let’s see who can deliver.'],
+['Nadia Faris','Business journalist · Following the money','Who actually built the security team behind the biggest contract in town? My inbox is open.'],
+['Rami Kaleel','Investor · Host of the Meridian dinner','Twelve chairs. No slides. Bring one idea you’re willing to defend tonight.'],
+['Mira Saleh','Creative director · Design District','New gallery in Al Quoz. Tiny room, huge sound system.'],
+['Tala Ray','DJ · Collecting rare records','Taking the long way to the booth tonight. Requests close at nine.'],
+['Idris Cole','Runner · Corniche club captain','Sunrise run by the canal tomorrow. First lap is easy, I promise.'],
+['Samir Naji','Founder · Building a design studio','Finally put the studio sign up. It’s slightly crooked and staying that way.'],
+['Hana Jaber','Architect · Old Dubai enthusiast','I’d trade a penthouse view for a shaded courtyard.'],
+['Leo Park','Chef · Late supper club','Dinner test number six. The saffron stays.'],
+['Zara Asad','Reporter · After Hours desk','Meridian’s guest list changed twice today. Someone’s making room.'],
+['Jamal Reid','Film director · Looking for talent','Need an empty rooftop and an hour of quiet. Any leads?'],
+['Reem Sami','Stylist · Vintage collector','Found the jacket I lost last winter in a resale shop. Bought it back.'],
+['Salma Ali','Product designer · Ex-classmate','That university project we almost abandoned just hit 10k users.'],
+['Noah James','Barista · Night shift','Last cup at midnight. Come early if you want the window seat.'],
+['Yusuf Kamal','Engineer · Reliability first','Best compliment for a launch? Nobody noticed the migration.'],
+['Amal Wali','Curator · Independent artists','Six new artists on the walls this Friday. Entry is free.'],
+['Ben Lin','Angel investor · Patient capital','A question for founders. What did your first customer teach you?'],
+['Dina Sami','Marathon coach · Morning person','Small win. One of my runners finished her first 5K today.'],
+['Kareem Aziz','Host · Startup radio','Recording a show on overnight success that took nine years.'],
+['Rosa Luna','Singer · Studio sessions','Just heard our song playing in a taxi for the first time.'],
+['Noor Aziz','Editor · City guide','The best part of the marina is still the little ferry.'],
+['Malik Ade','Designer · Independent label','Samples arrived. I’ve been wearing the same shirt for four days.']
+];
+const second=['You still owe me a rematch. Same court on Friday?','Shooting the skyline on film tonight. One roll left.','Quiet week for announcements. Busy week for engineers.','Three founders gave me three versions of the same dinner.','My favourite deals started as a walk around the block.','Just booked our first international show.','Vinyl night is back on the calendar.','We finally found a route with shade.','Who knows a sign painter?','The creek looked like glass today.','Six seats left for the tasting menu.','Another last-minute invitation went out.','That location scout was worth it.','Going all black tonight.','The old lab is getting renovated.','Trying a new roast next week.','Our on-call engineer is finally asleep.','Doors open early on Saturday.','Founders, keep your first invoice.','Running shoes are packed.','The episode is live.','Acoustic set tomorrow at nine.','A new walking guide is coming.','First batch sold out in a day.'];
+const outcomes=[
+['Attend dinner','Rami seats you beside a founder looking for a security partner.','We should talk numbers. Can you send a proposal on Sunday?',4,38],
+['Bring Omar','You give Omar the second seat. He spots a mistake in the pitch before anyone else does.','You really took me with you. Next time I’m buying dinner.',0,17],
+['Decline politely','You spend the evening with your team. Zaid takes the open seat.','I met Zaid tonight. I’ll keep you in mind for the next round.',4,-4]];
+function start(me){
+let posts=[1,2,3,4,0,11,...Array.from({length:24},(_,i)=>i).filter(i=>![1,2,3,4,0,11].includes(i)),...Array.from({length:26},(_,i)=>i%24)].map((a,i)=>({id:i,a,text:i<24?cast[a][2]:i<48?second[a]:['The neighbourhood has changed so much since school.','Printing a little photo book this month.'][a],time:-5-i*16,likes:12+(i*137+206)%602,shares:3+i%31,art:i%9===0?i%4:null,replies:[[(a+7)%24,['Save me a print.','I’d like to see the numbers.','Talk to the people who stayed late.','I’ll bring the hard questions.','Count me in.','Interesting timing.'][i%6]],[(a+3)%24,['That light!','You’ve been waiting to say this.','There’s more to this story.','See you there.','Sending you a message.'][i%5]]]}));
+return {me,time:0,seq:50,posts,followers:1284,trust:cast.map((_,i)=>i===0?82:i===2?18:36),following:[0,1,3,4,5,6],chat:{0:[[0,'You signed it! How did the team take the news?']],4:[[4,'Meridian rooftop, 9 pm. I can hold a seat for you. Check your invitation.']],3:[[3,'Could we talk on the record about your contract?']],1:[[1,'I took a shot of the skyline you might like.']],2:[[2,'Big announcement. Hope your team is ready.']],5:[[5,'Coffee in D3 this week?']]},unread:[4,0],notes:[[1,'followed you','person',1],[4,'invited you to Meridian','event',0]],seen:0,memory:{},choice:null,done:false,viewed:[],log:[]}
+}
+function note(s,a,t,d,id){s.notes.unshift([a,t,d,id]);s.seen++}
+function dm(s,a,t){(s.chat[a]??=[]).push([a,t]);if(!s.unread.includes(a))s.unread.push(a);note(s,a,'sent you a message','chat',a)}
+function bond(s,i,v){s.trust[i]=Math.max(0,Math.min(100,s.trust[i]+v))}
+function add(s,a,text,likes=0,replies=[]){let p={id:s.seq++,a,text,likes,replies,time:s.time,shares:0};s.posts.unshift(p);return p}
+function publish(s,t){
+let hot=/fake|lie|hate|jealous|rival|only|success|wrong|scam|fraud|steal|stole|copy|liar|betray|cancel|كذب|نجاح/i.test(t),kind=/thank|love|proud|شكرا|grateful/i.test(t),work=/contract|launch|team|company/i.test(t),q=t.includes('?');
+let responses=hot?[[2,'Subtle. Care to put a name to that?'],[3,'That’s quite a claim. Is there a story here?']]:kind?[[0,'We’ve come a long way from that tiny office.'],[1,'This made my day 🤍']]:work?[[4,'What’s the next milestone?'],[2,'Let’s see the results first.']]:q?[[1,'I’d ask Omar. He always has an opinion.']]:[[5,['Catch me up over coffee?','I’ll take your word for it.','You’ve been quiet lately. Good to see you here.'][s.seq%3]]];
+let p=add(s,-1,t,hot?91:kind?46:9+s.seq%21,responses);
+for(let [a] of responses)note(s,a,'replied to your post','post',p.id);
+if(hot){dm(s,0,'I saw “'+t.slice(0,54)+'”. Who upset you? This stays between us.');bond(s,2,-5)}else if(!s.posts.slice(1).some(p=>p.a===-1))dm(s,0,'Saw your first post. How are you holding up after the deal?');
+s.followers+=hot?16:kind?7:2;return p
+}
+function message(s,a,t){
+let h=s.chat[a]??=[],m=s.memory[a]??=[];h.push([-1,t]);let prev=m.at(-1),ans;
+if(/remember|recall|what did i|my secret\?|تتذكر/i.test(t))ans=prev?'You told me “'+(m.findLast(x=>/secret|between us|private|سرّي/i.test(x))||prev)+'”.':'You haven’t told me anything about that yet.';
+else if(/secret|private|between us|don.t tell|سرّي/i.test(t))ans=a===0?'You know me. This stays between us.':'Understood. I’ll keep that to myself.';
+else if(/dinner|meridian|invite/i.test(t))ans=a===4?(s.choice===null?'Your seat is still open. You can RSVP on the invitation.':s.choice===2?'Another time, then.':'See you on the terrace.'):'I heard Rami is hosting. Are you going?';
+else if(/[ء-ي]/.test(t))ans=a===0?'هلا، احكيلي شو صار معك؟':'أهلًا، كيف كان يومك؟';
+else ans=([['You sound like you did the night before the pitch. Walk with me?','Okay, tell me the part you left out.','I’m listening. Want advice or just company?'],['I’d love to get that on camera.','Come by the studio later?'],['Interesting. Is that the official line?','We’ll see.'],['Can I quote you on that?','When did you first hear this?'],['What do you need from me?','Let’s talk after dinner.']][a]||['What happened next?','I’ve been thinking about that too.','Let’s pick this up over coffee.']);
+if(Array.isArray(ans))ans=ans[m.length%ans.length];if(!/remember|recall|what did i|my secret\?|تتذكر/i.test(t))m.push(t);
+h.push([a,ans]);bond(s,a,2);return ans
+}
+function decide(s,k){if(s.choice!==null||!outcomes[k])return;s.choice=k;s.due=s.time+180;s.log.push(outcomes[k][0]);bond(s,k===1?0:4,k===2?-3:5);dm(s,4,['You’re on the list. Ask for me at the door.','Two seats. Make sure Omar brings his ideas.','Thanks for letting me know. I’ll offer the seat to Zaid.'][k])}
+function advance(s,h){
+s.time+=h*60;
+let a=(s.seq*7+3)%24;add(s,a,second[a]+' '+['#Dubai','#AfterHours','#CityLife'][s.seq%3],12+s.seq%40,[[(a+1)%24,'Just saw this. Call me?']]);
+if(!s.done&&s.choice!==null&&s.time>=s.due){s.done=true;let [,story,msg,i,n]=outcomes[s.choice];s.followers+=n;s.log.push(story);dm(s,i,msg);bond(s,i,4);add(s,11,['A new partnership may be taking shape at Meridian.','Two childhood friends stole the show at dinner.','Zaid took the final seat at Meridian tonight.'][s.choice],86);note(s,11,'covered the Meridian dinner','event',0)}
+}
+function rewind(db){if(!db.checkpoint)return;db.future=structuredClone(db.s);db.s=db.checkpoint;db.checkpoint=null}
+if(typeof module!=='undefined')module.exports={cast,start,publish,message,decide,advance,rewind};

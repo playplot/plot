@@ -1,0 +1,17 @@
+const vm=require('node:vm'),assert=require('node:assert/strict'),test=require('node:test'),fs=require('node:fs');
+require('./build');
+const code=fs.readFileSync('dist/ALTER.html','utf8').split('<script>')[1].split('</script>')[0];
+test('offline bundle event handlers and reload in simulated DOM',()=>{
+let storage={},el,actions;
+function launch(){
+ el={};actions={};const nop=()=>{},element=()=>({innerHTML:'',dataset:{},focus:nop,scrollIntoView:nop,querySelector:nop,showModal:nop,close:nop});
+ let document={documentElement:element(),querySelector:q=>el[q]??=element(),querySelectorAll:()=>[],addEventListener:(k,f)=>actions[k]=f,createElement:()=>({toDataURL:()=> 'data:image/jpeg,stub',getContext:()=>({createLinearGradient:()=>({addColorStop:nop}),fillRect:nop,beginPath:nop,arc:nop,fill:nop,drawImage:nop})})};
+ vm.runInNewContext(code,{document,structuredClone,localStorage:{setItem:(k,v)=>storage[k]=v,getItem:k=>storage[k]},window:{scrollTo:nop},scrollTo:nop,scrollY:0,clearTimeout:nop,setTimeout:nop});
+}
+function click(a){assert.ok((el['#app'].innerHTML+el['#modal'].innerHTML).includes('data-a="'+a+'"'),a);actions.click({target:{closest:()=>({dataset:{a}})}})}
+function send(id,value){actions.submit({preventDefault(){},target:{id,querySelector:()=>({value})}})}
+function check(t){assert.ok(el['#app'].innerHTML.includes(t),t)}
+launch();check('Create your persona');el['#handle'].value='sam';el['#bio']={value:'Founder'};send('join','Sam');check('Meridian rooftop');
+click('create');send('publish','Fake friends only love success <script>');check('&lt;script&gt;');click('like:50');click('repost:50');click('save:50');click('post:50');send('reply','hello');check('hello');click('messages');click('chat:0');send('dm','Secret blue falcon');click('time');click('event');click('choose:1');click('time');click('advance:24');assert.match(el['#modal'].innerHTML,/mistake/);
+launch();click('messages');click('chat:0');send('dm','remember?');check('You told me');click('messages');click('chat:2');send('dm','remember?');assert.ok(!el['#app'].innerHTML.includes('falcon'));click('time');click('rewind');check('Private invitation');click('time');click('swap');check('Dinner recap');click('time');click('swap');check('Private invitation');click('profile');check('Founder');click('theme');click('explore');click('person:2');click('follow:2');check('Following');click('home');click('story:1');click('close');click('notes');check('sent you a message')
+});

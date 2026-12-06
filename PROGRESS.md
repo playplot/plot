@@ -1,0 +1,2 @@
+# Milestone 1 · offline playtest
+Implemented onboarding, six portrait choices, 24 cast members, 50 seed posts, 100 replies, 10 story cards, 6 chats, profile search, follows, bookmarks, replies, likes, reposts, notifications, direct memory recall, a three-way dinner, time advancement, rewind and branch switching. Light and dark themes are included. One persona and one saved alternate timeline are supported. Stories are static. Character responses are scripted. There is no generative model or remote backend. Next verify real-browser layout and playtest conversation quality.

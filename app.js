@@ -1,0 +1,87 @@
+const $=q=>document.querySelector(q),app=$('#app'),modal=$('#modal'),key='alter.afterhours.1';
+let db={},page='home',idx=-1,tab=0,avatar=0,theme='dark',timer,volatile=false;
+try{db=JSON.parse(localStorage.getItem(key))||{};theme=localStorage.getItem('alter.theme')||'dark'}catch{volatile=true}
+let s=db.s;
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const paths={home:'M3 10L12 3L21 10V21H15V14H9V21H3Z',explore:'M21 21L16 16 M18 10A8 8 0 1 1 2 10A8 8 0 0 1 18 10',create:'M12 4V20M4 12H20',messages:'M21 4H3V18H7V22L13 18H21Z M7 9H17M7 13H13',profile:'M16 7A4 4 0 1 1 8 7A4 4 0 1 1 16 7 M4 21Q4 14 12 14T20 21',notes:'M5 10C5 0 19 0 19 10L21 17H3ZM10 20Q12 23 14 20',time:'M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M12 7V12L16 14',back:'M20 12H4M11 5L4 12L11 19',arrow:'M4 12H20M13 5L20 12L13 19',close:'M6 6L18 18M18 6L6 18',like:'M12 21L4 13C-3 5 7 0 12 7C17 0 27 5 20 13Z',repost:'M3 12V7H19L15 3M21 12V17H5L9 21',save:'M6 3H18V21L12 17L6 21Z',theme:'M20 15A9 9 0 0 1 9 3A9 9 0 1 0 20 15Z',event:'M3 5H21V21H3ZM3 10H21M8 3V7M16 3V7',rewind:'M4 4V10H10M4 10A9 9 0 1 1 5 17',send:'M2 10L22 2L14 22L11 13ZM11 13L22 2',edit:'M4 20L5 15L17 3L21 7L9 19Z'};
+const icon=(n,w=21)=>`<svg aria-hidden="true" width="${w}" height="${w}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="${paths[n]}"/></svg>`;
+const btn=(act,txt,cl='',label='')=>`<button type="button" data-a="${act}" class="${cl}" ${label?'aria-label="'+label+'" title="'+label+'"':''}>${txt}</button>`;
+const codeLogo='<div class="logo"><svg width="31" height="29" viewBox="0 0 32 30"><path fill="currentColor" d="M0 28L14 2H20L7 28ZM17 13L21 6L32 28H14L17 22H22Z"/></svg>ALTER</div>';
+function toast(t){$('#toast').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('#toast').textContent='',3200)}
+function save(){try{localStorage.setItem(key,JSON.stringify(db));localStorage.setItem('alter.theme',theme);volatile=false}catch{volatile=true;toast('Storage unavailable. Keep this tab open.')}}
+const name=a=>a===-1?esc(s.me.name):cast[a][0],handle=a=>a===-1?esc(s.me.handle):name(a).toLowerCase().replace(' ','.'),pic=(a,w)=>face(a<0?s.me.avatar:a,w);
+const person=(a,w=44)=>btn('person:'+a,pic(a,w),'portrait','View '+(a===-1?'your profile':name(a)));
+const row=(a,t,action='person:'+a,extra='')=>btn(action,pic(a,45)+'<span class="grow"><b>'+name(a)+'</b><small dir="auto">'+esc(t)+'</small></span>'+extra,'row');
+const clock=()=>{let t=s.time+1080;return 'Day '+(1+Math.floor(t/1440))+' · '+(Math.floor(t/60)%12||12)+':'+String(t%60).padStart(2,'0')+(t%1440>=720?' PM':' AM')};
+const scene=(seed=0)=>'background-image:url('+skyline(seed)+')';
+function welcome(){
+app.innerHTML=`<div class="welcome"><section class="cover" style="${scene()}">${codeLogo}<div><span class="tag">CHAPTER 01 &nbsp; / &nbsp; UAE</span><h1>Dubai<br>After Hours</h1><p>You just landed the deal of your career. Now a private dinner could change who gets the credit.</p></div></section><section class="entry"><form id="join"><div class="eyebrow">ALTER &nbsp; / &nbsp; LIVE ANOTHER LIFE</div><h2>Create your persona</h2><p>Meet the city as someone new.</p><label>Choose a portrait</label><div class="avatars">${[0,1,2,3,4,5].map(i=>btn('avatar:'+i,face(i,52),i===avatar?'picked':'','Portrait '+(i+1))).join('')}</div><label for="name">Display name</label><input id="name" maxlength="28" placeholder="Your name" required autocomplete="off" dir="auto"><label for="handle">Username</label><input id="handle" maxlength="22" pattern="[A-Za-z0-9_.]{1,22}" placeholder="your.handle" required autocomplete="off"><label for="bio">Bio</label><input id="bio" maxlength="110" value="Cybersecurity founder · Dubai" dir="auto"><button class="primary full">Enter Dubai ${icon('arrow')}</button><small class="center">Local simulation · Fictional cast · No API key</small></form></section></div>`;
+$('#name').oninput=e=>{if(!$('#handle').dataset.edited)$('#handle').value=e.target.value.toLowerCase().trim().replace(/\s+/g,'.').replace(/[^a-z0-9_.]/g,'').slice(0,22)};
+$('#handle').oninput=e=>e.target.dataset.edited='yes'
+}
+function pop(title,body){modal.innerHTML='<header><h3>'+title+'</h3>'+btn('close',icon('close'),'','Close')+'</header>'+body;if(!modal.open)modal.showModal();modal.querySelector('textarea')?.focus()}
+function eventCard(){return btn('event','<span class="invitepic" style="'+scene(2)+'"></span><span class="grow"><small>'+(s.done?'Dinner recap':s.choice===null?'Private invitation':'RSVP sent')+'</small><b>Meridian rooftop</b></span>'+icon('arrow',18),'invite')}
+function eventView(){pop('Meridian rooftop','<div class="art wide" style="'+scene(2)+'"></div><p>Rami has a seat for you at a private dinner above the city. Your rival Zaid is waiting for a cancellation.</p>'+(s.choice===null?'<small>A checkpoint will be saved before your choice.</small>'+outcomes.map(([t],k)=>btn('choose:'+k,t+icon('arrow',17),'option')).join(''):'<b>'+outcomes[s.choice][0]+'</b><p>'+(s.done?outcomes[s.choice][1]:'Advance three hours to see how the evening goes.')+'</p>'+btn('time',icon('time')+' Advance time','primary')+btn('rewind',icon('rewind')+' Rewind decision','option')))}
+function timeView(){pop('Your timeline','<p>'+clock()+' · Dubai</p>'+[1,3,24].map(h=>btn('advance:'+h,'Advance '+(h===24?'one day':h+' hour'+(h>1?'s':''))+icon('arrow',17),'option')).join('')+btn('event','Meridian dinner '+icon('event'),'option')+(db.checkpoint?btn('rewind',icon('rewind')+' Rewind dinner decision','option'):'')+(db.future?btn('swap','Switch to saved branch · '+(outcomes[db.future.choice]?.[0]||'Before dinner'),'option'):'')+btn('theme',icon('theme')+' Use '+(theme==='dark'?'light':'dark')+' mode','option')+'<small>'+(volatile?'Storage unavailable':'Autosaved in this browser')+' · Local simulation</small>')}
+function ago(p){let m=s.time-p.time;return m<1?'now':m<60?m+'m':m<1440?Math.floor(m/60)+'h':Math.floor(m/1440)+'d'}
+function post(p,open=false){
+let a=p.a,k=':'+p.id;
+return `<article>${p.shared?'<small>↻ You reposted</small>':''}<div class="by">${person(a)}<div class="grow">${btn('person:'+a,'<b>'+name(a)+'</b>'+(a>=0&&a<6?'<span class="verified">✓</span>':''))}<small>@${handle(a)} · ${ago(p)}</small></div>${btn('save'+k,icon('save',18),p.saved?'on':'','Bookmark')}</div><div class="copy" dir="auto">${esc(p.text)}</div>${p.art!=null?btn('post'+k,'<span class="art" style="'+scene(p.art)+'"></span>','photo','Open post'):''}<div class="actions">${btn('like'+k,icon('like',19)+(p.likes+(p.liked?1:0)),p.liked?'heart':'','Like')}${btn('post'+k,icon('messages',18)+p.replies.length,'','Replies')}${btn('repost'+k,icon('repost',20)+(p.shares+(p.shared?1:0)),p.shared?'on':'','Repost')}</div>${open?p.replies.map(([i,t])=>'<div class="comment">'+person(i,32)+'<div><b>'+name(i)+'</b><div dir="auto">'+esc(t)+'</div></div></div>').join(''):''}</article>`
+}
+function feed(ps){return ps.map(p=>post(p)).join('')||'<p class="empty">Nothing here yet.</p>'}
+function inputForm(id,ph){return '<form class="send" id="'+id+'"><input required maxlength="400" dir="auto" autocomplete="off" placeholder="'+ph+'" aria-label="'+ph+'"><button class="primary" aria-label="Send">'+icon('send')+'</button></form>'}
+function home(){return '<div class="stories">'+[1,4,0,3,6,5,2,7,8,9].map(a=>btn('story:'+a,'<span>'+pic(a,53)+'</span>'+name(a).split(' ')[0],s.viewed.includes(a)?'viewed':'')).join('')+'</div><div class="quick">'+person(-1,39)+btn('create','What’s happening?','grow')+btn('create',icon('edit',19),'','Write a post')+'</div><div class="mobileInvite">'+eventCard()+'</div><div class="tabs">'+['For you','Following','Saved'].map((t,i)=>btn('tab:'+i,t,tab===i?'active':'')).join('')+'</div>'+feed(s.posts.filter(p=>!tab||(tab===1?s.following.includes(p.a):p.saved)))}
+function profile(a){return '<div class="profile"><div class="art wide" style="'+scene(1)+'"></div>'+pic(a,82)+'<h2>'+name(a)+'</h2><small>@'+handle(a)+'</small><p>'+esc(a<0?s.me.bio:cast[a][1])+'</p>'+(a<0?'<b>'+s.followers.toLocaleString()+'</b> followers &nbsp; <b>'+s.following.length+'</b> following<br>'+btn('time','Timeline & settings','option')+btn('theme','Switch theme','option'): '<p>Trust '+s.trust[a]+' / 100</p>'+btn('chat:'+a,'Message','primary')+btn('follow:'+a,s.following.includes(a)?'Following':'Follow','secondary'))+'</div>'+feed(s.posts.filter(p=>p.a===a||a===-1&&p.shared))}
+function find(q=''){return cast.map(([n,t],i)=>(n+' '+t+' '+handle(i)).toLowerCase().includes(q.toLowerCase())?row(i,t):'').join('')||'<p class="empty">No people found.</p>'}
+function content(){
+switch(page){
+case 'home':return home();
+case 'explore':return '<div class="pad"><input id="search" placeholder="Search people or interests" aria-label="Search people"></div><div id="people">'+find()+'</div>';
+case 'profile':case 'person':return profile(idx);
+case 'messages':return Object.keys(s.chat).map(Number).sort((a,b)=>Number(s.unread.includes(b))-Number(s.unread.includes(a))).map(a=>row(a,s.chat[a].at(-1)[1],'chat:'+a,s.unread.includes(a)?'<i></i>':'')).join('');
+case 'chat':return '<div class="chat">'+row(idx,'Private conversation')+'<div class="history">'+(s.chat[idx]||[]).map(([a,t])=>'<div dir="auto" class="bubble '+(a===-1?'mine':'')+'">'+esc(t)+'</div>').join('')+'</div>'+inputForm('dm','Write a message')+'</div>';
+case 'notes':return s.notes.map(([a,t,d,i])=>row(a,t,d+':'+i)).join('');
+case 'post':return post(s.posts.find(p=>p.id===idx),true)+inputForm('reply','Write a reply')
+}}
+const pages={home:'Home',explore:'Explore',create:'Create',messages:'Messages',profile:'Profile',chat:'Conversation',post:'Post',person:'Profile',notes:'Notifications'};
+function render(){
+document.documentElement.dataset.theme=theme;
+if(!s)return welcome();
+let nav=['home','explore','create','messages','profile'].map(n=>btn(n,icon(n,23)+'<span>'+pages[n]+'</span>'+(n==='messages'&&s.unread.length?'<i></i>':''),(page===n?'selected ':'')+n,pages[n])).join('');
+app.innerHTML=`<div class="shell"><aside>${codeLogo}<nav>${nav}</nav><div class="bottom">${btn('theme',icon('theme')+'Switch theme')}${row(-1,'@'+s.me.handle,'profile')}</div></aside><section class="main"><header>${['chat','post','person','notes'].includes(page)?btn('back',icon('back'),'','Back'):''}<h3>${pages[page]}</h3>${btn('time',icon('time',16)+clock(),'clock')}${btn('notes',icon('notes')+(s.seen?'<i></i>':''),'','Notifications')}</header>${content()}</section><section class="rail"><div class="world" style="${scene()}"><small>YOUR WORLD</small><h2>Dubai After Hours</h2></div>${eventCard()}${btn('time',icon('time',18)+'Advance time','option')}<h3>In your circle</h3>${[0,1,2,4].map(a=>row(a,cast[a][1].split(' ·')[0])).join('')}<small>Local simulation · ${volatile?'Session only':'Autosaved'}</small></section></div>`;
+if(page==='chat')$('.history').scrollTop=$('.history').scrollHeight;
+if(page==='explore')$('#search').oninput=e=>$('#people').innerHTML=find(e.target.value)
+}
+let stack=[];
+function go(p,i=-1){if(['post','chat','person','notes'].includes(p)&&p!==page)stack.push([page,idx,scrollY]);else if(!['post','chat','person','notes'].includes(p))stack=[];page=p;idx=i;if(p==='chat')s.unread=s.unread.filter(a=>a!==i);if(p==='notes')s.seen=0;save();render();window.scrollTo(0,0)}
+document.addEventListener('click',e=>{
+let b=e.target.closest('[data-a]');if(!b)return;
+let [a,n]=b.dataset.a.split(':'),i=Number(n);modal.close();
+if(a==='close')return;
+if(a==='avatar'){avatar=i;document.querySelectorAll('.avatars button').forEach((x,j)=>x.classList.toggle('picked',i===j));return}
+if(a==='back'){let [p,k,y]=stack.pop()||['home',-1,0];page=p;idx=k;render();scrollTo(0,y);return}
+if(a==='create')return pop('New post','<form id="publish"><textarea required maxlength="500" dir="auto" placeholder="What’s happening?" aria-label="Post text"></textarea><button class="primary full">Publish</button></form>');
+if(a==='event')return eventView();
+if(a==='time')return timeView();
+if(a==='story'){if(!s.viewed.includes(i))s.viewed.push(i);save();render();return pop(name(i),'<div class="story" style="'+scene(i%3)+'"><strong>'+second[i]+'</strong></div>'+btn('chat:'+i,'Message '+name(i),'option'))}
+if(a==='choose'){db.checkpoint=structuredClone(s);decide(s,i);save();render();return eventView()}
+if(a==='rewind'){db.futureCheckpoint=structuredClone(db.checkpoint);rewind(db);s=db.s;tab=0;go('home');toast('Decision rewound · Previous branch saved');return}
+if(a==='swap'){[db.s,db.future]=[db.future,db.s];[db.checkpoint,db.futureCheckpoint]=[db.futureCheckpoint,db.checkpoint];s=db.s;tab=0;go('home');return}
+if(a==='advance'){let before=s.done;advance(s,i);tab=0;go('home');if(!before&&s.done)eventView();else toast(clock());return}
+if(a==='theme')theme=theme==='dark'?'light':'dark';
+else if(a==='tab')tab=i;
+else if(a==='follow'){s.following=s.following.includes(i)?s.following.filter(x=>x!==i):[...s.following,i]}
+else if(['like','repost','save'].includes(a)){let p=s.posts.find(p=>p.id===i),k={like:'liked',repost:'shared',save:'saved'}[a];p[k]=!p[k];if(p.a>=0&&k!=='saved')bond(s,p.a,p[k]?1:-1);toast(p[k]?{like:'Liked',repost:'Reposted to profile',save:'Bookmarked'}[a]:'Removed')}
+else return go(a,Number.isFinite(i)?i:-1);
+save();render()
+});
+document.addEventListener('submit',e=>{
+e.preventDefault();let f=e.target,t=f.querySelector('textarea,input').value.trim();if(!t)return toast('Enter some text first');
+if(f.id==='join'){let h=$('#handle').value;if(cast.some((_,i)=>handle(i)===h.toLowerCase()))return toast('That handle is taken');db.s=s=start({name:t,avatar,handle:h,bio:$('#bio').value});go('home');return}
+if(f.id==='publish'){publish(s,t);modal.close();tab=0;go('home');toast('Posted · Check your notifications');return}
+if(f.id==='dm')message(s,idx,t);
+if(f.id==='reply'){let p=s.posts.find(p=>p.id===idx);p.replies.push([-1,t]);if(p.a>=0){bond(s,p.a,2);p.replies.push([p.a,['I’ll save you a seat.','Let me send you the details.','Care to explain?','Can we talk on record?','Let’s discuss it over dinner.'][p.a]||'I’ll keep that in mind.'])}}
+save();render();f.id==='dm'?$('#dm input').focus():$('#reply input').scrollIntoView()
+});
+render();
+
