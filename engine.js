@@ -100,12 +100,37 @@ function decide(s,k){if(s.choice!==null||!outcomes[k])return;s.choice=k;s.due=s.
 function short(t,n=60){return t.length<=n?t:t.slice(0,n).replace(/\s+\S*$/,'')+'…'}
 // About one post per three simulated hours, 1 to 6 per advance.
 const postsFor=h=>Math.min(6,Math.max(1,Math.round(h/3)));
-// world = optional [[a,text,replies]] posts from Claude; scripted posts otherwise
-function advance(s,h,world){
+// Offline lines for a friend who messages first, and for random events.
+const first=['Thinking of you. How did today go?','Free later? I owe you a coffee.','Did you see what everyone is posting?'];
+const dramas=[['A rumour spreads','Someone claims you were seen leaving a private meeting late last night.','Is it true? People are asking.'],['An old post resurfaces','A post you wrote years ago is trending again, out of context.','Saw the old post going around. You okay?'],['A surprise invitation','A big name invites you to a private event this weekend.','You got the invite too? Tell me everything.'],['A public feud','Two people in your circle are arguing in the replies, and both tagged you.','Whose side are you on?']];
+// Closest people first; the game's own character for the player (-1) never appears here.
+const close=s=>castOf(s).map((_,i)=>i).sort((a,b)=>s.trust[b]-s.trust[a]);
+// world = optional [[a,text,replies]] posts from Claude; scripted posts otherwise.
+// dms = optional [[a,text]] characters who message the player first; offline one friend does after 3+ hours.
+function advance(s,h,world,dms){
 s.time+=h*60;
 if(world?.length)for(let [a,text,replies] of world)add(s,a,text,12+s.seq*37%300,replies);
 else for(let k=postsFor(h),n=castOf(s).length;k--;){let a=(s.seq*7+3)%n;add(s,a,s.cast?plain[s.seq%plain.length]:second[a]+' '+['#Dubai','#AfterHours','#CityLife'][s.seq%3],12+s.seq%40,[[(a+1)%n,'Just saw this. Call me?']])}
+if(dms)for(let [a,t] of dms)dm(s,a,t);
+else if(h>=3){let a=close(s)[s.seq%3];dm(s,a,first[s.seq%first.length])}
 if(!s.done&&s.choice!==null&&s.time>=s.due){s.done=true;let [,story,msg,i,n]=outcomes[s.choice];s.followers+=n;s.log.push(story);dm(s,i,msg);bond(s,i,4,story);upgrade(s).xp+=50;add(s,11,['A new partnership may be taking shape at Meridian.','Two childhood friends stole the show at dinner.','Zaid took the final seat at Meridian tonight.'][s.choice],86);note(s,11,'covered the Meridian dinner','event',0)}
 }
+// A sudden event. e = optional {title,story,followers,posts:[[a,text,replies]],dm:[a,text]|null,changes:[[a,delta,why]]} from Claude.
+function happen(s,e){
+upgrade(s);let n=castOf(s).length;
+if(!e){let [title,story,msg]=dramas[s.seq%dramas.length],a=(s.seq*5+1)%n,b=close(s).find(x=>x!==a);e={title,story,followers:30,posts:[[a,story,[[b,'Wait, what?']]]],dm:[b,msg],changes:[[a,-2,'Started the talk about you.']]}}
+for(let [a,t,r] of e.posts)add(s,a,t,40+s.seq*29%400,r);
+if(e.dm)dm(s,e.dm[0],e.dm[1]);
+for(let [a,v,r] of e.changes)bond(s,a,v,r);
+s.followers+=e.followers;s.xp+=20;s.log.push(e.title);
+if(e.posts[0])note(s,e.posts[0][0],'posted about you','post',s.posts[0].id);
+return {f:e.followers,xp:20,changes:e.changes,done:[],story:e.title+'. '+e.story}
+}
+// The player replies to a post. ai = optional [[a,text]] replies from Claude; the author answers otherwise.
+function comment(s,id,t,ai){
+let p=s.posts.find(p=>p.id===id);p.replies.push([-1,t]);if(p.a<0)return p;bond(s,p.a,2);
+for(let [a,r] of ai?.length?ai:[[p.a,s.cast?['Fair point.','Ha, maybe.','Tell me more.'][s.seq%3]:['I’ll save you a seat.','Let me send you the details.','Care to explain?','Can we talk on record?','Let’s discuss it over dinner.'][p.a]||'I’ll keep that in mind.']]){p.replies.push([a,r]);if(a!==p.a)note(s,a,'replied to you','post',id)}
+return p
+}
 function rewind(db){if(!db.checkpoint)return;db.future=structuredClone(db.s);db.s=db.checkpoint;db.checkpoint=null}
-if(typeof module!=='undefined')module.exports={cast,castOf,create,start,publish,message,decide,advance,rewind,postsFor,upgrade,level,goalPct,goal};
+if(typeof module!=='undefined')module.exports={cast,castOf,create,start,happen,comment,publish,message,decide,advance,rewind,postsFor,upgrade,level,goalPct,goal};

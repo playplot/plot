@@ -50,3 +50,14 @@ test('a custom world uses its own cast offline and with Claude, and never Dubai 
  const ai=clean({tone:'kind',reactions:[{character:9,text:'Love it'},{character:12,text:'ghost'}],dm:{character:2,text:'Proud of you'},changes:[{character:11,delta:3,reason:'x'}],done:[],quests:[]},1,castOf(s));
  assert.deepEqual(ai.reactions,[[9,'Love it']]);assert.deepEqual(ai.changes,[]);publish(s,'thanks all',ai);assert.equal(s.chat[2].at(-1)[1],'Proud of you');
 });
+test('the world moves on its own: first messages, events and replies on posts',()=>{
+ const {happen,comment}=require('./engine');let s=world(),before=s.chat[0].length;
+ advance(s,1);assert.equal(s.chat[0].length,before);advance(s,3);assert.equal(Object.values(s.chat).flat().length,7);
+ let n=Object.values(s.chat).flat().length;advance(s,3,[],[[7,'Run tomorrow?']]);assert.equal(Object.values(s.chat).flat().length,n+1);assert.equal(s.chat[7][0][1],'Run tomorrow?');
+ advance(s,3,[],[]);assert.equal(Object.values(s.chat).flat().length,n+1);
+ let f=s.followers,o=happen(s);assert.equal(s.followers,f+30);assert.equal(o.xp,20);assert.ok(o.story.length>20);assert.equal(s.notes[0][1],'posted about you');assert.ok(o.changes[0][1]<0);
+ o=happen(s,{title:'Leak',story:'Your deck leaked.',followers:-40,posts:[[3,'Who leaked it?',[[2,'Not me.']]]],dm:[0,'Call me now.'],changes:[[2,-4,'Suspected of the leak.']]});
+ assert.equal(s.posts[0].text,'Who leaked it?');assert.equal(s.chat[0].at(-1)[1],'Call me now.');assert.deepEqual(s.why[2],[-4,'Suspected of the leak.']);assert.equal(o.story,'Leak. Your deck leaked.');
+ let p=s.posts.find(p=>p.a===4),t=s.trust[4];comment(s,p.id,'See you there');assert.deepEqual(p.replies.slice(-2),[[-1,'See you there'],[4,'Let’s discuss it over dinner.']]);assert.equal(s.trust[4],t+2);
+ comment(s,p.id,'Again',[[4,'Sure.'],[6,'Me too!']]);assert.deepEqual(p.replies.slice(-3),[[-1,'Again'],[4,'Sure.'],[6,'Me too!']]);assert.equal(s.notes[0][0],6);
+});

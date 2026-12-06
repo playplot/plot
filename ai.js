@@ -38,13 +38,14 @@ async function chat({a,me,trust,history,posts,world}){
 
 const said={type:'object',additionalProperties:false,required:['character','text'],properties:{character:{type:'integer'},text:{type:'string'}}};
 const questSchema={type:'array',items:{type:'object',additionalProperties:false,required:['text','xp'],properties:{text:{type:'string'},xp:{type:'integer'}}}};
+const changeSchema={type:'array',items:{type:'object',additionalProperties:false,required:['character','delta','reason'],properties:{character:{type:'integer'},delta:{type:'integer'},reason:{type:'string'}}}};
 const reactSchema={type:'object',additionalProperties:false,required:['tone','reactions','dm','story','followers','changes','done','quests'],properties:{
  tone:{type:'string',enum:['hot','kind','neutral']},
  reactions:{type:'array',items:said},
  dm:said,
  story:{type:'string'},
  followers:{type:'integer'},
- changes:{type:'array',items:{type:'object',additionalProperties:false,required:['character','delta','reason'],properties:{character:{type:'integer'},delta:{type:'integer'},reason:{type:'string'}}}},
+ changes:changeSchema,
  done:{type:'array',items:{type:'integer'}},
  quests:questSchema}};
 
@@ -56,16 +57,43 @@ async function react({text,me,trust,followers,quests,world}){
  return clean(out,q.length,c,Math.max(5000,f/5));
 }
 
-const lifeSchema={type:'object',additionalProperties:false,required:['posts'],properties:{posts:{type:'array',items:{type:'object',additionalProperties:false,required:['character','text','replies'],properties:{character:{type:'integer'},text:{type:'string'},replies:{type:'array',items:said}}}}}};
+const postSchema={type:'array',items:{type:'object',additionalProperties:false,required:['character','text','replies'],properties:{character:{type:'integer'},text:{type:'string'},replies:{type:'array',items:said}}}};
+const lifeSchema={type:'object',additionalProperties:false,required:['posts','dms'],properties:{posts:postSchema,dms:{type:'array',items:said}}};
+const postsOf=(list,c)=>(Array.isArray(list)?list:[]).map(p=>{const [one]=pick([p],c);return one&&[one[0],one[1],pick(p?.replies,c).filter(([a])=>a!==one[0]).slice(0,2)]}).filter(Boolean);
 
-// body: {hours, count, clock, me, posts:[[speaker,text]] newest first, world}
+// body: {hours, count, clock, me, trust, posts:[[speaker,text]] newest first, world}
 // Characters post about their own lives; only public posts are sent, never DMs.
-async function life({hours,count,clock,me,posts,world}){
+async function life({hours,count,clock,me,trust,posts,world}){
  const c=castOf(world),n=Math.min(6,Math.max(1,Number(count)||1));
- const system=about(world)+'\n'+who(me)+'\nYou write what the cast posts on their own while '+Number(hours)+' simulated hour(s) pass (now: '+String(clock).slice(0,40)+'). Write exactly '+n+' new posts. Each character has their own life, work, friends and opinions: most posts are about their own day, plans, wins, frustrations or each other, not the player. Occasionally someone reacts to a recent public post. Keep continuity with the recent posts; never repeat them. Each post may get 0-2 short replies from other cast members who would plausibly answer. Vary voices, length and tone; ordinary moments are fine. '+guard+'\n\nCast (index. name - bio):\n'+roster(c);
+ const system=about(world)+'\n'+who(me)+'\nYou write what the cast posts on their own while '+Number(hours)+' simulated hour(s) pass (now: '+String(clock).slice(0,40)+'). Write exactly '+n+' new posts. Each character has their own life, work, friends and opinions: most posts are about their own day, plans, wins, frustrations or each other, not the player. Occasionally someone reacts to a recent public post. Keep continuity with the recent posts; never repeat them. Each post may get 0-2 short replies from other cast members who would plausibly answer. Vary voices, length and tone; ordinary moments are fine. dms: 0-2 characters who message the player first during this time, prompted by their own life, a recent post or their relationship (warmer the higher their trust); [] if nobody would. '+guard+'\n\nCast (index. name - bio):\n'+roster(c,trust);
  const content='Recent public posts, newest first:\n'+(posts||[]).slice(0,20).map(([p,t])=>line(c,p,t)).join('\n');
  const out=JSON.parse(await ask(system,content,{type:'json_schema',schema:lifeSchema},12000));
- return {posts:(out?.posts||[]).map(p=>{const [one]=pick([p],c);return one&&[one[0],one[1],pick(p.replies,c).filter(([a])=>a!==one[0]).slice(0,2)]}).filter(Boolean).slice(0,n)};
+ return {posts:postsOf(out?.posts,c).slice(0,n),dms:pick(out?.dms,c).slice(0,2)};
+}
+
+const eventSchema={type:'object',additionalProperties:false,required:['title','story','followers','posts','dm','changes'],properties:{title:{type:'string'},story:{type:'string'},followers:{type:'integer'},posts:postSchema,dm:said,changes:changeSchema}};
+
+// body: {me, trust, followers, posts:[[speaker,text]] newest first, world}. One sudden event that pulls the player in.
+async function event({me,trust,followers,posts,world}){
+ const c=castOf(world),f=Number(followers)||0;
+ const system=about(world)+'\n'+who(me)+'\nInvent one sudden, dramatic but plausible event in this world that pulls the player in: a rumour, a leak, a public feud, a surprise invitation, a collaboration offer, a breakup, a viral moment or a betrayal. It must follow from the recent posts and the relationships below, and must not repeat a recent storyline. title: up to 6 words. story: 1-2 sentences in second person. posts: 1-3 public posts by characters about it, each with 0-2 replies. dm: one character close to the player messages them privately about it (text "" if nobody would). changes: 0-3 characters whose feelings toward the player shifted, delta -10 to 10, reason under 12 words. followers: change in the player\'s follower count (now '+f+'). '+guard+'\n\nCast (index. name - bio):\n'+roster(c,trust);
+ const out=JSON.parse(await ask(system,'Recent public posts, newest first:\n'+(posts||[]).slice(0,20).map(([p,t])=>line(c,p,t)).join('\n'),{type:'json_schema',schema:eventSchema},8000));
+ const [dm]=pick([out?.dm],c),ps=postsOf(out?.posts,c).slice(0,3);
+ if(!ps.length)throw new Error('empty event');
+ return {title:String(out?.title??'').trim().slice(0,60)||'Something happened',story:String(out?.story??'').trim().slice(0,300),followers:int(out?.followers,-Math.max(500,f/10),Math.max(5000,f/5)),posts:ps,dm:dm||null,changes:changesOf(out?.changes,c).slice(0,3)};
+}
+
+const replySchema={type:'object',additionalProperties:false,required:['replies'],properties:{replies:{type:'array',items:said}}};
+// body: {post:[speaker,text], thread:[[speaker,text]], text, me, trust, world}. Public replies to the player's comment.
+async function reply({post,thread,text,me,trust,world}){
+ const c=castOf(world),a=post?.[0];
+ if(!c[a])throw new Error('unknown character');
+ const system=about(world)+'\n'+who(me)+'\nThe player just replied in public under '+c[a][0]+'\'s post. Write 1-2 public replies: first '+c[a][0]+' answers the player in their own voice, then optionally one other character who would plausibly chime in. Short, social-media style; react to what the player actually said. '+guard+'\n\nCast (index. name - bio):\n'+roster(c,trust);
+ const content='Post by '+line(c,a,post?.[1])+'\n\nReplies so far:\n'+(thread||[]).slice(-12).map(([p,t])=>line(c,p,t)).join('\n')+'\n\nPlayer\'s new reply: '+tag(text,400);
+ const out=JSON.parse(await ask(system,content,{type:'json_schema',schema:replySchema},4000));
+ const r=pick(out?.replies,c).slice(0,2);
+ if(!r.length)throw new Error('no replies');
+ return {replies:r};
 }
 
 const worldSchema={type:'object',additionalProperties:false,required:['name','followers','cast','dms','quests'],properties:{
@@ -91,13 +119,16 @@ function pick(list,c=cast){
 }
 const int=(v,lo,hi)=>Math.max(lo,Math.min(hi,Math.round(Number(v)||0)));
 const quests=list=>(Array.isArray(list)?list:[]).filter(q=>typeof q?.text==='string'&&q.text.trim()).map(q=>[q.text.trim().slice(0,90),int(q.xp,20,100)]);
+function changesOf(list,c){
+ const seen=new Set();
+ return (Array.isArray(list)?list:[]).filter(x=>Number.isInteger(x?.character)&&c[x.character]&&!seen.has(x.character)&&seen.add(x.character)).map(x=>[x.character,int(x.delta,-10,10),String(x.reason??'').trim().slice(0,120)]).filter(x=>x[1]&&x[2]);
+}
 function clean(out,active=3,c=cast,cap=5000){
- const [dm]=pick([out?.dm],c),seen=new Set(),list=k=>Array.isArray(out?.[k])?out[k]:[];
- const changes=list('changes').filter(x=>Number.isInteger(x?.character)&&c[x.character]&&!seen.has(x.character)&&seen.add(x.character)).map(x=>[x.character,int(x.delta,-10,10),String(x.reason??'').trim().slice(0,120)]).filter(x=>x[1]&&x[2]).slice(0,4);
+ const [dm]=pick([out?.dm],c),list=k=>Array.isArray(out?.[k])?out[k]:[],changes=changesOf(out?.changes,c).slice(0,4);
  const done=[...new Set(list('done').filter(i=>Number.isInteger(i)&&i>=0&&i<active))];
  return {tone:['hot','kind'].includes(out?.tone)?out.tone:'neutral',reactions:pick(out?.reactions,c).slice(0,3),dm:dm||null,
   story:String(out?.story??'').trim().slice(0,300),followers:int(out?.followers,-cap/10,cap),changes,done,quests:quests(out?.quests).slice(0,done.length)};
 }
 
 const ready=()=>!!(process.env.ANTHROPIC_API_KEY||process.env.ANTHROPIC_AUTH_TOKEN);
-module.exports={chat,react,life,world,clean,pick,ready,model};
+module.exports={chat,react,life,world,event,reply,clean,pick,ready,model};

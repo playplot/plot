@@ -4,3 +4,4 @@
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:14px}.bar i{width:auto;height:100%;border-radius:0;background:var(--accent)}.up{color:#3bc47a}.down{color:#f0646b}.trust{font-size:13px;font-weight:650;white-space:nowrap}.quest{display:flex;justify-content:space-between;gap:12px;background:var(--panel);border-radius:12px;padding:12px 14px;margin:10px 0;color:var(--fg)}.quest b{color:#f2c94c;white-space:nowrap}.progress h3{margin-top:26px}.outcome{border:1px solid var(--line);border-radius:16px;padding:4px 0 6px;margin:12px 0}.outcome>p{padding:0 16px;margin:10px 0}.outcome>p:first-child{color:var(--fg)}.outcome .quest{margin:8px 12px}.outcome .row{padding:10px 16px}
 .outcome .grow small,.progress~.row .grow small{white-space:normal}
+.stack{display:flex;flex:none}.stack svg{border:2px solid var(--bg);border-radius:50%}.stack svg+svg{margin-left:-16px}
