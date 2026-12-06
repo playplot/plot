@@ -1,7 +1,7 @@
 # ALTER
 A social-network life simulator: you post, DM and make choices on an X-style feed, and a world of characters (real public figures or made-up people) reacts, remembers and changes its mind about you. It runs offline with scripted replies, and with Claude through the local server.
 
-The built-in world is Dubai After Hours: a cybersecurity founder in Dubai, a public controversy, and the Meridian dinner, which can be rewound and played the other way. Any other world can be created from a description and a goal.
+After creating a persona you choose a world: six ready-made ones built from 108 real stars (pop, Hollywood, sports, K-pop, tech, Arab stars), the Dubai start, or your own from a description, a goal and stars you pick. The Meridian dinner was removed on 2026-12-07.
 
 # What Status does (researched 2026-12-07)
 Sources: the App Store page (4.6 stars, 211K ratings) and four YouTube videos with transcripts: a full play-through ("I Argued With AI Celebrities…", steyeuh), a beginner tutorial (Nick), a Status vs SocialAI comparison (egboj20) and a deep dive on the company and its problems (The Drama House), plus the screenshots the user sent.
@@ -34,7 +34,7 @@ Gaps, in build order (Milestone 7, all built 2026-12-07, see PROGRESS.md):
 6. Long-term memory: each character keeps short notes about you that Claude updates, so history survives beyond the last 30 messages.
 7. Feed polish: view counts, day dividers ("Yesterday"), follower counts for characters.
 
-Not copied on purpose: energy, gems, ads, subscriptions and waiting rooms. Publishing worlds to other players needs an online server (see ROADMAP.md). Photos are uploaded by the player and never fetched from X or other sites.
+Not copied on purpose: energy, gems, ads, subscriptions and waiting rooms. Publishing worlds to other players needs an online server (see ROADMAP.md). No pictures are drawn or generated. Stars use free-licence photos from Wikimedia Commons with credit; anything else is a photo the player uploads.
 
 # Done means
 Every gap above works offline with scripted rules and with Claude, older saves load, npm test and npm run build pass, it is checked live at 375 px, and TESTING.md and PROGRESS.md record the results.

@@ -3,14 +3,14 @@ const cast=[
 ['Layla Noor','Photographer · Chasing blue hour','The windows across the canal turned gold for exactly four minutes. Worth the wait.'],
 ['Zaid Malik','Competitor · Founder of Sentinel','A signed contract is easy. Let’s see who can deliver.'],
 ['Nadia Faris','Business journalist · Following the money','Who actually built the security team behind the biggest contract in town? My inbox is open.'],
-['Rami Kaleel','Investor · Host of the Meridian dinner','Twelve chairs. No slides. Bring one idea you’re willing to defend tonight.'],
+['Rami Kaleel','Investor · Hosts private founder dinners','Twelve chairs. No slides. Bring one idea you’re willing to defend tonight.'],
 ['Mira Saleh','Creative director · Design District','New gallery in Al Quoz. Tiny room, huge sound system.'],
 ['Tala Ray','DJ · Collecting rare records','Taking the long way to the booth tonight. Requests close at nine.'],
 ['Idris Cole','Runner · Corniche club captain','Sunrise run by the canal tomorrow. First lap is easy, I promise.'],
 ['Samir Naji','Founder · Building a design studio','Finally put the studio sign up. It’s slightly crooked and staying that way.'],
 ['Hana Jaber','Architect · Old Dubai enthusiast','I’d trade a penthouse view for a shaded courtyard.'],
 ['Leo Park','Chef · Late supper club','Dinner test number six. The saffron stays.'],
-['Zara Asad','Reporter · After Hours desk','Meridian’s guest list changed twice today. Someone’s making room.'],
+['Zara Asad','Reporter · After Hours desk','Thursday’s founder dinner guest list changed twice today. Someone’s making room.'],
 ['Jamal Reid','Film director · Looking for talent','Need an empty rooftop and an hour of quiet. Any leads?'],
 ['Reem Sami','Stylist · Vintage collector','Found the jacket I lost last winter in a resale shop. Bought it back.'],
 ['Salma Ali','Product designer · Ex-classmate','That university project we almost abandoned just hit 10k users.'],
@@ -25,10 +25,6 @@ const cast=[
 ['Malik Ade','Designer · Independent label','Samples arrived. I’ve been wearing the same shirt for four days.']
 ];
 const second=['You still owe me a rematch. Same court on Friday?','Shooting the skyline on film tonight. One roll left.','Quiet week for announcements. Busy week for engineers.','Three founders gave me three versions of the same dinner.','My favourite deals started as a walk around the block.','Just booked our first international show.','Vinyl night is back on the calendar.','We finally found a route with shade.','Who knows a sign painter?','The creek looked like glass today.','Six seats left for the tasting menu.','Another last-minute invitation went out.','That location scout was worth it.','Going all black tonight.','The old lab is getting renovated.','Trying a new roast next week.','Our on-call engineer is finally asleep.','Doors open early on Saturday.','Founders, keep your first invoice.','Running shoes are packed.','The episode is live.','Acoustic set tomorrow at nine.','A new walking guide is coming.','First batch sold out in a day.'];
-const outcomes=[
-['Attend dinner','Rami seats you beside a founder looking for a security partner.','We should talk numbers. Can you send a proposal on Sunday?',4,38],
-['Bring Omar','You give Omar the second seat. He spots a mistake in the pitch before anyone else does.','You really took me with you. Next time I’m buying dinner.',0,17],
-['Decline politely','You spend the evening with your team. Zaid takes the open seat.','I met Zaid tonight. I’ll keep you in mind for the next round.',4,-4]];
 // Side quests [text, xp, test]. Offline the test decides; with Claude, Claude judges and writes new ones.
 const quests=[
 ['Thank someone in public',30,/thank|grateful|proud of|شكرا/i],
@@ -56,6 +52,13 @@ if(!next)for(let k=0;k<quests.length&&!next;k++){let q=quests[s.qn++%quests.leng
 s.quests[i]=next||s.quests[i];return [t,x]
 }
 // A custom world carries its own cast in the save; Dubai uses the built-in one.
+// The celebrity catalog: globals in the page, required in Node.
+const lib=()=>typeof celebs!=='undefined'?{celebs,presets}:require('./celebs');
+const star=n=>lib().celebs.find(c=>c[0].toLowerCase()===String(n).toLowerCase());
+// A ready-made world k from the catalog (see presets in celebs.js).
+function preset(me,k){let [name,setting,goal,followers,gs,own]=lib().presets[k],stars=lib().celebs.filter(c=>gs.includes(c[2])).slice(0,30);
+ let cast=[...own,...stars.map(([n,b,,,,p],i)=>[n,b,p,28+(i*7)%17])];
+ let s=create(me,{name,setting,goal,followers,cast,dms:[[0,own[0][2]]],quests:[]});s.following=cast.map((_,i)=>i).slice(0,12);return s}
 // Characters the player added (s.extra) come after the world's own cast.
 const castOf=s=>(s?.cast||cast).concat(s?.extra||[]);
 // Outside accounts (fans, haters, news and gossip pages) get ids from 1000 up, so cast indices never move.
@@ -74,7 +77,7 @@ return {me,name:w.name,setting:w.setting,goal:w.goal,cast:w.cast.map(c=>c.slice(
 }
 function start(me){
 let posts=[1,2,3,4,0,11,...Array.from({length:24},(_,i)=>i).filter(i=>![1,2,3,4,0,11].includes(i)),...Array.from({length:26},(_,i)=>i%24)].map((a,i)=>({id:i,a,text:i<24?cast[a][2]:i<48?second[a]:['The neighbourhood has changed so much since school.','Printing a little photo book this month.'][a],time:-5-i*16,likes:12+(i*137+206)%602,shares:3+i%31,art:i%9===0?i%4:null,replies:[[(a+7)%24,['Save me a print.','I’d like to see the numbers.','Talk to the people who stayed late.','I’ll bring the hard questions.','Count me in.','Interesting timing.'][i%6]],[(a+3)%24,['That light!','You’ve been waiting to say this.','There’s more to this story.','See you there.','Sending you a message.'][i%5]]]}));
-return {me,time:0,seq:50,posts,followers:1284,trust:cast.map((_,i)=>i===0?82:i===2?18:36),following:[0,1,3,4,5,6],chat:{0:[[0,'You signed it! How did the team take the news?']],4:[[4,'Meridian rooftop, 9 pm. I can hold a seat for you. Check your invitation.']],3:[[3,'Could we talk on the record about your contract?']],1:[[1,'I took a shot of the skyline you might like.']],2:[[2,'Big announcement. Hope your team is ready.']],5:[[5,'Coffee in D3 this week?']]},unread:[4,0],notes:[[1,'followed you','person',1],[4,'invited you to Meridian','event',0]],seen:0,memory:{},choice:null,done:false,viewed:[],log:[],xp:0,quests:quests.slice(0,3).map(([t,x])=>[t,x]),qn:3,why:{}}
+return {me,time:0,seq:50,posts,followers:1284,trust:cast.map((_,i)=>i===0?82:i===2?18:36),following:[0,1,3,4,5,6],chat:{0:[[0,'You signed it! How did the team take the news?']],4:[[4,'A few founders are having dinner on Thursday. Want a seat?']],3:[[3,'Could we talk on the record about your contract?']],1:[[1,'I took a shot of the skyline you might like.']],2:[[2,'Big announcement. Hope your team is ready.']],5:[[5,'Coffee in D3 this week?']]},unread:[4,0],notes:[[1,'followed you','person',1]],seen:0,memory:{},choice:null,done:false,viewed:[],log:[],xp:0,quests:quests.slice(0,3).map(([t,x])=>[t,x]),qn:3,why:{}}
 }
 function note(s,a,t,d,id){s.notes.unshift([a,t,d,id]);s.seen++}
 function dm(s,a,t){(s.chat[a]??=[]).push([a,t]);if(!s.unread.includes(a))s.unread.push(a);note(s,a,'sent you a message','chat',a)}
@@ -96,7 +99,7 @@ function due(s){let d=today(s),now=(s.plans||[]).filter(p=>p[0]<=d);s.plans=(s.p
 // Offline result of a plan, in the shape happen() takes.
 function hangout(s,[day,what,people]){let n=castOf(s).length;people=people.filter(a=>a<n&&!s.blocked?.includes(a));return {title:'Your plan: '+short(what,40),story:'Day '+day+'. '+what,followers:20+10*people.length,posts:people.slice(0,3).map((a,k)=>[a,['Best day in a while. Thanks for having me.','Still laughing about today.','We should do this again soon.'][k],[]]),dm:people.length?[people[0],'Today was really good. Thank you.']:null,changes:people.map(a=>[a,3,'Spent the day with you.'])}}
 // A character's follower count: chosen, given by Claude, or a stable number from their name.
-const fans=(s,a)=>s.fol?.[a]??(a<0?s.followers:[...String(who(s,a)?.[0])].reduce((h,c)=>h*31+c.charCodeAt(0)>>>0,7)%4000*997+1200);
+const fans=(s,a)=>s.fol?.[a]??(a<0?s.followers:star(who(s,a)?.[0])?.[3]??[...String(who(s,a)?.[0])].reduce((h,c)=>h*31+c.charCodeAt(0)>>>0,7)%4000*997+1200);
 function add(s,a,text,likes=0,replies=[]){let p={id:s.seq++,a:acct(s,a),text,likes,replies:replies.map(([x,t])=>[acct(s,x),t]),time:s.time,shares:0};s.posts.unshift(p);return p}
 // ai = optional {tone,reactions,dm,story,followers,changes:[[a,delta,why]],done:[quest index],quests:[[text,xp]]} from Claude; scripted otherwise
 function publish(s,t,ai){
@@ -122,13 +125,11 @@ let h=s.chat[a]??=[],m=s.memory[a]??=[];h.push([-1,t]);let prev=m.at(-1),ans=giv
 if(ans);
 else if(/remember|recall|what did i|my secret\?|تتذكر/i.test(t))ans=prev?'You told me “'+(m.findLast(x=>/secret|between us|private|سرّي/i.test(x))||prev)+'”.':'You haven’t told me anything about that yet.';
 else if(/secret|private|between us|don.t tell|سرّي/i.test(t))ans=a===0?'You know me. This stays between us.':'Understood. I’ll keep that to myself.';
-else if(!s.cast&&/dinner|meridian|invite/i.test(t))ans=a===4?(s.choice===null?'Your seat is still open. You can RSVP on the invitation.':s.choice===2?'Another time, then.':'See you on the terrace.'):'I heard Rami is hosting. Are you going?';
 else if(/[ء-ي]/.test(t))ans=a===0?'هلا، احكيلي شو صار معك؟':'أهلًا، كيف كان يومك؟';
 else ans=s.cast?plain:([['You sound like you did the night before the pitch. Walk with me?','Okay, tell me the part you left out.','I’m listening. Want advice or just company?'],['I’d love to get that on camera.','Come by the studio later?'],['Interesting. Is that the official line?','We’ll see.'],['Can I quote you on that?','When did you first hear this?'],['What do you need from me?','Let’s talk after dinner.']][a]||['What happened next?','I’ve been thinking about that too.','Let’s pick this up over coffee.']);
 if(Array.isArray(ans))ans=ans[m.length%ans.length];if(!/remember|recall|what did i|my secret\?|تتذكر/i.test(t))m.push(t);
 h.push([a,ans]);bond(s,a,2);return ans
 }
-function decide(s,k){if(s.choice!==null||!outcomes[k])return;s.choice=k;s.due=s.time+180;s.log.push(outcomes[k][0]);bond(s,k===1?0:4,k===2?-3:5,k===2?'You turned down the Meridian seat.':k===1?'You gave them a seat at Meridian.':'You accepted the Meridian invitation.');dm(s,4,['You’re on the list. Ask for me at the door.','Two seats. Make sure Omar brings his ideas.','Thanks for letting me know. I’ll offer the seat to Zaid.'][k])}
 // Quote a post without cutting a word in half.
 function short(t,n=60){return t.length<=n?t:t.slice(0,n).replace(/\s+\S*$/,'')+'…'}
 // About one post per three simulated hours, 1 to 6 per advance.
@@ -147,7 +148,6 @@ else for(let k=postsFor(h),n=castOf(s).length;k--;){let a=(s.seq*7+3)%n;add(s,a,
 if(h>=24)for(let a of [...s.blocked||[]])bond(s,a,4,'Cooled off a little.');
 if(dms)for(let [a,t] of dms)dm(s,a,t);
 else if(h>=3){let a=close(s)[s.seq%3];dm(s,a,first[s.seq%first.length])}
-if(!s.done&&s.choice!==null&&s.time>=s.due){s.done=true;let [,story,msg,i,n]=outcomes[s.choice];s.followers+=n;s.log.push(story);dm(s,i,msg);bond(s,i,4,story);upgrade(s).xp+=50;add(s,11,['A new partnership may be taking shape at Meridian.','Two childhood friends stole the show at dinner.','Zaid took the final seat at Meridian tonight.'][s.choice],86);note(s,11,'covered the Meridian dinner','event',0)}
 }
 // A sudden event. e = optional {title,story,followers,posts:[[a,text,replies]],dm:[a,text]|null,changes:[[a,delta,why]]} from Claude.
 // A sudden situation the player must answer. Offline it is one of four, with three ways to respond.
@@ -171,5 +171,4 @@ let p=s.posts.find(p=>p.id===id);p.replies.push([-1,t]);if(p.a<0)return p;bond(s
 for(let [x,r] of ai?.length?ai:[[p.a,s.cast?['Fair point.','Ha, maybe.','Tell me more.'][s.seq%3]:['I’ll save you a seat.','Let me send you the details.','Care to explain?','Can we talk on record?','Let’s discuss it over dinner.'][p.a]||'I’ll keep that in mind.']]){let a=acct(s,x);p.replies.push([a,r]);if(a!==p.a)note(s,a,'replied to you','post',id)}
 return p
 }
-function rewind(db){if(!db.checkpoint)return;db.future=structuredClone(db.s);db.s=db.checkpoint;db.checkpoint=null}
-if(typeof module!=='undefined')module.exports={cast,castOf,who,acct,chemistry,addPerson,incident,stats,grow,milestones,milestone,plan,due,hangout,today,fans,example,create,start,happen,comment,publish,message,decide,advance,rewind,postsFor,upgrade,level,goalPct,goal};
+if(typeof module!=='undefined')module.exports={cast,castOf,star,preset,who,acct,chemistry,addPerson,incident,stats,grow,milestones,milestone,plan,due,hangout,today,fans,example,create,start,happen,comment,publish,message,advance,postsFor,upgrade,level,goalPct,goal};

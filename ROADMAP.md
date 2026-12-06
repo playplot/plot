@@ -1,4 +1,4 @@
 # Next phases
-1. Photos: AI-generated photo portraits, pictures in posts, photo stories with comments, and the world's image style.
-2. Polish: real-browser checks, save export, deleting worlds, Arabic interface, installable on a phone.
-3. Online (only if others should play): a hosted server so the API key stays private, accounts, and publishing worlds and characters for others.
+Done (Milestone 8): photos in posts, stories with replies, save export and import, deleting worlds, Arabic interface, installable on a computer, real-browser checks.
+Skipped on purpose: AI-generated pictures. Every picture is a real photo (Wikimedia Commons for stars, uploads for everyone else) or a plain letter.
+1. Online (only if others should play): a hosted HTTPS server so the API key stays private, install on phones, accounts, and publishing worlds and characters for others.

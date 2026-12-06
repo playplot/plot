@@ -1,9 +1,8 @@
-const test=require('node:test'),assert=require('node:assert/strict'),{cast,start,publish,message,decide,advance,rewind}=require('./engine');
+const test=require('node:test'),assert=require('node:assert/strict'),{cast,start,publish,message,advance}=require('./engine');
 const world=()=>start({name:'Mo',handle:'mo',avatar:0,bio:'Founder'});
 test('population and conversation seeds',()=>{const s=world();assert.equal(cast.length,24);assert.equal(s.posts.length,50);assert.equal(s.posts.flatMap(p=>p.replies).length,100);assert.equal(Object.keys(s.chat).length,6)});
 test('controversy changes exposure, trust and inbox',()=>{let s=world(),p=publish(s,'Fake friends only love success');assert.equal(p.replies[0][0],2);assert.ok(s.trust[2]<18);assert.match(s.chat[0].at(-1)[1],/Fake/);assert.equal(s.followers,1300)});
 test('private recall survives save and stays out of public channels and other worlds',()=>{let s=world();message(s,0,'Secret: blue falcon');s=JSON.parse(JSON.stringify(s));message(s,0,'hello');assert.match(message(s,0,'remember?'),/blue falcon/);assert.doesNotMatch(message(s,2,'remember?'),/falcon/);assert.doesNotMatch(JSON.stringify([s.posts,s.notes,world()]),/falcon/)});
-for(let k=0;k<3;k++)test('dinner branch '+k+' only settles once and rewind restores state',()=>{let s=world(),before=structuredClone(s),db={s,checkpoint:structuredClone(s)};decide(s,k);decide(s,2-k);assert.equal(s.choice,k);advance(s,1);assert.ok(!s.done);advance(s,24);assert.equal(s.followers,[1322,1301,1280][k]);advance(s,24);assert.equal(s.log.length,2);message(s,0,'secret after dinner');rewind(db);assert.deepEqual(db.s,before);assert.equal(db.future.done,true);assert.equal(db.s.memory[0],undefined)});
 test('simulated time generates independent activity and unique posts',()=>{let s=world();for(let i=0;i<20;i++)advance(s,3);assert.equal(new Set(s.posts.map(p=>p.id)).size,70);assert.equal(s.time,3600)});
 test('Claude replies replace scripted ones and model output is sanitised',()=>{
  const {clean}=require('./ai');let s=world();
@@ -80,4 +79,15 @@ test('skills, milestones, blocking, plans and follower counts',()=>{
  let t=s.trust[0],o=happen(s,hangout(s,d[0]));assert.equal(s.trust[0],t+3);assert.match(o.story,/Beach day/);
  let b=addPerson(s,['Big Star','Singer','Hi.',50,2500000],'Friend');assert.equal(fans(s,b),2500000);assert.equal(fans(s,3),fans(s,3));assert.ok(fans(s,3)>1000);
  assert.match(example('Ask your followers a question'),/\?/);assert.ok(example('Unknown quest').length>10);
+});
+test('celebrity catalog, preset worlds and no dinner',()=>{
+ const {celebs,presets,groups}=require('./celebs'),{preset,star,castOf,fans}=require('./engine'),ai=require('./ai');
+ assert.ok(celebs.length>=100);assert.equal(new Set(celebs.map(c=>c[0])).size,celebs.length);
+ for(let c of celebs){assert.ok(groups[c[2]],c[0]);assert.ok(c[3]>0&&c[4]&&c[5],c[0])}
+ presets.forEach((_,k)=>{let s=preset({name:'Me',handle:'me',bio:'x',avatar:0},k),c=castOf(s);assert.ok(c.length>=11);assert.equal(s.posts.length,c.length);assert.equal(s.chat[0].length,1);assert.ok(fans(s,3)>=1e6)});
+ assert.equal(star('taylor swift')[0],'Taylor Swift');
+ let s=world();advance(s,24);assert.doesNotMatch(JSON.stringify(s),/Meridian/);
+ // the page sends [index, name, bio] for a few people; indices stay, everyone else is unknown to Claude
+ let c=[];c[7]=['Taylor Swift','Singer'];c[31]=['Pop Pulse','News'];
+ assert.deepEqual(ai.pick([{character:7,text:'hi'},{character:3,text:'no'}],c),[[7,'hi']]);
 });

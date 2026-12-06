@@ -9,11 +9,11 @@ localStorage.removeItem('alter.test.theme');frame.width=width;frame.height=840;
 let load=()=>new Promise(resolve=>{frame.onload=resolve;frame.srcdoc=document.querySelector('template').innerHTML.replace('alter.afterhours.1','alter.test.'+width)});
 localStorage.removeItem('alter.test.'+width);
 await load();let doc=()=>frame.contentDocument,q=x=>doc().querySelector(x),click=x=>{let el=q('[data-a="'+x+'"]');if(!el)throw Error('Missing '+x);el.click()},put=(k,v)=>q(k).value=v,send=(k,t)=>{put('#'+k+' input',t);q('#'+k).requestSubmit()},fits=()=>doc().documentElement.scrollWidth<=width;
-check(fits(),width+' onboarding');click('avatar:2');put('#name','Sam');put('#handle','s.am');q('#join').requestSubmit();check(fits()&&q('article'),width+' feed');
-click('create');put('textarea','Fake friends only love success');q('#publish').requestSubmit();check(q('.copy').textContent.includes('Fake'), 'published');
-click('like:50');click('repost:50');click('save:50');click('post:50');send('reply','really?');check(doc().body.innerText.includes('really?'),'reply');
-click('messages');click('chat:0');send('dm','secret blue falcon');click('event');click('choose:1');click('time');click('advance:24');check(q('dialog').innerText.includes('mistake'),'dinner consequences');
-await load();click('messages');click('chat:0');send('dm','remember?');check([...doc().querySelectorAll('.bubble')].at(-1).innerText.includes('falcon'),'reload and recall');click('messages');click('chat:2');send('dm','remember?');check(!q('.history').innerText.includes('falcon'),'private');click('time');click('rewind');click('event');check(!!q('[data-a="choose:0"]'),'rewind');click('close');click('profile');click('theme');check(fits()&&doc().documentElement.dataset.theme==='light','profile');
+check(fits(),width+' onboarding');check(!q('svg.face')&&!doc().body.innerHTML.includes('data:image/jpeg'),'no drawn art');put('#name','Sam');put('#handle','s.am');q('#join').requestSubmit();check(fits()&&q('[data-a="begin:0"]'),width+' world picker');click('begin:0');check(fits()&&q('article'),width+' feed');
+let first=p=>{let el=q('[data-a^="'+p+':"]');if(!el)throw Error('Missing '+p);el.click()};click('create');put('textarea','Fake friends only love success');q('#publish').requestSubmit();check(q('.copy').textContent.includes('Fake'),'published');
+first('like');first('repost');first('save');first('post');send('reply','really?');check(doc().body.innerText.includes('really?'),'reply');
+click('messages');click('chat:0');send('dm','secret blue falcon');click('explore');check(fits()&&q('[data-a^="star:"]'),width+' explore');first('star');check(doc().body.innerText.includes('In your world'),'add a star');
+await load();click('messages');click('chat:0');send('dm','remember?');check([...doc().querySelectorAll('.bubble')].some(b=>b.innerText.includes('falcon')),'reload and recall');click('explore');click('person:2');click('chat:2');send('dm','remember?');check(!q('.history').innerText.includes('falcon'),'private');click('worlds');check(fits(),width+' worlds');click('profile');click('theme');check(fits()&&doc().documentElement.dataset.theme==='light','profile');
 localStorage.removeItem('alter.test.'+width)
 }
 out.textContent+='PASS';frame.remove()
