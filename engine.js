@@ -29,22 +29,50 @@ const outcomes=[
 ['Attend dinner','Rami seats you beside a founder looking for a security partner.','We should talk numbers. Can you send a proposal on Sunday?',4,38],
 ['Bring Omar','You give Omar the second seat. He spots a mistake in the pitch before anyone else does.','You really took me with you. Next time I’m buying dinner.',0,17],
 ['Decline politely','You spend the evening with your team. Zaid takes the open seat.','I met Zaid tonight. I’ll keep you in mind for the next round.',4,-4]];
+// Side quests [text, xp, test]. Offline the test decides; with Claude, Claude judges and writes new ones.
+const quests=[
+['Thank someone in public',30,/thank|grateful|proud of|شكرا/i],
+['Ask your followers a question',20,/\?/],
+['Call out a rival without naming them',40,/fake|rival|copy|jealous|some people|certain people/i],
+['Tease your next launch',30,/launch|soon|coming|next week|announce/i],
+['Share a win from your team',30,/team|we did|signed|contract/i],
+['Post about the city at night',20,/night|skyline|marina|creek|dubai/i],
+['Invite people to something',30,/join|come|invite|tonight|friday/i],
+['Write a post in Arabic',30,/[ء-ي]/]];
+const goal='Become the most talked-about founder in Dubai';
+// Level every 100 XP; the main goal completes at 1000 XP.
+const level=s=>1+Math.floor(s.xp/100),goalPct=s=>Math.min(100,Math.floor(s.xp/10));
+// Older saves have no progress fields; fill them in without touching anything else.
+function upgrade(s){s.xp??=0;s.quests??=quests.slice(0,3).map(([t,x])=>[t,x]);s.qn??=3;s.why??={};return s}
+// Finish active quest i and put a new one in its place (Claude's if given, else the next unused one).
+function complete(s,i,next){
+let [t,x]=s.quests[i];s.xp+=x;
+if(!next)for(let k=0;k<quests.length&&!next;k++){let q=quests[s.qn++%quests.length];if(!s.quests.some(([u])=>u===q[0]))next=[q[0],q[1]]}
+s.quests[i]=next||s.quests[i];return [t,x]
+}
 function start(me){
 let posts=[1,2,3,4,0,11,...Array.from({length:24},(_,i)=>i).filter(i=>![1,2,3,4,0,11].includes(i)),...Array.from({length:26},(_,i)=>i%24)].map((a,i)=>({id:i,a,text:i<24?cast[a][2]:i<48?second[a]:['The neighbourhood has changed so much since school.','Printing a little photo book this month.'][a],time:-5-i*16,likes:12+(i*137+206)%602,shares:3+i%31,art:i%9===0?i%4:null,replies:[[(a+7)%24,['Save me a print.','I’d like to see the numbers.','Talk to the people who stayed late.','I’ll bring the hard questions.','Count me in.','Interesting timing.'][i%6]],[(a+3)%24,['That light!','You’ve been waiting to say this.','There’s more to this story.','See you there.','Sending you a message.'][i%5]]]}));
-return {me,time:0,seq:50,posts,followers:1284,trust:cast.map((_,i)=>i===0?82:i===2?18:36),following:[0,1,3,4,5,6],chat:{0:[[0,'You signed it! How did the team take the news?']],4:[[4,'Meridian rooftop, 9 pm. I can hold a seat for you. Check your invitation.']],3:[[3,'Could we talk on the record about your contract?']],1:[[1,'I took a shot of the skyline you might like.']],2:[[2,'Big announcement. Hope your team is ready.']],5:[[5,'Coffee in D3 this week?']]},unread:[4,0],notes:[[1,'followed you','person',1],[4,'invited you to Meridian','event',0]],seen:0,memory:{},choice:null,done:false,viewed:[],log:[]}
+return {me,time:0,seq:50,posts,followers:1284,trust:cast.map((_,i)=>i===0?82:i===2?18:36),following:[0,1,3,4,5,6],chat:{0:[[0,'You signed it! How did the team take the news?']],4:[[4,'Meridian rooftop, 9 pm. I can hold a seat for you. Check your invitation.']],3:[[3,'Could we talk on the record about your contract?']],1:[[1,'I took a shot of the skyline you might like.']],2:[[2,'Big announcement. Hope your team is ready.']],5:[[5,'Coffee in D3 this week?']]},unread:[4,0],notes:[[1,'followed you','person',1],[4,'invited you to Meridian','event',0]],seen:0,memory:{},choice:null,done:false,viewed:[],log:[],xp:0,quests:quests.slice(0,3).map(([t,x])=>[t,x]),qn:3,why:{}}
 }
 function note(s,a,t,d,id){s.notes.unshift([a,t,d,id]);s.seen++}
 function dm(s,a,t){(s.chat[a]??=[]).push([a,t]);if(!s.unread.includes(a))s.unread.push(a);note(s,a,'sent you a message','chat',a)}
-function bond(s,i,v){s.trust[i]=Math.max(0,Math.min(100,s.trust[i]+v))}
+function bond(s,i,v,why){s.trust[i]=Math.max(0,Math.min(100,s.trust[i]+v));if(why)(s.why??={})[i]=[v,why]}
 function add(s,a,text,likes=0,replies=[]){let p={id:s.seq++,a,text,likes,replies,time:s.time,shares:0};s.posts.unshift(p);return p}
-// ai = optional {tone:'hot'|'kind'|'neutral',reactions:[[a,text]]} from Claude; scripted reactions otherwise
+// ai = optional {tone,reactions,dm,story,followers,changes:[[a,delta,why]],done:[quest index],quests:[[text,xp]]} from Claude; scripted otherwise
 function publish(s,t,ai){
+upgrade(s);
 let hot=ai?ai.tone==='hot':/fake|lie|hate|jealous|rival|only|success|wrong|scam|fraud|steal|stole|copy|liar|betray|cancel|كذب|نجاح/i.test(t),kind=ai?ai.tone==='kind':/thank|love|proud|شكرا|grateful/i.test(t),work=/contract|launch|team|company/i.test(t),q=t.includes('?');
 let responses=ai?.reactions.length?ai.reactions:hot?[[2,'Subtle. Care to put a name to that?'],[3,'That’s quite a claim. Is there a story here?']]:kind?[[0,'We’ve come a long way from that tiny office.'],[1,'This made my day 🤍']]:work?[[4,'What’s the next milestone?'],[2,'Let’s see the results first.']]:q?[[1,'I’d ask Omar. He always has an opinion.']]:[[5,['Catch me up over coffee?','I’ll take your word for it.','You’ve been quiet lately. Good to see you here.'][s.seq%3]]];
 let p=add(s,-1,t,hot?91:kind?46:9+s.seq%21,responses);
 for(let [a] of responses)note(s,a,'replied to your post','post',p.id);
-if(hot){dm(s,0,'I saw “'+t.slice(0,54)+'”. Who upset you? This stays between us.');bond(s,2,-5)}else if(!s.posts.slice(1).some(p=>p.a===-1))dm(s,0,'Saw your first post. How are you holding up after the deal?');
-s.followers+=hot?16:kind?7:2;return p
+let changes=ai?ai.changes:hot?[[2,-5,'Took the jab personally.'],[0,2,'Worried about you after that post.']]:kind?[[0,3,'Felt the gratitude.'],[1,2,'Loved the warmth of it.']]:work?[[4,2,'Likes founders who talk about delivery.'],[2,-2,'Sees another threat to Sentinel.']]:[];
+for(let [a,v,r] of changes)bond(s,a,v,r);
+let f=ai?ai.followers:hot?16:kind?7:2,xp=10,done=ai?ai.done:s.quests.map((_,i)=>i).filter(i=>quests.find(([q])=>q===s.quests[i][0])?.[2].test(t));
+done=done.map((i,k)=>complete(s,i,ai?.quests[k]));s.xp+=xp;
+p.out={f,xp:xp+done.reduce((n,[,x])=>n+x,0),changes,done,story:ai?.story||(hot?'The post spreads fast. Some read it as confidence, others as a dig at Sentinel.':kind?'People share it with kind words. Your circle feels a little closer.':work?'Investors take note of the update.':'A quiet post. A few friends check in.')};
+if(ai){if(ai.dm)dm(s,ai.dm[0],ai.dm[1])}
+else if(hot)dm(s,0,'I saw “'+short(t)+'”. Who upset you? This stays between us.');else if(!s.posts.slice(1).some(p=>p.a===-1))dm(s,0,'Saw your first post. How are you holding up after the deal?');
+s.followers+=f;return p
 }
 // given = optional reply text from Claude; scripted reply otherwise
 function message(s,a,t,given){
@@ -58,11 +86,17 @@ else ans=([['You sound like you did the night before the pitch. Walk with me?','
 if(Array.isArray(ans))ans=ans[m.length%ans.length];if(!/remember|recall|what did i|my secret\?|تتذكر/i.test(t))m.push(t);
 h.push([a,ans]);bond(s,a,2);return ans
 }
-function decide(s,k){if(s.choice!==null||!outcomes[k])return;s.choice=k;s.due=s.time+180;s.log.push(outcomes[k][0]);bond(s,k===1?0:4,k===2?-3:5);dm(s,4,['You’re on the list. Ask for me at the door.','Two seats. Make sure Omar brings his ideas.','Thanks for letting me know. I’ll offer the seat to Zaid.'][k])}
-function advance(s,h){
+function decide(s,k){if(s.choice!==null||!outcomes[k])return;s.choice=k;s.due=s.time+180;s.log.push(outcomes[k][0]);bond(s,k===1?0:4,k===2?-3:5,k===2?'You turned down the Meridian seat.':k===1?'You gave them a seat at Meridian.':'You accepted the Meridian invitation.');dm(s,4,['You’re on the list. Ask for me at the door.','Two seats. Make sure Omar brings his ideas.','Thanks for letting me know. I’ll offer the seat to Zaid.'][k])}
+// Quote a post without cutting a word in half.
+function short(t,n=60){return t.length<=n?t:t.slice(0,n).replace(/\s+\S*$/,'')+'…'}
+// About one post per three simulated hours, 1 to 6 per advance.
+const postsFor=h=>Math.min(6,Math.max(1,Math.round(h/3)));
+// world = optional [[a,text,replies]] posts from Claude; scripted posts otherwise
+function advance(s,h,world){
 s.time+=h*60;
-let a=(s.seq*7+3)%24;add(s,a,second[a]+' '+['#Dubai','#AfterHours','#CityLife'][s.seq%3],12+s.seq%40,[[(a+1)%24,'Just saw this. Call me?']]);
-if(!s.done&&s.choice!==null&&s.time>=s.due){s.done=true;let [,story,msg,i,n]=outcomes[s.choice];s.followers+=n;s.log.push(story);dm(s,i,msg);bond(s,i,4);add(s,11,['A new partnership may be taking shape at Meridian.','Two childhood friends stole the show at dinner.','Zaid took the final seat at Meridian tonight.'][s.choice],86);note(s,11,'covered the Meridian dinner','event',0)}
+if(world?.length)for(let [a,text,replies] of world)add(s,a,text,12+s.seq*37%300,replies);
+else for(let k=postsFor(h);k--;){let a=(s.seq*7+3)%24;add(s,a,second[a]+' '+['#Dubai','#AfterHours','#CityLife'][s.seq%3],12+s.seq%40,[[(a+1)%24,'Just saw this. Call me?']])}
+if(!s.done&&s.choice!==null&&s.time>=s.due){s.done=true;let [,story,msg,i,n]=outcomes[s.choice];s.followers+=n;s.log.push(story);dm(s,i,msg);bond(s,i,4,story);upgrade(s).xp+=50;add(s,11,['A new partnership may be taking shape at Meridian.','Two childhood friends stole the show at dinner.','Zaid took the final seat at Meridian tonight.'][s.choice],86);note(s,11,'covered the Meridian dinner','event',0)}
 }
 function rewind(db){if(!db.checkpoint)return;db.future=structuredClone(db.s);db.s=db.checkpoint;db.checkpoint=null}
-if(typeof module!=='undefined')module.exports={cast,start,publish,message,decide,advance,rewind};
+if(typeof module!=='undefined')module.exports={cast,start,publish,message,decide,advance,rewind,postsFor,upgrade,level,goalPct,goal};

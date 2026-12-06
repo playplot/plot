@@ -10,6 +10,6 @@ With Node 22 or newer, run npm run build to generate dist/ALTER.html. The standa
 
 ## Claude replies (optional)
 
-Run npm install, copy .env.example to .env and set ANTHROPIC_API_KEY, then npm run dev and open http://127.0.0.1:4317. Direct messages and reactions to your posts are then written by Claude (claude-sonnet-5-5 by default, ALTER_MODEL to change it, e.g. claude-haiku-5-5 for cheaper and faster). The key stays in the local server and never reaches the page. Each character only sees its own chat with you plus public posts. If the key is missing or a request fails, the scripted replies are used and the rail shows "Local simulation". Every message and post is one paid API call.
+Run npm install, copy .env.example to .env and set ANTHROPIC_API_KEY, then npm run dev and open http://127.0.0.1:4317. Direct messages, reactions to your posts, a friend's check-in, and what the cast posts while time passes are then written by Claude (claude-sonnet-5-5 by default, ALTER_MODEL to change it, e.g. claude-haiku-5-5 for cheaper and faster). The key stays in the local server and never reaches the page. Each character only sees its own chat with you plus public posts. If the key is missing or a request fails, the scripted replies are used and the rail shows "Local simulation". Every message, post and time advance is one paid API call.
 
 See TESTING.md and ROADMAP.md for limitations and future work.

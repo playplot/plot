@@ -9,7 +9,34 @@ test('Claude replies replace scripted ones and model output is sanitised',()=>{
  const {clean}=require('./ai');let s=world();
  assert.equal(message(s,3,'hi','Off the record?'),'Off the record?');assert.equal(s.chat[3].at(-1)[1],'Off the record?');
  const ai=clean({tone:'hot',reactions:[{character:5,text:' Bold. '},{character:5,text:'dup'},{character:99,text:'ghost'},{character:1.5,text:'x'},{character:7,text:''}]});
- assert.deepEqual(ai,{tone:'hot',reactions:[[5,'Bold.']]});assert.equal(clean({tone:'evil'}).tone,'neutral');
- let p=publish(s,'nice day',ai);assert.deepEqual(p.replies,[[5,'Bold.']]);assert.match(s.chat[0].at(-1)[1],/nice day/);
+ assert.deepEqual(ai,{tone:'hot',reactions:[[5,'Bold.']],dm:null,story:'',followers:0,changes:[],done:[],quests:[]});assert.equal(clean({tone:'evil'}).tone,'neutral');
+ let p=publish(s,'nice day',ai);assert.deepEqual(p.replies,[[5,'Bold.']]);assert.equal(s.chat[0].length,1);
+});
+test('check-in DM comes from Claude when given, and the scripted one never cuts a word',()=>{
+ const {clean}=require('./ai');let s=world(),long='Fake friends always show up again once you start winning big this year';
+ publish(s,long);assert.match(s.chat[0].at(-1)[1],/start winning…”/);
+ s=world();publish(s,'Funny how people change',clean({tone:'hot',reactions:[],dm:{character:1,text:'You okay?'}}));
+ assert.equal(s.chat[1].at(-1)[1],'You okay?');assert.equal(s.chat[0].length,1);assert.equal(s.trust[2],18);
+ assert.equal(clean({tone:'hot',reactions:[],dm:{character:0,text:''}}).dm,null);
+});
+test('advancing time adds more posts for longer gaps, or Claude posts when given',()=>{
+ const {postsFor}=require('./engine');let s=world();
+ assert.deepEqual([1,3,24].map(postsFor),[1,1,6]);
+ advance(s,24);assert.equal(s.posts.length,56);
+ advance(s,3,[[4,'Tables set for Friday.',[[6,'Save me a spot.']]],[9,'Courtyard sketches today.',[]]]);
+ assert.equal(s.posts.length,58);assert.equal(s.posts[0].text,'Courtyard sketches today.');assert.deepEqual(s.posts[1].replies,[[6,'Save me a spot.']]);
 });
 test('relationships are bounded',()=>{let s=world();for(let i=0;i<60;i++)message(s,0,'Hello');assert.equal(s.trust[0],100)});
+test('posts give XP, finish side quests and explain relationship changes',()=>{
+ const {clean}=require('./ai'),{upgrade,level,goalPct}=require('./engine');let s=world();
+ let p=publish(s,'Thank you to the team, we did it. Join us tonight?');
+ assert.deepEqual(p.out.done.map(q=>q[0]),['Thank someone in public','Ask your followers a question']);
+ assert.equal(s.xp,60);assert.equal(p.out.xp,60);assert.equal(s.quests.length,3);assert.ok(!s.quests.some(([t])=>p.out.done.some(([d])=>d===t)));
+ assert.deepEqual(s.why[0],[3,'Felt the gratitude.']);assert.equal(s.trust[0],85);
+ publish(s,'Fake friends only love success');assert.equal(s.why[2][0],-5);assert.equal(level(s),2);assert.equal(goalPct(s),11);assert.deepEqual(s.quests.map(q=>q[0]),['Tease your next launch','Share a win from your team','Post about the city at night']);
+ const ai=clean({tone:'hot',reactions:[],dm:{character:0,text:''},story:' It blew up. ',followers:99999,changes:[{character:3,delta:40,reason:'Smells a story.'},{character:3,delta:1,reason:'dup'},{character:50,delta:2,reason:'x'},{character:4,delta:0,reason:'none'}],done:[1,1,7,-1],quests:[{text:'Give Nadia an interview',xp:500},{text:'extra',xp:5}]},3);
+ assert.deepEqual([ai.story,ai.followers,ai.changes,ai.done,ai.quests],['It blew up.',5000,[[3,10,'Smells a story.']],[1],[['Give Nadia an interview',100]]]);
+ let before=s.quests[1][0],xp=s.xp;p=publish(s,'anything',ai);
+ assert.equal(s.quests[1][0],'Give Nadia an interview');assert.equal(p.out.done[0][0],before);assert.equal(s.xp,xp+10+p.out.done[0][1]);assert.equal(s.why[3][1],'Smells a story.');
+ let old=world();for(const k of ['xp','quests','qn','why'])delete old[k];upgrade(old);assert.equal(old.xp,0);assert.equal(old.quests.length,3);publish(old,'hello?');assert.equal(old.xp,30);
+});
