@@ -39,11 +39,16 @@ const quests=[
 ['Post about the city at night',20,/night|skyline|marina|creek|dubai/i],
 ['Invite people to something',30,/join|come|invite|tonight|friday/i],
 ['Write a post in Arabic',30,/[ء-ي]/]];
+// A ready-made post for a quest, used by "Suggest a post" when Claude is off.
+const examples={"Thank someone in public":"Grateful for the people who stayed when it was hard. You know who you are.","Ask your followers a question":"Honest question: what would you build if money was not a problem?","Call out a rival without naming them":"Funny how some people copy everything except the work.","Tease your next launch":"Something big is coming next week. Can’t say more yet.","Share a win from your team":"My team signed the biggest contract of our lives today. So proud of them.","Post about the city at night":"The city never really sleeps. Neither do I tonight.","Invite people to something":"Rooftop this Friday. Come say hi, bring a friend.","Write a post in Arabic":"شكرا لكل من آمن بنا من البداية"};
+const example=q=>examples[q]||'Big things are coming. Can’t say what yet, but get ready.';
 const goal='Become the most talked-about founder in Dubai';
 // Level every 100 XP; the main goal completes at 1000 XP.
 const level=s=>1+Math.floor(s.xp/100),goalPct=s=>Math.min(100,Math.floor(s.xp/10));
 // Older saves have no progress fields; fill them in without touching anything else.
-function upgrade(s){s.xp??=0;s.quests??=quests.slice(0,3).map(([t,x])=>[t,x]);s.qn??=3;s.why??={};return s}
+function upgrade(s){s.xp??=0;s.quests??=quests.slice(0,3).map(([t,x])=>[t,x]);s.qn??=3;s.why??={};s.chem??={};s.crowd??=[];s.pics??={};s.stats??={Clout:10,Networking:10,Sass:10,Humor:10,Aura:10};s.f0??=s.followers;s.miles??=[];s.blocked??=[];s.plans??=[];s.facts??={};s.fol??={};s.events??=0;
+// Older worlds labelled real people "(fictional)"; the name alone is enough.
+for(let c of [...s.cast||[],...s.extra||[]])c[0]=c[0].replace(/\s*\(fictional\)/i,'');return s}
 // Finish active quest i and put a new one in its place (Claude's if given, else the next unused one).
 function complete(s,i,next){
 let [t,x]=s.quests[i];s.xp+=x;
@@ -51,7 +56,15 @@ if(!next)for(let k=0;k<quests.length&&!next;k++){let q=quests[s.qn++%quests.leng
 s.quests[i]=next||s.quests[i];return [t,x]
 }
 // A custom world carries its own cast in the save; Dubai uses the built-in one.
-const castOf=s=>s?.cast||cast;
+// Characters the player added (s.extra) come after the world's own cast.
+const castOf=s=>(s?.cast||cast).concat(s?.extra||[]);
+// Outside accounts (fans, haters, news and gossip pages) get ids from 1000 up, so cast indices never move.
+function acct(s,x){if(typeof x!=='string')return x;let k=(s.crowd??=[]).indexOf(x);if(k<0)k=s.crowd.push(x)-1;return 1000+k}
+const who=(s,a)=>a>=1000?[s.crowd[a-1000],'Fan, news or gossip account']:castOf(s)[a];
+// Chemistry the player picks for a character, with the trust it starts from.
+const chemistry={'Best friend':85,Friend:65,Family:75,Partner:80,'Love interest':55,Crush:50,Ex:30,Mentor:60,'Business partner':55,Fan:70,Rival:20,Enemy:8};
+// p = [name, bio, first post, trust]
+function addPerson(s,[n,bio,post,trust,followers],chem){upgrade(s);(s.extra??=[]).push([n,bio,post]);let a=castOf(s).length-1;s.trust[a]=trust??chemistry[chem]??36;if(chem)s.chem[a]=chem;if(followers>0)s.fol[a]=Math.round(followers);s.following.push(a);add(s,a,post,10);return a}
 const plain=['Long day. Worth it.','Who else is still up?','Small win today.','Plans changed again.','Coffee first, then the world.','Some weeks feel like a month.'];
 // w = {name, setting, goal, followers, cast:[[name,bio,firstPost,trust]], dms:[[a,text]], quests:[[text,xp]]} from Claude.
 function create(me,w){
@@ -65,22 +78,42 @@ return {me,time:0,seq:50,posts,followers:1284,trust:cast.map((_,i)=>i===0?82:i==
 }
 function note(s,a,t,d,id){s.notes.unshift([a,t,d,id]);s.seen++}
 function dm(s,a,t){(s.chat[a]??=[]).push([a,t]);if(!s.unread.includes(a))s.unread.push(a);note(s,a,'sent you a message','chat',a)}
-function bond(s,i,v,why){s.trust[i]=Math.max(0,Math.min(100,s.trust[i]+v));if(why)(s.why??={})[i]=[v,why]}
-function add(s,a,text,likes=0,replies=[]){let p={id:s.seq++,a,text,likes,replies,time:s.time,shares:0};s.posts.unshift(p);return p}
+// Trust 5 or less: they block you. It lifts once trust climbs back to 20.
+function bond(s,i,v,why){if(!(i>=0&&i<1000))return;s.trust[i]=Math.max(0,Math.min(100,s.trust[i]+v));if(why)(s.why??={})[i]=[v,why];
+let b=s.blocked??=[];if(s.trust[i]<=5&&!b.includes(i)){b.push(i);note(s,i,'blocked you','person',i)}else if(s.trust[i]>=20&&b.includes(i)){s.blocked=b.filter(x=>x!==i);note(s,i,'unblocked you','person',i)}}
+// Skills and scores the player builds by posting, each 0-100.
+const stats=['Clout','Networking','Sass','Humor','Aura'];
+function grow(s,d){let out={};for(let k of stats){let v=Math.round(Number(d?.[k])||0);if(v){s.stats[k]=Math.max(0,Math.min(100,s.stats[k]+v));out[k]=v}}return out}
+// Offline: what the post shows about you.
+function judge(t,hot,kind,work){let d={Clout:1+(work?2:0)};if(hot){d.Sass=3;d.Aura=1}if(kind){d.Networking=2;d.Aura=(d.Aura||0)+1}if(t.includes('?'))d.Networking=(d.Networking||0)+1;if(/😂|🤣|lol|haha|lmao|joke|funny|ههه/i.test(t))d.Humor=3;return d}
+// Milestones: [task, done when, XP]. Checked after every action; each pays once.
+const milestones=[['Make your first post',s=>s.posts.some(p=>p.a===-1),20],['Talk to 5 people',s=>Object.values(s.chat).filter(h=>h.some(m=>m[0]===-1)).length>=5,40],['Add someone to your world',s=>s.extra?.length>0,30],['Survive 3 events',s=>s.events>=3,50],['Double your followers',s=>s.followers>=2*s.f0,50],['Reach level 3',s=>1+Math.floor(s.xp/100)>=3,50],['Get a skill to 30',s=>Object.values(s.stats).some(v=>v>=30),60],['Have a best friend (trust 95)',s=>s.trust.some(t=>t>=95),60],['Reach 10x your followers',s=>s.followers>=10*s.f0,100],['Reach level 10',s=>1+Math.floor(s.xp/100)>=10,200]];
+function milestone(s){upgrade(s);let got=[];for(let [t,ok,x] of milestones)if(!s.miles.includes(t)&&ok(s)){s.miles.push(t);s.xp+=x;got.push([t,x])}return got}
+// Plans for a later day: [day, what, people]. They happen when that day arrives.
+const today=s=>1+Math.floor((s.time+1080)/1440);
+function plan(s,day,what,people){upgrade(s);s.plans.push([day,what,people.slice(0,4)])}
+function due(s){let d=today(s),now=(s.plans||[]).filter(p=>p[0]<=d);s.plans=(s.plans||[]).filter(p=>p[0]>d);return now}
+// Offline result of a plan, in the shape happen() takes.
+function hangout(s,[day,what,people]){let n=castOf(s).length;people=people.filter(a=>a<n&&!s.blocked?.includes(a));return {title:'Your plan: '+short(what,40),story:'Day '+day+'. '+what,followers:20+10*people.length,posts:people.slice(0,3).map((a,k)=>[a,['Best day in a while. Thanks for having me.','Still laughing about today.','We should do this again soon.'][k],[]]),dm:people.length?[people[0],'Today was really good. Thank you.']:null,changes:people.map(a=>[a,3,'Spent the day with you.'])}}
+// A character's follower count: chosen, given by Claude, or a stable number from their name.
+const fans=(s,a)=>s.fol?.[a]??(a<0?s.followers:[...String(who(s,a)?.[0])].reduce((h,c)=>h*31+c.charCodeAt(0)>>>0,7)%4000*997+1200);
+function add(s,a,text,likes=0,replies=[]){let p={id:s.seq++,a:acct(s,a),text,likes,replies:replies.map(([x,t])=>[acct(s,x),t]),time:s.time,shares:0};s.posts.unshift(p);return p}
 // ai = optional {tone,reactions,dm,story,followers,changes:[[a,delta,why]],done:[quest index],quests:[[text,xp]]} from Claude; scripted otherwise
 function publish(s,t,ai){
 upgrade(s);
 let hot=ai?ai.tone==='hot':/fake|lie|hate|jealous|rival|only|success|wrong|scam|fraud|steal|stole|copy|liar|betray|cancel|كذب|نجاح/i.test(t),kind=ai?ai.tone==='kind':/thank|love|proud|شكرا|grateful/i.test(t),work=/contract|launch|team|company/i.test(t),q=t.includes('?');
 let n=castOf(s).length,responses=ai?.reactions.length?ai.reactions:s.cast?[[s.seq%n,plain[s.seq%plain.length]]]:hot?[[2,'Subtle. Care to put a name to that?'],[3,'That’s quite a claim. Is there a story here?']]:kind?[[0,'We’ve come a long way from that tiny office.'],[1,'This made my day 🤍']]:work?[[4,'What’s the next milestone?'],[2,'Let’s see the results first.']]:q?[[1,'I’d ask Omar. He always has an opinion.']]:[[5,['Catch me up over coffee?','I’ll take your word for it.','You’ve been quiet lately. Good to see you here.'][s.seq%3]]];
-let p=add(s,-1,t,hot?91:kind?46:9+s.seq%21,responses);
-for(let [a] of responses)note(s,a,'replied to your post','post',p.id);
+let p=add(s,-1,t,Math.max(hot?91:kind?46:9+s.seq%21,Math.round(s.followers*(hot?.06:kind?.03:.015))),responses);
+for(let [a] of p.replies)note(s,a,'replied to your post','post',p.id);
 let changes=ai?ai.changes:s.cast?[]:hot?[[2,-5,'Took the jab personally.'],[0,2,'Worried about you after that post.']]:kind?[[0,3,'Felt the gratitude.'],[1,2,'Loved the warmth of it.']]:work?[[4,2,'Likes founders who talk about delivery.'],[2,-2,'Sees another threat to Sentinel.']]:[];
 for(let [a,v,r] of changes)bond(s,a,v,r);
 let f=ai?ai.followers:hot?16:kind?7:2,xp=10,done=ai?ai.done:s.quests.map((_,i)=>i).filter(i=>quests.find(([q])=>q===s.quests[i][0])?.[2].test(t));
-done=done.map((i,k)=>complete(s,i,ai?.quests[k]));s.xp+=xp;
-p.out={f,xp:xp+done.reduce((n,[,x])=>n+x,0),changes,done,story:ai?.story||(s.cast?'Your post goes out. A few people react.':hot?'The post spreads fast. Some read it as confidence, others as a dig at Sentinel.':kind?'People share it with kind words. Your circle feels a little closer.':work?'Investors take note of the update.':'A quiet post. A few friends check in.')};
+done=done.map((i,k)=>complete(s,i,ai?.quests[k]));s.xp+=xp;let st=grow(s,ai?.stats||judge(t,hot,kind,work));
+p.out={f,xp:xp+done.reduce((n,[,x])=>n+x,0),changes,done,stats:st,story:ai?.story||(s.cast?'Your post goes out. A few people react.':hot?'The post spreads fast. Some read it as confidence, others as a dig at Sentinel.':kind?'People share it with kind words. Your circle feels a little closer.':work?'Investors take note of the update.':'A quiet post. A few friends check in.')};
 if(ai){if(ai.dm)dm(s,ai.dm[0],ai.dm[1])}else if(s.cast);
 else if(hot)dm(s,0,'I saw “'+short(t)+'”. Who upset you? This stays between us.');else if(!s.posts.slice(1).some(p=>p.a===-1))dm(s,0,'Saw your first post. How are you holding up after the deal?');
+// Others post about you when it is big enough (Claude decides; news and fan pages included).
+for(let [a,x] of ai?.buzz||[]){let q=add(s,a,x,Math.round(s.followers*.01)+20);note(s,q.a,'posted about you','post',q.id)}
 s.followers+=f;return p
 }
 // given = optional reply text from Claude; scripted reply otherwise
@@ -110,27 +143,33 @@ const close=s=>castOf(s).map((_,i)=>i).sort((a,b)=>s.trust[b]-s.trust[a]);
 function advance(s,h,world,dms){
 s.time+=h*60;
 if(world?.length)for(let [a,text,replies] of world)add(s,a,text,12+s.seq*37%300,replies);
-else for(let k=postsFor(h),n=castOf(s).length;k--;){let a=(s.seq*7+3)%n;add(s,a,s.cast?plain[s.seq%plain.length]:second[a]+' '+['#Dubai','#AfterHours','#CityLife'][s.seq%3],12+s.seq%40,[[(a+1)%n,'Just saw this. Call me?']])}
+else for(let k=postsFor(h),n=castOf(s).length;k--;){let a=(s.seq*7+3)%n;add(s,a,s.cast||!second[a]?plain[s.seq%plain.length]:second[a]+' '+['#Dubai','#AfterHours','#CityLife'][s.seq%3],12+s.seq%40,[[(a+1)%n,'Just saw this. Call me?']])}
+if(h>=24)for(let a of [...s.blocked||[]])bond(s,a,4,'Cooled off a little.');
 if(dms)for(let [a,t] of dms)dm(s,a,t);
 else if(h>=3){let a=close(s)[s.seq%3];dm(s,a,first[s.seq%first.length])}
 if(!s.done&&s.choice!==null&&s.time>=s.due){s.done=true;let [,story,msg,i,n]=outcomes[s.choice];s.followers+=n;s.log.push(story);dm(s,i,msg);bond(s,i,4,story);upgrade(s).xp+=50;add(s,11,['A new partnership may be taking shape at Meridian.','Two childhood friends stole the show at dinner.','Zaid took the final seat at Meridian tonight.'][s.choice],86);note(s,11,'covered the Meridian dinner','event',0)}
 }
 // A sudden event. e = optional {title,story,followers,posts:[[a,text,replies]],dm:[a,text]|null,changes:[[a,delta,why]]} from Claude.
+// A sudden situation the player must answer. Offline it is one of four, with three ways to respond.
+function incident(s){s.rolls=(s.rolls||0)+1;let [title,story]=dramas[(s.seq+s.rolls)%dramas.length];return {title,story,choices:['Address it head-on','Laugh it off in public','Say nothing and let it pass']}}
+// What happened after the player answered. e = {title,story,followers,posts:[[a,text,replies]],dm,changes} from Claude,
+// or {title,story,k} offline, where k is the chosen response.
 function happen(s,e){
 upgrade(s);let n=castOf(s).length;
-if(!e){let [title,story,msg]=dramas[s.seq%dramas.length],a=(s.seq*5+1)%n,b=close(s).find(x=>x!==a);e={title,story,followers:30,posts:[[a,story,[[b,'Wait, what?']]]],dm:[b,msg],changes:[[a,-2,'Started the talk about you.']]}}
-for(let [a,t,r] of e.posts)add(s,a,t,40+s.seq*29%400,r);
+if(!e?.posts){let i=dramas.findIndex(d=>d[0]===e?.title),[title,story,msg]=dramas[i<0?s.seq%dramas.length:i],k=e?.k??0,a=(s.seq*5+1)%n,b=close(s).find(x=>x!==a);
+ e={title,story:story+' '+['You face it directly.','You laugh it off.','You stay quiet.'][k],followers:[60,30,5][k],posts:[[a,story,[[b,'Wait, what?']]]],dm:[b,msg],changes:[[a,[-2,1,-1][k],['Did not like being called out.','Laughed along with you.','Read your silence as guilt.'][k]]]}}
+let first;for(let [a,t,r] of e.posts){let q=add(s,a,t,40+s.seq*29%400,r);first??=q}
 if(e.dm)dm(s,e.dm[0],e.dm[1]);
 for(let [a,v,r] of e.changes)bond(s,a,v,r);
-s.followers+=e.followers;s.xp+=20;s.log.push(e.title);
-if(e.posts[0])note(s,e.posts[0][0],'posted about you','post',s.posts[0].id);
+s.followers+=e.followers;s.xp+=20;s.log.push(e.title);s.events=(s.events||0)+1;
+if(first)note(s,first.a,'posted about you','post',first.id);
 return {f:e.followers,xp:20,changes:e.changes,done:[],story:e.title+'. '+e.story}
 }
 // The player replies to a post. ai = optional [[a,text]] replies from Claude; the author answers otherwise.
 function comment(s,id,t,ai){
 let p=s.posts.find(p=>p.id===id);p.replies.push([-1,t]);if(p.a<0)return p;bond(s,p.a,2);
-for(let [a,r] of ai?.length?ai:[[p.a,s.cast?['Fair point.','Ha, maybe.','Tell me more.'][s.seq%3]:['I’ll save you a seat.','Let me send you the details.','Care to explain?','Can we talk on record?','Let’s discuss it over dinner.'][p.a]||'I’ll keep that in mind.']]){p.replies.push([a,r]);if(a!==p.a)note(s,a,'replied to you','post',id)}
+for(let [x,r] of ai?.length?ai:[[p.a,s.cast?['Fair point.','Ha, maybe.','Tell me more.'][s.seq%3]:['I’ll save you a seat.','Let me send you the details.','Care to explain?','Can we talk on record?','Let’s discuss it over dinner.'][p.a]||'I’ll keep that in mind.']]){let a=acct(s,x);p.replies.push([a,r]);if(a!==p.a)note(s,a,'replied to you','post',id)}
 return p
 }
 function rewind(db){if(!db.checkpoint)return;db.future=structuredClone(db.s);db.s=db.checkpoint;db.checkpoint=null}
-if(typeof module!=='undefined')module.exports={cast,castOf,create,start,happen,comment,publish,message,decide,advance,rewind,postsFor,upgrade,level,goalPct,goal};
+if(typeof module!=='undefined')module.exports={cast,castOf,who,acct,chemistry,addPerson,incident,stats,grow,milestones,milestone,plan,due,hangout,today,fans,example,create,start,happen,comment,publish,message,decide,advance,rewind,postsFor,upgrade,level,goalPct,goal};

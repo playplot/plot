@@ -10,7 +10,7 @@ if(process.argv.includes('--serve')){
   res.setHeader('Cache-Control','no-store');
   const json=(code,obj)=>{res.writeHead(code,{'Content-Type':'application/json'});res.end(JSON.stringify(obj))};
   if(req.url==='/api/status')return json(200,{ai:ai.ready(),model:ai.model});
-  if(req.method==='POST'&&['/api/chat','/api/react','/api/life','/api/world','/api/event','/api/reply'].includes(req.url)){
+  if(req.method==='POST'&&['/api/chat','/api/react','/api/life','/api/world','/api/event','/api/reply','/api/resolve','/api/character','/api/suggest'].includes(req.url)){
    let body='';
    req.on('data',c=>{body+=c;if(body.length>100000)req.destroy()});
    req.on('end',async()=>{

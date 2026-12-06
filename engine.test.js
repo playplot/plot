@@ -9,7 +9,7 @@ test('Claude replies replace scripted ones and model output is sanitised',()=>{
  const {clean}=require('./ai');let s=world();
  assert.equal(message(s,3,'hi','Off the record?'),'Off the record?');assert.equal(s.chat[3].at(-1)[1],'Off the record?');
  const ai=clean({tone:'hot',reactions:[{character:5,text:' Bold. '},{character:5,text:'dup'},{character:99,text:'ghost'},{character:1.5,text:'x'},{character:7,text:''}]});
- assert.deepEqual(ai,{tone:'hot',reactions:[[5,'Bold.']],dm:null,story:'',followers:0,changes:[],done:[],quests:[]});assert.equal(clean({tone:'evil'}).tone,'neutral');
+ assert.deepEqual(ai,{tone:'hot',reactions:[[5,'Bold.']],buzz:[],dm:null,story:'',followers:0,changes:[],stats:{Clout:0,Networking:0,Sass:0,Humor:0,Aura:0},done:[],quests:[]});assert.equal(clean({tone:'evil'}).tone,'neutral');
  let p=publish(s,'nice day',ai);assert.deepEqual(p.replies,[[5,'Bold.']]);assert.equal(s.chat[0].length,1);
 });
 test('check-in DM comes from Claude when given, and the scripted one never cuts a word',()=>{
@@ -51,13 +51,33 @@ test('a custom world uses its own cast offline and with Claude, and never Dubai 
  assert.deepEqual(ai.reactions,[[9,'Love it']]);assert.deepEqual(ai.changes,[]);publish(s,'thanks all',ai);assert.equal(s.chat[2].at(-1)[1],'Proud of you');
 });
 test('the world moves on its own: first messages, events and replies on posts',()=>{
- const {happen,comment}=require('./engine');let s=world(),before=s.chat[0].length;
+ const {happen,comment,incident}=require('./engine');let s=world(),before=s.chat[0].length;
  advance(s,1);assert.equal(s.chat[0].length,before);advance(s,3);assert.equal(Object.values(s.chat).flat().length,7);
  let n=Object.values(s.chat).flat().length;advance(s,3,[],[[7,'Run tomorrow?']]);assert.equal(Object.values(s.chat).flat().length,n+1);assert.equal(s.chat[7][0][1],'Run tomorrow?');
  advance(s,3,[],[]);assert.equal(Object.values(s.chat).flat().length,n+1);
- let f=s.followers,o=happen(s);assert.equal(s.followers,f+30);assert.equal(o.xp,20);assert.ok(o.story.length>20);assert.equal(s.notes[0][1],'posted about you');assert.ok(o.changes[0][1]<0);
+ let f=s.followers,e=incident(s);assert.equal(e.choices.length,3);let o=happen(s,{title:e.title,k:0});assert.equal(s.followers,f+60);assert.equal(o.xp,20);assert.ok(o.story.length>20);assert.equal(s.notes[0][1],'posted about you');assert.ok(o.changes[0][1]<0);
  o=happen(s,{title:'Leak',story:'Your deck leaked.',followers:-40,posts:[[3,'Who leaked it?',[[2,'Not me.']]]],dm:[0,'Call me now.'],changes:[[2,-4,'Suspected of the leak.']]});
  assert.equal(s.posts[0].text,'Who leaked it?');assert.equal(s.chat[0].at(-1)[1],'Call me now.');assert.deepEqual(s.why[2],[-4,'Suspected of the leak.']);assert.equal(o.story,'Leak. Your deck leaked.');
  let p=s.posts.find(p=>p.a===4),t=s.trust[4];comment(s,p.id,'See you there');assert.deepEqual(p.replies.slice(-2),[[-1,'See you there'],[4,'Let’s discuss it over dinner.']]);assert.equal(s.trust[4],t+2);
  comment(s,p.id,'Again',[[4,'Sure.'],[6,'Me too!']]);assert.deepEqual(p.replies.slice(-3),[[-1,'Again'],[4,'Sure.'],[6,'Me too!']]);assert.equal(s.notes[0][0],6);
+});
+test('added characters, chemistry and outside accounts',()=>{
+ const {addPerson,castOf,who,acct}=require('./engine');let s=world(),n=castOf(s).length;
+ let a=addPerson(s,['Maya Lee','Singer · LA','New single Friday.'],'Rival');
+ assert.equal(a,n);assert.equal(castOf(s).length,n+1);assert.equal(s.trust[a],20);assert.equal(s.chem[a],'Rival');assert.equal(s.posts[0].a,a);
+ let p=publish(s,'Big news tonight',{tone:'hot',reactions:[['Fame Drop','Wow.']],buzz:[['Fame Drop','They just announced it.']],dm:null,story:'',followers:10,changes:[],done:[],quests:[]});
+ let k=acct(s,'Fame Drop');assert.equal(k,1000);assert.deepEqual(who(s,k)[0],'Fame Drop');assert.equal(s.posts[0].a,k);assert.equal(p.replies[0][0],k);assert.equal(s.crowd.length,1);
+});
+test('skills, milestones, blocking, plans and follower counts',()=>{
+ const {milestone,plan,due,hangout,happen,fans,example,addPerson}=require('./engine');let s=world();
+ let p=publish(s,'Thank you all, haha, what a week?');assert.ok(p.out.stats.Humor>0&&p.out.stats.Networking>0);assert.equal(s.stats.Humor,13);
+ let m=milestone(s);assert.deepEqual(m.map(x=>x[0]),['Make your first post']);assert.equal(milestone(s).length,0);
+ let a=2;while(s.trust[a]>5)publish(s,'Some people are fake and jealous of my success');
+ assert.ok(s.blocked.includes(a));assert.equal(s.notes.find(n=>n[1]==='blocked you')[0],a);
+ for(let k=0;k<5&&s.blocked.includes(a);k++)advance(s,24,[],[]);assert.ok(!s.blocked.includes(a));assert.equal(s.notes[0][1],'unblocked you');
+ let day=1+Math.floor((s.time+1080)/1440);plan(s,day+1,'Beach day with friends',[0,1]);assert.equal(due(s).length,0);
+ advance(s,24,[],[]);let d=due(s);assert.equal(d.length,1);assert.equal(s.plans.length,0);
+ let t=s.trust[0],o=happen(s,hangout(s,d[0]));assert.equal(s.trust[0],t+3);assert.match(o.story,/Beach day/);
+ let b=addPerson(s,['Big Star','Singer','Hi.',50,2500000],'Friend');assert.equal(fans(s,b),2500000);assert.equal(fans(s,3),fans(s,3));assert.ok(fans(s,3)>1000);
+ assert.match(example('Ask your followers a question'),/\?/);assert.ok(example('Unknown quest').length>10);
 });
