@@ -1,2 +1,4 @@
 # Decisions
 The package registry could not be reached. This release uses vanilla JavaScript, a Node build script and browser localStorage instead of the proposed React, TypeScript, Vite and SQLite stack. The standalone file runs without installation. The limited simulation is deterministic for testing. Use the same browser profile and file path for continued play.
+
+Claude replies use the official @anthropic-ai/sdk from the local Node server only, so the API key never reaches the browser. The default model is claude-sonnet-5-5 at low effort, chosen by the owner for smart and fast replies at about a cent per call, with server-side refusal fallback (not sent for Haiku models, which lack it). ALTER_MODEL can pick another model. Model output is checked before use: only known characters, at most three reactions, trimmed text.

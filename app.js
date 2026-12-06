@@ -7,6 +7,10 @@ const paths={home:'M3 10L12 3L21 10V21H15V14H9V21H3Z',explore:'M21 21L16 16 M18 
 const icon=(n,w=21)=>`<svg aria-hidden="true" width="${w}" height="${w}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="${paths[n]}"/></svg>`;
 const btn=(act,txt,cl='',label='')=>`<button type="button" data-a="${act}" class="${cl}" ${label?'aria-label="'+label+'" title="'+label+'"':''}>${txt}</button>`;
 const codeLogo='<div class="logo"><svg width="31" height="29" viewBox="0 0 32 30"><path fill="currentColor" d="M0 28L14 2H20L7 28ZM17 13L21 6L32 28H14L17 22H22Z"/></svg>ALTER</div>';
+// Claude replies only when served by `npm run dev` with a key; the standalone file stays scripted.
+let aiOn=false,busy=false;
+if(typeof location!=='undefined'&&location.protocol.startsWith('http'))fetch('/api/status').then(r=>r.json()).then(j=>{aiOn=!!j.ai;if(s)render()}).catch(()=>{});
+async function claude(path,body){try{let r=await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(r.ok)return await r.json()}catch{}toast('Claude unavailable · scripted reply used');return null}
 function toast(t){$('#toast').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('#toast').textContent='',3200)}
 function save(){try{localStorage.setItem(key,JSON.stringify(db));localStorage.setItem('alter.theme',theme);volatile=false}catch{volatile=true;toast('Storage unavailable. Keep this tab open.')}}
 const name=a=>a===-1?esc(s.me.name):cast[a][0],handle=a=>a===-1?esc(s.me.handle):name(a).toLowerCase().replace(' ','.'),pic=(a,w)=>face(a<0?s.me.avatar:a,w);
@@ -48,7 +52,7 @@ function render(){
 document.documentElement.dataset.theme=theme;
 if(!s)return welcome();
 let nav=['home','explore','create','messages','profile'].map(n=>btn(n,icon(n,23)+'<span>'+pages[n]+'</span>'+(n==='messages'&&s.unread.length?'<i></i>':''),(page===n?'selected ':'')+n,pages[n])).join('');
-app.innerHTML=`<div class="shell"><aside>${codeLogo}<nav>${nav}</nav><div class="bottom">${btn('theme',icon('theme')+'Switch theme')}${row(-1,'@'+s.me.handle,'profile')}</div></aside><section class="main"><header>${['chat','post','person','notes'].includes(page)?btn('back',icon('back'),'','Back'):''}<h3>${pages[page]}</h3>${btn('time',icon('time',16)+clock(),'clock')}${btn('notes',icon('notes')+(s.seen?'<i></i>':''),'','Notifications')}</header>${content()}</section><section class="rail"><div class="world" style="${scene()}"><small>YOUR WORLD</small><h2>Dubai After Hours</h2></div>${eventCard()}${btn('time',icon('time',18)+'Advance time','option')}<h3>In your circle</h3>${[0,1,2,4].map(a=>row(a,cast[a][1].split(' ·')[0])).join('')}<small>Local simulation · ${volatile?'Session only':'Autosaved'}</small></section></div>`;
+app.innerHTML=`<div class="shell"><aside>${codeLogo}<nav>${nav}</nav><div class="bottom">${btn('theme',icon('theme')+'Switch theme')}${row(-1,'@'+s.me.handle,'profile')}</div></aside><section class="main"><header>${['chat','post','person','notes'].includes(page)?btn('back',icon('back'),'','Back'):''}<h3>${pages[page]}</h3>${btn('time',icon('time',16)+clock(),'clock')}${btn('notes',icon('notes')+(s.seen?'<i></i>':''),'','Notifications')}</header>${content()}</section><section class="rail"><div class="world" style="${scene()}"><small>YOUR WORLD</small><h2>Dubai After Hours</h2></div>${eventCard()}${btn('time',icon('time',18)+'Advance time','option')}<h3>In your circle</h3>${[0,1,2,4].map(a=>row(a,cast[a][1].split(' ·')[0])).join('')}<small>${aiOn?'Claude replies':'Local simulation'} · ${volatile?'Session only':'Autosaved'}</small></section></div>`;
 if(page==='chat')$('.history').scrollTop=$('.history').scrollHeight;
 if(page==='explore')$('#search').oninput=e=>$('#people').innerHTML=find(e.target.value)
 }
@@ -78,6 +82,13 @@ save();render()
 document.addEventListener('submit',e=>{
 e.preventDefault();let f=e.target,t=f.querySelector('textarea,input').value.trim();if(!t)return toast('Enter some text first');
 if(f.id==='join'){let h=$('#handle').value;if(cast.some((_,i)=>handle(i)===h.toLowerCase()))return toast('That handle is taken');db.s=s=start({name:t,avatar,handle:h,bio:$('#bio').value});go('home');return}
+if(aiOn&&(f.id==='publish'||f.id==='dm')){
+ if(busy)return toast('Waiting for a reply…');busy=true;const w=s,a=idx;
+ if(f.id==='publish'){modal.close();toast('Posting…');claude('react',{text:t,me:w.me,trust:w.trust}).then(ai=>{busy=false;publish(w,t,ai||undefined);tab=0;go('home');toast('Posted · Check your notifications')});return}
+ f.querySelector('input').value='';$('.history').insertAdjacentHTML('beforeend','<div dir="auto" class="bubble mine">'+esc(t)+'</div>');toast(name(a)+' is typing…');
+ claude('chat',{a,me:w.me,trust:w.trust[a],history:[...(w.chat[a]||[]),[-1,t]],posts:w.posts.slice(0,12).map(p=>[p.a,p.text])}).then(r=>{busy=false;message(w,a,t,r?.reply);if(r)toast('');save();render();$('#dm input')?.focus()});
+ return
+}
 if(f.id==='publish'){publish(s,t);modal.close();tab=0;go('home');toast('Posted · Check your notifications');return}
 if(f.id==='dm')message(s,idx,t);
 if(f.id==='reply'){let p=s.posts.find(p=>p.id===idx);p.replies.push([-1,t]);if(p.a>=0){bond(s,p.a,2);p.replies.push([p.a,['I’ll save you a seat.','Let me send you the details.','Care to explain?','Can we talk on record?','Let’s discuss it over dinner.'][p.a]||'I’ll keep that in mind.'])}}

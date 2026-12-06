@@ -6,6 +6,10 @@ Create a founder, post “Fake friends only come back after success”, then ope
 
 ## Development
 
-With Node 22 or newer, run npm run build to generate dist/ALTER.html. No dependencies are required. npm run dev serves the build at http://127.0.0.1:4317 on your own machine. Restart after edits. Run npm test to exercise the game and interface handlers. npm run browser creates dist/check.html for Chrome checks. Local browser saves are separate from hosted saves.
+With Node 22 or newer, run npm run build to generate dist/ALTER.html. The standalone file needs no dependencies. npm run dev serves the build at http://127.0.0.1:4317 on your own machine. Restart after edits. Run npm test to exercise the game and interface handlers. npm run browser creates dist/check.html for Chrome checks. Local browser saves are separate from hosted saves.
+
+## Claude replies (optional)
+
+Run npm install, copy .env.example to .env and set ANTHROPIC_API_KEY, then npm run dev and open http://127.0.0.1:4317. Direct messages and reactions to your posts are then written by Claude (claude-sonnet-5-5 by default, ALTER_MODEL to change it, e.g. claude-haiku-5-5 for cheaper and faster). The key stays in the local server and never reaches the page. Each character only sees its own chat with you plus public posts. If the key is missing or a request fails, the scripted replies are used and the rail shows "Local simulation". Every message and post is one paid API call.
 
 See TESTING.md and ROADMAP.md for limitations and future work.

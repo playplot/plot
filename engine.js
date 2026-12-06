@@ -37,17 +37,20 @@ function note(s,a,t,d,id){s.notes.unshift([a,t,d,id]);s.seen++}
 function dm(s,a,t){(s.chat[a]??=[]).push([a,t]);if(!s.unread.includes(a))s.unread.push(a);note(s,a,'sent you a message','chat',a)}
 function bond(s,i,v){s.trust[i]=Math.max(0,Math.min(100,s.trust[i]+v))}
 function add(s,a,text,likes=0,replies=[]){let p={id:s.seq++,a,text,likes,replies,time:s.time,shares:0};s.posts.unshift(p);return p}
-function publish(s,t){
-let hot=/fake|lie|hate|jealous|rival|only|success|wrong|scam|fraud|steal|stole|copy|liar|betray|cancel|كذب|نجاح/i.test(t),kind=/thank|love|proud|شكرا|grateful/i.test(t),work=/contract|launch|team|company/i.test(t),q=t.includes('?');
-let responses=hot?[[2,'Subtle. Care to put a name to that?'],[3,'That’s quite a claim. Is there a story here?']]:kind?[[0,'We’ve come a long way from that tiny office.'],[1,'This made my day 🤍']]:work?[[4,'What’s the next milestone?'],[2,'Let’s see the results first.']]:q?[[1,'I’d ask Omar. He always has an opinion.']]:[[5,['Catch me up over coffee?','I’ll take your word for it.','You’ve been quiet lately. Good to see you here.'][s.seq%3]]];
+// ai = optional {tone:'hot'|'kind'|'neutral',reactions:[[a,text]]} from Claude; scripted reactions otherwise
+function publish(s,t,ai){
+let hot=ai?ai.tone==='hot':/fake|lie|hate|jealous|rival|only|success|wrong|scam|fraud|steal|stole|copy|liar|betray|cancel|كذب|نجاح/i.test(t),kind=ai?ai.tone==='kind':/thank|love|proud|شكرا|grateful/i.test(t),work=/contract|launch|team|company/i.test(t),q=t.includes('?');
+let responses=ai?.reactions.length?ai.reactions:hot?[[2,'Subtle. Care to put a name to that?'],[3,'That’s quite a claim. Is there a story here?']]:kind?[[0,'We’ve come a long way from that tiny office.'],[1,'This made my day 🤍']]:work?[[4,'What’s the next milestone?'],[2,'Let’s see the results first.']]:q?[[1,'I’d ask Omar. He always has an opinion.']]:[[5,['Catch me up over coffee?','I’ll take your word for it.','You’ve been quiet lately. Good to see you here.'][s.seq%3]]];
 let p=add(s,-1,t,hot?91:kind?46:9+s.seq%21,responses);
 for(let [a] of responses)note(s,a,'replied to your post','post',p.id);
 if(hot){dm(s,0,'I saw “'+t.slice(0,54)+'”. Who upset you? This stays between us.');bond(s,2,-5)}else if(!s.posts.slice(1).some(p=>p.a===-1))dm(s,0,'Saw your first post. How are you holding up after the deal?');
 s.followers+=hot?16:kind?7:2;return p
 }
-function message(s,a,t){
-let h=s.chat[a]??=[],m=s.memory[a]??=[];h.push([-1,t]);let prev=m.at(-1),ans;
-if(/remember|recall|what did i|my secret\?|تتذكر/i.test(t))ans=prev?'You told me “'+(m.findLast(x=>/secret|between us|private|سرّي/i.test(x))||prev)+'”.':'You haven’t told me anything about that yet.';
+// given = optional reply text from Claude; scripted reply otherwise
+function message(s,a,t,given){
+let h=s.chat[a]??=[],m=s.memory[a]??=[];h.push([-1,t]);let prev=m.at(-1),ans=given;
+if(ans);
+else if(/remember|recall|what did i|my secret\?|تتذكر/i.test(t))ans=prev?'You told me “'+(m.findLast(x=>/secret|between us|private|سرّي/i.test(x))||prev)+'”.':'You haven’t told me anything about that yet.';
 else if(/secret|private|between us|don.t tell|سرّي/i.test(t))ans=a===0?'You know me. This stays between us.':'Understood. I’ll keep that to myself.';
 else if(/dinner|meridian|invite/i.test(t))ans=a===4?(s.choice===null?'Your seat is still open. You can RSVP on the invitation.':s.choice===2?'Another time, then.':'See you on the terrace.'):'I heard Rami is hosting. Are you going?';
 else if(/[ء-ي]/.test(t))ans=a===0?'هلا، احكيلي شو صار معك؟':'أهلًا، كيف كان يومك؟';
