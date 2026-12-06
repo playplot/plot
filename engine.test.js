@@ -84,7 +84,17 @@ test('celebrity catalog, preset worlds and no dinner',()=>{
  const {celebs,presets,groups}=require('./celebs'),{preset,star,castOf,fans}=require('./engine'),ai=require('./ai');
  assert.ok(celebs.length>=100);assert.equal(new Set(celebs.map(c=>c[0])).size,celebs.length);
  for(let c of celebs){assert.ok(groups[c[2]],c[0]);assert.ok(c[3]>0&&c[4]&&c[5],c[0])}
- presets.forEach((_,k)=>{let s=preset({name:'Me',handle:'me',bio:'x',avatar:0},k),c=castOf(s);assert.ok(c.length>=11);assert.equal(s.posts.length,c.length);assert.equal(s.chat[0].length,1);assert.ok(fans(s,3)>=1e6)});
+ presets.forEach((_,k)=>{
+  const s=preset({name:'Me',handle:'me',bio:'x',avatar:0},k),c=castOf(s);
+  assert.ok(c.length>=11);
+  assert.equal(s.posts.filter(p=>p.id<c.length).length,c.length);
+  assert.equal(new Set(s.posts.map(p=>p.id)).size,s.posts.length);
+  assert.ok(s.posts.filter(p=>p.id>=c.length).every(p=>p.time<=-2880&&star(c[p.a][0])));
+  const ronaldo=c.findIndex(([name])=>name==='Cristiano Ronaldo');
+  if(ronaldo>=0)assert.equal(s.posts.filter(p=>p.a===ronaldo).length,3);
+  assert.equal(s.chat[0].length,1);
+  assert.ok(fans(s,3)>=1e6);
+ });
  assert.equal(star('taylor swift')[0],'Taylor Swift');
  let s=world();advance(s,24);assert.doesNotMatch(JSON.stringify(s),/Meridian/);
  // the page sends [index, name, bio] for a few people; indices stay, everyone else is unknown to Claude

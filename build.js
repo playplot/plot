@@ -1,7 +1,9 @@
 const fs=require('node:fs'),http=require('node:http');
 const read=f=>fs.readFileSync(f,'utf8');
 fs.mkdirSync('dist',{recursive:true});
-let html=read('index.html').replace('/*css*/',()=>read('style.css')).replace('/*js*/',()=>['celebs.js','engine.js','app.js'].map(read).join('\n'));
+const embeddedPhoto=file=>'data:image/jpeg;base64,'+fs.readFileSync('assets/'+file).toString('base64');
+const photoData='const alterPortrait='+JSON.stringify(embeddedPhoto('ronaldo.jpg'))+',alterCover='+JSON.stringify(embeddedPhoto('ronaldo-cover.jpg'))+';';
+let html=read('index.html').replace('/*css*/',()=>read('style.css')).replace('/*js*/',()=>[photoData,...['celebs.js','engine.js','app.js'].map(read)].join('\n'));
 fs.writeFileSync('dist/ALTER.html',html);
 // Install as an app (served page only): manifest, icon and a service worker that keeps the last page for offline starts.
 const icon='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#000"/><path fill="#fff" d="M96 448L224 64H288L160 448ZM272 224L312 160L416 448H240L272 384H320Z"/></svg>';
@@ -25,6 +27,7 @@ if(process.argv.includes('--serve')){
   }
   const file={'/manifest.webmanifest':['application/manifest+json',manifest],'/icon.svg':['image/svg+xml',icon],'/sw.js':['text/javascript',sw]}[req.url];
   if(file){res.setHeader('Content-Type',file[0]);return res.end(file[1])}
-  res.setHeader('Content-Type','text/html; charset=utf-8');res.end(html)
+  res.setHeader('Content-Type','text/html; charset=utf-8');
+  res.end(html.replace('</head>','<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg"></head>'))
  }).listen(4317,'127.0.0.1',()=>console.log('ALTER  http://127.0.0.1:4317  -  '+(ai.ready()?'Claude replies on ('+ai.model+')':'no ANTHROPIC_API_KEY in .env, scripted replies')));
 }

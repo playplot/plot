@@ -42,7 +42,7 @@ const goal='Become the most talked-about founder in Dubai';
 // Level every 100 XP; the main goal completes at 1000 XP.
 const level=s=>1+Math.floor(s.xp/100),goalPct=s=>Math.min(100,Math.floor(s.xp/10));
 // Older saves have no progress fields; fill them in without touching anything else.
-function upgrade(s){s.xp??=0;s.quests??=quests.slice(0,3).map(([t,x])=>[t,x]);s.qn??=3;s.why??={};s.chem??={};s.crowd??=[];s.pics??={};s.stats??={Clout:10,Networking:10,Sass:10,Humor:10,Aura:10};s.f0??=s.followers;s.miles??=[];s.blocked??=[];s.plans??=[];s.facts??={};s.fol??={};s.events??=0;
+function upgrade(s){s.xp??=0;s.quests??=quests.slice(0,3).map(([t,x])=>[t,x]);s.qn??=3;s.why??={};s.chem??={};s.crowd??=[];s.pics??={};s.covers??={};s.stats??={Clout:10,Networking:10,Sass:10,Humor:10,Aura:10};s.f0??=s.followers;s.miles??=[];s.blocked??=[];s.plans??=[];s.facts??={};s.fol??={};s.events??=0;
 // Older worlds labelled real people "(fictional)"; the name alone is enough.
 for(let c of [...s.cast||[],...s.extra||[]])c[0]=c[0].replace(/\s*\(fictional\)/i,'');return s}
 // Finish active quest i and put a new one in its place (Claude's if given, else the next unused one).
@@ -58,7 +58,7 @@ const star=n=>lib().celebs.find(c=>c[0].toLowerCase()===String(n).toLowerCase())
 // A ready-made world k from the catalog (see presets in celebs.js).
 function preset(me,k){let [name,setting,goal,followers,gs,own]=lib().presets[k],stars=lib().celebs.filter(c=>gs.includes(c[2])).slice(0,30);
  let cast=[...own,...stars.map(([n,b,,,,p],i)=>[n,b,p,28+(i*7)%17])];
- let s=create(me,{name,setting,goal,followers,cast,dms:[[0,own[0][2]]],quests:[]});s.following=cast.map((_,i)=>i).slice(0,12);return s}
+ let s=create(me,{name,setting,goal,followers,cast,dms:[[0,own[0][2]]],quests:[]});s.following=cast.map((_,i)=>i).slice(0,12);stars.forEach((c,i)=>seedHistory(s,own.length+i,c));return s}
 // Characters the player added (s.extra) come after the world's own cast.
 const castOf=s=>(s?.cast||cast).concat(s?.extra||[]);
 // Outside accounts (fans, haters, news and gossip pages) get ids from 1000 up, so cast indices never move.
@@ -67,7 +67,23 @@ const who=(s,a)=>a>=1000?[s.crowd[a-1000],'Fan, news or gossip account']:castOf(
 // Chemistry the player picks for a character, with the trust it starts from.
 const chemistry={'Best friend':85,Friend:65,Family:75,Partner:80,'Love interest':55,Crush:50,Ex:30,Mentor:60,'Business partner':55,Fan:70,Rival:20,Enemy:8};
 // p = [name, bio, first post, trust]
-function addPerson(s,[n,bio,post,trust,followers],chem){upgrade(s);(s.extra??=[]).push([n,bio,post]);let a=castOf(s).length-1;s.trust[a]=trust??chemistry[chem]??36;if(chem)s.chem[a]=chem;if(followers>0)s.fol[a]=Math.round(followers);s.following.push(a);add(s,a,post,10);return a}
+function addPerson(s,[n,bio,post,trust,followers],chem){upgrade(s);(s.extra??=[]).push([n,bio,post]);let a=castOf(s).length-1;s.trust[a]=trust??chemistry[chem]??36;if(chem)s.chem[a]=chem;if(followers>0)s.fol[a]=Math.round(followers);s.following.push(a);add(s,a,post,10);seedHistory(s,a,star(n));return a}
+const historicPosts={
+ pop:'Tried a different melody in rehearsal. Sometimes the first idea needs a little room.',
+ hiphop:'Left the beat running for an hour before I wrote a line. Needed to hear where it wanted to go.',
+ film:'Read the scene out loud today. A pause can change the whole thing.',
+ sport:'Early session finished. The work between matches matters just as much.',
+ kpop:'One more clean run before we go home. Grateful for everyone in the room.',
+ tech:'Took a prototype apart today. The smallest piece was the useful one.',
+ creators:'Edited the same clip three ways. The quietest version worked best.',
+ arab:'Spent the afternoon making something with friends. Looking forward to sharing it.'
+};
+function seedHistory(s,a,c){
+ if(!c)return;
+ const texts=c[0]==='Cristiano Ronaldo'?['Extra finishing drills after training. Repetition is its own kind of confidence.','Recovery day. Rest is part of the work too.']:[historicPosts[c[2]]];
+ texts.forEach((text,i)=>s.posts.push({id:s.seq++,a,text,time:s.time-(i+2)*1440-(a%20),likes:21+(a*19+i*41)%230,shares:(a+i)%11,art:null,replies:[]}));
+ s.posts.sort((p,q)=>q.time-p.time);
+}
 const plain=['Long day. Worth it.','Who else is still up?','Small win today.','Plans changed again.','Coffee first, then the world.','Some weeks feel like a month.'];
 // w = {name, setting, goal, followers, cast:[[name,bio,firstPost,trust]], dms:[[a,text]], quests:[[text,xp]]} from Claude.
 function create(me,w){
