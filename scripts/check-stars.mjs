@@ -16,14 +16,19 @@ batch.stars = batch.stars.map(norm);
 const src = (p) => readFileSync(new URL('../packages/core/src/' + p, import.meta.url), 'utf8');
 const UA = { 'User-Agent': 'alter-star-check/1.0' };
 const fold = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
-const wait = () => new Promise((r) => setTimeout(r, 1000));
+const wait = () => new Promise((r) => setTimeout(r, 1500));
 const title = (s) => s.wikipedia_title || s.name;
 
 async function api(host, params) {
   await wait(); // one request a second
   const q = new URLSearchParams({ format: 'json', formatversion: '2', ...params });
-  const r = await fetch(`https://${host}/w/api.php?${q}`, { headers: UA });
-  return (await r.json()).query;
+  for (let tries = 0; ; tries++) {
+    const r = await fetch(`https://${host}/w/api.php?${q}`, { headers: UA });
+    const text = await r.text();
+    if (text.startsWith('{')) return JSON.parse(text).query;
+    if (tries > 4) throw new Error(host + ': ' + text.slice(0, 80));
+    await new Promise((ok) => setTimeout(ok, 10000 * (tries + 1))); // rate-limited: back off
+  }
 }
 const chunks = (list, n = 50) => Array.from({ length: Math.ceil(list.length / n) }, (_, i) => list.slice(i * n, i * n + n));
 /** Maps each asked title to its page, following normalisation and redirects. */
@@ -46,6 +51,30 @@ for (const part of chunks(batch.stars.map(title))) {
   });
   Object.assign(page, byAsked(q));
 }
+const roles = {
+  music: /singer|musician|rapper|band|songwriter|producer|dj/i,
+  sports: /footballer|soccer|basketball|baseball|football|athlete|tennis|boxer|cricketer|swimmer|sprinter|runner|golfer|fighter|racing|driver|cyclist|gymnast|wrestler|skater|volleyball|rugby|hockey/i,
+  film_tv: /actor|actress|comedian|presenter|director|host|filmmaker|entertainer/i,
+  creators: /youtuber|influencer|podcaster|internet|personality|creator|vlogger|comedian|tiktoker/i,
+  gaming: /gamer|streamer|youtuber|player|esports/i,
+  culture: /chef|author|writer|novelist|designer|artist|photographer|architect|cook|poet/i,
+  leaders: /politician|businessman|businesswoman|executive|prince|princess|king|queen|president|investor|philanthropist|entrepreneur/i,
+};
+// A name that lands on a disambiguation or the wrong person: try its "Name (role)" pages, e.g. "Usher (musician)".
+const living = (p) => p && !p.missing && p.categories;
+if (fix)
+  for (const s of batch.stars.filter((s) => !living(page[title(s)]))) {
+    await wait();
+    const r = await fetch(`https://en.wikipedia.org/w/api.php?action=opensearch&format=json&limit=8&search=${encodeURIComponent(s.name + ' (')}`, { headers: UA });
+    const text = await r.text();
+    // Only a "(role)" that fits the batch's category, so "Alex Cooper (architect)" never stands in for a podcaster.
+    const options = (text.startsWith('[') ? JSON.parse(text)[1] : []).filter((t) => t.startsWith(s.name + ' (') && roles[batch.category]?.test(t.slice(s.name.length)));
+    if (!options.length) continue;
+    const q = await api('en.wikipedia.org', { action: 'query', prop: 'categories|pageimages', clcategories: 'Category:Living people', cllimit: 'max', piprop: 'name', titles: options.join('|') });
+    const hit = q.pages.find(living);
+    if (hit) (s.wikipedia_title = s.w = hit.title), (page[hit.title] = hit);
+  }
+
 // Not on English Wikipedia: try Arabic Wikipedia under the Arabic name.
 const arOnly = batch.stars.filter((s) => s.arabic_name && (!page[title(s)] || page[title(s)].missing));
 for (const part of chunks(arOnly.map((s) => s.arabic_name))) {
@@ -91,5 +120,6 @@ for (const s of batch.stars) {
   if (notes.length) bad++;
   console.log((notes.length ? '✗ ' : '✓ ') + s.name + (notes.length ? '  ' + notes.join('; ') : '') + (fix && !s.photo ? '  (no free photo)' : ''));
 }
-if (fix) writeFileSync(file, JSON.stringify(batch, null, 1) + '\n');
+// Results go to data/checked/, which the importer reads; the research file stays as written.
+if (fix) writeFileSync(new URL('../data/checked/' + file.split(/[\\/]/).pop(), import.meta.url), JSON.stringify(batch, null, 1) + '\n');
 console.log(`\n${batch.stars.length - bad} clean, ${bad} with problems${fix ? ' (marked skip)' : ''}`);

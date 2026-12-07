@@ -1,0 +1,370 @@
+{
+ "region": "usa",
+ "category": "culture",
+ "stars": [
+  {
+   "name": "Guy Fieri",
+   "bio": "Chef · TV host",
+   "f": 5000000,
+   "post": "Flavortown is open for business! 🔥",
+   "lines": [
+    "Road trip to a diner",
+    "Cooking on set",
+    "New recipe",
+    "Thank you",
+    "Grill day",
+    "Family dinner"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Flavortown is open for business! 🔥",
+   "story_lines": [
+    "Road trip to a diner",
+    "Cooking on set",
+    "New recipe",
+    "Thank you",
+    "Grill day",
+    "Family dinner"
+   ],
+   "photo": "Guy Fieri June 2023.png"
+  },
+  {
+   "name": "Martha Stewart",
+   "bio": "Lifestyle · cook · author",
+   "f": 5000000,
+   "post": "Garden first, baking second.",
+   "lines": [
+    "Garden tour",
+    "Baking",
+    "New book",
+    "Thank you",
+    "Flowers",
+    "Kitchen test"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Garden first, baking second.",
+   "story_lines": [
+    "Garden tour",
+    "Baking",
+    "New book",
+    "Thank you",
+    "Flowers",
+    "Kitchen test"
+   ],
+   "photo": "Martha stewart.jpg"
+  },
+  {
+   "name": "Ina Garten",
+   "bio": "Cook · author",
+   "f": 5000000,
+   "post": "How easy is that?",
+   "lines": [
+    "Test kitchen",
+    "Barn garden",
+    "New book",
+    "Thank you",
+    "Cocktail hour",
+    "Baking"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "How easy is that?",
+   "story_lines": [
+    "Test kitchen",
+    "Barn garden",
+    "New book",
+    "Thank you",
+    "Cocktail hour",
+    "Baking"
+   ],
+   "photo": "MFF24 Ina Garten Grabowsky TTL 3492 (54135420705) (cropped).jpg"
+  },
+  {
+   "name": "Stephen King",
+   "bio": "Author",
+   "f": 7000000,
+   "post": "Wrote 2,000 words today. The usual.",
+   "lines": [
+    "Writing",
+    "Dog walk",
+    "Reading",
+    "Thank you readers",
+    "Baseball game",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 7000000,
+   "first_post": "Wrote 2,000 words today. The usual.",
+   "story_lines": [
+    "Writing",
+    "Dog walk",
+    "Reading",
+    "Thank you readers",
+    "Baseball game",
+    "Coffee"
+   ],
+   "photo": "Stephen King at the 2024 Toronto International Film Festival 2 (cropped).jpg"
+  },
+  {
+   "name": "John Green",
+   "bio": "Author · YouTuber",
+   "f": 5000000,
+   "post": "Writing slowly, as one does.",
+   "lines": [
+    "Writing",
+    "Video recording",
+    "Soccer match",
+    "Thank you readers",
+    "Reading",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Writing slowly, as one does.",
+   "story_lines": [
+    "Writing",
+    "Video recording",
+    "Soccer match",
+    "Thank you readers",
+    "Reading",
+    "Coffee"
+   ],
+   "photo": "Let's Talk about Money - Vlogbrothers YouTube at 0009 (cropped).png"
+  },
+  {
+   "name": "Colleen Hoover",
+   "bio": "Author",
+   "f": 3000000,
+   "post": "New chapter done 📖",
+   "lines": [
+    "Writing",
+    "Book signing",
+    "Coffee",
+    "Thank you readers",
+    "Reading",
+    "Edits"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "New chapter done 📖",
+   "story_lines": [
+    "Writing",
+    "Book signing",
+    "Coffee",
+    "Thank you readers",
+    "Reading",
+    "Edits"
+   ],
+   "photo": "Colleen Hoover Video Call.png"
+  },
+  {
+   "name": "Rick Riordan",
+   "bio": "Author",
+   "f": 2000000,
+   "post": "Demigods are busy today.",
+   "lines": [
+    "Writing",
+    "Set visit",
+    "Reading",
+    "Thank you readers",
+    "Coffee",
+    "Edits"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Demigods are busy today.",
+   "story_lines": [
+    "Writing",
+    "Set visit",
+    "Reading",
+    "Thank you readers",
+    "Coffee",
+    "Edits"
+   ],
+   "photo": "Rick Riordan (cropped).jpg"
+  },
+  {
+   "name": "Marc Jacobs",
+   "bio": "Fashion designer",
+   "f": 4000000,
+   "post": "Fittings all day.",
+   "lines": [
+    "Studio",
+    "Show prep",
+    "Fittings",
+    "Thank you",
+    "Coffee",
+    "New collection"
+   ],
+   "language": "en",
+   "followers": 4000000,
+   "first_post": "Fittings all day.",
+   "story_lines": [
+    "Studio",
+    "Show prep",
+    "Fittings",
+    "Thank you",
+    "Coffee",
+    "New collection"
+   ],
+   "photo": "Marc Jacobs-3325 (cropped).jpg"
+  },
+  {
+   "name": "Vera Wang",
+   "bio": "Fashion designer",
+   "f": 4000000,
+   "post": "Back in the studio.",
+   "lines": [
+    "Fittings",
+    "Bridal collection",
+    "Studio",
+    "Thank you",
+    "Coffee",
+    "Sketches"
+   ],
+   "language": "en",
+   "followers": 4000000,
+   "first_post": "Back in the studio.",
+   "story_lines": [
+    "Fittings",
+    "Bridal collection",
+    "Studio",
+    "Thank you",
+    "Coffee",
+    "Sketches"
+   ],
+   "photo": "Vera Wang 2009 portrait Tribeca.jpg"
+  },
+  {
+   "name": "Michael Kors",
+   "bio": "Fashion designer",
+   "f": 2000000,
+   "post": "Jet set, always.",
+   "lines": [
+    "Fittings",
+    "Show prep",
+    "Studio",
+    "Thank you",
+    "Travel",
+    "Sketches"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Jet set, always.",
+   "story_lines": [
+    "Fittings",
+    "Show prep",
+    "Studio",
+    "Thank you",
+    "Travel",
+    "Sketches"
+   ],
+   "photo": "MichaelKors-byPhilipRomano.jpg"
+  },
+  {
+   "name": "Jeff Koons",
+   "bio": "Artist",
+   "f": 1000000,
+   "post": "New work in the studio.",
+   "lines": [
+    "Studio",
+    "Exhibition",
+    "Sketches",
+    "Thank you",
+    "Gallery",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "New work in the studio.",
+   "story_lines": [
+    "Studio",
+    "Exhibition",
+    "Sketches",
+    "Thank you",
+    "Gallery",
+    "Coffee"
+   ],
+   "photo": "Jeff Koons 01 (3x4 cropped).JPG"
+  },
+  {
+   "name": "Bobby Flay",
+   "bio": "Chef · TV host",
+   "f": 2000000,
+   "post": "Grill's hot. Let's cook.",
+   "lines": [
+    "Grill day",
+    "Kitchen",
+    "Show taping",
+    "Thank you",
+    "Cat time",
+    "Recipe test"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Grill's hot. Let's cook.",
+   "story_lines": [
+    "Grill day",
+    "Kitchen",
+    "Show taping",
+    "Thank you",
+    "Cat time",
+    "Recipe test"
+   ],
+   "photo": "Bobby Flay Green Bay 2007.jpg"
+  },
+  {
+   "name": "Rachael Ray",
+   "bio": "Cook · TV host",
+   "f": 2000000,
+   "post": "30-minute meal, let's go!",
+   "lines": [
+    "Kitchen",
+    "Recipe test",
+    "Show",
+    "Thank you",
+    "Garden",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "30-minute meal, let's go!",
+   "story_lines": [
+    "Kitchen",
+    "Recipe test",
+    "Show",
+    "Thank you",
+    "Garden",
+    "Coffee"
+   ],
+   "photo": "Rachael Ray, Red Dress Collection 2007.jpg"
+  },
+  {
+   "name": "KAWS",
+   "bio": "Artist · designer",
+   "f": 4000000,
+   "post": "New sculpture coming together.",
+   "lines": [
+    "Studio",
+    "Exhibition",
+    "Sketches",
+    "Thank you",
+    "Travel",
+    "Gallery"
+   ],
+   "language": "en",
+   "followers": 4000000,
+   "first_post": "New sculpture coming together.",
+   "story_lines": [
+    "Studio",
+    "Exhibition",
+    "Sketches",
+    "Thank you",
+    "Travel",
+    "Gallery"
+   ],
+   "skip": "not in Living people"
+  }
+ ]
+}

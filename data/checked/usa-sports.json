@@ -1,0 +1,554 @@
+{
+ "region": "usa",
+ "category": "sports",
+ "stars": [
+  {
+   "name": "Patrick Mahomes",
+   "bio": "Quarterback · Kansas City",
+   "f": 7000000,
+   "post": "Film room, then the field.",
+   "lines": [
+    "Early practice",
+    "Watching film",
+    "Team dinner",
+    "Thank you Chiefs Kingdom",
+    "Recovery day",
+    "Game week focus"
+   ],
+   "language": "en",
+   "followers": 7000000,
+   "first_post": "Film room, then the field.",
+   "story_lines": [
+    "Early practice",
+    "Watching film",
+    "Team dinner",
+    "Thank you Chiefs Kingdom",
+    "Recovery day",
+    "Game week focus"
+   ],
+   "photo": "Patrick Mahomes (51615475056).jpg"
+  },
+  {
+   "name": "Travis Kelce",
+   "bio": "Tight end · Kansas City",
+   "f": 6000000,
+   "post": "Game day energy is unmatched 🏈",
+   "lines": [
+    "Practice in the cold",
+    "Podcast recording",
+    "Team lunch",
+    "Thank you fans",
+    "Recovery tub",
+    "Big week ahead"
+   ],
+   "language": "en",
+   "followers": 6000000,
+   "first_post": "Game day energy is unmatched 🏈",
+   "story_lines": [
+    "Practice in the cold",
+    "Podcast recording",
+    "Team lunch",
+    "Thank you fans",
+    "Recovery tub",
+    "Big week ahead"
+   ],
+   "photo": "Travis Kelce in the Oval Office of the White House on June 5, 2023 - P20230605AS-0902 (cropped).jpg"
+  },
+  {
+   "name": "Tom Brady",
+   "bio": "Football legend · broadcaster",
+   "f": 15000000,
+   "post": "Prep never stops, even in the booth.",
+   "lines": [
+    "Morning workout",
+    "Broadcast prep",
+    "Family time",
+    "Thank you for the love",
+    "Throwing with the kids",
+    "Healthy breakfast"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Prep never stops, even in the booth.",
+   "story_lines": [
+    "Morning workout",
+    "Broadcast prep",
+    "Family time",
+    "Thank you for the love",
+    "Throwing with the kids",
+    "Healthy breakfast"
+   ],
+   "photo": "25th Laureus World Sports Awards - Red Carpet - Tom Brady - 240422 191334 (cropped) (cropped).jpg"
+  },
+  {
+   "name": "Shaquille O'Neal",
+   "bio": "Basketball legend · TV",
+   "f": 30000000,
+   "post": "Big man, bigger smile 😄",
+   "lines": [
+    "Studio show tonight",
+    "DJ set later",
+    "Pickup game",
+    "Thank you fans",
+    "Family dinner",
+    "Workout, kind of"
+   ],
+   "language": "en",
+   "followers": 30000000,
+   "first_post": "Big man, bigger smile 😄",
+   "story_lines": [
+    "Studio show tonight",
+    "DJ set later",
+    "Pickup game",
+    "Thank you fans",
+    "Family dinner",
+    "Workout, kind of"
+   ],
+   "photo": "TechCrunch Disrupt 2023 - Day 1 (cropped).jpg"
+  },
+  {
+   "name": "Kevin Durant",
+   "bio": "Basketball · forward",
+   "f": 15000000,
+   "post": "Buckets and quiet work.",
+   "lines": [
+    "Shooting drills",
+    "Film session",
+    "Recovery day",
+    "Thank you fans",
+    "Road trip",
+    "Game night"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Buckets and quiet work.",
+   "story_lines": [
+    "Shooting drills",
+    "Film session",
+    "Recovery day",
+    "Thank you fans",
+    "Road trip",
+    "Game night"
+   ],
+   "photo": "Kevin Durant, Paris 2024 (cropped).jpg"
+  },
+  {
+   "name": "Caitlin Clark",
+   "bio": "Basketball · Indiana",
+   "f": 4000000,
+   "post": "Logo threes loading 🏀",
+   "lines": [
+    "Shootaround",
+    "Film session",
+    "Team dinner",
+    "Thank you fans",
+    "Recovery",
+    "Game day"
+   ],
+   "language": "en",
+   "followers": 4000000,
+   "first_post": "Logo threes loading 🏀",
+   "story_lines": [
+    "Shootaround",
+    "Film session",
+    "Team dinner",
+    "Thank you fans",
+    "Recovery",
+    "Game day"
+   ],
+   "photo": "Caitlin Clark 12 United States 20260913 (6) (cropped).JPG"
+  },
+  {
+   "name": "Coco Gauff",
+   "bio": "Tennis",
+   "f": 3000000,
+   "post": "New tournament, same goals 🎾",
+   "lines": [
+    "Practice court",
+    "Travel day",
+    "Stretching",
+    "Thank you for the support",
+    "Match prep",
+    "Gym session"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "New tournament, same goals 🎾",
+   "story_lines": [
+    "Practice court",
+    "Travel day",
+    "Stretching",
+    "Thank you for the support",
+    "Match prep",
+    "Gym session"
+   ],
+   "photo": "Coco Gauff Miami Open.jpg"
+  },
+  {
+   "name": "Michael Jordan",
+   "bio": "Basketball legend",
+   "f": 20000000,
+   "post": "Still competing at everything.",
+   "lines": [
+    "Golf morning",
+    "Team ownership meeting",
+    "Workout",
+    "Thank you fans",
+    "Fishing trip",
+    "Card game with friends"
+   ],
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "Still competing at everything.",
+   "story_lines": [
+    "Golf morning",
+    "Team ownership meeting",
+    "Workout",
+    "Thank you fans",
+    "Fishing trip",
+    "Card game with friends"
+   ],
+   "photo": "Michael Jordan in 2014.jpg"
+  },
+  {
+   "name": "Tiger Woods",
+   "bio": "Golf legend",
+   "f": 10000000,
+   "post": "Range session before sunrise.",
+   "lines": [
+    "Putting practice",
+    "Rehab work",
+    "Course design visit",
+    "Thank you for the support",
+    "Family time",
+    "Tournament week"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Range session before sunrise.",
+   "story_lines": [
+    "Putting practice",
+    "Rehab work",
+    "Course design visit",
+    "Thank you for the support",
+    "Family time",
+    "Tournament week"
+   ],
+   "photo": "President Donald Trump hosts a reception honoring Black History Month (54341713089) (cropped).jpg"
+  },
+  {
+   "name": "Aaron Judge",
+   "bio": "Baseball · New York",
+   "f": 3000000,
+   "post": "Batting practice, every day.",
+   "lines": [
+    "Early BP",
+    "Film session",
+    "Team flight",
+    "Thank you fans",
+    "Recovery",
+    "Game day"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Batting practice, every day.",
+   "story_lines": [
+    "Early BP",
+    "Film session",
+    "Team flight",
+    "Thank you fans",
+    "Recovery",
+    "Game day"
+   ],
+   "photo": "Aaron Judge posing with Donald Trump 2025-09-11 (cropped).jpg"
+  },
+  {
+   "name": "Sha'Carri Richardson",
+   "bio": "Sprinter",
+   "f": 3000000,
+   "post": "Speed is my love language ⚡",
+   "lines": [
+    "Track session",
+    "Gym day",
+    "New nails for race day",
+    "Thank you for the love",
+    "Recovery",
+    "Race week"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Speed is my love language ⚡",
+   "story_lines": [
+    "Track session",
+    "Gym day",
+    "New nails for race day",
+    "Thank you for the love",
+    "Recovery",
+    "Race week"
+   ],
+   "photo": null
+  },
+  {
+   "name": "Noah Lyles",
+   "bio": "Sprinter",
+   "f": 2000000,
+   "post": "Fastest show on earth ⚡",
+   "lines": [
+    "Starts practice",
+    "Anime break",
+    "Gym",
+    "Thank you fans",
+    "Race day",
+    "Recovery"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Fastest show on earth ⚡",
+   "story_lines": [
+    "Starts practice",
+    "Anime break",
+    "Gym",
+    "Thank you fans",
+    "Race day",
+    "Recovery"
+   ],
+   "photo": "Noah Lyles Olympic Games 03.08.2024.jpg"
+  },
+  {
+   "name": "Katie Ledecky",
+   "bio": "Swimmer",
+   "f": 1000000,
+   "post": "Laps and more laps 🏊‍♀️",
+   "lines": [
+    "Morning swim",
+    "Weights",
+    "Team practice",
+    "Thank you for the support",
+    "Meet week",
+    "Recovery"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Laps and more laps 🏊‍♀️",
+   "story_lines": [
+    "Morning swim",
+    "Weights",
+    "Team practice",
+    "Thank you for the support",
+    "Meet week",
+    "Recovery"
+   ],
+   "photo": "Katie Ledecky at the 2023 Golden Goggle Awards (cropped).jpg"
+  },
+  {
+   "name": "Michael Phelps",
+   "bio": "Swimming legend",
+   "f": 5000000,
+   "post": "Still love the water.",
+   "lines": [
+    "Morning swim",
+    "Family time",
+    "Golf day",
+    "Thank you",
+    "Workout",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Still love the water.",
+   "story_lines": [
+    "Morning swim",
+    "Family time",
+    "Golf day",
+    "Thank you",
+    "Workout",
+    "Coffee"
+   ],
+   "photo": "Michael Phelps Rio Olympics 2016.jpg"
+  },
+  {
+   "name": "Anthony Edwards",
+   "bio": "Basketball · Minnesota",
+   "f": 5000000,
+   "post": "Ant on the way 🐜",
+   "lines": [
+    "Shootaround",
+    "Game night",
+    "Team dinner",
+    "Thank you fans",
+    "Recovery",
+    "Road trip"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Ant on the way 🐜",
+   "story_lines": [
+    "Shootaround",
+    "Game night",
+    "Team dinner",
+    "Thank you fans",
+    "Recovery",
+    "Road trip"
+   ],
+   "wikipedia_title": "Anthony Edwards (actor)",
+   "w": "Anthony Edwards (actor)",
+   "photo": "AnthonyEdwards-byPhilipRomano.jpg"
+  },
+  {
+   "name": "Jayson Tatum",
+   "bio": "Basketball · Boston",
+   "f": 6000000,
+   "post": "Boston, let's work.",
+   "lines": [
+    "Practice",
+    "Film",
+    "Family time",
+    "Thank you fans",
+    "Recovery",
+    "Game day"
+   ],
+   "language": "en",
+   "followers": 6000000,
+   "first_post": "Boston, let's work.",
+   "story_lines": [
+    "Practice",
+    "Film",
+    "Family time",
+    "Thank you fans",
+    "Recovery",
+    "Game day"
+   ],
+   "photo": "Celtics at Wizards 2024-12-044 (cropped 2).jpg"
+  },
+  {
+   "name": "Venus Williams",
+   "bio": "Tennis legend · designer",
+   "f": 2000000,
+   "post": "Tennis taught me everything.",
+   "lines": [
+    "Practice",
+    "Design studio",
+    "Yoga",
+    "Thank you",
+    "Travel",
+    "Match prep"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Tennis taught me everything.",
+   "story_lines": [
+    "Practice",
+    "Design studio",
+    "Yoga",
+    "Thank you",
+    "Travel",
+    "Match prep"
+   ],
+   "photo": "Venus Williams (2025 DC Open) crop.jpg"
+  },
+  {
+   "name": "Floyd Mayweather Jr.",
+   "bio": "Boxing legend",
+   "f": 30000000,
+   "post": "Hard work, dedication.",
+   "lines": [
+    "Gym session",
+    "Jump rope",
+    "Training camp",
+    "Thank you fans",
+    "Travel",
+    "Fight week"
+   ],
+   "language": "en",
+   "followers": 30000000,
+   "first_post": "Hard work, dedication.",
+   "story_lines": [
+    "Gym session",
+    "Jump rope",
+    "Training camp",
+    "Thank you fans",
+    "Travel",
+    "Fight week"
+   ],
+   "photo": "Floyd Mayweather Jr 2011.jpg"
+  },
+  {
+   "name": "Saquon Barkley",
+   "bio": "Running back · Philadelphia",
+   "f": 3000000,
+   "post": "Every carry counts.",
+   "lines": [
+    "Practice",
+    "Film",
+    "Recovery",
+    "Thank you fans",
+    "Team dinner",
+    "Game day"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Every carry counts.",
+   "story_lines": [
+    "Practice",
+    "Film",
+    "Recovery",
+    "Thank you fans",
+    "Team dinner",
+    "Game day"
+   ],
+   "photo": "Saquon Barkley 112024 (cropped new).jpg"
+  },
+  {
+   "name": "A'ja Wilson",
+   "bio": "Basketball · Las Vegas",
+   "f": 2000000,
+   "post": "Bet on yourself 🏀",
+   "lines": [
+    "Shootaround",
+    "Film",
+    "Team dinner",
+    "Thank you fans",
+    "Recovery",
+    "Game day"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Bet on yourself 🏀",
+   "story_lines": [
+    "Shootaround",
+    "Film",
+    "Team dinner",
+    "Thank you fans",
+    "Recovery",
+    "Game day"
+   ],
+   "photo": "A'ja Wilson (53756794398) (cropped).jpg"
+  },
+  {
+   "name": "Jalen Hurts",
+   "bio": "Quarterback · Philadelphia",
+   "f": 2000000,
+   "post": "Same mindset every day.",
+   "lines": [
+    "Practice",
+    "Film",
+    "Recovery",
+    "Thank you",
+    "Team meeting",
+    "Game day"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Same mindset every day.",
+   "story_lines": [
+    "Practice",
+    "Film",
+    "Recovery",
+    "Thank you",
+    "Team meeting",
+    "Game day"
+   ],
+   "photo": "Jalen Hurts 11-14-22 (cropped).jpg"
+  }
+ ]
+}
