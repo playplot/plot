@@ -5,7 +5,7 @@
   "type": "module",
   "description": "ALTER's Claude server (Hono). Holds the API key; the page never sees it.",
   "scripts": {
-    "dev": "tsx watch src/index.ts",
+    "dev": "node --watch --import tsx src/index.ts",
     "start": "tsx src/index.ts --production",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json"
