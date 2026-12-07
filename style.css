@@ -246,6 +246,19 @@ dialog[open]{animation:appear .2s var(--ease) both}
 .bubble.received{animation:appear .18s var(--ease) both}
 .conversation-search{padding:8px;position:sticky;top:0;background:var(--bg)}
 .conversation-search input{padding:10px}
+.copy[data-post-body]{cursor:pointer}
+.mention{display:inline;color:var(--accent);font:inherit;text-decoration:underline;text-underline-offset:2px}
+.mention:hover{background:var(--hover)}
+.compose-entry,.chat .send{position:relative}
+.mention-options{position:absolute;z-index:3;inset-inline:0;bottom:calc(100% + 4px);max-height:210px;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px}
+.compose-entry .mention-options{top:calc(100% + 4px);bottom:auto}
+.mention-choice{min-height:40px;display:flex;width:100%;justify-content:start;text-align:start;padding:6px 10px}
+.star-picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px;max-height:340px;overflow:auto;margin-block:12px}
+.star-pick{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:0;cursor:pointer;min-width:0}
+.star-pick:has(input:checked){border-color:var(--accent);background:var(--panel)}
+.star-pick input{width:18px;height:18px;flex:none;accent-color:var(--accent)}
+.star-pick .grow{text-align:start}
+.mono img{object-position:center 32%}
 @media(max-width:700px){
  .desktop-nav{display:none}.mobile-nav{display:flex}
  .story-tray>button,.chat-split>.conversation-list{display:none}

@@ -7,9 +7,9 @@ const C=()=>castOf(s);
 // Claude only hears about the people a request is about: keep = cast indices, sent as [index, name, bio].
 const wd=(w,keep)=>{let c=castOf(w);return {name:w.name,setting:w.setting,goal:w.goal,cast:[...new Set(keep||c.map((_,i)=>i))].filter(i=>c[i]).slice(0,12).map(i=>[i,c[i][0],c[i][1]+(w.chem?.[i]?' · the player\'s '+w.chem[i].toLowerCase():'')+(w.blocked?.includes(i)?' · has blocked the player':'')])}};
 // The n people most likely to care: named in the text first, then news pages, strong feelings, chemistry, chats, follows and recent posters.
-function relevant(w,text='',n=10){let words=new Set(String(text).toLowerCase().split(/[^\p{L}\p{N}]+/u));
+function relevant(w,text='',n=10){const tags=new Set(addressed(w,text));let words=new Set(String(text).toLowerCase().split(/[^\p{L}\p{N}]+/u));
  return castOf(w).map(([nm,bio],i)=>{let full=nm.toLowerCase(),first=full.split(' ')[0];
-  return [(String(text).toLowerCase().includes(full)||first.length>2&&words.has(first)?100:0)+(/^News/.test(bio)?15:0)+Math.abs((w.trust[i]??36)-36)/2+(w.chem?.[i]?20:0)+(w.chat[i]?10:0)+(w.following.includes(i)?5:0)+(w.posts.slice(0,12).some(p=>p.a===i)?8:0),i]}).sort((a,b)=>b[0]-a[0]).slice(0,n).map(x=>x[1])}
+  return [(tags.has(i)?200:0)+(String(text).toLowerCase().includes(full)||first.length>2&&words.has(first)?100:0)+(/^News/.test(bio)?15:0)+Math.abs((w.trust[i]??36)-36)/2+(w.chem?.[i]?20:0)+(w.chat[i]?10:0)+(w.following.includes(i)?5:0)+(w.posts.slice(0,12).some(p=>p.a===i)?8:0),i]}).sort((a,b)=>b[0]-a[0]).slice(0,n).map(x=>x[1])}
 // Real photos come from Wikimedia Commons (free licences) and only load when the player allows it.
 let photos=localStorage.getItem('alter.photos')??'on',lang=localStorage.getItem('alter.lang')||'en';
 const commons=(f,width=250)=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f.replaceAll(' ','_'))+'?width='+width,credit=f=>'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(f.replaceAll(' ','_'));
@@ -87,9 +87,15 @@ function upload(input){
  img.src=url;
 }
 // Step two of joining, and "New world" later: ready-made worlds, Dubai, or your own with the stars you pick.
-function chooser(){let face4=gs=>celebs.filter(c=>gs.includes(c[2])).slice(0,4).map(c=>useCommons()?'<img class="face" src="'+commons(c[4])+'" width="34" height="34" alt="" loading="lazy">':'').join('');
- return '<div class="worldgrid">'+presets.map(([n,set,goal,f,gs],k)=>btn('begin:'+k,'<span class="stack">'+face4(gs)+'</span><b>'+esc(n)+'</b><small>'+esc(set)+'</small><small class="goal">Goal · '+esc(goal)+'</small>','worldcard')).join('')+btn('begin:'+presets.length,'<b>Dubai After Hours</b><small>Original story: a cybersecurity founder, a rival company and a city that never sleeps. Fictional cast.</small><small class="goal">Goal · '+goal+'</small>','worldcard')+'</div><form id="own" class="pad"><h3>Make my own</h3><label for="setting">World setting</label><textarea id="setting" maxlength="1600" dir="auto" placeholder="Where and when it happens, who is in it, what is going on, and who you are there"></textarea><label for="goal">Main goal</label><input id="goal" maxlength="140" dir="auto" placeholder="e.g. Become the biggest artist in London" autocomplete="off"><label for="starq">Who is in your world</label><input id="starq" placeholder="Search 100+ stars" autocomplete="off"><div class="who" id="starlist">'+starPicks('')+'</div><button class="primary full">Create my world</button><small>'+(aiOn?'Claude builds the rest of the cast around your setting (about a minute).':'Offline: your stars plus a best friend, a rival and a news page. Run npm run dev for Claude-built worlds.')+'</small></form>'}
-const starPicks=q=>celebs.map((c,k)=>(c[0]+' '+c[1]+' '+groups[c[2]]).toLowerCase().includes(q.toLowerCase())?'<label class="pick"><input type="checkbox" value="'+k+'"> '+esc(c[0])+'</label>':'').join('');
+function chooser(){
+ const face4=gs=>celebs.filter(c=>gs.includes(c[2])).slice(0,4).map(c=>ava(c[0],catalogPhoto(c),34)).join('');
+ return '<div class="worldgrid">'+presets.map(([n,set,goal,f,gs],k)=>btn('begin:'+k,'<span class="stack">'+face4(gs)+'</span><b>'+esc(n)+'</b><small>'+esc(set)+'</small><small class="goal">Goal · '+esc(goal)+'</small>','worldcard')).join('')+btn('begin:'+presets.length,'<b>Dubai After Hours</b><small>Original story: a cybersecurity founder, a rival company and a city that never sleeps. Fictional cast.</small><small class="goal">Goal · '+goal+'</small>','worldcard')+'</div><form id="own" class="pad"><h3>Make my own</h3><label for="setting">World setting</label><textarea id="setting" maxlength="1600" dir="auto" placeholder="Where and when it happens, who is in it, what is going on, and who you are there"></textarea><label for="goal">Main goal</label><input id="goal" maxlength="140" dir="auto" placeholder="e.g. Become the biggest artist in London" autocomplete="off"><label for="starq">Who is in your world</label><input id="starq" placeholder="Search 100+ stars" autocomplete="off"><div class="star-picker" id="starlist">'+starPicks('')+'</div><small id="star-count" aria-live="polite">0 selected</small><button class="primary full">Create my world</button><small>'+(aiOn?'Claude builds the rest of the cast around your setting (about a minute).':'Offline: your stars plus a best friend, a rival and a news page. Run npm run dev for Claude-built worlds.')+'</small></form>'}
+function starPicks(query,selection=new Set()){
+ return celebs.map((c,k)=>{
+  if(!matches(query,c[0],c[1],groups[c[2]],slug(c[0])))return '';
+  return '<label class="star-pick">'+ava(c[0],catalogPhoto(c),48)+'<span class="grow"><b>'+esc(c[0])+'</b><small>'+esc(groups[c[2]])+'</small></span><input type="checkbox" value="'+k+'"'+(selection.has(k)?' checked':'')+'></label>';
+ }).join('')||'<p class="empty">No celebrities found.</p>';
+}
 // Everyone in the catalog, by group: add them to your world like following someone.
 const catalogPerson=c=>C().findIndex(x=>x[0].trim().toLowerCase()===c[0].trim().toLowerCase());
 const matches=(q,...terms)=>q.trim().replace(/^@/,'').toLowerCase().split(/\s+/).every(word=>terms.join(' ').toLowerCase().includes(word));
@@ -125,23 +131,58 @@ function translate(root){if(lang!=='ar'||!root?.querySelectorAll)return;document
  for(const attr of ['placeholder','aria-label','title'])root.querySelectorAll('['+attr+']').forEach(e=>{const text=e.getAttribute(attr);if(ar[text])e.setAttribute(attr,ar[text])})}
 function save(){let m=s&&s.stats&&milestone(s);if(m?.length)setTimeout(()=>toast('Milestone · '+m.map(x=>x[0]).join(', ')+' · +'+m.reduce((n,x)=>n+x[1],0)+' XP'),400);try{localStorage.setItem(key,JSON.stringify(db));localStorage.setItem('alter.worlds',JSON.stringify(others));localStorage.setItem('alter.theme',theme);localStorage.setItem('alter.photos',photos);localStorage.setItem('alter.lang',lang);volatile=false}catch{volatile=true;toast('Storage unavailable. Keep this tab open.')}}
 const name=a=>a===-1?esc(s.me.name):esc(who(s,a)[0]);
-const slug=text=>text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'.').replace(/^\.|\.$/g,'');
-const handle=a=>a===-1?esc(s.me.handle):slug(who(s,a)[0]);
+const slug=accountSlug;
+const handle=a=>esc(accountHandle(s,a));
+function mentionText(text){
+ const mentions=resolvedMentions(s,text);
+ let result='',offset=0;
+ for(const match of mentionTokens(text)){
+  const a=mentions.get(match.index);if(a===undefined)continue;
+  result+=esc(text.slice(offset,match.index))+btn('person:'+a,esc(match[0]),'mention');
+  offset=match.index+match[0].length;
+ }
+ return result+esc(text.slice(offset));
+}
 const safePhoto=src=>typeof src==='string'&&/^data:image\/(?:jpeg|png|webp|gif);base64,[a-z\d+/=]+$/i.test(src)?src:'';
 const useCommons=()=>photos==='on'&&typeof location!=='undefined'&&/^https?:$/.test(location.protocol);
 function catalogPhoto(c){
  if(!c||photos!=='on')return '';
- return typeof alterPortrait!=='undefined'&&c[0]==='Cristiano Ronaldo'?alterPortrait:useCommons()?commons(c[4]):'';
+ return (typeof celebrityPhotos!=='undefined'&&Object.hasOwn(celebrityPhotos,c[0])&&celebrityPhotos[c[0]])||(useCommons()?commons(c[4]):'');
 }
 function catalogCover(c){
  return c&&photos==='on'&&c[0]==='Cristiano Ronaldo'&&typeof alterCover!=='undefined'?alterCover:'';
 }
-const pic=(a,w)=>ava(a===-1?s.me.name:who(s,a)[0],safePhoto(s.pics?.[a])||catalogPhoto(starOf(a)),w,a);
+// Made-up people get a faceless free-licence Wikimedia Commons photo matching their bio (offline: one of the bundled Unsplash photos). Never AI art.
+const npcPool={"back":["Woman with mid-back length black hair from behind (20 March 2024).jpg","Woman with mid-back length black hair from behind.jpg","Behind his back (Unsplash).jpg"],"gym":["Woman lifting dumbbells in a modern gym during a workout session focused on strength training and fitness.jpg","Strength training and fitness workout in a home gym setting with dumbbells and exercise gear.jpg","Strength training session in a gym focusing on leg workouts with dumbbells closeup.jpg","Fitness enthusiast lifts vibrant dumbbell during home workout.jpg"],"nature":["Mountains in snow, Mountain lake, Chola Valley, Nepal, Himalayas.jpg","Zagedan Lakes, Mountain cirque, Caucasus Mountains.jpg","Ergaki, Mountain lake Skazka, Rock formations, Sayan Mountains, Russia.jpg","Peyto Lake in winter.jpg"],"beach":["Sunset patenga sea beach.JPG","Sailing boat at sunset, Ionian Sea, Albania.jpg","Leigh-on-Sea beach sunset (Unsplash).jpg"],"city":["New York City at night HDR.jpg","Québec city at night, view from Lévis city.jpg","New York Midtown Skyline at night - Jan 2006 edit1.jpg"],"coffee":["Latte and dark coffee.jpg","Cup of coffee with latte art 2016.jpg"],"anime":["DFC 4147 Colorful anime figurines on display at a bustling convention table each character full of personality and detail.jpg","DFC 6089 A cozy display of colorful anime figures and a beckoning maneki-neko lit warmly against a dim background.jpg","Akihabara August 2014 09.JPG","Manga bookshop in Hanoi, Vietnam.jpg"],"music":["Studio Headphones.jpg","Headphones 1.jpg"],"car":["Porsche 911, 70 Years Porsche Sports Car, Berlin (1X7A3904).jpg","Chevrolet Corvette C5 sports car, Rostov-on-Don, Russia.jpg"],"cat":["Felis catus-cat on snow.jpg","Calico cat, - Assisi, Italy.jpg","Tabby cat with blue eyes-3336579.jpg"],"sneakers":["Vans sneakers and socks.jpg","Street dance sneakers (Fuego).jpg"],"any":["Woman with mid-back length black hair from behind (20 March 2024).jpg","Woman with mid-back length black hair from behind.jpg","Behind his back (Unsplash).jpg","New York City at night HDR.jpg","Québec city at night, view from Lévis city.jpg","New York Midtown Skyline at night - Jan 2006 edit1.jpg","Sunset patenga sea beach.JPG","Sailing boat at sunset, Ionian Sea, Albania.jpg","Leigh-on-Sea beach sunset (Unsplash).jpg","Latte and dark coffee.jpg","Cup of coffee with latte art 2016.jpg","Felis catus-cat on snow.jpg","Calico cat, - Assisi, Italy.jpg","Tabby cat with blue eyes-3336579.jpg","Vans sneakers and socks.jpg","Street dance sneakers (Fuego).jpg","Studio Headphones.jpg","Headphones 1.jpg"]};
+const hashOf=label=>[...label].reduce((total,char)=>total+char.codePointAt(0),0);
+function npcFile(a){if(a<0||starOf(a)||safePhoto(s.pics?.[a])||!useCommons())return '';const [n,bio]=who(s,a);const list=npcPool[npcAvatar(bio,n)]||npcPool.any;return list[hashOf(n)%list.length]}
+function npcAvatar(bio,label){
+ if(/\b(anime|manga|cosplay|otaku)\b|أنمي|مانغا/i.test(bio))return 'anime';
+ if(/\b(gym|coach|athlet\w*|workout|fitness|train\w*|teammate|football\w*|boxer|weightlift\w*)\b|رياضة|نادي|تمارين/i.test(bio))return 'gym';
+ if(/\b(nature|hiking|outdoors|plants|forest|travel\w*|surfer|climb\w*|wildlife|garden\w*)\b|طبيعة|سفر/i.test(bio))return 'nature';
+ if(/\b(makeup|make-up|lipstick|beauty|cosmetic\w*|fashion\w*)\b|مكياج|موضة/i.test(bio))return 'lips';
+ if(/(singer|rapper|producer|dj|musicw*|songwriter|band)/i.test(bio))return 'music';
+ if(/(barista|cafe|café|chef|foodw*|baker)/i.test(bio))return 'coffee';
+ if(/(cars?|driver|racing|racer|mechanic)/i.test(bio))return 'car';
+ if(/(cats?|pets?|vet)/i.test(bio))return 'cat';
+ if(/(surfw*|beach|sailor|island)/i.test(bio))return 'beach';
+ if(/(news|journalist|reporter|gossip|founder|investor|ceo|business|agent|manager)/i.test(bio))return 'city';
+ if(/(stan|fan|sneakerw*|dancer|street)/i.test(bio))return 'sneakers';
+ return hashOf(label)%2?'hair':'back';
+}
+function pic(a,w){
+ const label=a===-1?s.me.name:who(s,a)[0];
+ const upload=safePhoto(s.pics?.[a]),personStar=starOf(a);
+ const kind=a>=0&&!upload&&!personStar?npcAvatar(who(s,a)[1],label):'';
+ const file=kind?npcFile(a):'',local=typeof npcPhotos!=='undefined'?npcPhotos:{};
+ const art=file?commons(file):kind?local[kind]||local[hashOf(label)%2?'hair':'back']||'':'';
+ return ava(label,upload||catalogPhoto(personStar)||art,w,a,art?kind:'');
+}
 const person=(a,w=44)=>btn('person:'+a,pic(a,w),'portrait','View '+(a===-1?'your profile':name(a)));
 const row=(a,t,action='person:'+a,extra='')=>btn(action,pic(a,45)+'<span class="grow"><b>'+name(a)+'</b><small dir="auto">'+esc(t)+'</small></span>'+extra,'row');
 const clock=()=>{let t=s.time+1080;return 'Day '+(1+Math.floor(t/1440))+' · '+(Math.floor(t/60)%12||12)+':'+String(t%60).padStart(2,'0')+(t%1440>=720?' PM':' AM')};
 // No drawn or generated art: real photos (uploads or Wikimedia Commons) or a plain letter, like X's default avatar.
-const ava=(n,src,w,k=0)=>'<span class="face mono" style="width:'+w+'px;height:'+w+'px;font-size:'+Math.round(w*.42)+'px;background:var(--avatar)">'+esc(([...(n||'?')][0]||'?').toUpperCase())+(src?'<img src="'+src+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</span>',
+const ava=(n,src,w,k=0,kind='')=>'<span class="face mono"'+(kind?' data-avatar="'+kind+'"':'')+' style="width:'+w+'px;height:'+w+'px;font-size:'+Math.round(w*.42)+'px;background:var(--avatar)">'+esc(([...(n||'?')][0]||'?').toUpperCase())+(src?'<img src="'+src+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</span>',
  mosaic=files=>useCommons()&&files.length?'<div class="mosaic" aria-hidden="true">'+files.slice(0,8).map(x=>'<img src="'+commons(x)+'" alt="" loading="lazy" onerror="this.remove()">').join('')+'</div>':'';
 let newMe=null;
 function welcome(){if(newMe){app.innerHTML='<div class="pick-world">'+codeLogo+'<h2>Choose your world</h2><p>Hi '+esc(newMe.name)+'. Pick a ready-made world or make your own.</p>'+chooser()+'</div>';wire();translate(app);return}
@@ -164,7 +205,7 @@ function postControl(p,action){
 function post(p,open=false){
  if(!p)return '<p class="empty">This post is unavailable.</p>';
  const a=p.a,k=':'+p.id,big=a>=0&&(starOf(a)||/^News/.test(who(s,a)?.[1]||''));
- const copy=open?'<div class="copy" dir="auto">'+esc(p.text)+'</div>':btn('post'+k,'<span dir="auto">'+esc(p.text)+'</span>','copy');
+ const copy='<div class="copy" dir="auto"'+(open?'':' data-post-body="'+p.id+'"')+'>'+mentionText(p.text)+'</div>';
  const img=safePhoto(p.img);
  return '<article class="'+(open?'open':'')+'" data-post="'+p.id+'">'+person(a,40)+'<div class="body">'+
  (p.shared?'<small class="re">'+icon('repost',14)+' You reposted</small>':'')+
@@ -173,7 +214,7 @@ function post(p,open=false){
  '<div class="actions">'+btn('post'+k,icon('messages',18)+num(p.replies.length),'reply','Replies')+postControl(p,'repost')+postControl(p,'like')+
  '<span class="views" aria-label="'+num(views(p))+' views">'+icon('views',16)+num(views(p))+'</span></div></div>'+
  (open&&p.out?'<details class="wide-out"><summary>Post outcome</summary>'+outcomeHtml(p.out)+'</details>':'')+
- (open?'<div class="thread">'+p.replies.map(([i,t])=>'<div class="comment">'+person(i,36)+'<div>'+btn('person:'+i,'<b>'+name(i)+'</b>')+' <small>@'+handle(i)+'</small><div dir="auto">'+esc(t)+'</div></div></div>').join('')+'</div>':'')+'</article>';
+ (open?'<div class="thread">'+p.replies.map(([i,t])=>'<div class="comment">'+person(i,36)+'<div>'+btn('person:'+i,'<b>'+name(i)+'</b>')+' <small>@'+handle(i)+'</small><div dir="auto">'+mentionText(t)+'</div></div></div>').join('')+'</div>':'')+'</article>';
 }
 function updatePostControl(p,action){
  for(const el of document.querySelectorAll('[data-a="'+action+':'+p.id+'"]')){
@@ -259,7 +300,7 @@ function profile(a,entry){
  const posts=active?s.posts.filter(p=>p.a===a||player&&p.shared):[];
  const replies=active?s.posts.filter(p=>p.replies.some(([id])=>id===a)):[];
  const category=c?groups[c[2]]:player?'':bio.split(' · ')[0];
- const file=c&&useCommons()?c[4]:'';
+ const file=c&&useCommons()?c[4]:active&&!player&&a<1000?npcFile(a):'';
  const actions=entry?btn('star:'+idx,'Follow','follow')+btn('starChat:'+idx,'Message','secondary'):player?btn('settings','Settings','secondary'):followButton(a)+(s.blocked.includes(a)?'':btn('chat:'+a,'Message','secondary'));
  const avatar=active?pic(a,94):ava(c[0],catalogPhoto(c),94,idx);
  const cover=(active&&safePhoto(s.covers[a]))||catalogCover(c)||(file&&commons(file,640));
@@ -281,7 +322,7 @@ function exploreResults(){
  return (!searchQuery&&!category&&recentSearches.length?'<div class="pad"><h3>Recent searches</h3><div class="chips">'+recentSearches.map((q,i)=>btn('recent:'+i,esc(q),'chip')).join('')+'</div></div>':'')+(!searchQuery&&!category?trending():'')+(!category||category==='People'||category==='News'?'<h3 class="pad group">People in your world</h3><div id="people">'+find(searchQuery)+'</div>':'')+
   (category!=='People'&&category!=='News'?'<h3 class="pad">Celebrities</h3><div id="stars">'+stars(searchQuery)+'</div>':'');
 }
-function bubble(a,text,received=false){return '<div dir="auto" class="bubble '+(a===-1?'mine':received?'received':'')+'">'+esc(text)+'</div>'}
+function bubble(a,text,received=false){return '<div dir="auto" class="bubble '+(a===-1?'mine':received?'received':'')+'">'+mentionText(text)+'</div>'}
 function conversations(previews=true){
  const ids=Object.keys(s.chat).map(Number).sort((a,b)=>Number(s.unread.includes(b))-Number(s.unread.includes(a)));
  return '<div class="conversation-search"><input type="search" placeholder="Search conversations" aria-label="Search conversations"></div><div class="conversation-results">'+(ids.length?ids.map(a=>row(a,previews?s.chat[a].at(-1)[1]:'@'+handle(a),'chat:'+a,s.unread.includes(a)?'<i aria-label="Unread"></i>':'')).join(''):'<p class="empty">Open a profile to start a conversation.</p>')+'</div>';
@@ -357,7 +398,20 @@ if(page==='person'||page==='profile'){for(const p of document.querySelectorAll('
 if(page==='explore')$('#search').oninput=e=>{searchQuery=e.target.value;$('#results').innerHTML=exploreResults();translate($('#results'))}
 if(page==='worlds')wire();translate(app)
 }
-function wire(){let q=$('#starq');if(q?.addEventListener)q.oninput=e=>$('#starlist').innerHTML=starPicks(e.target.value)}
+function wire(){
+ const query=$('#starq');if(!query?.addEventListener)return;
+ const form=query.closest('form'),results=$('#starlist'),count=$('#star-count');
+ const selection=form.starSelection=new Set();
+ const track=()=>{
+  for(const input of results.querySelectorAll('input[type=checkbox]')){
+   const id=Number(input.value);
+   if(input.checked)selection.add(id);else selection.delete(id);
+  }
+  count.textContent=selection.size+' selected';
+ };
+ query.oninput=()=>{track();results.innerHTML=starPicks(query.value,selection)};
+ results.onchange=track;
+}
 let stack=[];
 function rememberView(){
  const tray=$('.stories');
@@ -399,8 +453,14 @@ function trending(){
  return tags.size?'<h3>Trending in your world</h3>'+[...tags].sort((a,b)=>b[1]-a[1]).slice(0,3).map(([tag])=>btn('trend:'+esc(tag),esc(tag),'option')).join(''):'';
 }
 document.addEventListener('click',e=>{
-let b=e.target.closest('[data-a]');if(!b)return;
-let [a,n]=b.dataset.a.split(':'),i=Number(n);if(a==='hint')return hint(i);if(!['removePhoto','storyStep','pauseStory'].includes(a))modal.close();if(a!=='undo')db.undo=null;if(a!=='del')armed=-1;
+let b=e.target.closest('[data-a]');
+if(!b){
+ const body=e.target.closest('[data-post-body]');
+ if(body&&!window.getSelection()?.toString())go('post',Number(body.dataset.postBody));
+ return;
+}
+let [a,n]=b.dataset.a.split(':'),i=Number(n);if(a==='pickMention')return pickMention(i);
+if(a==='hint')return hint(i);if(!['removePhoto','storyStep','pauseStory'].includes(a))modal.close();if(a!=='undo')db.undo=null;if(a!=='del')armed=-1;
 if(a==='close')return;
 if(a==='back'){rememberView();let [p,k,y,t]=stack.pop()||['home',-1,0,0];page=p;idx=k;profileTab=t;render();scrollTo(0,y);return}
 if(a==='drawer')return pop('Navigation',mainLinks.map(n=>btn(n,icon(navIcons[n]||n,20)+pages[n],'option')).join(''),'drawer');
@@ -482,18 +542,46 @@ else if(Object.hasOwn(postActionKeys,a)){
 else return go(a,Number.isFinite(i)?i:-1);
 save();render()
 });
+let mentionField=null, mentionStart=0;
+document.addEventListener('input',e=>{
+ const field=e.target;
+ if(!field.matches('#publish textarea,#reply input,#dm input'))return;
+ field.parentElement.querySelector('.mention-options')?.remove();
+ const before=field.value.slice(0,field.selectionStart);
+ const match=before.match(/(?:^|\s)@([\p{L}\p{N}_.]*)$/u);
+ if(!match)return;
+ const query=match[1].toLowerCase();
+ const ids=C().map((_,i)=>i).filter(a=>accountHandle(s,a).startsWith(query)||name(a).toLowerCase().startsWith(query)).slice(0,5);
+ if(!ids.length)return;
+ mentionField=field;mentionStart=before.lastIndexOf('@');
+ field.insertAdjacentHTML('afterend','<div class="mention-options" aria-label="Mention someone">'+ids.map(a=>btn('pickMention:'+a,name(a)+' <small>@'+handle(a)+'</small>','mention-choice')).join('')+'</div>');
+});
+function pickMention(a){
+ const field=mentionField;
+ if(!field?.isConnected)return;
+ field.setRangeText('@'+accountHandle(s,a)+' ',mentionStart,field.selectionStart,'end');
+ field.parentElement.querySelector('.mention-options')?.remove();
+ field.focus();
+ if(field.oninput)field.oninput();
+}
 document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&e.target===mentionField&&e.target.parentElement.querySelector('.mention-options')){e.target.parentElement.querySelector('.mention-options').remove();e.preventDefault();return}
  if(!modal.open||modal.className!=='story-viewer'||e.target.matches('input,textarea'))return;
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();storyStep((e.key==='ArrowRight'?1:-1)*(lang==='ar'?-1:1))}
 });
 modal.addEventListener?.('close',()=>{if(storyFrame){cancelAnimationFrame(storyFrame);storyFrame=0}});
 document.addEventListener('submit',e=>{
-e.preventDefault();let f=e.target,t=f.querySelector('textarea,input').value.trim();if(!t)return toast('Enter some text first');
+e.preventDefault();let f=e.target,t=f.querySelector('textarea,input').value.trim();if(!t&&f.id!=='own')return toast('Enter some text first');
 if(f.id==='edit-profile'){
  Object.assign(s.me,{name:t,handle:$('#edit-handle').value,bio:$('#edit-bio').value});save();modal.close();return render();
 }
 if(f.id==='join'){newMe={name:t,avatar,handle:$('#handle').value,bio:$('#bio').value||'New here'};render();window.scrollTo(0,0);return}
-if(f.id==='own'){let me=newMe||s.me,setting=$('#setting').value.trim(),goal=$('#goal').value.trim()||'Become famous',picked=[...f.querySelectorAll('#starlist input:checked')].map(x=>celebs[Number(x.value)]);
+if(f.id==='own'){let me=newMe||s.me,setting=$('#setting').value.trim(),goal=$('#goal').value.trim()||'Become famous',selected=new Set(f.starSelection||[]),visible=[...f.querySelectorAll('#starlist input')];
+ for(const input of visible){
+  const id=Number(input.value);
+  if(input.checked)selected.add(id);else selected.delete(id);
+ }
+ let picked=[...selected].map(id=>celebs[id]);
  if(!picked.length&&!setting)return toast('Pick some stars or describe your world');
  const build=w=>{let x=w?create(me,w):create(me,{name:'My world',setting:setting||'A world with '+picked.map(c=>c[0]).join(', '),goal,followers:5000,cast:[['Sam Lee','Your best friend','Proud of you. Whatever happens next, I’m here.',86],['Alex Stone','Your rival','Funny how some people get famous overnight.',20],['Daily Buzz','News · celebrity','A new name is trending tonight.',36]],dms:[[0,'Proud of you. Whatever happens next, I’m here.']],quests:[]});
   for(let c of picked)if(!castOf(x).some(y=>y[0]===c[0]))addPerson(x,[c[0],c[1],c[5],36,c[3]],'');newMe=null;begin(x)};

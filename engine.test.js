@@ -57,7 +57,7 @@ test('the world moves on its own: first messages, events and replies on posts',(
  let f=s.followers,e=incident(s);assert.equal(e.choices.length,3);let o=happen(s,{title:e.title,k:0});assert.equal(s.followers,f+60);assert.equal(o.xp,20);assert.ok(o.story.length>20);assert.equal(s.notes[0][1],'posted about you');assert.ok(o.changes[0][1]<0);
  o=happen(s,{title:'Leak',story:'Your deck leaked.',followers:-40,posts:[[3,'Who leaked it?',[[2,'Not me.']]]],dm:[0,'Call me now.'],changes:[[2,-4,'Suspected of the leak.']]});
  assert.equal(s.posts[0].text,'Who leaked it?');assert.equal(s.chat[0].at(-1)[1],'Call me now.');assert.deepEqual(s.why[2],[-4,'Suspected of the leak.']);assert.equal(o.story,'Leak. Your deck leaked.');
- let p=s.posts.find(p=>p.a===4),t=s.trust[4];comment(s,p.id,'See you there');assert.deepEqual(p.replies.slice(-2),[[-1,'See you there'],[4,'Let’s discuss it over dinner.']]);assert.equal(s.trust[4],t+2);
+ let p=s.posts.find(p=>p.a===4),t=s.trust[4];comment(s,p.id,'See you there');assert.deepEqual(p.replies.slice(-2),[[-1,'See you there'],[4,'Glad you’re coming. I’ll send the details before we meet.']]);assert.equal(s.trust[4],t+2);
  comment(s,p.id,'Again',[[4,'Sure.'],[6,'Me too!']]);assert.deepEqual(p.replies.slice(-3),[[-1,'Again'],[4,'Sure.'],[6,'Me too!']]);assert.equal(s.notes[0][0],6);
 });
 test('added characters, chemistry and outside accounts',()=>{
@@ -100,4 +100,20 @@ test('celebrity catalog, preset worlds and no dinner',()=>{
  // the page sends [index, name, bio] for a few people; indices stay, everyone else is unknown to Claude
  let c=[];c[7]=['Taylor Swift','Singer'];c[31]=['Pop Pulse','News'];
  assert.deepEqual(ai.pick([{character:7,text:'hi'},{character:3,text:'no'}],c),[[7,'hi']]);
+});
+
+test('targeted mentions and context-aware character responses',()=>{
+ const {comment,advance,resolvedMentions}=require('./engine');
+ const s=world();
+ const p=publish(s,'@Omar.Saif, did you see the marina opening?');
+ assert.equal(p.replies[0][0],0);
+ assert.match(p.replies[0][1],/marina opening/);
+ assert.equal(resolvedMentions(s,'email@omar.saif is an email').size,0);
+ assert.match(message(s,2,'You lied about the concert'),/lied about the concert/);
+ assert.match(message(s,0,'Are you jealous I left you out?'),/I was jealous/i);
+ const original=s.posts.find(post=>post.a===1);
+ comment(s,original.id,'@omar.saif. What about the rehearsal?');
+ assert.ok(original.replies.some(([a,t])=>a===0&&t.includes('rehearsal')));
+ advance(s,3,[[0,'Good work @'+s.me.handle+'.',[]]]);
+ assert.ok(s.notes.some(([a,event])=>a===0&&event==='mentioned you'));
 });

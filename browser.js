@@ -159,10 +159,20 @@ async function smoke(){
   check(!!get('article'),'Bookmark is visible');
   click('home');
   click('create');
-  send('publish','Training starts today.');
-  check(get('article').textContent.includes('Training starts today.'),'Offline composer');
+  const composer=get('#publish textarea');
+  composer.value='@Crist';
+  composer.dispatchEvent(new Event('input',{bubbles:true}));
+  get('.mention-choice').click();
+  check(composer.value==='@cristiano.ronaldo ','Composer suggests the canonical mention');
+  send('publish',composer.value+'did you see the training session?');
+  const newest=saved().posts[0];
+  check(newest.replies.some(([a,t])=>a===id&&t.includes('training session')),'Tagged character answers the post topic');
+  check(get('article .mention').dataset.a===action,'Published mention links to the right profile');
   click('close');
   click('notes');
+  click('noteFilter:mention');
+  check(get('.notice').textContent.includes('mentioned you'),'Offline character mentions appear in Notifications');
+  click('noteFilter:');
   const notice=get('.notice .portrait');
   notice.click();
   check(!!get('.profile'),'Notification avatar opens the correct profile');
@@ -204,7 +214,7 @@ if(process.argv.includes('--check')){
    return res.end();
   }
   res.setHeader('Content-Type','text/html; charset=utf-8');
-  res.end(req.url==='/check'?fs.readFileSync('dist/check.html'):standalone);
+  res.end(fs.readFileSync(req.url==='/check'?'dist/check.html':'dist/ALTER.html'));
  }).listen(port,'127.0.0.1',()=>console.log('ALTER preview http://127.0.0.1:'+port+' · check at /check · scripted replies only'));
 }
 

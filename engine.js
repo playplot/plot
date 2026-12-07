@@ -64,6 +64,25 @@ const castOf=s=>(s?.cast||cast).concat(s?.extra||[]);
 // Outside accounts (fans, haters, news and gossip pages) get ids from 1000 up, so cast indices never move.
 function acct(s,x){if(typeof x!=='string')return x;let k=(s.crowd??=[]).indexOf(x);if(k<0)k=s.crowd.push(x)-1;return 1000+k}
 const who=(s,a)=>a>=1000?[s.crowd[a-1000],'Fan, news or gossip account']:castOf(s)[a];
+const accountSlug=text=>String(text).toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'.').replace(/^\.|\.$/g,'');
+const accountHandle=(s,a)=>a===-1?s.me.handle:accountSlug(who(s,a)?.[0]||'');
+const mentionTokens=text=>String(text).matchAll(/(?<![\p{L}\p{N}_.@])@([\p{L}\p{N}_]+(?:\.[\p{L}\p{N}_]+)*)/gu);
+function resolvedMentions(s,text){
+ const result=new Map();
+ if(!String(text).includes('@'))return result;
+ const ids=[-1,...castOf(s).map((_,i)=>i),...(s.crowd||[]).map((_,i)=>1000+i)];
+ const accounts=new Map(ids.reverse().map(a=>[accountHandle(s,a).toLowerCase(),a]));
+ for(const match of mentionTokens(text)){
+  const a=accounts.get(match[1].toLowerCase());
+  if(a!==undefined)result.set(match.index,a);
+ }
+ return result;
+}
+const addressed=(s,t)=>[...new Set(resolvedMentions(s,t).values())].filter(a=>a>=0&&!s.blocked?.includes(a));
+const mentionPlayer=(s,t)=>'@'+accountHandle(s,-1)+' '+t;
+function mentionNotice(s,a,t,id){
+ if(a>=0&&[...resolvedMentions(s,t).values()].includes(-1)&&!s.notes.some(([x,msg,d,k])=>x===a&&msg==='mentioned you'&&d==='post'&&k===id))note(s,a,'mentioned you','post',id);
+}
 // Chemistry the player picks for a character, with the trust it starts from.
 const chemistry={'Best friend':85,Friend:65,Family:75,Partner:80,'Love interest':55,Crush:50,Ex:30,Mentor:60,'Business partner':55,Fan:70,Rival:20,Enemy:8};
 // p = [name, bio, first post, trust]
@@ -116,12 +135,18 @@ function due(s){let d=today(s),now=(s.plans||[]).filter(p=>p[0]<=d);s.plans=(s.p
 function hangout(s,[day,what,people]){let n=castOf(s).length;people=people.filter(a=>a<n&&!s.blocked?.includes(a));return {title:'Your plan: '+short(what,40),story:'Day '+day+'. '+what,followers:20+10*people.length,posts:people.slice(0,3).map((a,k)=>[a,['Best day in a while. Thanks for having me.','Still laughing about today.','We should do this again soon.'][k],[]]),dm:people.length?[people[0],'Today was really good. Thank you.']:null,changes:people.map(a=>[a,3,'Spent the day with you.'])}}
 // A character's follower count: chosen, given by Claude, or a stable number from their name.
 const fans=(s,a)=>s.fol?.[a]??(a<0?s.followers:star(who(s,a)?.[0])?.[3]??[...String(who(s,a)?.[0])].reduce((h,c)=>h*31+c.charCodeAt(0)>>>0,7)%4000*997+1200);
-function add(s,a,text,likes=0,replies=[]){let p={id:s.seq++,a:acct(s,a),text,likes,replies:replies.map(([x,t])=>[acct(s,x),t]),time:s.time,shares:0};s.posts.unshift(p);return p}
+function add(s,a,text,likes=0,replies=[]){let p={id:s.seq++,a:acct(s,a),text,likes,replies:replies.map(([x,t])=>[acct(s,x),t]),time:s.time,shares:0};s.posts.unshift(p);mentionNotice(s,p.a,text,p.id);for(const [x,t] of p.replies)mentionNotice(s,x,t,p.id);return p}
 // ai = optional {tone,reactions,dm,story,followers,changes:[[a,delta,why]],done:[quest index],quests:[[text,xp]]} from Claude; scripted otherwise
 function publish(s,t,ai){
 upgrade(s);
 let hot=ai?ai.tone==='hot':/fake|lie|hate|jealous|rival|only|success|wrong|scam|fraud|steal|stole|copy|liar|betray|cancel|كذب|نجاح/i.test(t),kind=ai?ai.tone==='kind':/thank|love|proud|شكرا|grateful/i.test(t),work=/contract|launch|team|company/i.test(t),q=t.includes('?');
-let n=castOf(s).length,responses=ai?.reactions.length?ai.reactions:s.cast?[[s.seq%n,plain[s.seq%plain.length]]]:hot?[[2,'Subtle. Care to put a name to that?'],[3,'That’s quite a claim. Is there a story here?']]:kind?[[0,'We’ve come a long way from that tiny office.'],[1,'This made my day 🤍']]:work?[[4,'What’s the next milestone?'],[2,'Let’s see the results first.']]:q?[[1,'I’d ask Omar. He always has an opinion.']]:[[5,['Catch me up over coffee?','I’ll take your word for it.','You’ve been quiet lately. Good to see you here.'][s.seq%3]]];
+const n=castOf(s).length;
+const usual=s.cast?[s.seq%n]:hot?[2,3]:kind?[0,1]:work?[4,2]:[q?1:5];
+const given=(ai?.reactions||[]).filter(([a])=>!s.blocked.includes(a));
+const targets=addressed(s,t).slice(0,6);
+const responses=(targets.length?targets:given.length?[]:usual).filter(a=>!s.blocked.includes(a))
+ .map(a=>given.find(([id])=>id===a)||[a,targets.length?mentionPlayer(s,answerText(s,a,t,'post')):answerText(s,a,t,'post')]);
+responses.push(...given.filter(([a])=>!targets.includes(a)).slice(0,6-responses.length));
 let p=add(s,-1,t,Math.max(hot?91:kind?46:9+s.seq%21,Math.round(s.followers*(hot?.06:kind?.03:.015))),responses);
 for(let [a] of p.replies)note(s,a,'replied to your post','post',p.id);
 let changes=ai?ai.changes:s.cast?[]:hot?[[2,-5,'Took the jab personally.'],[0,2,'Worried about you after that post.']]:kind?[[0,3,'Felt the gratitude.'],[1,2,'Loved the warmth of it.']]:work?[[4,2,'Likes founders who talk about delivery.'],[2,-2,'Sees another threat to Sentinel.']]:[];
@@ -141,10 +166,48 @@ let h=s.chat[a]??=[],m=s.memory[a]??=[];h.push([-1,t]);let prev=m.at(-1),ans=giv
 if(ans);
 else if(/remember|recall|what did i|my secret\?|تتذكر/i.test(t))ans=prev?'You told me “'+(m.findLast(x=>/secret|between us|private|سرّي/i.test(x))||prev)+'”.':'You haven’t told me anything about that yet.';
 else if(/secret|private|between us|don.t tell|سرّي/i.test(t))ans=a===0?'You know me. This stays between us.':'Understood. I’ll keep that to myself.';
-else if(/[ء-ي]/.test(t))ans=a===0?'هلا، احكيلي شو صار معك؟':'أهلًا، كيف كان يومك؟';
-else ans=s.cast?plain:([['You sound like you did the night before the pitch. Walk with me?','Okay, tell me the part you left out.','I’m listening. Want advice or just company?'],['I’d love to get that on camera.','Come by the studio later?'],['Interesting. Is that the official line?','We’ll see.'],['Can I quote you on that?','When did you first hear this?'],['What do you need from me?','Let’s talk after dinner.']][a]||['What happened next?','I’ve been thinking about that too.','Let’s pick this up over coffee.']);
-if(Array.isArray(ans))ans=ans[m.length%ans.length];if(!/remember|recall|what did i|my secret\?|تتذكر/i.test(t))m.push(t);
+else ans=answerText(s,a,t,'dm');
+if(!/remember|recall|what did i|my secret\?|تتذكر/i.test(t))m.push(t);
 h.push([a,ans]);bond(s,a,2);return ans
+}
+// Offline replies react to what was said, with relationship and channel guiding the tone.
+function answerText(s,a,t,channel,talkingAbout=''){
+ const words=t.replace(/(^|\s)@[\p{L}\p{N}_.]+/gu,' ').trim();
+ const detail=short((words||talkingAbout||t).replace(/[.!?؟]+$/,'').trim(),65);
+ const bondType=s.chem?.[a]||'';
+ const trust=s.trust[a]??38;
+ const rival=/rival|enemy|ex/i.test(bondType)||trust<30;
+ const closeFriend=/friend|partner|family|crush|love interest/i.test(bondType)||trust>=70;
+ const privateChat=channel==='dm';
+ if(/[ء-ي]/.test(words)){
+  if(/كذب|خيانة|غيور|غيرة|غضب/.test(words))return 'عن «'+detail+'»؟ خلّينا نحكي بصراحة. ليش قلت هيك؟';
+  if(/[؟?]/.test(words))return 'سؤالك عن «'+detail+'» مهم. شو النتيجة اللي بدّك توصل إلها؟';
+  return closeFriend?'سمعتك بخصوص «'+detail+'». أنا معك، احكيلي شو صار.':'قرأت كلامك عن «'+detail+'». شو اللي صار بالضبط؟';
+ }
+ if(!words)return 'You tagged me. What did you want to ask?';
+ if(/\b(jealous|jealousy|picked .+ over me|replaced me|ignored me|left me out)\b/i.test(words))return rival
+  ?'Jealous? Don’t flatter yourself. If you’ve got something to say about “'+detail+'”, say it to me.'
+  :privateChat?'Yeah, I was jealous. I didn’t like feeling left out, and I should’ve told you.':'That hit a nerve. We can talk about “'+detail+'” in private.';
+ if(/\b(hate|lied|liar|betrayed|betrayal|fake|stole|fuck(?:ing)?|pissed|angry|scam|cheat(?:ed|ing)?)\b/i.test(words))return rival
+  ?'What the hell? If “'+detail+'” is about me, own it and tell me what I supposedly did.'
+  :privateChat?'I can tell “'+detail+'” is getting to you. Tell me what happened before I take a side.':'“'+detail+'” is a hell of a thing to say publicly. What happened?';
+ if(/\b(date|flirt|crush|kiss|miss you|hot)\b/i.test(words)&&closeFriend&&!star(who(s,a)?.[0]))return privateChat
+  ?'“'+detail+'”? You’re making me blush. What did you have in mind?':'You’re bold for putting “'+detail+'” out here. Ask me in private.';
+ if(/\b(thanks?|thank you|proud|congrats|congratulations|grateful|love that)\b/i.test(words))return closeFriend
+  ?'“'+detail+'” actually made me smile. I’m glad you told me.':'I appreciate you saying “'+detail+'”. That was kind of you.';
+ if(/\b(sorry|apolog(?:y|ize|ise)|my fault)\b/i.test(words))return rival
+  ?'I heard the apology. I’m still angry, so give me a little space.':'I appreciate you owning that. Can we talk about what to do next?';
+ if(talkingAbout&&/\b(see you there|i can make it|count me in)\b/i.test(words))return 'Glad you’re coming. I’ll send the details before we meet.';
+ if(privateChat&&/\b(can we meet|want to meet|meet me|are you free)\b/i.test(words))return rival
+  ?'Tell me what we would be meeting about first. I don’t want another argument.'
+  :'I can make time. Where did you want to meet, and when?';
+ if(words.includes('?'))return rival
+  ?'About “'+detail+'”? I’d need more than your side of the story.'
+  :talkingAbout?'About “'+detail+'”? What part of “'+short(talkingAbout,45)+'” did you want me to explain?':'About “'+detail+'”? Tell me what you want to happen and I’ll give you my honest take.';
+ if(/\b(hey|hello|hi)\b[!,. ]*$/i.test(words))return closeFriend?'Hey, good to hear from you. What are you up to?':'Hey. What’s on your mind?';
+ if(rival)return 'I read what you said about “'+detail+'”. I see it differently.';
+ return talkingAbout?'I saw your reply. What did you mean by “'+detail+'”?'
+  :closeFriend?'I hear you on “'+detail+'”. What happened next?':'“'+detail+'” caught my attention. What made you bring it up?';
 }
 // Quote a post without cutting a word in half.
 function short(t,n=60){return t.length<=n?t:t.slice(0,n).replace(/\s+\S*$/,'')+'…'}
@@ -183,8 +246,20 @@ return {f:e.followers,xp:20,changes:e.changes,done:[],story:e.title+'. '+e.story
 }
 // The player replies to a post. ai = optional [[a,text]] replies from Claude; the author answers otherwise.
 function comment(s,id,t,ai){
-let p=s.posts.find(p=>p.id===id);p.replies.push([-1,t]);if(p.a<0)return p;bond(s,p.a,2);
-for(let [x,r] of ai?.length?ai:[[p.a,s.cast?['Fair point.','Ha, maybe.','Tell me more.'][s.seq%3]:['I’ll save you a seat.','Let me send you the details.','Care to explain?','Can we talk on record?','Let’s discuss it over dinner.'][p.a]||'I’ll keep that in mind.']]){let a=acct(s,x);p.replies.push([a,r]);if(a!==p.a)note(s,a,'replied to you','post',id)}
+const p=s.posts.find(p=>p.id===id);if(!p)return;
+p.replies.push([-1,t]);
+if(p.a>=0)bond(s,p.a,2);
+const responses=(ai||[]).slice();
+const tagged=addressed(s,t);
+const targets=[...new Set([p.a,...tagged])].filter(a=>a>=0&&!s.blocked?.includes(a));
+for(const a of targets.slice(0,6))if(!responses.some(([x])=>x===a)){
+ const text=answerText(s,a,t,'reply',p.text);
+ responses.push([a,tagged.includes(a)?mentionPlayer(s,text):text]);
+}
+for(const [x,r] of responses){
+ const a=acct(s,x);if(s.blocked?.includes(a))continue;
+ p.replies.push([a,r]);note(s,a,'replied to you','post',id);mentionNotice(s,a,r,id);
+}
 return p
 }
-if(typeof module!=='undefined')module.exports={cast,castOf,star,preset,who,acct,chemistry,addPerson,incident,stats,grow,milestones,milestone,plan,due,hangout,today,fans,example,create,start,happen,comment,publish,message,advance,postsFor,upgrade,level,goalPct,goal};
+if(typeof module!=='undefined')module.exports={cast,castOf,star,preset,who,acct,accountSlug,accountHandle,mentionTokens,resolvedMentions,addressed,chemistry,addPerson,incident,stats,grow,milestones,milestone,plan,due,hangout,today,fans,example,create,start,happen,comment,publish,message,advance,postsFor,upgrade,level,goalPct,goal};
