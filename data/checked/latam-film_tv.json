@@ -1,0 +1,370 @@
+{
+ "region": "latam",
+ "category": "film_tv",
+ "stars": [
+  {
+   "name": "Salma Hayek",
+   "bio": "Actress · producer · Mexico",
+   "f": 25000000,
+   "post": "Producing and acting this week.",
+   "lines": [
+    "Set day",
+    "Garden",
+    "Family",
+    "Gracias",
+    "Premiere",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 25000000,
+   "first_post": "Producing and acting this week.",
+   "story_lines": [
+    "Set day",
+    "Garden",
+    "Family",
+    "Gracias",
+    "Premiere",
+    "Coffee"
+   ],
+   "photo": "MKr383631 Salma Hayek (Women In Motion, Cannes 2025) crop.jpg"
+  },
+  {
+   "name": "Gael García Bernal",
+   "bio": "Actor · Mexico",
+   "f": 2000000,
+   "post": "New film, new city.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Travel",
+    "Gracias",
+    "Premiere",
+    "Football"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "New film, new city.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Travel",
+    "Gracias",
+    "Premiere",
+    "Football"
+   ],
+   "photo": "Gael García Bernal-4065.jpg"
+  },
+  {
+   "name": "Diego Luna",
+   "bio": "Actor · Mexico",
+   "f": 2000000,
+   "post": "Back on set.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Directing",
+    "Gracias",
+    "Premiere",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Back on set.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Directing",
+    "Gracias",
+    "Premiere",
+    "Coffee"
+   ],
+   "photo": "Diego Luna-4406.jpg"
+  },
+  {
+   "name": "Eugenio Derbez",
+   "bio": "Comedian · actor · Mexico",
+   "f": 20000000,
+   "post": "Laughing on set all day 😂",
+   "lines": [
+    "Set day",
+    "Writing",
+    "Family",
+    "Gracias",
+    "Premiere",
+    "Rehearsal"
+   ],
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "Laughing on set all day 😂",
+   "story_lines": [
+    "Set day",
+    "Writing",
+    "Family",
+    "Gracias",
+    "Premiere",
+    "Rehearsal"
+   ],
+   "photo": "Eugenio Derbez.png"
+  },
+  {
+   "name": "Sofía Vergara",
+   "bio": "Actress · Colombia",
+   "f": 30000000,
+   "post": "Glam, then set ✨",
+   "lines": [
+    "Set day",
+    "Glam",
+    "Family",
+    "Gracias",
+    "Premiere",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 30000000,
+   "first_post": "Glam, then set ✨",
+   "story_lines": [
+    "Set day",
+    "Glam",
+    "Family",
+    "Gracias",
+    "Premiere",
+    "Coffee"
+   ],
+   "photo": "Sofía Vergara 2019 by Glenn Francis.jpg"
+  },
+  {
+   "name": "Ana de Armas",
+   "bio": "Actress · Cuba",
+   "f": 10000000,
+   "post": "New role, new challenge.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Training",
+    "Gracias",
+    "Premiere",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "New role, new challenge.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Training",
+    "Gracias",
+    "Premiere",
+    "Coffee"
+   ],
+   "photo": "Ana de Armas (54462619561) (cropped 3).jpg"
+  },
+  {
+   "name": "Guillermo del Toro",
+   "bio": "Filmmaker · Mexico",
+   "f": 2000000,
+   "post": "Monsters are friends.",
+   "lines": [
+    "Sketching",
+    "Set day",
+    "Editing",
+    "Gracias",
+    "Reading",
+    "Workshop"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Monsters are friends.",
+   "story_lines": [
+    "Sketching",
+    "Set day",
+    "Editing",
+    "Gracias",
+    "Reading",
+    "Workshop"
+   ],
+   "photo": "Guillermo del Toro at the 2026 Sundance Film Festival 01 (cropped).jpg"
+  },
+  {
+   "name": "Alfonso Cuarón",
+   "bio": "Filmmaker · Mexico",
+   "f": 500000,
+   "post": "Editing room day.",
+   "lines": [
+    "Editing",
+    "Set day",
+    "Writing",
+    "Gracias",
+    "Screening",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "Editing room day.",
+   "story_lines": [
+    "Editing",
+    "Set day",
+    "Writing",
+    "Gracias",
+    "Screening",
+    "Coffee"
+   ],
+   "photo": "DisclaimerBFILFF101024 (88 of 113) (54062275143) (cropped).jpg"
+  },
+  {
+   "name": "Alejandro González Iñárritu",
+   "bio": "Filmmaker · Mexico",
+   "f": 500000,
+   "post": "Long day on set.",
+   "lines": [
+    "Set day",
+    "Editing",
+    "Writing",
+    "Gracias",
+    "Screening",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "Long day on set.",
+   "story_lines": [
+    "Set day",
+    "Editing",
+    "Writing",
+    "Gracias",
+    "Screening",
+    "Coffee"
+   ],
+   "photo": "MKr386809 Alejandro González Iñárritu (Amores Perros, Cannes 2025).jpg"
+  },
+  {
+   "name": "Wagner Moura",
+   "bio": "Actor · Brazil",
+   "f": 3000000,
+   "post": "Back on set.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Rehearsal",
+    "Obrigado",
+    "Premiere",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Back on set.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Rehearsal",
+    "Obrigado",
+    "Premiere",
+    "Family"
+   ],
+   "photo": "Wagner Moura-6546 (3x4).jpg"
+  },
+  {
+   "name": "Bruna Marquezine",
+   "bio": "Actress · Brazil",
+   "f": 45000000,
+   "post": "Bom dia ☀️",
+   "lines": [
+    "Set day",
+    "Shoot",
+    "Rio",
+    "Obrigada",
+    "Premiere",
+    "Glam"
+   ],
+   "language": "en",
+   "followers": 45000000,
+   "first_post": "Bom dia ☀️",
+   "story_lines": [
+    "Set day",
+    "Shoot",
+    "Rio",
+    "Obrigada",
+    "Premiere",
+    "Glam"
+   ],
+   "photo": "Marquezine by Arezzo 01.jpg"
+  },
+  {
+   "name": "Fernanda Torres",
+   "bio": "Actress · Brazil",
+   "f": 3000000,
+   "post": "Grateful for this film.",
+   "lines": [
+    "Set day",
+    "Writing",
+    "Rehearsal",
+    "Obrigada",
+    "Premiere",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Grateful for this film.",
+   "story_lines": [
+    "Set day",
+    "Writing",
+    "Rehearsal",
+    "Obrigada",
+    "Premiere",
+    "Coffee"
+   ],
+   "photo": "Fernanda Torres at 82nd Venice International Film Festival-7 (cropped).jpg"
+  },
+  {
+   "name": "Kate del Castillo",
+   "bio": "Actress · Mexico",
+   "f": 5000000,
+   "post": "New series, new character.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Rehearsal",
+    "Gracias",
+    "Premiere",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "New series, new character.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Rehearsal",
+    "Gracias",
+    "Premiere",
+    "Coffee"
+   ],
+   "photo": "Kate del Castillo at 2015 Miami Film Festival (cropped).jpg"
+  },
+  {
+   "name": "Yalitza Aparicio",
+   "bio": "Actress · Mexico",
+   "f": 2000000,
+   "post": "Grateful for every story.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Travel",
+    "Gracias",
+    "Premiere",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Grateful for every story.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Travel",
+    "Gracias",
+    "Premiere",
+    "Family"
+   ],
+   "photo": "Yalitza Aparicio Oscars 2019 (cropped).jpg"
+  }
+ ]
+}

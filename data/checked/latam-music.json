@@ -1,0 +1,645 @@
+{
+ "region": "latam",
+ "category": "music",
+ "stars": [
+  {
+   "name": "Shakira",
+   "bio": "Singer · Colombia",
+   "f": 90000000,
+   "post": "Hips don't lie, rehearsals don't either 💃",
+   "lines": [
+    "Rehearsal",
+    "Studio",
+    "Tour",
+    "Gracias",
+    "Dance practice",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 90000000,
+   "first_post": "Hips don't lie, rehearsals don't either 💃",
+   "story_lines": [
+    "Rehearsal",
+    "Studio",
+    "Tour",
+    "Gracias",
+    "Dance practice",
+    "Family"
+   ],
+   "photo": "2023-11-16 Gala de los Latin Grammy, 03 (cropped)02.jpg"
+  },
+  {
+   "name": "Karol G",
+   "bio": "Singer · Colombia",
+   "f": 70000000,
+   "post": "La Bichota is in the studio 💗",
+   "lines": [
+    "Studio",
+    "Tour",
+    "Rehearsal",
+    "Gracias",
+    "New look",
+    "Medellín"
+   ],
+   "language": "en",
+   "followers": 70000000,
+   "first_post": "La Bichota is in the studio 💗",
+   "story_lines": [
+    "Studio",
+    "Tour",
+    "Rehearsal",
+    "Gracias",
+    "New look",
+    "Medellín"
+   ],
+   "photo": "2023-11-16 Gala de los Latin Grammy, 15.jpg"
+  },
+  {
+   "name": "J Balvin",
+   "bio": "Singer · Colombia",
+   "f": 60000000,
+   "post": "Colores everywhere 🌈",
+   "lines": [
+    "Studio",
+    "Tour",
+    "Fit check",
+    "Gracias",
+    "Medellín",
+    "Rehearsal"
+   ],
+   "language": "en",
+   "followers": 60000000,
+   "first_post": "Colores everywhere 🌈",
+   "story_lines": [
+    "Studio",
+    "Tour",
+    "Fit check",
+    "Gracias",
+    "Medellín",
+    "Rehearsal"
+   ],
+   "photo": "J Balvin, Noisey Meets; Oct 2018.jpg"
+  },
+  {
+   "name": "Maluma",
+   "bio": "Singer · Colombia",
+   "f": 60000000,
+   "post": "Pretty boy, dirty boy, in the studio.",
+   "lines": [
+    "Studio",
+    "Tour",
+    "Gym",
+    "Gracias",
+    "Medellín",
+    "Rehearsal"
+   ],
+   "language": "en",
+   "followers": 60000000,
+   "first_post": "Pretty boy, dirty boy, in the studio.",
+   "story_lines": [
+    "Studio",
+    "Tour",
+    "Gym",
+    "Gracias",
+    "Medellín",
+    "Rehearsal"
+   ],
+   "photo": "2023-11-16 Gala de los Latin Grammy, 20 (Maluma).jpg"
+  },
+  {
+   "name": "Daddy Yankee",
+   "bio": "Reggaeton legend",
+   "g": "hiphop",
+   "f": 40000000,
+   "post": "Gracias por todo.",
+   "lines": [
+    "Studio",
+    "Family",
+    "Reading",
+    "Gracias",
+    "Puerto Rico",
+    "Rehearsal"
+   ],
+   "language": "en",
+   "followers": 40000000,
+   "first_post": "Gracias por todo.",
+   "story_lines": [
+    "Studio",
+    "Family",
+    "Reading",
+    "Gracias",
+    "Puerto Rico",
+    "Rehearsal"
+   ],
+   "photo": "27th Latin GRAMMY Awards - Red Carpet 0320 - Daddy Yankee (cropped).jpg"
+  },
+  {
+   "name": "Ozuna",
+   "bio": "Singer · Puerto Rico",
+   "f": 40000000,
+   "post": "El negrito de ojos claros, back in the studio.",
+   "lines": [
+    "Studio",
+    "Tour",
+    "Rehearsal",
+    "Gracias",
+    "Puerto Rico",
+    "Fit"
+   ],
+   "language": "en",
+   "followers": 40000000,
+   "first_post": "El negrito de ojos claros, back in the studio.",
+   "story_lines": [
+    "Studio",
+    "Tour",
+    "Rehearsal",
+    "Gracias",
+    "Puerto Rico",
+    "Fit"
+   ],
+   "photo": "Ozuna-2019.jpg"
+  },
+  {
+   "name": "Anitta",
+   "bio": "Singer · Brazil",
+   "f": 65000000,
+   "post": "Bom dia from the studio ✨",
+   "lines": [
+    "Studio",
+    "Rehearsal",
+    "Rio",
+    "Obrigada",
+    "Tour",
+    "Dance practice"
+   ],
+   "wikipedia_title": "Anitta (singer)",
+   "language": "en",
+   "followers": 65000000,
+   "first_post": "Bom dia from the studio ✨",
+   "story_lines": [
+    "Studio",
+    "Rehearsal",
+    "Rio",
+    "Obrigada",
+    "Tour",
+    "Dance practice"
+   ],
+   "w": "Anitta (singer)",
+   "photo": "27th Latin GRAMMY Awards - Red Carpet 0163- Anitta (cropped).jpg"
+  },
+  {
+   "name": "Peso Pluma",
+   "bio": "Singer · Mexico",
+   "f": 20000000,
+   "post": "Doble P in the studio.",
+   "lines": [
+    "Studio",
+    "Tour",
+    "Rehearsal",
+    "Gracias",
+    "Guadalajara",
+    "Fit"
+   ],
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "Doble P in the studio.",
+   "story_lines": [
+    "Studio",
+    "Tour",
+    "Rehearsal",
+    "Gracias",
+    "Guadalajara",
+    "Fit"
+   ],
+   "photo": "Peso Pluma, performing in Monterrey (2024-09-24) (1).png"
+  },
+  {
+   "name": "Rauw Alejandro",
+   "bio": "Singer · Puerto Rico",
+   "f": 20000000,
+   "post": "Dance rehearsal all day.",
+   "lines": [
+    "Rehearsal",
+    "Studio",
+    "Tour",
+    "Gracias",
+    "Puerto Rico",
+    "Fit"
+   ],
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "Dance rehearsal all day.",
+   "story_lines": [
+    "Rehearsal",
+    "Studio",
+    "Tour",
+    "Gracias",
+    "Puerto Rico",
+    "Fit"
+   ],
+   "photo": "2023-11-16 Gala de los Latin Grammy, 13 (cropped).jpg"
+  },
+  {
+   "name": "Feid",
+   "bio": "Singer · Colombia",
+   "f": 15000000,
+   "post": "Ferxxo, verde siempre 💚",
+   "lines": [
+    "Studio",
+    "Tour",
+    "Medellín",
+    "Gracias",
+    "Rehearsal",
+    "Fit"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Ferxxo, verde siempre 💚",
+   "story_lines": [
+    "Studio",
+    "Tour",
+    "Medellín",
+    "Gracias",
+    "Rehearsal",
+    "Fit"
+   ],
+   "photo": "Feid 2022 (cropped).jpg"
+  },
+  {
+   "name": "Ricky Martin",
+   "bio": "Singer · Puerto Rico",
+   "f": 20000000,
+   "post": "Livin' la vida, still.",
+   "lines": [
+    "Rehearsal",
+    "Studio",
+    "Family",
+    "Gracias",
+    "Tour",
+    "Gym"
+   ],
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "Livin' la vida, still.",
+   "story_lines": [
+    "Rehearsal",
+    "Studio",
+    "Family",
+    "Gracias",
+    "Tour",
+    "Gym"
+   ],
+   "photo": "Ricky Martin-4262.jpg"
+  },
+  {
+   "name": "Luis Fonsi",
+   "bio": "Singer · Puerto Rico",
+   "f": 15000000,
+   "post": "Despacito… new song coming.",
+   "lines": [
+    "Studio",
+    "Tour",
+    "Family",
+    "Gracias",
+    "Rehearsal",
+    "Puerto Rico"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Despacito… new song coming.",
+   "story_lines": [
+    "Studio",
+    "Tour",
+    "Family",
+    "Gracias",
+    "Rehearsal",
+    "Puerto Rico"
+   ],
+   "photo": "Luis Fonsi 2015 (cropped).JPG"
+  },
+  {
+   "name": "Nicky Jam",
+   "bio": "Singer · reggaeton",
+   "g": "hiphop",
+   "f": 40000000,
+   "post": "El Ganador, back to work.",
+   "lines": [
+    "Studio",
+    "Gym",
+    "Tour",
+    "Gracias",
+    "Medellín",
+    "Rehearsal"
+   ],
+   "language": "en",
+   "followers": 40000000,
+   "first_post": "El Ganador, back to work.",
+   "story_lines": [
+    "Studio",
+    "Gym",
+    "Tour",
+    "Gracias",
+    "Medellín",
+    "Rehearsal"
+   ],
+   "photo": "Nicky Jam 2024 (cropped).jpg"
+  },
+  {
+   "name": "Sebastián Yatra",
+   "bio": "Singer · Colombia",
+   "f": 20000000,
+   "post": "Guitar and a new love song.",
+   "lines": [
+    "Writing",
+    "Studio",
+    "Tour",
+    "Gracias",
+    "Rehearsal",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "Guitar and a new love song.",
+   "story_lines": [
+    "Writing",
+    "Studio",
+    "Tour",
+    "Gracias",
+    "Rehearsal",
+    "Coffee"
+   ],
+   "photo": "2023-11-16 Gala de los Latin Grammy, 05 (cropped).jpg"
+  },
+  {
+   "name": "Carlos Vives",
+   "bio": "Singer · Colombia",
+   "f": 10000000,
+   "post": "Vallenato forever.",
+   "lines": [
+    "Rehearsal",
+    "Studio",
+    "Santa Marta",
+    "Gracias",
+    "Tour",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Vallenato forever.",
+   "story_lines": [
+    "Rehearsal",
+    "Studio",
+    "Santa Marta",
+    "Gracias",
+    "Tour",
+    "Family"
+   ],
+   "photo": "Carlos Vives - World Economic Forum on Latin America 2010.jpg"
+  },
+  {
+   "name": "Juanes",
+   "bio": "Singer · Colombia",
+   "f": 10000000,
+   "post": "Guitar tuned.",
+   "lines": [
+    "Rehearsal",
+    "Studio",
+    "Tour",
+    "Gracias",
+    "Family",
+    "Writing"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Guitar tuned.",
+   "story_lines": [
+    "Rehearsal",
+    "Studio",
+    "Tour",
+    "Gracias",
+    "Family",
+    "Writing"
+   ],
+   "photo": "2023-11-16 Gala de los Latin Grammy, 14 (cropped).jpg"
+  },
+  {
+   "name": "Tini Stoessel",
+   "w": "Tini (singer)",
+   "bio": "Singer · Argentina",
+   "f": 20000000,
+   "post": "Studio night in Buenos Aires.",
+   "lines": [
+    "Studio",
+    "Rehearsal",
+    "Tour",
+    "Gracias",
+    "Buenos Aires",
+    "Dance"
+   ],
+   "wikipedia_title": "Tini (singer)",
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "Studio night in Buenos Aires.",
+   "story_lines": [
+    "Studio",
+    "Rehearsal",
+    "Tour",
+    "Gracias",
+    "Buenos Aires",
+    "Dance"
+   ],
+   "photo": "Tini (2021) 02.png"
+  },
+  {
+   "name": "Bizarrap",
+   "bio": "Producer · Argentina",
+   "g": "hiphop",
+   "f": 15000000,
+   "post": "New session soon 🧢",
+   "lines": [
+    "Studio",
+    "Producing",
+    "Tour",
+    "Gracias",
+    "Buenos Aires",
+    "Fútbol"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "New session soon 🧢",
+   "story_lines": [
+    "Studio",
+    "Producing",
+    "Tour",
+    "Gracias",
+    "Buenos Aires",
+    "Fútbol"
+   ],
+   "photo": "2023-11-16 Gala de los Latin Grammy, 04 (cropped) (2).jpg"
+  },
+  {
+   "name": "Duki",
+   "bio": "Rapper · Argentina",
+   "g": "hiphop",
+   "f": 10000000,
+   "post": "Trap argentino 🔥",
+   "lines": [
+    "Studio",
+    "Tour",
+    "Rehearsal",
+    "Gracias",
+    "Buenos Aires",
+    "Fit"
+   ],
+   "wikipedia_title": "Duki (rapper)",
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Trap argentino 🔥",
+   "story_lines": [
+    "Studio",
+    "Tour",
+    "Rehearsal",
+    "Gracias",
+    "Buenos Aires",
+    "Fit"
+   ],
+   "w": "Duki (rapper)",
+   "photo": "Duko concierto.jpg"
+  },
+  {
+   "name": "María Becerra",
+   "bio": "Singer · Argentina",
+   "f": 15000000,
+   "post": "Nena maldición, back in the studio.",
+   "lines": [
+    "Studio",
+    "Rehearsal",
+    "Tour",
+    "Gracias",
+    "Buenos Aires",
+    "Glam"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Nena maldición, back in the studio.",
+   "story_lines": [
+    "Studio",
+    "Rehearsal",
+    "Tour",
+    "Gracias",
+    "Buenos Aires",
+    "Glam"
+   ],
+   "photo": "María Becerra Argentina v Spain 19 July 2026-039.jpg"
+  },
+  {
+   "name": "Camilo",
+   "w": "Camilo (singer)",
+   "bio": "Singer · Colombia",
+   "f": 20000000,
+   "post": "Bigote ready 🎶",
+   "lines": [
+    "Studio",
+    "Tour",
+    "Family",
+    "Gracias",
+    "Writing",
+    "Rehearsal"
+   ],
+   "wikipedia_title": "Camilo (singer)",
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "Bigote ready 🎶",
+   "story_lines": [
+    "Studio",
+    "Tour",
+    "Family",
+    "Gracias",
+    "Writing",
+    "Rehearsal"
+   ],
+   "photo": "Camilo in 2019.jpg"
+  },
+  {
+   "name": "Myke Towers",
+   "bio": "Rapper · Puerto Rico",
+   "g": "hiphop",
+   "f": 15000000,
+   "post": "Studio vibes.",
+   "lines": [
+    "Studio",
+    "Tour",
+    "Rehearsal",
+    "Gracias",
+    "Puerto Rico",
+    "Fit"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Studio vibes.",
+   "story_lines": [
+    "Studio",
+    "Tour",
+    "Rehearsal",
+    "Gracias",
+    "Puerto Rico",
+    "Fit"
+   ],
+   "photo": "Myke Towers in interview - Tony Dandrades - 2021.png"
+  },
+  {
+   "name": "Danna Paola",
+   "w": "Danna (singer)",
+   "bio": "Singer · actress · Mexico",
+   "f": 45000000,
+   "post": "New era, new song.",
+   "lines": [
+    "Studio",
+    "Rehearsal",
+    "Set day",
+    "Gracias",
+    "Tour",
+    "Glam"
+   ],
+   "wikipedia_title": "Danna (singer)",
+   "language": "en",
+   "followers": 45000000,
+   "first_post": "New era, new song.",
+   "story_lines": [
+    "Studio",
+    "Rehearsal",
+    "Set day",
+    "Gracias",
+    "Tour",
+    "Glam"
+   ],
+   "photo": "Danna Paola en Gala de los Latin Grammy, 37 (cropped).jpg"
+  },
+  {
+   "name": "Thalía",
+   "bio": "Singer · Mexico",
+   "f": 25000000,
+   "post": "Buenos días, mis amores ✨",
+   "lines": [
+    "Studio",
+    "Glam",
+    "Family",
+    "Gracias",
+    "Rehearsal",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 25000000,
+   "first_post": "Buenos días, mis amores ✨",
+   "story_lines": [
+    "Studio",
+    "Glam",
+    "Family",
+    "Gracias",
+    "Rehearsal",
+    "Coffee"
+   ],
+   "photo": "ThaliaSodi cropped.jpg"
+  }
+ ]
+}

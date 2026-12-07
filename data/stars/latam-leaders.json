@@ -1,0 +1,9 @@
+{"region":"latam","category":"leaders","stars":[
+{"name":"Claudia Sheinbaum","leader_type":"head_of_state","bio":"President · Mexico","f":5000000,"post":"¡Viva México! 🇲🇽","lines":["Congratulations to the national team","Visiting a school","Thank you to the volunteers","Independence Day","Morning press briefing","Thank you to the staff"]},
+{"name":"Luiz Inácio Lula da Silva","bio":"President · Brazil","leader_type":"head_of_state","f":15000000,"post":"Bom dia, Brasil! 🇧🇷","lines":["Congratulations to the Seleção","Visiting a factory","Thank you to the workers","Independence Day","Morning coffee","Thank you to the staff"]},
+{"name":"Javier Milei","leader_type":"head_of_state","bio":"President · Argentina","f":10000000,"post":"¡Feliz día de la Patria! 🇦🇷","lines":["Congratulations to the Albiceleste","Visiting a company","Thank you to the staff","National holiday","Dogs at home","Reading"]},
+{"name":"Nayib Bukele","leader_type":"head_of_state","bio":"President · El Salvador","f":10000000,"post":"Feliz día de la independencia 🇸🇻","lines":["Opening a new library","Congratulations to the team","Thank you to the staff","Independence Day","Visiting the coast","Family"]},
+{"name":"Daniel Noboa","leader_type":"head_of_state","bio":"President · Ecuador","f":2000000,"post":"¡Viva Ecuador! 🇪🇨","lines":["Congratulations to La Tri","Visiting a school","Thank you to the staff","National holiday","Morning run","Family"]},
+{"name":"Carlos Slim","leader_type":"business","bio":"Businessman · Mexico","f":500000,"post":"Work and education build countries.","lines":["Meeting","Museum visit","Baseball","Gracias","Reading","Family"]},
+{"name":"Marcos Galperin","leader_type":"business","bio":"Founder · Mercado Libre","f":500000,"post":"Building every day.","lines":["Team meeting","Reading","Sailing","Gracias","Conference","Coffee"]}
+]}

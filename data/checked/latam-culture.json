@@ -1,0 +1,162 @@
+{
+ "region": "latam",
+ "category": "culture",
+ "stars": [
+  {
+   "name": "Isabel Allende",
+   "bio": "Novelist · Chile",
+   "f": 2000000,
+   "post": "Starting a new book, as always on January 8.",
+   "lines": [
+    "Writing",
+    "Dog walk",
+    "Reading",
+    "Gracias",
+    "Tea",
+    "Edits"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Starting a new book, as always on January 8.",
+   "story_lines": [
+    "Writing",
+    "Dog walk",
+    "Reading",
+    "Gracias",
+    "Tea",
+    "Edits"
+   ],
+   "photo": "Isabel Allende Frankfurter Buchmesse 2015 (cropped).JPG"
+  },
+  {
+   "name": "Paulo Coelho",
+   "bio": "Novelist · Brazil",
+   "f": 30000000,
+   "post": "Follow your dreams.",
+   "lines": [
+    "Writing",
+    "Archery",
+    "Reading",
+    "Obrigado",
+    "Walk",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 30000000,
+   "first_post": "Follow your dreams.",
+   "story_lines": [
+    "Writing",
+    "Archery",
+    "Reading",
+    "Obrigado",
+    "Walk",
+    "Coffee"
+   ],
+   "photo": "Paulo Coelho, June 2024.jpg"
+  },
+  {
+   "name": "Carolina Herrera",
+   "bio": "Fashion designer · Venezuela",
+   "f": 5000000,
+   "post": "Elegance is timeless.",
+   "lines": [
+    "Fittings",
+    "Studio",
+    "Show",
+    "Gracias",
+    "Sketches",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Elegance is timeless.",
+   "story_lines": [
+    "Fittings",
+    "Studio",
+    "Show",
+    "Gracias",
+    "Sketches",
+    "Coffee"
+   ],
+   "photo": "Carolina Herrera alt.jpg"
+  },
+  {
+   "name": "Gastón Acurio",
+   "bio": "Chef · Peru",
+   "f": 2000000,
+   "post": "Ceviche day.",
+   "lines": [
+    "Kitchen",
+    "Market",
+    "Recipe",
+    "Gracias",
+    "Restaurant",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Ceviche day.",
+   "story_lines": [
+    "Kitchen",
+    "Market",
+    "Recipe",
+    "Gracias",
+    "Restaurant",
+    "Family"
+   ],
+   "photo": "Gastón Acurio realizó conversatorio en la ADP sobre la proyección externa de la gastronomía peruana.jpg"
+  },
+  {
+   "name": "Romero Britto",
+   "bio": "Artist · Brazil",
+   "f": 1000000,
+   "post": "Colors make people happy.",
+   "lines": [
+    "Studio",
+    "Painting",
+    "Gallery",
+    "Obrigado",
+    "Sketches",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Colors make people happy.",
+   "story_lines": [
+    "Studio",
+    "Painting",
+    "Gallery",
+    "Obrigado",
+    "Sketches",
+    "Travel"
+   ],
+   "photo": "Romero britto 2012.jpg"
+  },
+  {
+   "name": "Francis Mallmann",
+   "bio": "Chef · Argentina",
+   "f": 1000000,
+   "post": "Fire and patience.",
+   "lines": [
+    "Cooking over fire",
+    "Patagonia",
+    "Kitchen",
+    "Gracias",
+    "Restaurant",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Fire and patience.",
+   "story_lines": [
+    "Cooking over fire",
+    "Patagonia",
+    "Kitchen",
+    "Gracias",
+    "Restaurant",
+    "Travel"
+   ],
+   "photo": "Chef Francis Mallmann.jpg"
+  }
+ ]
+}
