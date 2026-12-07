@@ -1,7 +1,7 @@
 // The contract between the page and the Claude server: what each /api route takes and returns.
 // Requests are checked with these schemas on the server; the server code still trims and clamps every field.
 import { z } from 'zod';
-import { addressed, castOf } from './engine';
+import { addressed, castOf, minded } from './engine';
 import { voiceDirection } from './voices';
 import type { Change, Id, Quest, RawReply, Reply, State } from './types';
 
@@ -104,7 +104,8 @@ export function worldPayload(w: State, keep?: Id[]): z.infer<typeof worldSchema>
         c[i][0],
         c[i][1] + ' · Voice: ' + voiceDirection(c[i][0], c[i][1]) +
           (w.chem?.[i] ? " · the player's " + w.chem[i].toLowerCase() : '') +
-          (w.blocked?.includes(i) ? ' · has blocked the player' : ''),
+          (w.blocked?.includes(i) ? ' · has blocked the player' : '') +
+          minded(w, i),
       ]),
   };
 }

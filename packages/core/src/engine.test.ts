@@ -2,6 +2,8 @@
 import { test, expect } from 'vitest';
 import {
   freeform,
+  remember,
+  minded,
   paced,
   regionOf,
   loadAllStars,
@@ -285,7 +287,8 @@ test('the world moves on its own: first messages, events and replies on posts', 
   const p = s.posts.find((x) => x.a === 4)!,
     t = s.trust[4];
   comment(s, p.id, 'See you there');
-  expect(p.replies.slice(-2)).toEqual([
+  const at = p.replies.findIndex(([, x]) => x === 'See you there');
+  expect(p.replies.slice(at, at + 2)).toEqual([
     [-1, 'See you there'],
     [4, 'Glad you’re coming. I’ll send the details before we meet.'],
   ]);
@@ -558,4 +561,17 @@ test('every star has a region', async () => {
   expect(regionOf(celebs.find((c) => c[0] === 'Drake')!)).toBe('canada');
   expect(regionOf(celebs.find((c) => c[0] === 'Amr Diab')!)).toBe('mena');
   expect(regionOf(celebs.find((c) => c[0] === 'Burna Boy')!)).toBe('africa');
+});
+
+test('people remember what happened in this world, and someone else joins a thread offline', () => {
+  const s = freeform({ name: 'Me', handle: 'me' } as never);
+  const a = addPerson(s, ['Taylor Swift', 'Singer', 'hi', 0, 1], '');
+  for (let k = 0; k < 15; k++) remember(s, a, 'thing ' + k);
+  expect(s.mind![a].length).toBe(12);
+  expect(s.mind![a].at(-1)).toMatch(/^Day \d+: thing 14$/);
+  expect(minded(s, a)).toMatch(/Personality: \w+ · Remembers: .*thing 14/);
+  const b = addPerson(s, ['Drake', 'Rapper', 'yo', 0, 1], '');
+  const p = s.posts.find((x) => x.a === b)!;
+  comment(s, p.id, 'love this');
+  expect(s.mind![b].some((m) => m.includes('love this'))).toBe(true);
 });

@@ -142,6 +142,32 @@ export function dropIn(s: State, n: number) {
   }
 }
 
+/** Something a person will remember about this world (newest last, 12 kept), sent to Claude with their bio. */
+export function remember(s: State, a: Id, line: string) {
+  if (!(a >= 0 && a < 1000)) return;
+  const m = ((s.mind ??= {})[a] ??= []);
+  m.push('Day ' + today(s) + ': ' + line.replace(/\s+/g, ' ').slice(0, 140));
+  m.splice(0, m.length - 12);
+}
+export type Temper = 'clingy' | 'warm' | 'chill' | 'proud' | 'sassy' | 'dramatic';
+const tempers: Temper[] = ['clingy', 'warm', 'chill', 'proud', 'sassy', 'dramatic'];
+/** How someone acts when ignored or when the player comes back: set by the relationship, else stable per name. */
+export function temper(s: State, a: Id): Temper {
+  const [n = '', bio = ''] = who(s, a) || [];
+  const chem = s.chem?.[a];
+  if (/^(News|Gossip)/i.test(bio)) return 'chill';
+  if (chem === 'Rival' || chem === 'Enemy') return [...n].length % 2 ? 'proud' : 'sassy';
+  if (chem === 'Ex' || chem === "It's complicated") return 'dramatic';
+  if (chem === 'Best friend' || chem === 'Family') return 'warm';
+  if (chem === 'Partner' || chem === 'Crush' || chem === 'Love interest') return [...n].length % 2 ? 'clingy' : 'warm';
+  return tempers[[...n].reduce((t, ch) => t + (ch.codePointAt(0) || 0), 0) % tempers.length];
+}
+/** Their personality and last few memories, for the bio Claude sees. */
+export const minded = (s: State, a: Id) => {
+  const m = [...(s.mind?.[a] || []).slice(-4), ...(s.facts?.[a] || []).slice(-2)];
+  return ' · Personality: ' + temper(s, a) + (m.length ? ' · Remembers: ' + m.join(' / ').slice(0, 600) : '');
+};
+
 /** Characters the player added (s.extra) come after the world's own cast. */
 export const castOf = (s?: Partial<State> | null): CastEntry[] => (s?.cast || dubaiCast).concat(s?.extra || []);
 
@@ -196,6 +222,7 @@ export function addPerson(s: State, [n, bio, post, trust, followers]: NewPerson,
   if (chem) s.chem[a] = chem;
   if (followers && followers > 0) s.fol[a] = Math.round(followers);
   s.following.push(a);
+  remember(s, a, 'The player followed me and I joined their world');
   add(s, a, post, 10);
   seedHistory(s, a, star(n));
   return a;
@@ -1048,6 +1075,7 @@ export function comment(s: State, id: number, t: string, ai?: RawReply[] | null,
   if (!p) return;
   p.replies.push([-1, t]);
   if (p.a >= 0) bond(s, p.a, 2);
+  if (p.a >= 0) remember(s, p.a, 'The player replied "' + t.slice(0, 60) + '" under my post "' + p.text.slice(0, 50) + '"');
   const responses: RawReply[] = (ai || []).slice();
   const tagged = addressed(s, t);
   const previous = p.a === -1 && !tagged.length ? p.replies.findLast(([a]) => a >= 0)?.[0] : undefined;
@@ -1067,6 +1095,17 @@ export function comment(s: State, id: number, t: string, ai?: RawReply[] | null,
     p.replies.push([a, r]);
     note(s, a, 'replied to you', 'post', id);
     mentionNotice(s, a, r, id);
+    remember(s, a, 'I answered the player under ' + (p.a === a ? 'my' : p.a === -1 ? 'their' : who(s, p.a)[0] + "'s") + ' post: "' + r.slice(0, 60) + '"');
+  }
+  // Offline, someone else who knows the author joins in, so stars talk to each other too.
+  const n = castOf(s).length;
+  if (!ai && n > 2 && p.a >= 0 && p.a < 1000 && (p.id + p.replies.length) % 2 === 0) {
+    const k = (p.id * 3 + s.seq) % n;
+    if (k !== p.a && !s.blocked?.includes(k) && !p.replies.some(([x]) => x === k)) {
+      const r = '@' + accountHandle(s, p.a) + ' ' + answerText(s, k, p.text, 'reply', p.text);
+      p.replies.push([k, r]);
+      remember(s, k, 'I replied to ' + who(s, p.a)[0] + ' under their post');
+    }
   }
   return p;
 }
