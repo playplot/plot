@@ -720,8 +720,10 @@ function Story({ first }: { first: Id }) {
   const bar = useRef<HTMLProgressElement>(null);
   const typing = useRef(false);
   const s = world();
+  // The order is fixed while the viewer is open; opening a story adds its comment thread, which would reshuffle it.
+  const [order] = useState(storyPeople);
   const step = (n: number) => {
-    const list = storyPeople(),
+    const list = order,
       next = list[list.indexOf(a) + n];
     if (next === undefined) return n > 0 && closeSheet();
     setA(next);

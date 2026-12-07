@@ -1,0 +1,412 @@
+{
+ "region": "mena",
+ "category": "leaders",
+ "stars": [
+  {
+   "name": "Masoud Pezeshkian",
+   "leader_type": "head_of_state",
+   "bio": "President · Iran",
+   "f": 2000000,
+   "post": "Warm greetings to everyone in Iran.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Warm greetings to everyone in Iran.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "Masoud Pezeshkian 2025 (cropped).jpg"
+  },
+  {
+   "name": "Ali Khamenei",
+   "leader_type": "head_of_state",
+   "bio": "Supreme Leader · Iran",
+   "f": 5000000,
+   "post": "Warm greetings to everyone in Iran.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Warm greetings to everyone in Iran.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "Ali Khamenei Nowruz message official portrait 1397 02 (3 x 4 cropped).jpg",
+   "skip": "not in Living people"
+  },
+  {
+   "name": "Benjamin Netanyahu",
+   "leader_type": "head_of_state",
+   "bio": "Prime Minister · Israel",
+   "f": 3000000,
+   "post": "Warm greetings to everyone in Israel.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Warm greetings to everyone in Israel.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "Benjamin Netanyahu, February 2023 (cropped)(b).jpg"
+  },
+  {
+   "name": "Isaac Herzog",
+   "leader_type": "head_of_state",
+   "bio": "President · Israel",
+   "f": 500000,
+   "post": "Warm greetings to everyone in Israel.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "Warm greetings to everyone in Israel.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "Isaac Herzog, July 2021 (D1233-049).JPG"
+  },
+  {
+   "name": "Mahmoud Abbas",
+   "leader_type": "head_of_state",
+   "bio": "President · Palestine",
+   "f": 500000,
+   "post": "Warm greetings to everyone in Palestine.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "Warm greetings to everyone in Palestine.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "Mahmoud Abbas 2026-01-22.jpg"
+  },
+  {
+   "name": "Ahmed al-Sharaa",
+   "leader_type": "head_of_state",
+   "bio": "President · Syria",
+   "f": 2000000,
+   "post": "Warm greetings to everyone in Syria.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Warm greetings to everyone in Syria.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "Ahmed al-Sharaa, President of Syria, in March 2026.jpg"
+  },
+  {
+   "name": "Nawaf Salam",
+   "leader_type": "head_of_state",
+   "bio": "Prime Minister · Lebanon",
+   "f": 300000,
+   "post": "Warm greetings to everyone in Lebanon.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 300000,
+   "first_post": "Warm greetings to everyone in Lebanon.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "Participation of Nawaf Salam, in the UNGA (P-070489-00-14) (cropped).jpg"
+  },
+  {
+   "name": "Kais Saied",
+   "leader_type": "head_of_state",
+   "bio": "President · Tunisia",
+   "f": 1000000,
+   "post": "Warm greetings to everyone in Tunisia.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Warm greetings to everyone in Tunisia.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": null
+  },
+  {
+   "name": "Mostafa Madbouly",
+   "leader_type": "head_of_state",
+   "bio": "Prime Minister · Egypt",
+   "f": 500000,
+   "post": "Warm greetings to everyone in Egypt.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "Warm greetings to everyone in Egypt.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "Mostafa Madbouly (cropped).jpg"
+  },
+  {
+   "name": "Mohammed bin Abdulrahman bin Jassim Al Thani",
+   "leader_type": "head_of_state",
+   "bio": "Prime Minister · Qatar",
+   "f": 1000000,
+   "post": "Warm greetings to everyone in Qatar.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Warm greetings to everyone in Qatar.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "Mohammed bin Abdulrahman Al-Thani of Qatar on 25 January 2024 - 2 (cropped).jpg"
+  },
+  {
+   "name": "Aziz Akhannouch",
+   "leader_type": "head_of_state",
+   "bio": "Prime Minister · Morocco",
+   "f": 500000,
+   "post": "Warm greetings to everyone in Morocco.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "Warm greetings to everyone in Morocco.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "Aziz Akhannouch, Joe Biden, Jill Biden (cropped).jpg"
+  },
+  {
+   "name": "Mohamed Ould Ghazouani",
+   "leader_type": "head_of_state",
+   "bio": "President · Mauritania",
+   "f": 300000,
+   "post": "Warm greetings to everyone in Mauritania.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 300000,
+   "first_post": "Warm greetings to everyone in Mauritania.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "Mohamed Ould Ghazouani 2025 (alt crop).jpg"
+  },
+  {
+   "name": "Abdel Fattah al-Burhan",
+   "leader_type": "head_of_state",
+   "bio": "Chairman of the Sovereignty Council · Sudan",
+   "f": 500000,
+   "post": "Warm greetings to everyone in Sudan.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "Warm greetings to everyone in Sudan.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "Abdel Fattah al-Burhan in April 2025 (cropped).jpg"
+  },
+  {
+   "name": "Mohamed al-Menfi",
+   "leader_type": "head_of_state",
+   "bio": "Presidential Council Chairman · Libya",
+   "f": 300000,
+   "post": "Warm greetings to everyone in Libya.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 300000,
+   "first_post": "Warm greetings to everyone in Libya.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": null
+  },
+  {
+   "name": "Rashad al-Alimi",
+   "leader_type": "head_of_state",
+   "bio": "Presidential Council Chairman · Yemen",
+   "f": 200000,
+   "post": "Warm greetings to everyone in Yemen.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 200000,
+   "first_post": "Warm greetings to everyone in Yemen.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "Rashad al-Alimi 2022 (cropped).jpg"
+  }
+ ]
+}

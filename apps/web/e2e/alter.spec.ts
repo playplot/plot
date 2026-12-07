@@ -384,7 +384,7 @@ test('Freeform: find a leader by category, follow at 0%, comment on a story', as
   await go(page, '/explore');
   await page.locator('.filters button', { hasText: 'World leaders' }).click();
   await page.locator('.filters.regions button', { hasText: 'Europe' }).click();
-  const macron = page.locator('#stars .account', { hasText: 'Emmanuel Macron' });
+  const macron = page.locator('#stars .account', { hasText: 'Vladimir Putin' });
   await expect(macron).toBeVisible();
   await expect(page.locator('#stars .account', { hasText: 'Taylor Swift' })).toHaveCount(0);
   await page.locator('.filters button', { hasText: 'For you' }).click(); // back to all types

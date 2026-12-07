@@ -1,0 +1,187 @@
+{
+ "region": "sea_oceania",
+ "category": "leaders",
+ "stars": [
+  {
+   "name": "Vajiralongkorn",
+   "leader_type": "head_of_state",
+   "bio": "King · Thailand",
+   "f": 1000000,
+   "post": "Warm greetings to everyone in Thailand.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Meeting young people today",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Ibrahim of Johor",
+   "leader_type": "head_of_state",
+   "bio": "King · Malaysia",
+   "f": 1000000,
+   "post": "Warm greetings to everyone in Malaysia.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Meeting young people today",
+    "Thank you to the staff"
+   ],
+   "w": "Ibrahim Iskandar of Johor"
+  },
+  {
+   "name": "Hassanal Bolkiah",
+   "leader_type": "head_of_state",
+   "bio": "Sultan · Brunei",
+   "f": 1000000,
+   "post": "Warm greetings to everyone in Brunei.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Meeting young people today",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Tharman Shanmugaratnam",
+   "leader_type": "head_of_state",
+   "bio": "President · Singapore",
+   "f": 500000,
+   "post": "Warm greetings to everyone in Singapore.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Tô Lâm",
+   "leader_type": "head_of_state",
+   "bio": "General Secretary · Vietnam",
+   "f": 500000,
+   "post": "Warm greetings to everyone in Vietnam.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Hun Manet",
+   "leader_type": "head_of_state",
+   "bio": "Prime Minister · Cambodia",
+   "f": 2000000,
+   "post": "Warm greetings to everyone in Cambodia.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Norodom Sihamoni",
+   "leader_type": "head_of_state",
+   "bio": "King · Cambodia",
+   "f": 300000,
+   "post": "Warm greetings to everyone in Cambodia.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Meeting young people today",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Min Aung Hlaing",
+   "leader_type": "head_of_state",
+   "bio": "Chairman · Myanmar",
+   "f": 200000,
+   "post": "Warm greetings to everyone in Myanmar.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "José Ramos-Horta",
+   "leader_type": "head_of_state",
+   "bio": "President · Timor-Leste",
+   "f": 200000,
+   "post": "Warm greetings to everyone in Timor-Leste.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Xanana Gusmão",
+   "leader_type": "head_of_state",
+   "bio": "Prime Minister · Timor-Leste",
+   "f": 100000,
+   "post": "Warm greetings to everyone in Timor-Leste.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "James Marape",
+   "leader_type": "head_of_state",
+   "bio": "Prime Minister · Papua New Guinea",
+   "f": 200000,
+   "post": "Warm greetings to everyone in Papua New Guinea.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Sitiveni Rabuka",
+   "leader_type": "head_of_state",
+   "bio": "Prime Minister · Fiji",
+   "f": 100000,
+   "post": "Warm greetings to everyone in Fiji.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  }
+ ]
+}

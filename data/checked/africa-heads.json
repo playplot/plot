@@ -1,0 +1,978 @@
+{
+ "region": "africa",
+ "category": "leaders",
+ "stars": [
+  {
+   "name": "Abiy Ahmed",
+   "leader_type": "head_of_state",
+   "bio": "Prime Minister · Ethiopia",
+   "f": 3000000,
+   "post": "Warm greetings to everyone in Ethiopia.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Warm greetings to everyone in Ethiopia.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "Prime Minister of Ethiopia Abiy Ahmed Ali (cropped).jpg"
+  },
+  {
+   "name": "Taye Atske Selassie",
+   "leader_type": "head_of_state",
+   "bio": "President · Ethiopia",
+   "f": 100000,
+   "post": "Warm greetings to everyone in Ethiopia.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 100000,
+   "first_post": "Warm greetings to everyone in Ethiopia.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "Taye Atske Selassie MFA Portrait.jpg"
+  },
+  {
+   "name": "Samia Suluhu Hassan",
+   "leader_type": "head_of_state",
+   "bio": "President · Tanzania",
+   "f": 3000000,
+   "post": "Warm greetings to everyone in Tanzania.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Warm greetings to everyone in Tanzania.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "Samia Suluhu at the XXIX St Petersburg International Economic Forum - 2026 (cropped).jpg"
+  },
+  {
+   "name": "Yoweri Museveni",
+   "leader_type": "head_of_state",
+   "bio": "President · Uganda",
+   "f": 3000000,
+   "post": "Warm greetings to everyone in Uganda.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Warm greetings to everyone in Uganda.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "Museveni July 2012 (3x4 cropped).jpg"
+  },
+  {
+   "name": "Félix Tshisekedi",
+   "leader_type": "head_of_state",
+   "bio": "President · DR Congo",
+   "f": 1000000,
+   "post": "Warm greetings to everyone in DR Congo.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Warm greetings to everyone in DR Congo.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "Felix Tshisekedi, President of the Democratic Republic of the Congo (55078564106) (cropped).jpg"
+  },
+  {
+   "name": "John Mahama",
+   "leader_type": "head_of_state",
+   "bio": "President · Ghana",
+   "f": 2000000,
+   "post": "Warm greetings to everyone in Ghana.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Warm greetings to everyone in Ghana.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "John Mahama in South Korea 2026.jpeg"
+  },
+  {
+   "name": "Bassirou Diomaye Faye",
+   "leader_type": "head_of_state",
+   "bio": "President · Senegal",
+   "f": 1000000,
+   "post": "Warm greetings to everyone in Senegal.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Warm greetings to everyone in Senegal.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "Bassirou Diomaye Faye 9 juillet 2025 Washington DC (cropped).jpg"
+  },
+  {
+   "name": "Alassane Ouattara",
+   "leader_type": "head_of_state",
+   "bio": "President · Ivory Coast",
+   "f": 1000000,
+   "post": "Warm greetings to everyone in Ivory Coast.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Warm greetings to everyone in Ivory Coast.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": null
+  },
+  {
+   "name": "Paul Biya",
+   "leader_type": "head_of_state",
+   "bio": "President · Cameroon",
+   "f": 500000,
+   "post": "Warm greetings to everyone in Cameroon.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "Warm greetings to everyone in Cameroon.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "Paul Biya in December 14th, 2022.jpg"
+  },
+  {
+   "name": "Emmerson Mnangagwa",
+   "leader_type": "head_of_state",
+   "bio": "President · Zimbabwe",
+   "f": 1000000,
+   "post": "Warm greetings to everyone in Zimbabwe.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Warm greetings to everyone in Zimbabwe.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "Emmerson Mnangagwa at US-Africa Business Summit, 2023 (3x4).jpg"
+  },
+  {
+   "name": "Hakainde Hichilema",
+   "leader_type": "head_of_state",
+   "bio": "President · Zambia",
+   "f": 1000000,
+   "post": "Warm greetings to everyone in Zambia.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Warm greetings to everyone in Zambia.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": null
+  },
+  {
+   "name": "Duma Boko",
+   "leader_type": "head_of_state",
+   "bio": "President · Botswana",
+   "f": 300000,
+   "post": "Warm greetings to everyone in Botswana.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 300000,
+   "first_post": "Warm greetings to everyone in Botswana.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "Duma Boko 2025 (cropped).jpg"
+  },
+  {
+   "name": "Netumbo Nandi-Ndaitwah",
+   "leader_type": "head_of_state",
+   "bio": "President · Namibia",
+   "f": 300000,
+   "post": "Warm greetings to everyone in Namibia.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 300000,
+   "first_post": "Warm greetings to everyone in Namibia.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": null
+  },
+  {
+   "name": "Daniel Chapo",
+   "leader_type": "head_of_state",
+   "bio": "President · Mozambique",
+   "f": 300000,
+   "post": "Warm greetings to everyone in Mozambique.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 300000,
+   "first_post": "Warm greetings to everyone in Mozambique.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "Daniel Chapo, November 2025.jpg"
+  },
+  {
+   "name": "Joseph Boakai",
+   "leader_type": "head_of_state",
+   "bio": "President · Liberia",
+   "f": 300000,
+   "post": "Warm greetings to everyone in Liberia.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 300000,
+   "first_post": "Warm greetings to everyone in Liberia.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "Joseph Boakai in Yokohama (cropped).jpg"
+  },
+  {
+   "name": "Julius Maada Bio",
+   "leader_type": "head_of_state",
+   "bio": "President · Sierra Leone",
+   "f": 500000,
+   "post": "Warm greetings to everyone in Sierra Leone.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "Warm greetings to everyone in Sierra Leone.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "Julius Maada Bio - 2023 (cropped).jpg"
+  },
+  {
+   "name": "Ibrahim Traoré",
+   "leader_type": "head_of_state",
+   "bio": "President · Burkina Faso",
+   "f": 2000000,
+   "post": "Warm greetings to everyone in Burkina Faso.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Warm greetings to everyone in Burkina Faso.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "Ibrahim Traoré portrait.jpg"
+  },
+  {
+   "name": "Assimi Goïta",
+   "leader_type": "head_of_state",
+   "bio": "President · Mali",
+   "f": 500000,
+   "post": "Warm greetings to everyone in Mali.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "Warm greetings to everyone in Mali.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "Assimi Goita at the Kremlin (2026-10-30) (cropped).jpg"
+  },
+  {
+   "name": "Abdourahamane Tchiani",
+   "leader_type": "head_of_state",
+   "bio": "President · Niger",
+   "f": 200000,
+   "post": "Warm greetings to everyone in Niger.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 200000,
+   "first_post": "Warm greetings to everyone in Niger.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "Abdourahamane Tiani in 2024 (cropped).png"
+  },
+  {
+   "name": "Mahamat Déby",
+   "leader_type": "head_of_state",
+   "bio": "President · Chad",
+   "f": 300000,
+   "post": "Warm greetings to everyone in Chad.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 300000,
+   "first_post": "Warm greetings to everyone in Chad.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "Mahamat Déby (2).jpg"
+  },
+  {
+   "name": "Brice Oligui Nguema",
+   "leader_type": "head_of_state",
+   "bio": "President · Gabon",
+   "f": 500000,
+   "post": "Warm greetings to everyone in Gabon.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "Warm greetings to everyone in Gabon.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "Brice Oligui Nguema 2025.png"
+  },
+  {
+   "name": "Denis Sassou Nguesso",
+   "leader_type": "head_of_state",
+   "bio": "President · Republic of the Congo",
+   "f": 200000,
+   "post": "Warm greetings to everyone in Republic of the Congo.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 200000,
+   "first_post": "Warm greetings to everyone in Republic of the Congo.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "Denis Sassou Nguesso on April 29, 2026 (cropped).jpg"
+  },
+  {
+   "name": "Faure Gnassingbé",
+   "leader_type": "head_of_state",
+   "bio": "President · Togo",
+   "f": 300000,
+   "post": "Warm greetings to everyone in Togo.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 300000,
+   "first_post": "Warm greetings to everyone in Togo.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "Fumio Kishida and Faure Gnassingbé before the funeral of Shinzo Abe (1) (cropped).jpg"
+  },
+  {
+   "name": "Évariste Ndayishimiye",
+   "leader_type": "head_of_state",
+   "bio": "President · Burundi",
+   "f": 200000,
+   "post": "Warm greetings to everyone in Burundi.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 200000,
+   "first_post": "Warm greetings to everyone in Burundi.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "Évariste Ndayishimiye (3x4 cropped).jpg"
+  },
+  {
+   "name": "Hassan Sheikh Mohamud",
+   "leader_type": "head_of_state",
+   "bio": "President · Somalia",
+   "f": 500000,
+   "post": "Warm greetings to everyone in Somalia.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "Warm greetings to everyone in Somalia.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "His Excellency President Hassan Sheikh Mohamud (3x4 cropped).jpg"
+  },
+  {
+   "name": "Ismaïl Omar Guelleh",
+   "leader_type": "head_of_state",
+   "bio": "President · Djibouti",
+   "f": 100000,
+   "post": "Warm greetings to everyone in Djibouti.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 100000,
+   "first_post": "Warm greetings to everyone in Djibouti.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": null
+  },
+  {
+   "name": "Isaias Afwerki",
+   "leader_type": "head_of_state",
+   "bio": "President · Eritrea",
+   "f": 50000,
+   "post": "Warm greetings to everyone in Eritrea.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 50000,
+   "first_post": "Warm greetings to everyone in Eritrea.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "Isaias Afewerki (2026-10-30).jpg"
+  },
+  {
+   "name": "Salva Kiir Mayardit",
+   "leader_type": "head_of_state",
+   "bio": "President · South Sudan",
+   "f": 200000,
+   "post": "Warm greetings to everyone in South Sudan.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 200000,
+   "first_post": "Warm greetings to everyone in South Sudan.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "Salva Kiir at the Kremlin (2026-10-30) (cropped).jpg"
+  },
+  {
+   "name": "Navin Ramgoolam",
+   "leader_type": "head_of_state",
+   "bio": "Prime Minister · Mauritius",
+   "f": 100000,
+   "post": "Warm greetings to everyone in Mauritius.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 100000,
+   "first_post": "Warm greetings to everyone in Mauritius.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": null
+  },
+  {
+   "name": "Mswati III",
+   "leader_type": "head_of_state",
+   "bio": "King · Eswatini",
+   "f": 200000,
+   "post": "Warm greetings to everyone in Eswatini.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Meeting young people today",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 200000,
+   "first_post": "Warm greetings to everyone in Eswatini.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Meeting young people today",
+    "Thank you to the staff"
+   ],
+   "photo": "Mswati III 20261010.jpg"
+  },
+  {
+   "name": "Letsie III",
+   "leader_type": "head_of_state",
+   "bio": "King · Lesotho",
+   "f": 100000,
+   "post": "Warm greetings to everyone in Lesotho.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Meeting young people today",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 100000,
+   "first_post": "Warm greetings to everyone in Lesotho.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Meeting young people today",
+    "Thank you to the staff"
+   ],
+   "photo": "King Letsie III at the Enthronement of Naruhito (1).jpg"
+  },
+  {
+   "name": "Peter Mutharika",
+   "leader_type": "head_of_state",
+   "bio": "President · Malawi",
+   "f": 500000,
+   "post": "Warm greetings to everyone in Malawi.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "Warm greetings to everyone in Malawi.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "Malawian President Peter Mutharika in 2020.jpg"
+  },
+  {
+   "name": "Adama Barrow",
+   "leader_type": "head_of_state",
+   "bio": "President · The Gambia",
+   "f": 300000,
+   "post": "Warm greetings to everyone in The Gambia.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 300000,
+   "first_post": "Warm greetings to everyone in The Gambia.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "Adama Barrow at the 15th OIC Summit 2.jpg"
+  },
+  {
+   "name": "Mamady Doumbouya",
+   "leader_type": "head_of_state",
+   "bio": "President · Guinea",
+   "f": 300000,
+   "post": "Warm greetings to everyone in Guinea.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 300000,
+   "first_post": "Warm greetings to everyone in Guinea.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "Mamadi Doumbouya 2022.jpg"
+  },
+  {
+   "name": "Faustin-Archange Touadéra",
+   "leader_type": "head_of_state",
+   "bio": "President · Central African Republic",
+   "f": 100000,
+   "post": "Warm greetings to everyone in Central African Republic.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 100000,
+   "first_post": "Warm greetings to everyone in Central African Republic.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "Visit of Faustin-Archange Touadéra, President of the Central African Republic, to the European Commission (P067074-430913, cropped).jpg"
+  },
+  {
+   "name": "Teodoro Obiang Nguema Mbasogo",
+   "leader_type": "head_of_state",
+   "bio": "President · Equatorial Guinea",
+   "f": 100000,
+   "post": "Warm greetings to everyone in Equatorial Guinea.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 100000,
+   "first_post": "Warm greetings to everyone in Equatorial Guinea.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "2026 Teodoro Obiang (cropped).jpg"
+  }
+ ]
+}
