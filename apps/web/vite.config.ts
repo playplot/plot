@@ -1,0 +1,50 @@
+// Two builds from one source:
+//   vite build                 → dist/        the hosted app (real URLs, installable PWA, Claude through /api)
+//   vite build --mode offline  → dist/ALTER.html  one self-contained file: no network, scripted replies
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import { viteSingleFile } from 'vite-plugin-singlefile';
+import { VitePWA } from 'vite-plugin-pwa';
+import { renameSync, rmSync } from 'node:fs';
+
+export default defineConfig(({ mode }) => {
+  const offline = mode === 'offline';
+  return {
+    base: './',
+    define: { 'import.meta.env.OFFLINE': JSON.stringify(offline) },
+    // 127.0.0.1:4317 is the same origin the old build used, so existing saves load.
+    server: { host: '127.0.0.1', port: 4317, strictPort: true, proxy: { '/api': 'http://127.0.0.1:4318' } },
+    build: offline ? { outDir: 'dist-offline', emptyOutDir: true, assetsInlineLimit: Infinity } : { outDir: 'dist', emptyOutDir: true },
+    plugins: [
+      react(),
+      offline
+        ? [
+            viteSingleFile(),
+            {
+              name: 'alter-offline-name',
+              closeBundle: () => {
+                renameSync('dist-offline/index.html', 'dist/ALTER.html');
+                rmSync('dist-offline', { recursive: true });
+              },
+            },
+          ]
+        : VitePWA({
+            registerType: 'autoUpdate',
+            manifest: {
+              name: 'ALTER',
+              short_name: 'ALTER',
+              description: 'Live another life.',
+              start_url: './',
+              display: 'standalone',
+              background_color: '#000000',
+              theme_color: '#000000',
+              icons: [{ src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }],
+            },
+            workbox: {
+              navigateFallbackDenylist: [/^\/api\//],
+              runtimeCaching: [{ urlPattern: /^https:\/\/commons\.wikimedia\.org\//, handler: 'CacheFirst', options: { cacheName: 'photos', expiration: { maxEntries: 300 } } }],
+            },
+          }),
+    ],
+  };
+});

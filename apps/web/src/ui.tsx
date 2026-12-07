@@ -1,0 +1,275 @@
+// Small building blocks shared by every screen, ported from the old string helpers (icon, ava, pic, row, …).
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useNavigate } from 'react-router';
+import { animate } from 'motion/react';
+import { accountHandle, mentionTokens, resolvedMentions, who, type Id } from '@alter/core';
+import { photoOf, starOf } from './photos';
+import { closeSheet, commit, open, world } from './store';
+import { t } from './i18n';
+
+const paths = {
+  home: 'M3 10L12 3L21 10V21H15V14H9V21H3Z',
+  explore: 'M21 21L16 16 M18 10A8 8 0 1 1 2 10A8 8 0 0 1 18 10',
+  create: 'M12 4V20M4 12H20',
+  messages: 'M21 4H3V18H7V22L13 18H21Z M7 9H17M7 13H13',
+  profile: 'M16 7A4 4 0 1 1 8 7A4 4 0 1 1 16 7 M4 21Q4 14 12 14T20 21',
+  notes: 'M5 10C5 0 19 0 19 10L21 17H3ZM10 20Q12 23 14 20',
+  time: 'M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M12 7V12L16 14',
+  back: 'M20 12H4M11 5L4 12L11 19',
+  arrow: 'M4 12H20M13 5L20 12L13 19',
+  close: 'M6 6L18 18M18 6L6 18',
+  like: 'M12 21L4 13C-3 5 7 0 12 7C17 0 27 5 20 13Z',
+  repost: 'M3 12V7H19L15 3M21 12V17H5L9 21',
+  save: 'M6 3H18V21L12 17L6 21Z',
+  theme: 'M20 15A9 9 0 0 1 9 3A9 9 0 1 0 20 15Z',
+  event: 'M3 5H21V21H3ZM3 10H21M8 3V7M16 3V7',
+  rewind: 'M4 4V10H10M4 10A9 9 0 1 1 5 17',
+  send: 'M2 10L22 2L14 22L11 13ZM11 13L22 2',
+  edit: 'M4 20L5 15L17 3L21 7L9 19Z',
+  progress: 'M12 3L14.5 9H21L16 13L18 20L12 16L6 20L8 13L3 9H9.5Z',
+  check: 'M5 12L10 17L19 7',
+  image: 'M3 5H21V19H3Z M3 16L9 11L14 15L17 12L21 16 M15 8.5A1.5 1.5 0 1 1 18 8.5A1.5 1.5 0 0 1 15 8.5',
+  views: 'M4 20V12M10 20V6M16 20V10M22 20V3',
+};
+export type IconName = keyof typeof paths;
+export const Icon = ({ n, w = 21 }: { n: IconName; w?: number }) => (
+  <svg
+    aria-hidden="true"
+    width={w}
+    height={w}
+    viewBox="0 0 24 24"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    fill="none"
+  >
+    <path d={paths[n]} />
+  </svg>
+);
+
+export const Logo = () => (
+  <div className="logo">
+    <svg aria-hidden="true" width="31" height="29" viewBox="0 0 32 30">
+      <path fill="currentColor" d="M0 28L14 2H20L7 28ZM17 13L21 6L32 28H14L17 22H22Z" />
+    </svg>
+    ALTER
+  </div>
+);
+
+export const num = (n: number) => Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(n);
+export const Bar = ({ n }: { n: number }) => (
+  <div className="bar">
+    <i style={{ width: n + '%' }} />
+  </div>
+);
+export const Signed = ({ v }: { v: number }) => <span className={v < 0 ? 'down' : 'up'}>{(v > 0 ? '+' : '') + v}</span>;
+
+/** A number that counts to its new value (followers after a post). Instant for reduced motion via MotionConfig. */
+export function Count({ n }: { n: number }) {
+  const [shown, setShown] = useState(n);
+  const from = useRef(n);
+  useEffect(() => {
+    if (from.current === n) return;
+    const c = animate(from.current, n, { duration: 0.8, ease: 'easeOut', onUpdate: (x) => setShown(Math.round(x)) });
+    from.current = n;
+    return () => c.stop();
+  }, [n]);
+  return <>{num(shown)}</>;
+}
+
+/** A plain letter avatar with the photo on top when there is one; a broken photo just disappears. */
+export function Ava({ n, src, w, kind }: { n: string; src?: string; w: number; kind?: string }) {
+  const [broken, setBroken] = useState('');
+  return (
+    <span
+      className="face mono"
+      data-avatar={kind || undefined}
+      style={{ width: w, height: w, fontSize: Math.round(w * 0.42), background: 'var(--avatar)' }}
+    >
+      {([...(n || '?')][0] || '?').toUpperCase()}
+      {src && broken !== src && <img src={src} alt="" loading="lazy" onError={() => setBroken(src)} />}
+    </span>
+  );
+}
+export function Pic({ a, w }: { a: Id; w: number }) {
+  const { label, src, kind } = photoOf(a);
+  return <Ava n={label} src={src} w={w} kind={kind} />;
+}
+
+export const nameOf = (a: Id) => (a === -1 ? world().me.name : who(world(), a)[0]);
+export const handleOf = (a: Id) => accountHandle(world(), a);
+export const pathOf = (a: Id) => (a === -1 ? '/profile' : '/u/' + a);
+
+export function Person({ a, w = 44 }: { a: Id; w?: number }) {
+  const go = useNavigate();
+  return (
+    <button
+      type="button"
+      className="portrait"
+      aria-label={'View ' + (a === -1 ? 'your profile' : nameOf(a))}
+      title={'View ' + (a === -1 ? 'your profile' : nameOf(a))}
+      onClick={() => go(pathOf(a))}
+    >
+      <Pic a={a} w={w} />
+    </button>
+  );
+}
+
+/** A tappable row: picture, name, one line under it. */
+export function Row({ a, text, onClick, extra }: { a: Id; text: string; onClick?: () => void; extra?: ReactNode }) {
+  const go = useNavigate();
+  return (
+    <button type="button" className="row" onClick={onClick || (() => go(pathOf(a)))}>
+      <Pic a={a} w={45} />
+      <span className="grow">
+        <b>{nameOf(a)}</b>
+        <small dir="auto">{text}</small>
+      </span>
+      {extra}
+    </button>
+  );
+}
+
+const badgePath = (() => {
+  let d = '';
+  for (let i = 0; i < 16; i++) {
+    const r = i % 2 ? 9.6 : 11.4,
+      th = (i * Math.PI) / 8 - Math.PI / 2;
+    d += (i ? 'L' : 'M') + (12 + r * Math.cos(th)).toFixed(2) + ' ' + (12 + r * Math.sin(th)).toFixed(2);
+  }
+  return d + 'Z';
+})();
+export const Badge = ({ gold = false }: { gold?: boolean }) => (
+  <svg
+    className={'verified' + (gold ? ' gold' : '')}
+    viewBox="0 0 24 24"
+    width="18"
+    height="18"
+    role="img"
+    aria-label={gold ? 'Verified organisation' : 'Verified account'}
+  >
+    <path d={badgePath} strokeWidth="2.4" strokeLinejoin="round" />
+    <path
+      d="M7.6 12.4l3 3 5.8-6.2"
+      fill="none"
+      stroke="#fff"
+      strokeWidth="2.3"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+/** A person in a list, X-style: picture, name, handle, followers, bio, and a follow button. */
+export function Identity(props: {
+  onClick: () => void;
+  avatar: ReactNode;
+  label: string;
+  user: string;
+  bio: string;
+  followers: number;
+  badge?: boolean;
+  follow?: ReactNode;
+}) {
+  return (
+    <div className="account">
+      <button type="button" className="row" onClick={props.onClick}>
+        {props.avatar}
+        <span className="grow">
+          <b>
+            {props.label}
+            {props.badge && <Badge />}
+          </b>
+          <small>
+            @{props.user} · {num(props.followers)} {t('followers')}
+          </small>
+          <span className="account-bio" dir="auto">
+            {props.bio}
+          </span>
+        </span>
+      </button>
+      {props.follow}
+    </div>
+  );
+}
+
+export function FollowButton({ a }: { a: Id }) {
+  const s = world(),
+    on = s.following.includes(a);
+  const toggle = () => {
+    if (on)
+      return open(
+        'Unfollow ' + nameOf(a) + '?',
+        <>
+          <p>Their posts will leave your Following feed.</p>
+          <SheetButton className="primary" onClick={() => setFollow(a, false)}>
+            Unfollow
+          </SheetButton>
+          <SheetButton className="secondary">Cancel</SheetButton>
+        </>,
+      );
+    setFollow(a, true);
+  };
+  return (
+    <button type="button" className={'follow' + (on ? ' on' : '')} aria-pressed={on} onClick={toggle}>
+      {t(on ? 'Following' : 'Follow')}
+    </button>
+  );
+}
+export function setFollow(a: Id, on: boolean) {
+  const s = world();
+  s.following = on ? [...new Set([...s.following, a])] : s.following.filter((x) => x !== a);
+  commit();
+}
+
+/** A button inside a sheet: runs its action, then closes the sheet (like every old data-a button did). */
+export function SheetButton({
+  onClick,
+  className = 'option',
+  children,
+  label,
+}: {
+  onClick?: () => void;
+  className?: string;
+  children: ReactNode;
+  label?: string;
+}) {
+  return (
+    <button
+      type="button"
+      className={className}
+      aria-label={label}
+      onClick={() => {
+        closeSheet();
+        onClick?.();
+      }}
+    >
+      {children}
+    </button>
+  );
+}
+
+/** Text with @mentions turned into links to the person. */
+export function MentionText({ text }: { text: string }) {
+  const go = useNavigate();
+  const s = world(),
+    found = resolvedMentions(s, text),
+    out: ReactNode[] = [];
+  let offset = 0;
+  for (const match of mentionTokens(text)) {
+    const a = found.get(match.index);
+    if (a === undefined) continue;
+    out.push(text.slice(offset, match.index));
+    out.push(
+      <button type="button" className="mention" key={match.index} onClick={() => go(pathOf(a))}>
+        {match[0]}
+      </button>,
+    );
+    offset = match.index + match[0].length;
+  }
+  out.push(text.slice(offset));
+  return <>{out}</>;
+}
+
+export const isStar = (a: Id) => !!starOf(a);

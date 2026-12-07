@@ -5,3 +5,8 @@ node_modules/
 .browser*/
 *.png
 *.log
+chatgpt-chat-ALTER.md
+playwright-report/
+test-results/
+*.tsbuildinfo
+podcli-clips/

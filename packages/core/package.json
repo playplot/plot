@@ -1,0 +1,17 @@
+{
+  "name": "@alter/core",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "ALTER's game rules, catalog, save format and API contracts. Pure TypeScript, no DOM, shared by the web app, the server and a future native app.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.test.json"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}

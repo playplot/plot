@@ -1,0 +1,183 @@
+// One post laid out like X (avatar left, everything else beside it), and the feed with day dividers.
+import { Fragment } from 'react';
+import { useNavigate } from 'react-router';
+import { motion } from 'motion/react';
+import { bond, today, who, type Post } from '@alter/core';
+import { Badge, Icon, MentionText, Person, handleOf, nameOf, num, pathOf } from './ui';
+import { safePhoto, starOf } from './photos';
+import { OutcomeBody, ago, postMenu } from './sheets';
+import { commit, say, useWorldVersion, world } from './store';
+import { t } from './i18n';
+
+const keys = { like: 'liked', repost: 'shared', save: 'saved' } as const;
+type Action = keyof typeof keys;
+export const views = (p: Post) =>
+  Math.round(p.likes * (25 + ((p.id * 7) % 35))) + p.replies.length * 140 + ((p.id * 97) % 500) + 40;
+
+function Control({ p, action }: { p: Post; action: Action }) {
+  const on = !!p[keys[action]];
+  const label = { save: 'Bookmark', like: 'Like', repost: 'Repost' }[action];
+  const cls = action === 'save' ? 'bookmark' : on ? (action === 'like' ? 'heart' : 'on') : '';
+  return (
+    <button
+      type="button"
+      className={cls}
+      aria-pressed={on}
+      aria-label={label}
+      title={label}
+      onClick={() => {
+        p[keys[action]] = !on;
+        if (action !== 'save') bond(world(), p.a, on ? -1 : 1);
+        commit();
+        if (action !== 'like') say(!on ? (action === 'save' ? 'Bookmarked' : 'Reposted to profile') : 'Removed');
+      }}
+    >
+      <motion.span
+        key={String(on)}
+        style={{ display: 'inline-flex' }}
+        initial={on ? { scale: 0.6 } : false}
+        animate={{ scale: 1 }}
+        transition={{ type: 'spring', stiffness: 600, damping: 12 }}
+      >
+        <Icon n={action} w={18} />
+      </motion.span>
+      {action === 'save' ? '' : num((action === 'like' ? p.likes : p.shares) + Number(on))}
+    </button>
+  );
+}
+
+export function PostCard({ p, open = false }: { p?: Post; open?: boolean }) {
+  useWorldVersion();
+  const go = useNavigate();
+  if (!p) return <p className="empty">This post is unavailable.</p>;
+  const s = world(),
+    a = p.a,
+    c = starOf(a);
+  const big = a >= 0 && (c || /^News/.test(who(s, a)?.[1] || ''));
+  const aboutMe = a !== -1 && (p.text.includes('@' + s.me.handle) || p.text.includes(s.me.name));
+  const img = safePhoto(p.img);
+  return (
+    <article className={(open ? 'open' : '') + (aboutMe ? ' about-me' : '')} data-post={p.id}>
+      <Person a={a} w={40} />
+      <div className="body">
+        {p.shared && (
+          <small className="re">
+            <Icon n="repost" w={14} /> You reposted
+          </small>
+        )}
+        <div className="by">
+          <button type="button" className="who" onClick={() => go(pathOf(a))}>
+            <b>{nameOf(a)}</b>
+            {big && <Badge gold={!c} />}
+            <small>
+              @{handleOf(a)} · {ago(s, p.time)}
+            </small>
+          </button>
+          {a === -1 && (
+            <button
+              type="button"
+              className="more"
+              aria-label="More options"
+              title="More options"
+              onClick={() => postMenu(p.id)}
+            >
+              <span aria-hidden="true">···</span>
+            </button>
+          )}
+          <Control p={p} action="save" />
+        </div>
+        <div
+          className="copy"
+          dir="auto"
+          data-post-body={open ? undefined : p.id}
+          onClick={(e) =>
+            !open && !(e.target as Element).closest('button') && !getSelection()?.toString() && go('/post/' + p.id)
+          }
+        >
+          <MentionText text={p.text} />
+        </div>
+        {img && <img className="photo" src={img} alt="Photo in the post" loading="lazy" />}
+        <div className="actions">
+          <button
+            type="button"
+            className="reply"
+            aria-label="Replies"
+            title="Replies"
+            onClick={() => go('/post/' + p.id)}
+          >
+            <Icon n="messages" w={18} />
+            {num(Math.max(p.replies.length, p.talk || 0))}
+          </button>
+          <Control p={p} action="repost" />
+          <Control p={p} action="like" />
+          <span className="views" aria-label={num(views(p)) + ' views'}>
+            <Icon n="views" w={16} />
+            {num(views(p))}
+          </span>
+        </div>
+      </div>
+      {open && p.out && (
+        <details className="wide-out">
+          <summary>Post outcome</summary>
+          <OutcomeBody o={p.out} />
+        </details>
+      )}
+      {open && (
+        <div className="thread">
+          {p.replies.map(([i, text], k) => (
+            <div className="comment" key={k}>
+              <Person a={i} w={36} />
+              <div>
+                <button type="button" onClick={() => go(pathOf(i))}>
+                  <b>{nameOf(i)}</b>
+                  {i >= 0 && i < 1000 && starOf(i) && <Badge />}
+                </button>{' '}
+                <small>@{handleOf(i)}</small>
+                <div dir="auto">
+                  <MentionText text={text} />
+                </div>
+                {i !== -1 && (
+                  <button
+                    type="button"
+                    className="replyto"
+                    aria-label={'Reply to ' + nameOf(i)}
+                    title={'Reply to ' + nameOf(i)}
+                    onClick={() => replyTo(i)}
+                  >
+                    <Icon n="messages" w={14} /> {t('Reply')}
+                  </button>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </article>
+  );
+}
+
+/** "Reply" under a comment: tags that person in the reply box. */
+let replyHook: ((a: number) => void) | null = null;
+export const onReplyTo = (f: typeof replyHook) => {
+  replyHook = f;
+};
+const replyTo = (a: number) => replyHook?.(a);
+
+export function Feed({ posts }: { posts: Post[] }) {
+  const s = world();
+  if (!posts.length) return <p className="empty">Nothing here yet.</p>;
+  // A divider whenever the feed crosses into an earlier day.
+  const rows = [];
+  let last = today(s);
+  for (const p of posts) {
+    const d = 1 + Math.floor((p.time + 1080) / 1440);
+    rows.push(
+      <Fragment key={p.id}>
+        {d < last && <p className="day">{today(s) - d === 1 ? t('Yesterday') : 'Day ' + d}</p>}
+        <PostCard p={p} />
+      </Fragment>,
+    );
+    last = Math.min(last, d);
+  }
+  return <>{rows}</>;
+}

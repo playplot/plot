@@ -15,3 +15,29 @@ Manual device testing, comprehensive accessibility review and individual verific
 Chrome reported zero uncaught page exceptions. On the same synthetic saved football world, the median synchronous like-handler duration over 20 toggles was 36 ms on the baseline and 1.9 ms on the redesign. The original post element survived zero baseline toggles and all 20 redesign toggles. These measurements cover click handling on this machine. Chrome screenshots of the baseline desktop, redesigned desktop, Ronaldo profile and mobile feed are in the ignored dist directory.
 
 On 2026-12-07 Milestone 9 was checked. Fifteen tests pass and browser.js passed at all five widths. Live at http://localhost:4317: the intro ran once per session; the sidebar collapsed to 76 px and back; liking a post added the burst; a story showed its own Commons photo and caption; opening Explore marked the page as entering; Cristiano Ronaldo's profile had Follow, Message and the chemistry select but no photo or cover upload, while the made-up Maya Cole kept both uploads. The user's "Viral in LA" save loaded with all 53 posts and the new empty story list. Not checked live: Claude-written story captions (they arrive on the next time advance).
+
+On 2026-12-07 Milestone 10 was checked. 18 engine tests and the DOM flow pass (new: reach follows followers and heat; answering a commenter under your own post; star story photo is never the avatar). browser.js reported PASS with 97 checks across 320-1920 px after its second world changed from Dubai to Pop Stars. Live at http://localhost:4317 offline: a new world had no Dubai card, 0% trust, nobody followed and no chats; "hi" with 25K followers got 113 likes and "I got the Epstein files!!" got 3,762; delete, confirm and Undo worked; the logo collapsed the sidebar at 1440 px; three "See tomorrow's reactions" runs each showed the day card, a 10-new-posts pill and 5 highlighted posts about the player (the first run showed five identical lines, fixed). With Claude, replying to Maya under your own post made her answer in character. Photos: 13 made-up accounts got 13 different themed photos; Ariana Grande showed her avatar, a concert cover and a different on-stage story photo; Jade (made-up, followed) had no story. All 200 candidate photos were checked by eye on a contact sheet; 12 more were dropped (people, drawings, off-topic). The user's Viral in LA save loaded with all 53 posts. Not checked: the next-day wave written by Claude (all three runs were offline).
+
+## Rebuild checks (2026-12-07, branch `rebuild`)
+
+- `npm test`: core 22 passed (incl. parity with the legacy engine on all presets), server 7 passed (fake Claude), legacy suites still pass.
+- `npm run typecheck`, `npx eslint apps packages`: clean.
+- Live, new page on localhost:4319 with Claude on: persona → Pop Stars world → post → Claude outcome → "See tomorrow's reactions" → Day 2 card, 10 Claude-written posts, new-posts pill. Like redraws; Explore lists 142 accounts.
+- Phone width 375 px: drawer opens, no sideways scroll. Arabic: right-to-left, nav translated. Light mode correct.
+- Offline `ALTER.html`: persona → world → post → scripted outcome → next day (10 posts); hash URLs; bundled star photos; zero outside requests.
+- Real save on 127.0.0.1:4317 in the new page: "Viral in LA" loads with 53 posts, 2 stories, 6 unread DMs, the second world listed, no errors. Backup kept at `alter.backup.2026-12-07` in the same storage.
+- Not yet: Playwright e2e at 12 widths; story viewer, events, plans, crop and DMs were ported but not clicked through in the new page.
+
+## Cut-over (2026-12-07)
+
+- `npm run e2e` (Playwright, Edge, offline build, fresh storage per test): 13 passed. 12 widths (320–1920 px) × 8 screens with no sideways scroll, plus a full day: post → outcome → next day → reply → follow Taylor Swift → DM → event → plan that happens → progress → delete + Undo → Arabic survives reload, no page errors.
+- It caught a real bug: offline, the outcome sheet closed itself right after posting (the dialog's late close event); fixed in `SheetHost`.
+- `npm test`: core 19, server 7. `npm run typecheck`, `npm run lint`, `npm run build`: clean.
+- The legacy files (app.js, engine.js, ai.js, celebs.js, build.js, browser.js, style.css, index.html, engine.test.js, flow.test.js) and the parity test are deleted. browser.js and flow.test.js are replaced by `apps/web/e2e`.
+
+## Small things (2026-12-07)
+
+- `npm run e2e`: 16 passed. New: stories (follow two stars, open the tray, pause and resume, step forward and back, reply lands in DMs, the bubble turns viewed), profile photo (upload a PNG, crop sheet, zoom, Save photo, the JPEG lands in `s.pics`, Restore default), and an event answered in your own words (outcome and next-day button).
+- `npm test` core 19, server 7; `npm run typecheck`, `npm run lint`, `npm run build`: clean after regenerating the lockfile.
+- `npm audit`: 0 vulnerabilities (a `glob` override to 15.0.2 for workbox-build; the PWA still precaches 9 files).
+- `npm run dev -w @alter/server` (`tsx watch`) restarts on edits again and answered `/api/status`.

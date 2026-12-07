@@ -1,0 +1,312 @@
+// The page: sidebar, the current screen, the right rail, the sheet and the toast.
+import { StrictMode, useEffect, useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import {
+  createBrowserRouter,
+  createHashRouter,
+  Outlet,
+  RouterProvider,
+  ScrollRestoration,
+  useLocation,
+  useMatch,
+  useNavigate,
+} from 'react-router';
+import { MotionConfig } from 'motion/react';
+import { castOf, celebs, close as closest, star } from '@alter/core';
+import './styles.css';
+import { useStore, world, prefs } from './store';
+import { checkStatus } from './api';
+import { bindNav } from './nav';
+import { clock, startEvent } from './actions';
+import { SheetHost, timeView, openDrawer, follow, mainLinks, linkIcon, linkLabel, linkPath, type Link } from './sheets';
+import {
+  Bookmarks,
+  Chat,
+  Explore,
+  Home,
+  Messages,
+  Notifications,
+  PostPage,
+  Profile,
+  Progress,
+  Trending,
+  Welcome,
+  Worlds,
+} from './pages';
+import { Icon, Logo, Pic, Row, nameOf } from './ui';
+import { commons } from './photos';
+import { t } from './i18n';
+
+const mobileLinks: Link[] = ['home', 'explore', 'create', 'notes', 'messages'];
+const titles: [string, string][] = [
+  ['/explore', 'Explore'],
+  ['/notifications', 'Notifications'],
+  ['/messages/', 'Conversation'],
+  ['/messages', 'Messages'],
+  ['/post/', 'Post'],
+  ['/bookmarks', 'Bookmarks'],
+  ['/progress', 'Progress'],
+  ['/worlds', 'Worlds'],
+  ['/profile', 'Profile'],
+];
+
+function NavLink({ n, mobile = false }: { n: Link; mobile?: boolean }) {
+  const s = world(),
+    { pathname } = useLocation();
+  const selected =
+    n !== 'settings' && n !== 'create' && (linkPath[n] === '/' ? pathname === '/' : pathname.startsWith(linkPath[n]));
+  const count = n === 'notes' ? s.seen : n === 'messages' ? s.unread.length : 0;
+  const cls = [selected ? 'selected' : '', n, !mobile && !mobileLinks.includes(n) ? 'desktop-only' : ''].join(' ');
+  const label = t(linkLabel[n]);
+  return (
+    <button
+      type="button"
+      className={cls}
+      aria-current={selected ? 'page' : undefined}
+      aria-label={label + (count ? ' (' + count + ' unread)' : '')}
+      title={label}
+      onClick={() => follow(n)}
+    >
+      <Icon n={n === 'create' ? 'create' : linkIcon(n)} w={22} />
+      <span>{label}</span>
+      {count > 0 && <i aria-hidden="true" />}
+    </button>
+  );
+}
+
+const toggleNav = (force?: string) => {
+  const m = force ?? (document.documentElement.dataset.nav === 'mini' ? '' : 'mini');
+  document.documentElement.dataset.nav = m;
+  try {
+    localStorage.setItem('alter.nav', m);
+  } catch {
+    /* session only */
+  }
+};
+
+function Shell() {
+  useStore((x) => x.v);
+  const aiOn = useStore((x) => x.aiOn),
+    volatile = useStore((x) => x.volatile);
+  const go = useNavigate(),
+    { pathname, key } = useLocation();
+  const s = world();
+  const person = useMatch('/u/:id'),
+    starPage = useMatch('/star/:i');
+  const deep = /^\/(messages\/|post\/|u\/|star\/|notifications)/.test(pathname);
+  const back = deep && (window.history.state?.idx ?? 0) > 0;
+  const title = person
+    ? nameOf(Number(person.params.id))
+    : starPage
+      ? celebs[Number(starPage.params.i)]?.[0] || ''
+      : pathname === '/profile'
+        ? s.me.name
+        : t(titles.find(([p]) => pathname.startsWith(p))?.[1] || 'Home');
+  const mosaic = castOf(s)
+    .map((c) => star(c[0])?.[4])
+    .filter((f): f is string => !!f);
+  return (
+    <div className="shell">
+      <aside
+        onPointerDown={(e) => (asideX = e.clientX)}
+        onPointerUp={(e) => {
+          if (asideX == null) return;
+          const dx = (e.clientX - asideX) * (prefs().lang === 'ar' ? -1 : 1);
+          asideX = null;
+          if (Math.abs(dx) > 60) toggleNav(dx < 0 ? 'mini' : '');
+        }}
+      >
+        <button
+          type="button"
+          className="logo-toggle"
+          aria-label="Collapse or expand the sidebar"
+          title="Collapse or expand the sidebar"
+          onClick={() => (matchMedia('(min-width:1131px)').matches ? toggleNav() : go('/'))}
+        >
+          <Logo />
+        </button>
+        <nav className="desktop-nav" aria-label="Main navigation">
+          {mainLinks.map((n) => (
+            <NavLink key={n} n={n} />
+          ))}
+          <NavLink n="create" />
+        </nav>
+        <nav className="mobile-nav" aria-label="Mobile navigation">
+          {mobileLinks.map((n) => (
+            <NavLink key={n} n={n} mobile />
+          ))}
+        </nav>
+        <div className="bottom">
+          <Row a={-1} text={'@' + s.me.handle} onClick={() => go('/profile')} />
+        </div>
+      </aside>
+      <section className="main enter" key={key}>
+        <header>
+          {back ? (
+            <button type="button" data-a="back" aria-label={t('Back')} title={t('Back')} onClick={() => go(-1)}>
+              <Icon n="back" />
+            </button>
+          ) : (
+            <button
+              type="button"
+              className="mobile-only"
+              aria-label={t('Open navigation')}
+              title={t('Open navigation')}
+              onClick={openDrawer}
+            >
+              <Pic a={-1} w={33} />
+            </button>
+          )}
+          <h3>{title}</h3>
+          <button type="button" className="clock" aria-label="Timeline" title="Timeline" onClick={timeView}>
+            <Icon n="time" w={16} />
+            {clock()}
+          </button>
+        </header>
+        <Outlet />
+      </section>
+      <section className="rail" aria-label="Current world">
+        <button type="button" className="rail-search" onClick={() => go('/explore')}>
+          <Icon n="explore" w={18} /> Search ALTER
+        </button>
+        <div className="world">
+          {prefs().photos === 'on' &&
+            mosaic.length > 0 &&
+            location.protocol.startsWith('http') &&
+            !import.meta.env.OFFLINE && (
+              <div className="mosaic" aria-hidden="true">
+                {mosaic.slice(0, 8).map((f) => (
+                  <img key={f} src={commons(f)} alt="" loading="lazy" onError={(e) => e.currentTarget.remove()} />
+                ))}
+              </div>
+            )}
+          <small>{clock()}</small>
+          <h2>{s.name || 'Dubai After Hours (old save)'}</h2>
+        </div>
+        <div className="rail-actions">
+          <button type="button" onClick={timeView}>
+            <Icon n="time" w={16} />
+            {t('Advance time')}
+          </button>
+          <button type="button" onClick={startEvent}>
+            <Icon n="event" w={16} />
+            {t('Start an event')}
+          </button>
+        </div>
+        <Trending />
+        <h3>In your circle</h3>
+        {closest(s)
+          .filter((a) => s.trust[a] >= 30)
+          .slice(0, 4)
+          .map((a) => (
+            <Row key={a} a={a} text={castOf(s)[a][1].split(' · ')[0]} />
+          ))}
+        {!closest(s).some((a) => s.trust[a] >= 30) && (
+          <p className="empty-hint">Nobody yet. Follow, reply and DM people to build your circle.</p>
+        )}
+        <small>
+          {aiOn ? 'Claude replies' : 'Local simulation'} · {volatile ? 'Session only' : 'Autosaved'}
+        </small>
+      </section>
+    </div>
+  );
+}
+let asideX: number | null = null;
+
+function Toast() {
+  const toast = useStore((x) => x.toast);
+  return (
+    <div id="toast" role="status">
+      {toast && (
+        <>
+          {toast.text}
+          {toast.action && (
+            <button type="button" className="undo" onClick={() => (useStore.setState({ toast: null }), toast.action?.run())}>
+              {toast.action.label}
+            </button>
+          )}
+        </>
+      )}
+    </div>
+  );
+}
+
+function Root() {
+  const go = useNavigate();
+  bindNav(go);
+  const playing = useStore((x) => !!x.slot.s);
+  const { theme, lang } = useStore((x) => x.prefs);
+  useStore((x) => x.v);
+  useEffect(() => {
+    const html = document.documentElement;
+    html.dataset.theme = theme;
+    html.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    html.lang = lang;
+    try {
+      html.dataset.nav = localStorage.getItem('alter.nav') || '';
+    } catch {
+      /* default sidebar */
+    }
+  }, [theme, lang]);
+  return (
+    <MotionConfig reducedMotion="user">
+      {playing ? <Shell /> : <Welcome />}
+      <SheetHost />
+      <Toast />
+      <Intro />
+      <ScrollRestoration />
+    </MotionConfig>
+  );
+}
+
+/** The logo flash on the first visit of a session. */
+function Intro() {
+  const [show, setShow] = useState(() => {
+    try {
+      if (sessionStorage.getItem('alter.intro') || matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+      sessionStorage.setItem('alter.intro', '1');
+      return true;
+    } catch {
+      return false;
+    }
+  });
+  useEffect(() => {
+    if (show) setTimeout(() => setShow(false), 1200);
+  }, [show]);
+  return show ? (
+    <div className="intro" aria-hidden="true">
+      <Logo />
+    </div>
+  ) : null;
+}
+
+const routes = [
+  {
+    element: <Root />,
+    children: [
+      { path: '/', element: <Home /> },
+      { path: '/explore', element: <Explore /> },
+      { path: '/notifications', element: <Notifications /> },
+      { path: '/messages', element: <Messages /> },
+      { path: '/messages/:id', element: <Chat /> },
+      { path: '/post/:id', element: <PostPage /> },
+      { path: '/profile', element: <Profile mode="me" /> },
+      { path: '/u/:id', element: <Profile mode="person" /> },
+      { path: '/star/:i', element: <Profile mode="star" /> },
+      { path: '/bookmarks', element: <Bookmarks /> },
+      { path: '/progress', element: <Progress /> },
+      { path: '/worlds', element: <Worlds /> },
+      { path: '*', element: <Home /> },
+    ],
+  },
+];
+// Real URLs when served; hash URLs in the offline file (file:// has no server to answer /explore).
+const router =
+  import.meta.env.OFFLINE || location.protocol === 'file:' ? createHashRouter(routes) : createBrowserRouter(routes);
+
+checkStatus();
+createRoot(document.getElementById('app')!).render(
+  <StrictMode>
+    <RouterProvider router={router} />
+  </StrictMode>,
+);
