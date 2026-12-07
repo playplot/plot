@@ -1094,6 +1094,9 @@ details {
 summary {
   cursor: pointer;
   color: var(--accent);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
 }
 @media (max-width: 1100px) {
   .rail {
@@ -2682,4 +2685,35 @@ dialog.online-intro::backdrop {
   color: var(--mention);
   font-size: var(--text-sm);
   font-weight: 600;
+}
+
+/* Tab underline that slides between tabs (transform only). --i is the chosen tab, --n the count. */
+.tabs.slide {
+  position: relative;
+}
+.tabs.slide .active:after {
+  display: none;
+}
+.tabs.slide::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  inset-inline-start: 0;
+  width: calc(100% / var(--n));
+  height: 4px;
+  background: linear-gradient(var(--accent), var(--accent)) center / 56px 100% no-repeat;
+  transform: translateX(calc(100% * var(--i)));
+  transition: transform var(--motion-base) var(--ease);
+}
+[dir='rtl'] .tabs.slide::after {
+  transform: translateX(calc(-100% * var(--i)));
+}
+/* Every post shares one entry animation, so a post moving into slot 2-4 never restarts it. */
+.main.enter #feed > article {
+  animation: enter var(--med) var(--ease) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tabs.slide::after {
+    transition: none;
+  }
 }

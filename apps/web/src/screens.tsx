@@ -1,5 +1,5 @@
 // Secondary screens, loaded on first visit (a separate chunk on the hosted build; inlined in ALTER.html).
-import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type CSSProperties } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router';
 import {
   castOf,
@@ -691,7 +691,7 @@ export function Profile({ mode }: { mode: 'me' | 'person' | 'star' }) {
           </details>
         )}
       </div>
-      <div className="tabs">
+      <div className="tabs slide" style={{ '--i': tab, '--n': tabs.length } as CSSProperties}>
         {tabs.map((label, i) => (
           <button type="button" key={label} className={tab === i ? 'active' : ''} onClick={() => setTab(i)}>
             {t(label)}

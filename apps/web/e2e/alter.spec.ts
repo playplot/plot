@@ -261,3 +261,42 @@ test('notifications split into New and Earlier, and Mark all read clears them', 
   await expect(page.locator('.notice.unread')).toHaveCount(0);
   await expect(page.locator('.notes-head')).toHaveCount(0);
 });
+
+test('N opens the composer and Ctrl+Enter posts', async ({ page }) => {
+  await join(page);
+  await page.keyboard.press('n');
+  await page.fill('#publish textarea', 'Posted from the keyboard');
+  await page.keyboard.press('Control+Enter');
+  await expect(sheet(page).locator('.outcome')).toContainText('Heat');
+  // N does nothing while a sheet is open or a field is focused.
+  await page.keyboard.press('n');
+  await expect(page.locator('#publish')).toHaveCount(0);
+});
+
+test('every visible control on a 375px phone has a 44px tap area', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await join(page);
+  for (const path of ['/', '/explore', '/notifications', '/progress', '/profile']) {
+    await go(page, path);
+    await expect(page.locator('.main header h3')).toBeVisible();
+    const small = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>('button, a[href], summary')]
+        .filter((b) => {
+          const r = b.getBoundingClientRect();
+          return r.width && r.height && r.bottom > 0 && r.top < innerHeight && !b.closest('.by');
+        })
+        .map((b) => {
+          const r = b.getBoundingClientRect(),
+            p = getComputedStyle(b, '::before'),
+            hit = p.content !== 'none' && getComputedStyle(b).position !== 'static';
+          const h = hit ? r.height - parseFloat(p.top) - parseFloat(p.bottom) : r.height,
+            w = hit ? r.width - parseFloat(p.left) - parseFloat(p.right) : r.width;
+          return Math.min(h, w) < 43.5
+            ? `${b.className || b.tagName} ${b.textContent?.trim().slice(0, 20)} ${Math.round(w)}x${Math.round(h)}`
+            : '';
+        })
+        .filter(Boolean),
+    );
+    expect(small, path).toEqual([]);
+  }
+});

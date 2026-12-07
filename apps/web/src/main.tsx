@@ -1,5 +1,5 @@
 // The page: sidebar, the current screen, the right rail, the sheet and the toast.
-import { StrictMode, Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { Component, StrictMode, Suspense, lazy, useEffect, useRef, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
   createBrowserRouter,
@@ -18,7 +18,18 @@ import { useStore, world, prefs } from './store';
 import { checkStatus, onlineEdition } from './api';
 import { bindNav } from './nav';
 import { clock, startEvent } from './actions';
-import { SheetHost, timeView, openDrawer, follow, mainLinks, linkIcon, linkLabel, linkPath, type Link } from './sheets';
+import {
+  SheetHost,
+  compose,
+  timeView,
+  openDrawer,
+  follow,
+  mainLinks,
+  linkIcon,
+  linkLabel,
+  linkPath,
+  type Link,
+} from './sheets';
 import { Bookmarks, Home, Trending, Welcome } from './pages';
 import { Icon, Logo, Pic, Row, nameOf } from './ui';
 import { commons } from './photos';
@@ -36,6 +47,26 @@ const titles: [string, string][] = [
   ['/worlds', 'Worlds'],
   ['/profile', 'Profile'],
 ];
+
+/** A screen that throws shows a Reload card; the save is untouched (it lives in localStorage, not in React). */
+class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
+  override state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  override render() {
+    return this.state.failed ? (
+      <div className="pad empty" role="alert">
+        <p>{t('Something went wrong on this screen. Your save is safe.')}</p>
+        <button type="button" className="primary" onClick={() => location.reload()}>
+          {t('Reload')}
+        </button>
+      </div>
+    ) : (
+      this.props.children
+    );
+  }
+}
 
 function NavLink({ n, mobile = false }: { n: Link; mobile?: boolean }) {
   const s = world(),
@@ -164,16 +195,18 @@ function Shell() {
             {clock()}
           </button>
         </header>
-        <Suspense
-          fallback={
-            <div className="pad" aria-busy="true">
-              <span className="skeleton" />
-              <span className="skeleton short" />
-            </div>
-          }
-        >
-          <Outlet />
-        </Suspense>
+        <Guard>
+          <Suspense
+            fallback={
+              <div className="pad" aria-busy="true">
+                <span className="skeleton" />
+                <span className="skeleton short" />
+              </div>
+            }
+          >
+            <Outlet />
+          </Suspense>
+        </Guard>
       </section>
       <section className="rail" aria-label="Current world">
         <button type="button" className="rail-search" onClick={() => go('/explore')}>
@@ -259,6 +292,32 @@ function Root() {
       /* default sidebar */
     }
   }, [theme, lang]);
+  useEffect(() => {
+    // Ctrl/Cmd+Enter sends any composer; N starts a post when nothing is being typed and no sheet is open.
+    const keys = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement;
+      const typing = el.matches?.('input, textarea, select, [contenteditable="true"]');
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && typing) {
+        const form = el.closest('form');
+        if (!form) return;
+        e.preventDefault();
+        form.requestSubmit();
+      } else if (
+        e.key.toLowerCase() === 'n' &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        !e.altKey &&
+        !typing &&
+        !document.querySelector('dialog[open]') &&
+        useStore.getState().slot.s
+      ) {
+        e.preventDefault();
+        compose();
+      }
+    };
+    addEventListener('keydown', keys);
+    return () => removeEventListener('keydown', keys);
+  }, []);
   return (
     <MotionConfig reducedMotion="user">
       <LazyMotion features={() => import('./motion-features').then((r) => r.default)} strict>

@@ -1,18 +1,8 @@
 // Home, the welcome flow and the pieces other screens share. The rest live in screens.tsx.
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { useNavigate } from 'react-router';
 import { AnimatePresence, m } from 'motion/react';
-import {
-  castOf,
-  celebs,
-  groups,
-  presets,
-  preset,
-  accountSlug,
-  type Celeb,
-  type Group,
-  type Me,
-} from '@alter/core';
+import { castOf, celebs, groups, presets, preset, accountSlug, type Celeb, type Group, type Me } from '@alter/core';
 import { Feed } from './Post';
 import { Logo, Ava, Icon, Pic, Row, nameOf, Person, easeOut, motionTime } from './ui';
 import { catalogPhoto, commons, storyPeople, commonsOn } from './photos';
@@ -139,7 +129,7 @@ export function Home() {
           <Icon n="edit" w={19} />
         </button>
       </div>
-      <div className="tabs">
+      <div className="tabs slide" style={{ '--i': tab, '--n': 3 } as CSSProperties}>
         {['For you', 'Following', 'Saved'].map((label, i) => (
           <button type="button" key={label} className={tab === i ? 'active' : ''} onClick={() => choose(i)}>
             {t(label)}

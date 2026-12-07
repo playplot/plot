@@ -28,7 +28,21 @@ import {
   undo,
   sendDm,
 } from './actions';
-import { Icon, Pic, easeOut, motionTime, Row, Signed, SheetButton, nameOf, num, handleOf, Person, MentionText, PhotoImage } from './ui';
+import {
+  Icon,
+  Pic,
+  easeOut,
+  motionTime,
+  Row,
+  Signed,
+  SheetButton,
+  nameOf,
+  num,
+  handleOf,
+  Person,
+  MentionText,
+  PhotoImage,
+} from './ui';
 import { MentionField } from './mentions';
 import { storyOf, storyPeople } from './photos';
 import { onlineEdition } from './api';
@@ -86,7 +100,7 @@ export function SheetHost() {
 }
 
 /** What a post, event or plan did: followers, XP, who changed their mind and why, quests done. */
-export function OutcomeBody({ o }: { o: Outcome }) {
+export function OutcomeBody({ o, heat }: { o: Outcome; heat?: number }) {
   return (
     <div className="outcome">
       <p>
@@ -94,6 +108,15 @@ export function OutcomeBody({ o }: { o: Outcome }) {
           <Signed v={o.f} /> {t('followers')}
         </b>{' '}
         · <b>+{o.xp} XP</b>
+        {heat != null && (
+          <>
+            {' '}
+            ·{' '}
+            <b>
+              {t('Heat')} {heat}/10
+            </b>
+          </>
+        )}
       </p>
       <p>{o.story}</p>
       {o.stats && Object.keys(o.stats).length > 0 && (
@@ -118,11 +141,16 @@ export function OutcomeBody({ o }: { o: Outcome }) {
   );
 }
 
-export function showOutcome(o: Outcome, what: 'post' | 'event' | 'plan' = 'post') {
+export function showOutcome(o: Outcome, what: 'post' | 'event' | 'plan' = 'post', heat?: number) {
   open(
     'Outcome',
     <>
-      <OutcomeBody o={o} />
+      <OutcomeBody o={o} heat={heat} />
+      {world().quests?.[0] && (
+        <p className="meter">
+          {t('Next quest')}: {world().quests[0][0]}
+        </p>
+      )}
       <SheetButton className="primary full nextday" onClick={nextDay}>
         {t('See tomorrow’s reactions')} <Icon n="arrow" w={18} />
       </SheetButton>
@@ -294,7 +322,6 @@ function Compose() {
   const [shot, setShot] = useState<string | null>(null);
   const [writing, setWriting] = useState(false);
   const file = useRef<HTMLInputElement>(null);
-  const form = useRef<HTMLFormElement>(null);
   const submit = (e: FormEvent) => {
     e.preventDefault();
     if (!text.trim()) return say('Enter some text first');
@@ -321,7 +348,7 @@ function Compose() {
           </button>
         ))}
       </div>
-      <form id="publish" ref={form} onSubmit={submit}>
+      <form id="publish" onSubmit={submit}>
         <div className="compose-entry">
           <Pic a={-1} w={40} />
           <MentionField
@@ -332,7 +359,6 @@ function Compose() {
             maxLength={500}
             placeholder={writing ? 'Writing…' : t('What’s happening?')}
             aria-label="Post text"
-            onKeyDown={(e) => e.key === 'Enter' && (e.ctrlKey || e.metaKey) && form.current?.requestSubmit()}
           />
         </div>
         {shot && <img id="preview" src={shot} alt="Attachment preview" />}

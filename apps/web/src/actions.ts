@@ -78,7 +78,7 @@ export async function publishPost(text: string, img: string | null) {
   if (img) p.img = img;
   commit();
   nav('/');
-  showOutcome(p.out as Outcome, 'post');
+  showOutcome(p.out as Outcome, 'post', p.heat);
 }
 
 export async function sendDm(a: Id, text: string, story?: string) {
