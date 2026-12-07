@@ -5,7 +5,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { viteSingleFile } from 'vite-plugin-singlefile';
 import { VitePWA } from 'vite-plugin-pwa';
-import { renameSync } from 'node:fs';
+import { renameSync, rmSync } from 'node:fs';
 
 export default defineConfig(({ mode }) => {
   const offline = mode === 'offline';
@@ -22,7 +22,10 @@ export default defineConfig(({ mode }) => {
             viteSingleFile(),
             {
               name: 'alter-offline-name',
-              closeBundle: () => renameSync('dist-offline/index.html', 'dist/ALTER.html'),
+              closeBundle: () => {
+                renameSync('dist-offline/index.html', 'dist/ALTER.html');
+                rmSync('dist-offline', { recursive: true });
+              },
             },
           ]
         : VitePWA({

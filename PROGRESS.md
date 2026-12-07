@@ -35,3 +35,13 @@ A short spring-animated logo intro once per session, pages that slide in with th
 
 # Milestone 10 · a living world
 New worlds start from zero: 0% trust with everyone, nobody followed, no opening DMs, an empty circle; the first quests are Follow 3 people, your first post and your first reply. Dubai After Hours is no longer offered (old saves still load). Reach follows followers and how wild a post is: every post gets a heat score from 0 to 10 (Claude judges it, offline the wording does), so "hi" from a small account gets a handful of likes and a scandal goes viral; stars get star-sized counts. You can delete your own post (··· menu, confirm, Undo for 5 s), reply to anyone under your own post (Claude answers as the person you tag or the last commenter), and stars have an X-style blue badge (news pages gold). The sidebar collapses from the logo or a swipe; phones get a slide-in drawer. After a post or event, "See tomorrow's reactions" jumps to 9:00 next morning: a day card, a "10 new posts" pill and 10 posts, 3-5 of them about you (highlighted) from friends, rivals, news pages and strangers in their own voice, the rest about their own day. Photos: every made-up person gets their own themed Commons photo (no faces; about 190 vetted files, stored per person in s.avatarFile so nobody shares one), stars have three different photos (avatar, a cover from their field, and a story photo of them), only stars post stories, and the offline file shows a letter instead of two shared photos. Fixed an old bug where backspace characters in seven theme patterns meant musicians, chefs, drivers, pet owners, surfers, news pages and fans never got a themed photo.
+
+## Milestone 11 — TypeScript + React rebuild (branch `rebuild`, 2026-12-07)
+
+- `packages/core`: the engine, catalog, save format (same keys, versioned, unreadable saves parked not lost) and the API contract, in strict TypeScript.
+- `apps/server`: Claude prompts ported word for word to Hono; every route validated (400/413/502 → scripted fallback).
+- `apps/web`: the page in React 19 + Vite + Motion, same look (style.css carried over), real URLs, one Zustand store.
+- Builds: `npm run build -w @alter/web` makes `apps/web/dist` (hosted, installable PWA) and `apps/web/dist/ALTER.html` (offline, 999 KB, no network).
+- Fixed on the way: the Claude next-day wave always crashed in `ai.js` (`life()` shadowed `about()`), so it fell back to scripted posts.
+- Dev: `npm run dev` runs Vite on 127.0.0.1:4317 (same origin as before, so saves load) and the API on 4318.
+- Left: Playwright e2e to replace browser.js, then delete the legacy files (app.js, engine.js, ai.js, celebs.js, build.js, browser.js, style.css, old tests) and rewrite ARCHITECTURE/README.
