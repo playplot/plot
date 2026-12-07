@@ -5,7 +5,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { viteSingleFile } from 'vite-plugin-singlefile';
 import { VitePWA } from 'vite-plugin-pwa';
-import { renameSync, rmSync } from 'node:fs';
+import { mkdirSync, renameSync, rmSync } from 'node:fs';
 
 export default defineConfig(({ mode }) => {
   const offline = mode === 'offline';
@@ -23,6 +23,7 @@ export default defineConfig(({ mode }) => {
             {
               name: 'alter-offline-name',
               closeBundle: () => {
+                mkdirSync('dist', { recursive: true }); // dist/ is missing when only the offline file is built
                 renameSync('dist-offline/index.html', 'dist/PLOT.html');
                 rmSync('dist-offline', { recursive: true });
               },
