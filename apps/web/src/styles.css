@@ -243,7 +243,7 @@ img.face {
   gap: 10px;
   font-size: var(--text-2xl);
   letter-spacing: 3px;
-  font-weight: 900;
+  font-weight: 800;
 }
 /* Welcome and world picker */
 .welcome {
@@ -303,7 +303,7 @@ img.face {
   line-height: 0.95;
   letter-spacing: -0.04em;
   margin: 14px 0;
-  font-weight: 900;
+  font-weight: 800;
 }
 .cover p {
   color: #d9d9d9;
@@ -504,7 +504,7 @@ header,
 .grow {
   flex: 1;
   min-width: 0;
-  text-align: left;
+  text-align: start;
 }
 .grow b,
 .grow small {
@@ -2604,4 +2604,55 @@ dialog.online-intro::backdrop {
   border: 2px solid var(--bg);
   background: var(--panel);
   color: var(--fg);
+}
+
+/* Audit fixes (phase 2a) */
+/* Reading text: 1.48 for Latin, 1.6 for Arabic so marks above and below never clip. */
+.copy,
+.comment > div,
+.bubble,
+.story p {
+  line-height: 1.48;
+}
+[dir='rtl'] .copy,
+[dir='rtl'] .comment > div,
+[dir='rtl'] .bubble,
+[dir='rtl'] .story p {
+  line-height: 1.6;
+}
+/* Phone drawer: labels sit beside their icons; numbers inside the stats line stay inline. */
+.drawer .option {
+  justify-content: flex-start;
+  gap: 16px;
+}
+.grow small b {
+  display: inline;
+}
+.drawer-me small {
+  white-space: normal;
+}
+@media (max-width: 767px) {
+  /* Every control gets at least a 44x44 tap area; ::before grows small icons without changing how they look. */
+  button::before {
+    content: '';
+    position: absolute;
+    inset: min(0px, calc((100% - 44px) / 2));
+  }
+  /* The name line above a post is text: a 44px area would steal taps from the post's first line, so it gets the
+     WCAG 2.5.8 minimum of 24px instead, without moving the layout. */
+  .by .who::before {
+    inset: -2px 0;
+  }
+  /* 16px stops iPhone Safari zooming into a field on focus. */
+  input,
+  textarea,
+  select {
+    font-size: max(16px, 1em);
+  }
+}
+@media (max-width: 700px) {
+  /* The desktop sidebar's collapse control has no job on phones. */
+  .logo-toggle {
+    display: none;
+  }
 }
