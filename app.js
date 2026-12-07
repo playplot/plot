@@ -211,7 +211,7 @@ function post(p,open=false){
  (p.shared?'<small class="re">'+icon('repost',14)+' You reposted</small>':'')+
  '<div class="by">'+btn('person:'+a,'<b>'+name(a)+'</b>'+(big?publicBadge():'')+'<small>@'+handle(a)+' · '+ago(p)+'</small>','who')+postControl(p,'save')+'</div>'+
  copy+(img?'<img class="photo" src="'+img+'" alt="Photo in the post" loading="lazy">':'')+
- '<div class="actions">'+btn('post'+k,icon('messages',18)+num(p.replies.length),'reply','Replies')+postControl(p,'repost')+postControl(p,'like')+
+ '<div class="actions">'+btn('post'+k,icon('messages',18)+num(Math.max(p.replies.length,p.talk||0)),'reply','Replies')+postControl(p,'repost')+postControl(p,'like')+
  '<span class="views" aria-label="'+num(views(p))+' views">'+icon('views',16)+num(views(p))+'</span></div></div>'+
  (open&&p.out?'<details class="wide-out"><summary>Post outcome</summary>'+outcomeHtml(p.out)+'</details>':'')+
  (open?'<div class="thread">'+p.replies.map(([i,t])=>'<div class="comment">'+person(i,36)+'<div>'+btn('person:'+i,'<b>'+name(i)+'</b>')+' <small>@'+handle(i)+'</small><div dir="auto">'+mentionText(t)+'</div></div></div>').join('')+'</div>':'')+'</article>';
@@ -228,7 +228,7 @@ function updatePostControl(p,action){
  }
  if(action==='save'&&!p.saved&&(page==='bookmarks'||page==='home'&&tab===2))document.querySelector('[data-post="'+p.id+'"]')?.remove();
 }
-const num=n=>Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:1}).format(n),views=p=>p.likes*31+p.replies.length*140+p.id*97%500+40;
+const num=n=>Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:1}).format(n),views=p=>Math.round(p.likes*(25+p.id*7%35))+p.replies.length*140+p.id*97%500+40;
 const bar=n=>'<div class="bar"><i style="width:'+n+'%"></i></div>',signed=v=>'<span class="'+(v<0?'down':'up')+'">'+(v>0?'+':'')+v+'</span>';
 // What a post did: followers, XP, who changed their mind about you and why, quests finished.
 function outcomeHtml(o){return '<div class="outcome"><p><b>'+signed(o.f)+' followers</b> · <b>+'+o.xp+' XP</b></p><p>'+esc(o.story)+'</p>'+(o.stats&&Object.keys(o.stats).length?'<p class="skills">'+Object.entries(o.stats).map(([k,v])=>k+' '+signed(v)).join(' · ')+'</p>':'')+o.changes.map(([a,v,r])=>row(a,r,'person:'+a,signed(v))).join('')+o.done.map(([t,x])=>'<p class="quest">✓ '+esc(t)+' <b>+'+x+' XP</b></p>').join('')+'</div>'}

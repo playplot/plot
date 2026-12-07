@@ -58,7 +58,7 @@ const star=n=>lib().celebs.find(c=>c[0].toLowerCase()===String(n).toLowerCase())
 // A ready-made world k from the catalog (see presets in celebs.js).
 function preset(me,k){let [name,setting,goal,followers,gs,own]=lib().presets[k],stars=lib().celebs.filter(c=>gs.includes(c[2])).slice(0,30);
  let cast=[...own,...stars.map(([n,b,,,,p],i)=>[n,b,p,28+(i*7)%17])];
- let s=create(me,{name,setting,goal,followers,cast,dms:[],quests:[]});stars.forEach((c,i)=>seedHistory(s,own.length+i,c));return s}
+ let s=create(me,{name,setting,goal,followers,cast,dms:[],quests:[]});stars.forEach((c,i)=>seedHistory(s,own.length+i,c));s.posts.forEach(p=>spread(s,p));return s}
 // Characters the player added (s.extra) come after the world's own cast.
 const castOf=s=>(s?.cast||cast).concat(s?.extra||[]);
 // Outside accounts (fans, haters, news and gossip pages) get ids from 1000 up, so cast indices never move.
@@ -135,7 +135,13 @@ function due(s){let d=today(s),now=(s.plans||[]).filter(p=>p[0]<=d);s.plans=(s.p
 function hangout(s,[day,what,people]){let n=castOf(s).length;people=people.filter(a=>a<n&&!s.blocked?.includes(a));return {title:'Your plan: '+short(what,40),story:'Day '+day+'. '+what,followers:20+10*people.length,posts:people.slice(0,3).map((a,k)=>[a,['Best day in a while. Thanks for having me.','Still laughing about today.','We should do this again soon.'][k],[]]),dm:people.length?[people[0],'Today was really good. Thank you.']:null,changes:people.map(a=>[a,3,'Spent the day with you.'])}}
 // A character's follower count: chosen, given by Claude, or a stable number from their name.
 const fans=(s,a)=>s.fol?.[a]??(a<0?s.followers:star(who(s,a)?.[0])?.[3]??[...String(who(s,a)?.[0])].reduce((h,c)=>h*31+c.charCodeAt(0)>>>0,7)%4000*997+1200);
-function add(s,a,text,likes=0,replies=[]){let p={id:s.seq++,a:acct(s,a),text,likes,replies:replies.map(([x,t])=>[acct(s,x),t]),time:s.time,shares:0};s.posts.unshift(p);mentionNotice(s,p.a,text,p.id);for(const [x,t] of p.replies)mentionNotice(s,x,t,p.id);return p}
+// How wild a post is, 0-10: shock topics, tags, shouting raise it; a bare "hi" is 0. Claude can judge it instead.
+const shock=/\b(leak\w*|files?|exposed?|arrest\w*|pregnan\w*|break ?up|broke up|divorc\w*|cheat\w*|fight|scandal|lawsuit|sued|fired|quit|secret|epstein|diddy|banned|died|engaged|married|hack\w*|scam|fraud|confess\w*|truth about|beef|diss)\b|فضيحة|تسريب|طلاق|خيانة/i;
+function heat(t){t=String(t).trim();if(/^(hi|hey|hello|yo|gm|good morning|good night)\b[\s!.]*$/i.test(t))return 0;let h=1;if(shock.test(t))h+=5;if(/@[\p{L}\p{N}_]/u.test(t))h+=1;if(/[!?]{2,}/.test(t))h+=1;if(/\b[A-Z]{4,}\b/.test(t))h+=1;if(t.length>140)h+=1;return Math.min(10,h)}
+// Likes, reposts and reply counts follow the author's followers and the heat, like real X: 100 followers saying hi gets almost nothing, a scandal goes viral anyway.
+function reach(followers,h,seed=0){const r=((seed*9301+49297)%233280)/233280,likes=Math.round(Math.max(0,followers)*Math.min(.25,.004*1.6**h*(.7+.6*r))+(h>=6?60*3**(h-5)*(.6+.8*r):0));return {likes,shares:Math.round(likes*(.08+.07*r)),talk:Math.round(likes*(.02+.02*r))}}
+function spread(s,p,h=heat(p.text)){return Object.assign(p,reach(fans(s,p.a),h,p.id),{heat:h})}
+function add(s,a,text,likes=0,replies=[]){let p={id:s.seq++,a:acct(s,a),text,likes,replies:replies.map(([x,t])=>[acct(s,x),t]),time:s.time,shares:0};spread(s,p);s.posts.unshift(p);mentionNotice(s,p.a,text,p.id);for(const [x,t] of p.replies)mentionNotice(s,x,t,p.id);return p}
 // ai = optional {tone,reactions,dm,story,followers,changes:[[a,delta,why]],done:[quest index],quests:[[text,xp]]} from Claude; scripted otherwise
 function publish(s,t,ai){
 upgrade(s);
@@ -147,11 +153,11 @@ const targets=addressed(s,t).slice(0,6);
 const responses=(targets.length?targets:given.length?[]:usual).filter(a=>!s.blocked.includes(a))
  .map(a=>given.find(([id])=>id===a)||[a,targets.length?mentionPlayer(s,answerText(s,a,t,'post')):answerText(s,a,t,'post')]);
 responses.push(...given.filter(([a])=>!targets.includes(a)).slice(0,6-responses.length));
-let p=add(s,-1,t,Math.max(hot?91:kind?46:9+s.seq%21,Math.round(s.followers*(hot?.06:kind?.03:.015))),responses);
+let p=add(s,-1,t,0,responses);if(Number.isFinite(ai?.heat))spread(s,p,Math.max(0,Math.min(10,Math.round(ai.heat))));
 for(let [a] of p.replies)note(s,a,'replied to your post','post',p.id);
 let changes=ai?ai.changes:s.cast?[]:hot?[[2,-5,'Took the jab personally.'],[0,2,'Worried about you after that post.']]:kind?[[0,3,'Felt the gratitude.'],[1,2,'Loved the warmth of it.']]:work?[[4,2,'Likes founders who talk about delivery.'],[2,-2,'Sees another threat to Sentinel.']]:[];
 for(let [a,v,r] of changes)bond(s,a,v,r);
-let f=ai?ai.followers:hot?16:kind?7:2,xp=10,done=ai?ai.done:s.quests.map((_,i)=>i).filter(i=>quests.find(([q])=>q===s.quests[i][0])?.[2].test(t));
+let f=ai?ai.followers:Math.max(hot?16:kind?7:2,Math.round(p.likes*.04)),xp=10,done=ai?ai.done:s.quests.map((_,i)=>i).filter(i=>quests.find(([q])=>q===s.quests[i][0])?.[2].test(t));
 done=done.map((i,k)=>complete(s,i,ai?.quests[k]));s.xp+=xp;let st=grow(s,ai?.stats||judge(t,hot,kind,work));
 p.out={f,xp:xp+done.reduce((n,[,x])=>n+x,0),changes,done,stats:st,story:ai?.story||(s.cast?'Your post goes out. A few people react.':hot?'The post spreads fast. Some read it as confidence, others as a dig at Sentinel.':kind?'People share it with kind words. Your circle feels a little closer.':work?'Investors take note of the update.':'A quiet post. A few friends check in.')};
 if(ai){if(ai.dm)dm(s,ai.dm[0],ai.dm[1])}else if(s.cast);
@@ -262,4 +268,4 @@ for(const [x,r] of responses){
 }
 return p
 }
-if(typeof module!=='undefined')module.exports={cast,castOf,star,preset,who,acct,accountSlug,accountHandle,mentionTokens,resolvedMentions,addressed,chemistry,addPerson,incident,stats,grow,milestones,milestone,plan,due,hangout,today,fans,example,create,start,happen,comment,publish,message,advance,postsFor,upgrade,level,goalPct,goal};
+if(typeof module!=='undefined')module.exports={heat,reach,spread,cast,castOf,star,preset,who,acct,accountSlug,accountHandle,mentionTokens,resolvedMentions,addressed,chemistry,addPerson,incident,stats,grow,milestones,milestone,plan,due,hangout,today,fans,example,create,start,happen,comment,publish,message,advance,postsFor,upgrade,level,goalPct,goal};

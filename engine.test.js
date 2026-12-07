@@ -8,7 +8,7 @@ test('Claude replies replace scripted ones and model output is sanitised',()=>{
  const {clean}=require('./ai');let s=world();
  assert.equal(message(s,3,'hi','Off the record?'),'Off the record?');assert.equal(s.chat[3].at(-1)[1],'Off the record?');
  const ai=clean({tone:'hot',reactions:[{character:5,text:' Bold. '},{character:5,text:'dup'},{character:99,text:'ghost'},{character:1.5,text:'x'},{character:7,text:''}]});
- assert.deepEqual(ai,{tone:'hot',reactions:[[5,'Bold.']],buzz:[],dm:null,story:'',followers:0,changes:[],stats:{Clout:0,Networking:0,Sass:0,Humor:0,Aura:0},done:[],quests:[]});assert.equal(clean({tone:'evil'}).tone,'neutral');
+ assert.deepEqual(ai,{heat:0,tone:'hot',reactions:[[5,'Bold.']],buzz:[],dm:null,story:'',followers:0,changes:[],stats:{Clout:0,Networking:0,Sass:0,Humor:0,Aura:0},done:[],quests:[]});assert.equal(clean({tone:'evil'}).tone,'neutral');
  let p=publish(s,'nice day',ai);assert.deepEqual(p.replies,[[5,'Bold.']]);assert.equal(s.chat[0].length,1);
 });
 test('check-in DM comes from Claude when given, and the scripted one never cuts a word',()=>{
@@ -116,4 +116,11 @@ test('targeted mentions and context-aware character responses',()=>{
  assert.ok(original.replies.some(([a,t])=>a===0&&t.includes('rehearsal')));
  advance(s,3,[[0,'Good work @'+s.me.handle+'.',[]]]);
  assert.ok(s.notes.some(([a,event])=>a===0&&event==='mentioned you'));
+});
+test('reach follows followers and how wild the post is',()=>{
+ const {heat,reach}=require('./engine');
+ assert.equal(heat('hi'),0);assert.ok(reach(100,heat('hi'),3).likes<=3);
+ assert.ok(heat('I got the Epstein files!!')>=7);assert.ok(reach(1300,heat('I got the Epstein files!!'),3).likes>=500);
+ assert.ok(reach(95e6,heat('New song out now'),3).likes>=1e5);
+ const r=reach(5e5,5,9);assert.ok(r.shares<r.likes&&r.talk<r.shares);
 });
