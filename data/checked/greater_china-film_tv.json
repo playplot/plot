@@ -1,0 +1,318 @@
+{
+ "region": "greater_china",
+ "category": "film_tv",
+ "stars": [
+  {
+   "name": "Jackie Chan",
+   "bio": "Actor · Hong Kong",
+   "f": 20000000,
+   "post": "Still doing my own stunts!",
+   "lines": [
+    "Set day",
+    "Stunt practice",
+    "Singing",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "Still doing my own stunts!",
+   "story_lines": [
+    "Set day",
+    "Stunt practice",
+    "Singing",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "photo": "Jackie Chan (3x4 cropped).jpg"
+  },
+  {
+   "name": "Andy Lau",
+   "bio": "Actor · singer · Hong Kong",
+   "f": 10000000,
+   "post": "Thank you for watching.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Thank you for watching.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "photo": "Andy Lau 刘德华, Beijing International Film Festival 北京电影节, 2013 (cropped).jpg"
+  },
+  {
+   "name": "Tony Leung Chiu-wai",
+   "bio": "Actor · Hong Kong",
+   "f": 3000000,
+   "post": "Set day.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Set day.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "photo": "Tony Leung as the President of the International Competition Jury at Opening Ceremony of the Tokyo International Film Festival 2024 (54578353950).jpg"
+  },
+  {
+   "name": "Donnie Yen",
+   "bio": "Actor · martial artist",
+   "f": 5000000,
+   "post": "Training before filming.",
+   "lines": [
+    "Set day",
+    "Martial arts",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Training before filming.",
+   "story_lines": [
+    "Set day",
+    "Martial arts",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "photo": "Donnie Yen 20250323.jpg"
+  },
+  {
+   "name": "Zhang Ziyi",
+   "bio": "Actress · China",
+   "f": 20000000,
+   "post": "Grateful.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "Grateful.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "photo": "Zhang Ziyi-63357.jpg"
+  },
+  {
+   "name": "Gong Li",
+   "bio": "Actress · China",
+   "f": 2000000,
+   "post": "Script read.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Script read.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "photo": "Gong Li Cannes 2016.jpg"
+  },
+  {
+   "name": "Yang Mi",
+   "bio": "Actress · China",
+   "f": 100000000,
+   "post": "New drama airs tonight.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 100000000,
+   "first_post": "New drama airs tonight.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "photo": "杨幂 ELLE30周年风尚大典 （4）.jpg"
+  },
+  {
+   "name": "Dilraba Dilmurat",
+   "bio": "Actress · China",
+   "f": 80000000,
+   "post": "Shoot day ✨",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 80000000,
+   "first_post": "Shoot day ✨",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "photo": null
+  },
+  {
+   "name": "Zhao Lusi",
+   "bio": "Actress · China",
+   "f": 30000000,
+   "post": "Thank you for watching!",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 30000000,
+   "first_post": "Thank you for watching!",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "photo": "Zhao Lusi in 2023 (1).jpg"
+  },
+  {
+   "name": "Xiao Zhan",
+   "bio": "Actor · singer · China",
+   "f": 30000000,
+   "post": "Thank you all.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 30000000,
+   "first_post": "Thank you all.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "photo": "Xiao Zhan at the Weibo Night Ceremony January 11 2020.jpg"
+  },
+  {
+   "name": "Shu Qi",
+   "bio": "Actress · Taiwan",
+   "f": 3000000,
+   "post": "Back on set.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Back on set.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "photo": "Shu Qi at the 2025 Toronto International Film Festival. 01 (cropped).jpg"
+  },
+  {
+   "name": "Ang Lee",
+   "bio": "Director · Taiwan",
+   "f": 500000,
+   "post": "Editing room.",
+   "lines": [
+    "Edit",
+    "Set day",
+    "Storyboards",
+    "Thank you",
+    "Premiere",
+    "Tea"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "Editing room.",
+   "story_lines": [
+    "Edit",
+    "Set day",
+    "Storyboards",
+    "Thank you",
+    "Premiere",
+    "Tea"
+   ],
+   "photo": "2016 NAB Show's The Future of Cinema Conference, produced in partnership with SMPTE (26717112630) (cropped).jpg"
+  }
+ ]
+}

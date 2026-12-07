@@ -1,0 +1,249 @@
+{
+ "region": "sea_oceania",
+ "category": "leaders",
+ "stars": [
+  {
+   "name": "Anthony Albanese",
+   "leader_type": "head_of_state",
+   "bio": "Prime Minister · Australia",
+   "f": 1000000,
+   "post": "Congratulations to the Matildas!",
+   "lines": [
+    "Congratulations to our athletes",
+    "Visiting a school",
+    "Thank you to the volunteers",
+    "Australia Day",
+    "Morning walk",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Congratulations to the Matildas!",
+   "story_lines": [
+    "Congratulations to our athletes",
+    "Visiting a school",
+    "Thank you to the volunteers",
+    "Australia Day",
+    "Morning walk",
+    "Thank you to the staff"
+   ],
+   "photo": "Anthony Albanese portrait (re-crop).jpg"
+  },
+  {
+   "name": "Christopher Luxon",
+   "leader_type": "head_of_state",
+   "bio": "Prime Minister · New Zealand",
+   "f": 500000,
+   "post": "Congratulations to the All Blacks!",
+   "lines": [
+    "Congratulations to the team",
+    "Visiting a business",
+    "Thank you to the volunteers",
+    "Waitangi Day",
+    "Morning run",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "Congratulations to the All Blacks!",
+   "story_lines": [
+    "Congratulations to the team",
+    "Visiting a business",
+    "Thank you to the volunteers",
+    "Waitangi Day",
+    "Morning run",
+    "Thank you to the staff"
+   ],
+   "photo": "LUXON, Christopher - Botany (cropped).png"
+  },
+  {
+   "name": "Prabowo Subianto",
+   "leader_type": "head_of_state",
+   "bio": "President · Indonesia",
+   "f": 10000000,
+   "post": "Dirgahayu Indonesia 🇮🇩",
+   "lines": [
+    "Congratulations to our athletes",
+    "Visiting a school",
+    "Thank you to the volunteers",
+    "Independence Day",
+    "Horse riding",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Dirgahayu Indonesia 🇮🇩",
+   "story_lines": [
+    "Congratulations to our athletes",
+    "Visiting a school",
+    "Thank you to the volunteers",
+    "Independence Day",
+    "Horse riding",
+    "Thank you to the staff"
+   ],
+   "photo": "Prabowo Subianto 2024 official portrait.jpg"
+  },
+  {
+   "name": "Lawrence Wong",
+   "leader_type": "head_of_state",
+   "bio": "Prime Minister · Singapore",
+   "f": 1000000,
+   "post": "Happy National Day 🇸🇬",
+   "lines": [
+    "Congratulations to Team Singapore",
+    "Visiting a hawker centre",
+    "Thank you to the volunteers",
+    "National Day",
+    "Guitar",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Happy National Day 🇸🇬",
+   "story_lines": [
+    "Congratulations to Team Singapore",
+    "Visiting a hawker centre",
+    "Thank you to the volunteers",
+    "National Day",
+    "Guitar",
+    "Thank you to the staff"
+   ],
+   "photo": "Prime Minister of Singapore Lawrence Wong 250530-D-PM193-4275 (2025).jpg"
+  },
+  {
+   "name": "Anwar Ibrahim",
+   "leader_type": "head_of_state",
+   "bio": "Prime Minister · Malaysia",
+   "f": 3000000,
+   "post": "Selamat Hari Merdeka 🇲🇾",
+   "lines": [
+    "Congratulations to our athletes",
+    "Visiting a school",
+    "Thank you to the volunteers",
+    "Merdeka Day",
+    "Morning walk",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Selamat Hari Merdeka 🇲🇾",
+   "story_lines": [
+    "Congratulations to our athletes",
+    "Visiting a school",
+    "Thank you to the volunteers",
+    "Merdeka Day",
+    "Morning walk",
+    "Thank you to the staff"
+   ],
+   "photo": "Anwar Ibrahim in June 2026.jpg"
+  },
+  {
+   "name": "Bongbong Marcos",
+   "leader_type": "head_of_state",
+   "bio": "President · Philippines",
+   "f": 3000000,
+   "post": "Happy Independence Day 🇵🇭",
+   "lines": [
+    "Congratulations to our athletes",
+    "Visiting a school",
+    "Thank you to the volunteers",
+    "Independence Day",
+    "Morning walk",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Happy Independence Day 🇵🇭",
+   "story_lines": [
+    "Congratulations to our athletes",
+    "Visiting a school",
+    "Thank you to the volunteers",
+    "Independence Day",
+    "Morning walk",
+    "Thank you to the staff"
+   ],
+   "photo": "Portrait of President Ferdinand R. Marcos, Jr (cropped2).jpg"
+  },
+  {
+   "name": "Mike Cannon-Brookes",
+   "leader_type": "business",
+   "bio": "Co-founder · Atlassian",
+   "f": 200000,
+   "post": "Teamwork wins.",
+   "lines": [
+    "Team meeting",
+    "Solar farm",
+    "Thank you team",
+    "Conference",
+    "Family",
+    "Reading"
+   ],
+   "language": "en",
+   "followers": 200000,
+   "first_post": "Teamwork wins.",
+   "story_lines": [
+    "Team meeting",
+    "Solar farm",
+    "Thank you team",
+    "Conference",
+    "Family",
+    "Reading"
+   ],
+   "photo": "Mike Cannon-Brookes Australian businessman.jpg"
+  },
+  {
+   "name": "Melanie Perkins",
+   "leader_type": "business",
+   "bio": "Co-founder · Canva",
+   "f": 500000,
+   "post": "Empowering the world to design.",
+   "lines": [
+    "Team meeting",
+    "Keynote",
+    "Thank you team",
+    "Conference",
+    "Walk",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "Empowering the world to design.",
+   "story_lines": [
+    "Team meeting",
+    "Keynote",
+    "Thank you team",
+    "Conference",
+    "Walk",
+    "Coffee"
+   ],
+   "photo": "M Perkins.jpg"
+  },
+  {
+   "name": "Andrew Forrest",
+   "leader_type": "business",
+   "bio": "Businessman · Australia",
+   "f": 200000,
+   "post": "Green energy future.",
+   "lines": [
+    "Site visit",
+    "Meeting",
+    "Thank you team",
+    "Foundation",
+    "Ocean swim",
+    "Reading"
+   ],
+   "language": "en",
+   "followers": 200000,
+   "first_post": "Green energy future.",
+   "story_lines": [
+    "Site visit",
+    "Meeting",
+    "Thank you team",
+    "Foundation",
+    "Ocean swim",
+    "Reading"
+   ],
+   "photo": "NYCW 2025 - Andrew Forrest 02 (cropped).jpg"
+  }
+ ]
+}

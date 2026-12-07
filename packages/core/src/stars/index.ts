@@ -3,6 +3,8 @@
 import { addStars, type StarRow } from '../catalog';
 
 const regions: Record<string, () => Promise<{ default: StarRow[] }>> = {
+  sea_oceania: () => import('./sea_oceania'),
+  greater_china: () => import('./greater_china'),
   south_asia: () => import('./south_asia'),
   japan_korea: () => import('./japan_korea'),
   africa: () => import('./africa'),

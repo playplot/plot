@@ -1,0 +1,448 @@
+{
+ "region": "sea_oceania",
+ "category": "film_tv",
+ "stars": [
+  {
+   "name": "Hugh Jackman",
+   "bio": "Actor · Australia",
+   "f": 30000000,
+   "post": "Coffee then rehearsal.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 30000000,
+   "first_post": "Coffee then rehearsal.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "photo": "Hugh Jackman Is This Thing On-68 (cropped).jpg"
+  },
+  {
+   "name": "Nicole Kidman",
+   "bio": "Actress · Australia",
+   "f": 10000000,
+   "post": "Grateful for this role.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Grateful for this role.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "photo": "MKr384262 Nicole Kidman (Women In Motion, Cannes 2025).jpg"
+  },
+  {
+   "name": "Cate Blanchett",
+   "bio": "Actress · Australia",
+   "f": 1000000,
+   "post": "Rehearsal day.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Rehearsal day.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "photo": "Cate Blanchett-63298 (cropped 2).jpg"
+  },
+  {
+   "name": "Liam Hemsworth",
+   "bio": "Actor · Australia",
+   "f": 15000000,
+   "post": "Surf before set.",
+   "lines": [
+    "Set day",
+    "Surf",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Surf before set.",
+   "story_lines": [
+    "Set day",
+    "Surf",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "photo": "Independence Day- Resurgence Japan Premiere- Liam Hemsworth & Jeff Goldblum (28453569402) (cropped).jpg"
+  },
+  {
+   "name": "Jacob Elordi",
+   "bio": "Actor · Australia",
+   "f": 15000000,
+   "post": "Set day.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Set day.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "photo": "JacobElordi-TIFF2025-01 (cropped 2).png"
+  },
+  {
+   "name": "Russell Crowe",
+   "bio": "Actor · Australia",
+   "f": 3000000,
+   "post": "Back on the farm.",
+   "lines": [
+    "Set day",
+    "Farm",
+    "Rugby league",
+    "Thank you",
+    "Premiere",
+    "Music"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Back on the farm.",
+   "story_lines": [
+    "Set day",
+    "Farm",
+    "Rugby league",
+    "Thank you",
+    "Premiere",
+    "Music"
+   ],
+   "photo": "Russell Crowe Venice 2026.jpg"
+  },
+  {
+   "name": "Rebel Wilson",
+   "bio": "Actress · comedian · Australia",
+   "f": 10000000,
+   "post": "Laughing on set!",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Laughing on set!",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "photo": "Rebel Wilson - Girl Group - TIFF 2026.jpg"
+  },
+  {
+   "name": "Taika Waititi",
+   "bio": "Director · actor · New Zealand",
+   "f": 3000000,
+   "post": "Making something weird.",
+   "lines": [
+    "Set day",
+    "Edit",
+    "Writing",
+    "Thank you",
+    "Premiere",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Making something weird.",
+   "story_lines": [
+    "Set day",
+    "Edit",
+    "Writing",
+    "Thank you",
+    "Premiere",
+    "Coffee"
+   ],
+   "photo": "Taika Waititi at Venice Film Festival 2026-4.jpg"
+  },
+  {
+   "name": "Michelle Yeoh",
+   "bio": "Actress · Malaysia",
+   "f": 5000000,
+   "post": "Everything, everywhere, grateful.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Everything, everywhere, grateful.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "photo": "Michelle Yeoh-2268.jpg"
+  },
+  {
+   "name": "Henry Golding",
+   "bio": "Actor · Malaysia",
+   "f": 2000000,
+   "post": "Set day.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Set day.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "photo": "Henry Golding at Ralph Lauren dinner 2026.jpg"
+  },
+  {
+   "name": "Mario Maurer",
+   "bio": "Actor · Thailand",
+   "f": 15000000,
+   "post": "Sawasdee from set.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Sawasdee from set.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "photo": "Mario Maurer in May 2024.png"
+  },
+  {
+   "name": "Liza Soberano",
+   "bio": "Actress · Philippines",
+   "f": 15000000,
+   "post": "New chapter.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "New chapter.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "photo": "Liza Soberano in 2026.jpg"
+  },
+  {
+   "name": "Anne Curtis",
+   "bio": "Actress · host · Philippines",
+   "f": 15000000,
+   "post": "Showtime!",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Showtime!",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "photo": "Anne Curtis (2009).jpg"
+  },
+  {
+   "name": "Kathryn Bernardo",
+   "bio": "Actress · Philippines",
+   "f": 20000000,
+   "post": "Thank you for the love.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "Thank you for the love.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "photo": "Kathryn Bernardo in 2025 (cropped).jpg"
+  },
+  {
+   "name": "Iko Uwais",
+   "bio": "Actor · martial artist · Indonesia",
+   "f": 3000000,
+   "post": "Silat practice.",
+   "lines": [
+    "Set day",
+    "Silat",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Silat practice.",
+   "story_lines": [
+    "Set day",
+    "Silat",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "photo": "Iko Uwais 2016.jpg"
+  },
+  {
+   "name": "Bindi Irwin",
+   "bio": "Conservationist · TV host",
+   "f": 5000000,
+   "post": "Crikey, it's feeding time!",
+   "lines": [
+    "Zoo",
+    "Wildlife",
+    "Family",
+    "Thank you",
+    "Filming",
+    "Rescue"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Crikey, it's feeding time!",
+   "story_lines": [
+    "Zoo",
+    "Wildlife",
+    "Family",
+    "Thank you",
+    "Filming",
+    "Rescue"
+   ],
+   "photo": "Bindi Irwin in June 2013.jpg"
+  },
+  {
+   "name": "Robert Irwin",
+   "bio": "Conservationist · TV host",
+   "f": 5000000,
+   "post": "Wildlife photography day.",
+   "lines": [
+    "Zoo",
+    "Wildlife",
+    "Photography",
+    "Thank you",
+    "Filming",
+    "Rescue"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Wildlife photography day.",
+   "story_lines": [
+    "Zoo",
+    "Wildlife",
+    "Photography",
+    "Thank you",
+    "Filming",
+    "Rescue"
+   ],
+   "photo": "WTTC - 2JB09838 (54056477863).jpg"
+  }
+ ]
+}

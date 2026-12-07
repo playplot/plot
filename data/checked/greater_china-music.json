@@ -1,0 +1,271 @@
+{
+ "region": "greater_china",
+ "category": "music",
+ "stars": [
+  {
+   "name": "Jay Chou",
+   "bio": "Singer · Taiwan",
+   "f": 15000000,
+   "post": "Piano and milk tea.",
+   "lines": [
+    "Piano",
+    "Studio",
+    "Magic trick",
+    "Thank you",
+    "Tour",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Piano and milk tea.",
+   "story_lines": [
+    "Piano",
+    "Studio",
+    "Magic trick",
+    "Thank you",
+    "Tour",
+    "Family"
+   ],
+   "photo": "周杰倫 Jay Chou in 2026.jpg"
+  },
+  {
+   "name": "G.E.M.",
+   "w": "G.E.M.",
+   "bio": "Singer · Hong Kong",
+   "f": 10000000,
+   "post": "New song, new light ✨",
+   "lines": [
+    "Studio",
+    "Rehearsal",
+    "Tour",
+    "Thank you",
+    "Writing",
+    "Fit check"
+   ],
+   "wikipedia_title": "G.E.M.",
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "New song, new light ✨",
+   "story_lines": [
+    "Studio",
+    "Rehearsal",
+    "Tour",
+    "Thank you",
+    "Writing",
+    "Fit check"
+   ],
+   "photo": "G.E.M. (2021-04-16).jpg"
+  },
+  {
+   "name": "Eason Chan",
+   "bio": "Singer · Hong Kong",
+   "f": 5000000,
+   "post": "Concert tonight.",
+   "lines": [
+    "Studio",
+    "Rehearsal",
+    "Tour",
+    "Thank you",
+    "Writing",
+    "Fit check"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Concert tonight.",
+   "story_lines": [
+    "Studio",
+    "Rehearsal",
+    "Tour",
+    "Thank you",
+    "Writing",
+    "Fit check"
+   ],
+   "photo": "上海 咪咕颁奖礼红毯 (1).jpg"
+  },
+  {
+   "name": "Jolin Tsai",
+   "bio": "Singer · Taiwan",
+   "f": 10000000,
+   "post": "Dancing queen of Taipei.",
+   "lines": [
+    "Studio",
+    "Rehearsal",
+    "Tour",
+    "Thank you",
+    "Writing",
+    "Fit check"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Dancing queen of Taipei.",
+   "story_lines": [
+    "Studio",
+    "Rehearsal",
+    "Tour",
+    "Thank you",
+    "Writing",
+    "Fit check"
+   ],
+   "photo": "蔡依林出席王国大帝全球巡回赛现场 cropped (cropped).jpg"
+  },
+  {
+   "name": "Lay Zhang",
+   "bio": "Singer · producer · China",
+   "f": 30000000,
+   "post": "Studio grind.",
+   "lines": [
+    "Studio",
+    "Dance practice",
+    "Producing",
+    "Thank you",
+    "Tour",
+    "Fit check"
+   ],
+   "language": "en",
+   "followers": 30000000,
+   "first_post": "Studio grind.",
+   "story_lines": [
+    "Studio",
+    "Dance practice",
+    "Producing",
+    "Thank you",
+    "Tour",
+    "Fit check"
+   ],
+   "photo": "Lay at Busan International Film Festival Opening Ceremony on October 4, 2018 (2) (derived).jpg"
+  },
+  {
+   "name": "Wang Yibo",
+   "bio": "Singer · actor · China",
+   "f": 40000000,
+   "post": "Skating break 🛹",
+   "lines": [
+    "Set day",
+    "Dance practice",
+    "Motorbike",
+    "Thank you",
+    "Skateboard",
+    "Studio"
+   ],
+   "language": "en",
+   "followers": 40000000,
+   "first_post": "Skating break 🛹",
+   "story_lines": [
+    "Set day",
+    "Dance practice",
+    "Motorbike",
+    "Thank you",
+    "Skateboard",
+    "Studio"
+   ],
+   "photo": "20200111王一博.jpg"
+  },
+  {
+   "name": "Jackson Yee",
+   "bio": "Singer · actor · China",
+   "f": 90000000,
+   "post": "Thank you for waiting.",
+   "lines": [
+    "Set day",
+    "Studio",
+    "Dance practice",
+    "Thank you",
+    "Premiere",
+    "Rehearsal"
+   ],
+   "language": "en",
+   "followers": 90000000,
+   "first_post": "Thank you for waiting.",
+   "story_lines": [
+    "Set day",
+    "Studio",
+    "Dance practice",
+    "Thank you",
+    "Premiere",
+    "Rehearsal"
+   ],
+   "photo": "2024 Jackson Yee.jpg"
+  },
+  {
+   "name": "Lu Han",
+   "bio": "Singer · actor · China",
+   "f": 60000000,
+   "post": "Football and music.",
+   "lines": [
+    "Studio",
+    "Football",
+    "Set day",
+    "Thank you",
+    "Tour",
+    "Rehearsal"
+   ],
+   "language": "en",
+   "followers": 60000000,
+   "first_post": "Football and music.",
+   "story_lines": [
+    "Studio",
+    "Football",
+    "Set day",
+    "Thank you",
+    "Tour",
+    "Rehearsal"
+   ],
+   "photo": "Luhan's signature.png"
+  },
+  {
+   "name": "Faye Wong",
+   "bio": "Singer · Hong Kong · China",
+   "f": 5000000,
+   "post": "Quiet day.",
+   "lines": [
+    "Studio",
+    "Rehearsal",
+    "Family",
+    "Thank you",
+    "Concert",
+    "Tea"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Quiet day.",
+   "story_lines": [
+    "Studio",
+    "Rehearsal",
+    "Family",
+    "Thank you",
+    "Concert",
+    "Tea"
+   ],
+   "photo": "Faye Wong (cropped).jpg"
+  },
+  {
+   "name": "Mayday",
+   "w": "Mayday (Taiwanese band)",
+   "bio": "Band · Taiwan",
+   "f": 5000000,
+   "post": "See you at the stadium.",
+   "lines": [
+    "Rehearsal",
+    "Studio",
+    "Tour",
+    "Thank you",
+    "Writing",
+    "Soundcheck"
+   ],
+   "wikipedia_title": "Mayday (Taiwanese band)",
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "See you at the stadium.",
+   "story_lines": [
+    "Rehearsal",
+    "Studio",
+    "Tour",
+    "Thank you",
+    "Writing",
+    "Soundcheck"
+   ],
+   "photo": "-五月天 人生无限公司-长沙 (4).jpg",
+   "skip": "not in Living people"
+  }
+ ]
+}

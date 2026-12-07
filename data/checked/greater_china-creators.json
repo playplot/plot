@@ -1,0 +1,59 @@
+{
+ "region": "greater_china",
+ "category": "creators",
+ "stars": [
+  {
+   "name": "Li Ziqi",
+   "bio": "Creator · China",
+   "f": 30000000,
+   "post": "From the garden to the table.",
+   "lines": [
+    "Garden",
+    "Cooking",
+    "Crafting",
+    "Thank you",
+    "Grandma",
+    "Harvest"
+   ],
+   "wikipedia_title": "Li Ziqi (vlogger)",
+   "language": "en",
+   "followers": 30000000,
+   "first_post": "From the garden to the table.",
+   "story_lines": [
+    "Garden",
+    "Cooking",
+    "Crafting",
+    "Thank you",
+    "Grandma",
+    "Harvest"
+   ],
+   "w": "Li Ziqi (vlogger)",
+   "photo": "李子柒210625.png"
+  },
+  {
+   "name": "Papi Jiang",
+   "bio": "Creator · China",
+   "f": 30000000,
+   "post": "New sketch!",
+   "lines": [
+    "Shoot",
+    "Edit",
+    "Writing",
+    "Thank you",
+    "Family",
+    "Set day"
+   ],
+   "language": "en",
+   "followers": 30000000,
+   "first_post": "New sketch!",
+   "story_lines": [
+    "Shoot",
+    "Edit",
+    "Writing",
+    "Thank you",
+    "Family",
+    "Set day"
+   ]
+  }
+ ]
+}

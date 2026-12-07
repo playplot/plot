@@ -1,0 +1,84 @@
+{
+ "region": "greater_china",
+ "category": "culture",
+ "stars": [
+  {
+   "name": "Mo Yan",
+   "bio": "Author · Nobel laureate · China",
+   "f": 500000,
+   "post": "Writing at my desk.",
+   "lines": [
+    "Writing",
+    "Calligraphy",
+    "Reading",
+    "Thank you readers",
+    "Walk",
+    "Tea"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "Writing at my desk.",
+   "story_lines": [
+    "Writing",
+    "Calligraphy",
+    "Reading",
+    "Thank you readers",
+    "Walk",
+    "Tea"
+   ],
+   "photo": "MoYan Hamburg 2008.jpg"
+  },
+  {
+   "name": "Ai Weiwei",
+   "bio": "Artist",
+   "f": 1000000,
+   "post": "New work in the studio.",
+   "lines": [
+    "Studio",
+    "Exhibition",
+    "Sketches",
+    "Thank you",
+    "Travel",
+    "Cats"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "New work in the studio.",
+   "story_lines": [
+    "Studio",
+    "Exhibition",
+    "Sketches",
+    "Thank you",
+    "Travel",
+    "Cats"
+   ],
+   "photo": "Aj Wej-wej I (2017).jpg"
+  },
+  {
+   "name": "Guo Pei",
+   "bio": "Couturier · China",
+   "f": 500000,
+   "post": "Embroidery takes time.",
+   "lines": [
+    "Studio",
+    "Fittings",
+    "Show",
+    "Thank you",
+    "Sketches",
+    "Embroidery"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "Embroidery takes time.",
+   "story_lines": [
+    "Studio",
+    "Fittings",
+    "Show",
+    "Thank you",
+    "Sketches",
+    "Embroidery"
+   ],
+   "photo": "Guo Pei (cropped).jpg"
+  }
+ ]
+}

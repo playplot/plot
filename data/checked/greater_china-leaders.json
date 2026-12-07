@@ -1,0 +1,168 @@
+{
+ "region": "greater_china",
+ "category": "leaders",
+ "stars": [
+  {
+   "name": "Jack Ma",
+   "leader_type": "business",
+   "bio": "Founder · Alibaba",
+   "f": 5000000,
+   "post": "Teaching again today.",
+   "lines": [
+    "Teaching",
+    "Tai chi",
+    "Farm visit",
+    "Thank you",
+    "Reading",
+    "Painting"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Teaching again today.",
+   "story_lines": [
+    "Teaching",
+    "Tai chi",
+    "Farm visit",
+    "Thank you",
+    "Reading",
+    "Painting"
+   ],
+   "photo": "20th Anniversary Schwab Foundation Gala Dinner (44887783681) (cropped).jpg"
+  },
+  {
+   "name": "Ma Huateng",
+   "leader_type": "business",
+   "bio": "Founder · Tencent",
+   "f": 1000000,
+   "post": "Good products take patience.",
+   "lines": [
+    "Meeting",
+    "Campus walk",
+    "Thank you team",
+    "Conference",
+    "Reading",
+    "Astronomy"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Good products take patience.",
+   "story_lines": [
+    "Meeting",
+    "Campus walk",
+    "Thank you team",
+    "Conference",
+    "Reading",
+    "Astronomy"
+   ],
+   "photo": "马化腾 Pony Ma 2019.jpg"
+  },
+  {
+   "name": "Lei Jun",
+   "leader_type": "business",
+   "bio": "Founder · Xiaomi",
+   "f": 20000000,
+   "post": "Are you OK? New launch today!",
+   "lines": [
+    "Launch event",
+    "Factory visit",
+    "Thank you team",
+    "Test drive",
+    "Meeting",
+    "Run"
+   ],
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "Are you OK? New launch today!",
+   "story_lines": [
+    "Launch event",
+    "Factory visit",
+    "Thank you team",
+    "Test drive",
+    "Meeting",
+    "Run"
+   ],
+   "photo": null
+  },
+  {
+   "name": "Zhang Yiming",
+   "leader_type": "business",
+   "bio": "Founder · ByteDance",
+   "f": 100000,
+   "post": "Reading and thinking.",
+   "lines": [
+    "Reading",
+    "Meeting",
+    "Thank you team",
+    "Walk",
+    "Conference",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 100000,
+   "first_post": "Reading and thinking.",
+   "story_lines": [
+    "Reading",
+    "Meeting",
+    "Thank you team",
+    "Walk",
+    "Conference",
+    "Coffee"
+   ],
+   "photo": "The CEO Magazine Cover.jpg"
+  },
+  {
+   "name": "Morris Chang",
+   "leader_type": "business",
+   "bio": "Founder · TSMC",
+   "f": 100000,
+   "post": "Bridge with friends.",
+   "lines": [
+    "Bridge game",
+    "Reading",
+    "Thank you",
+    "Lecture",
+    "Walk",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 100000,
+   "first_post": "Bridge with friends.",
+   "story_lines": [
+    "Bridge game",
+    "Reading",
+    "Thank you",
+    "Lecture",
+    "Walk",
+    "Family"
+   ],
+   "photo": "11.21 2020 APEC暨經濟領袖會議會後記者會 (50628253717) (cropped2).jpg"
+  },
+  {
+   "name": "Li Ka-shing",
+   "leader_type": "business",
+   "bio": "Businessman · Hong Kong",
+   "f": 500000,
+   "post": "Golf at dawn.",
+   "lines": [
+    "Golf",
+    "Meeting",
+    "Foundation",
+    "Thank you",
+    "Reading",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "Golf at dawn.",
+   "story_lines": [
+    "Golf",
+    "Meeting",
+    "Foundation",
+    "Thank you",
+    "Reading",
+    "Family"
+   ],
+   "photo": "Li Ka Shing.jpg"
+  }
+ ]
+}

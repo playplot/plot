@@ -72,7 +72,10 @@ if (fix)
     if (!options.length) continue;
     const q = await api('en.wikipedia.org', { action: 'query', prop: 'categories|pageimages', clcategories: 'Category:Living people', cllimit: 'max', piprop: 'name', titles: options.join('|') });
     const hit = q.pages.find(living);
-    if (hit) (s.wikipedia_title = s.w = hit.title), (page[hit.title] = hit);
+    if (hit) {
+      s.wikipedia_title = s.w = hit.title;
+      page[hit.title] = hit;
+    }
   }
 
 // Not on English Wikipedia: try Arabic Wikipedia under the Arabic name.
