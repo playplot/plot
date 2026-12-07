@@ -6,6 +6,7 @@ import {
   chemistry,
   close as closest,
   plan,
+  storyThread,
   today,
   who,
   type Id,
@@ -27,6 +28,7 @@ import {
   suggest,
   undo,
   sendDm,
+  commentStory,
 } from './actions';
 import {
   Icon,
@@ -141,7 +143,7 @@ export function OutcomeBody({ o, heat }: { o: Outcome; heat?: number }) {
   );
 }
 
-export function showOutcome(o: Outcome, what: 'post' | 'event' | 'plan' = 'post', heat?: number) {
+export function showOutcome(o: Outcome, what: 'post' | 'event' | 'plan' | 'reply' = 'post', heat?: number, back?: () => void) {
   open(
     'Outcome',
     <>
@@ -151,10 +153,16 @@ export function showOutcome(o: Outcome, what: 'post' | 'event' | 'plan' = 'post'
           {t('Next quest')}: {t(world().quests[0][0])}
         </p>
       )}
-      <SheetButton className="primary full nextday" onClick={nextDay}>
-        {t('See tomorrow’s reactions')} <Icon n="arrow" w={18} />
-      </SheetButton>
-      {useStore.getState().slot.undo && (
+      {what === 'reply' ? (
+        <SheetButton className="primary full" onClick={back}>
+          {t('Back to the thread')}
+        </SheetButton>
+      ) : (
+        <SheetButton className="primary full nextday" onClick={nextDay}>
+          {t('See tomorrow’s reactions')} <Icon n="arrow" w={18} />
+        </SheetButton>
+      )}
+      {what !== 'reply' && useStore.getState().slot.undo && (
         <SheetButton onClick={undo}>
           <Icon n="rewind" /> {t('Undo this ' + what)}
         </SheetButton>
@@ -707,6 +715,8 @@ function Story({ first }: { first: Id }) {
   const [a, setA] = useState(first);
   const [paused, setPaused] = useState(false);
   const [reply, setReply] = useState('');
+  const [open_, setOpen] = useState(false);
+  const [pub, setPub] = useState(false);
   const bar = useRef<HTMLProgressElement>(null);
   const typing = useRef(false);
   const s = world();
@@ -727,7 +737,7 @@ function Story({ first }: { first: Id }) {
       value = 0;
     const tick = (time: number) => {
       if (!last) last = time;
-      if (!paused && !typing.current) value += time - last;
+      if (!paused && !typing.current && !openRef.current) value += time - last;
       last = time;
       if (bar.current) bar.current.value = value;
       if (value >= 8000) return step(1);
@@ -745,6 +755,17 @@ function Story({ first }: { first: Id }) {
   }, [a, paused]);
   const st = storyOf(a);
   const x0 = useRef(0);
+  const openRef = useRef(false);
+  useEffect(() => {
+    openRef.current = open_;
+  }, [open_]);
+  useEffect(() => {
+    const n = s.stories.length;
+    const e = storyThread(s, a, st.text);
+    if (s.stories.length !== n || e[3]) commit();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- one thread per person and caption
+  }, [a, st.text]);
+  const thread = s.stories.findLast((x) => x[0] === a && x[1] === st.text)?.[3] || [];
   return (
     <>
       <div className="story-tools">
@@ -786,6 +807,23 @@ function Story({ first }: { first: Id }) {
         </strong>
         <small>{st.time != null ? ago(s, st.time) : 'Story'}</small>
       </div>
+      <button type="button" className="story-comments-toggle" aria-expanded={open_} onClick={() => setOpen(!open_)}>
+        {t('Comments')} ({thread.length})
+      </button>
+      {open_ && (
+        <div className="story-comments" aria-label={t('Story comments')}>
+          {thread.map(([x, line], i) => (
+            <p key={i} dir="auto">
+              <b>{x === -1 ? s.me.name : nameOf(x)}</b> <MentionText text={line} />
+            </p>
+          ))}
+        </div>
+      )}
+      {!s.blocked.includes(a) && (
+        <label className="story-mode">
+          <input type="checkbox" checked={pub} onChange={(e) => setPub(e.target.checked)} /> {t('Public comment')}
+        </label>
+      )}
       {!s.blocked.includes(a) && (
         <form
           className="send"
@@ -794,6 +832,12 @@ function Story({ first }: { first: Id }) {
             e.preventDefault();
             const { busy, pendingChat } = useStore.getState();
             if (!reply.trim() || (onlineEdition && (busy || pendingChat?.world === s))) return;
+            if (pub) {
+              setReply('');
+              setOpen(true);
+              void commentStory(a, st.text, reply.trim());
+              return;
+            }
             closeSheet();
             nav('/messages/' + a);
             void sendDm(a, reply.trim(), st.text);
@@ -802,8 +846,8 @@ function Story({ first }: { first: Id }) {
           <MentionField
             required
             maxLength={300}
-            placeholder={t('Write a reply')}
-            aria-label={t('Reply to story')}
+            placeholder={t(pub ? 'Comment publicly' : 'Send privately')}
+            aria-label={t(pub ? 'Comment on story' : 'Reply to story')}
             value={reply}
             onChange={setReply}
             onFocus={() => (typing.current = true)}

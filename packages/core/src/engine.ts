@@ -1070,6 +1070,80 @@ export function happen(s: State, e: EventResult, immediate = false, online = fal
 }
 
 /** The player replies to a post. ai = Claude's replies [[a,text]]; the author (and anyone tagged) answers otherwise. */
+const onlookers = ['stan.account', 'tea.spill.daily', 'meme.central', 'realtalk.nobody', 'vibes.only', 'pop.crave.fan'];
+const onlookerLines = {
+  hot: ['ok this is getting messy 👀', 'screenshotting this before it gets deleted', 'the way you said that 💀', 'not you starting drama in the replies', 'popcorn ready 🍿'],
+  kind: ['this is actually sweet', 'love this energy', 'facts', 'w reply', 'protect this person at all costs'],
+};
+/** Offline, an outside account reacts to what the player just said, so threads feel crowded like the real thing. */
+function onlooker(s: State, replies: Reply[], t: string, seed: number) {
+  const lines = onlookerLines[heat(t) >= 5 ? 'hot' : 'kind'];
+  replies.push([acct(s, onlookers[seed % onlookers.length]), lines[(seed + t.length) % lines.length]]);
+}
+
+/** The small outcome of replying (under a post or a story): who answered, how trust moved with people you follow, a few followers. The clock does not move. */
+export function replyOutcome(s: State, t: string, trustBefore: number[], answered: number, place: string): Outcome {
+  const f = Math.round((heat(t) + 2) * (1 + Math.log10(s.followers + 10)));
+  s.followers += f;
+  s.xp += 3;
+  const changes: Change[] = s.following
+    .filter((a) => a >= 0 && a < 1000 && s.trust[a] !== trustBefore[a])
+    .map((a): Change => [a, s.trust[a] - (trustBefore[a] ?? 0), s.why[a]?.[1] || 'Your reply']);
+  return {
+    f,
+    xp: 3,
+    changes,
+    done: [],
+    story: answered ? answered + (answered === 1 ? ' person replied to you ' : ' people replied to you ') + place + '.' : 'Your reply is up ' + place + '.',
+  };
+}
+
+const fanStory = ['obsessed 😍', 'where is this??', 'the vibes 🔥', 'ok but the fit', 'need this energy today', '😂😂 why is this me', 'screenshotting this'];
+const ownerStory = ['haha thank you 🤍', 'you know it 😉', 'come through next time', 'stop 😭', 'secret spot 🤫', 'love you guys'];
+const ownerStoryArabic = ['تسلم 🤍', 'حبيبي والله', 'قريباً 😉', 'شكراً من قلبي', 'هههه 😂'];
+export type StoryEntry = State['stories'][number];
+/** The thread under a story: found or created, with 2-4 comments and the owner answering the first, written once. */
+export function storyThread(s: State, a: Id, caption: string): StoryEntry {
+  let e = s.stories.findLast((x) => x[0] === a && x[1] === caption);
+  if (!e) {
+    e = [a, caption, s.time];
+    s.stories.push(e);
+    s.stories.splice(0, s.stories.length - 30);
+  }
+  if (!e[3]) {
+    const seed = [...caption].length + a * 7 + s.seq;
+    const r: Reply[] = [];
+    for (let k = 0; k < 2 + (seed % 2); k++)
+      r.push([acct(s, onlookers[(seed + k * 5) % onlookers.length]), fanStory[(seed + k * 3) % fanStory.length]]);
+    const n = castOf(s).length,
+      friend = n > 1 ? (a + 1 + (seed % (n - 1))) % n : -1;
+    if (friend >= 0 && friend !== a) r.push([friend, answerText(s, friend, caption, 'reply', caption)]);
+    const own = arabicLines(who(s, a)?.[0]) ? ownerStoryArabic : ownerStory;
+    r.splice(1, 0, [a, '@' + accountHandle(s, r[0][0]) + ' ' + own[seed % own.length]]);
+    e[3] = r;
+  }
+  return e;
+}
+
+/** The player comments publicly on a story: the owner (Claude's lines, or scripted) and maybe someone else answer. */
+export function storyComment(s: State, e: StoryEntry, t: string, ai?: RawReply[] | null) {
+  const a = e[0],
+    r = (e[3] ??= []);
+  r.push([-1, t]);
+  bond(s, a, 2);
+  remember(s, a, 'The player commented "' + t.slice(0, 60) + '" on my story "' + e[1].slice(0, 50) + '"');
+  const said = ai?.length ? ai : [[a, answerText(s, a, t, 'reply', e[1])] as RawReply];
+  for (const [x, line] of said) {
+    const id = acct(s, x);
+    if (s.blocked?.includes(id)) continue;
+    r.push([id, line]);
+    remember(s, id, 'I answered the player on ' + (id === a ? 'my' : who(s, a)[0] + "'s") + ' story: "' + line.slice(0, 60) + '"');
+  }
+  if (!ai?.length) onlooker(s, r, t, r.length + s.seq);
+  note(s, a, 'replied to your story comment', 'person', a);
+  return said.length;
+}
+
 export function comment(s: State, id: number, t: string, ai?: RawReply[] | null, online = false): Post | undefined {
   const p = s.posts.find((x) => x.id === id);
   if (!p) return;
@@ -1107,5 +1181,6 @@ export function comment(s: State, id: number, t: string, ai?: RawReply[] | null,
       remember(s, k, 'I replied to ' + who(s, p.a)[0] + ' under their post');
     }
   }
+  if (!ai && !online) onlooker(s, p.replies, t, p.id + p.replies.length);
   return p;
 }

@@ -19,6 +19,9 @@ import {
   postsFor,
   publish,
   replyToStoryMentions,
+  replyOutcome,
+  storyComment,
+  storyThread,
   relevant,
   short,
   scheduledBy,
@@ -37,7 +40,7 @@ import { claude, onlineEdition, recent, thread } from './api';
 import { begin, checkpoint, commit, importSlots, say, useStore, world, type Pending } from './store';
 import { nav } from './nav';
 import { t } from './i18n';
-import { showOutcome, revealDay, showEvent, showEventLoading } from './sheets';
+import { showOutcome, showStory, revealDay, showEvent, showEventLoading } from './sheets';
 
 export const clock = (s: Pick<State, 'time'> = world()) => {
   const m = s.time + 1080;
@@ -161,8 +164,41 @@ export async function replyToPost(id: number, text: string) {
   if (onlineEdition) await typingTime(started, r?.replies[0]?.[1] || text);
   if (useStore.getState().pendingReply === pending) set({ pendingReply: null });
   if (useStore.getState().slot.s !== w || r === undefined || !w.posts.includes(p)) return;
+  const trust = [...w.trust],
+    before = p.replies.length;
   comment(w, id, text, r?.replies, onlineEdition);
+  const answered = p.replies.length - before - 1;
+  const o = replyOutcome(w, text, trust, answered, p.a === -1 ? 'under your post' : 'under ' + who(w, p.a)[0] + '’s post');
   commit();
+  showOutcome(o, 'reply');
+}
+
+/** A public comment on someone's story: they (and maybe others) answer, and a small outcome shows. The day does not move. */
+export async function commentStory(a: Id, caption: string, text: string) {
+  const w = world();
+  if (w.blocked.includes(a)) return say('They have blocked you');
+  if (useStore.getState().busy) return say('Waiting for a reply…');
+  const e = storyThread(w, a, caption);
+  const r = await claude(
+    'reply',
+    () => ({
+      post: [a, 'Story: ' + caption],
+      thread: thread(w, e[3] || []).slice(-30),
+      text,
+      targets: [a],
+      me: w.me,
+      trust: w.trust,
+      world: wd(w, [a, ...relevant(w, text, 6)]),
+    }),
+    '',
+  );
+  if (useStore.getState().slot.s !== w || r === undefined) return;
+  const trust = [...w.trust],
+    before = (e[3] || []).length;
+  storyComment(w, e, text, r?.replies);
+  const o = replyOutcome(w, text, trust, (e[3] || []).length - before - 1, 'on ' + who(w, a)[0] + '’s story');
+  commit();
+  showOutcome(o, 'reply', undefined, () => setTimeout(() => showStory(a)));
 }
 
 export async function suggest(k: number): Promise<string | undefined> {

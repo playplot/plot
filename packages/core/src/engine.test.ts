@@ -2,6 +2,9 @@
 import { test, expect } from 'vitest';
 import {
   freeform,
+  replyOutcome,
+  storyThread,
+  storyComment,
   remember,
   minded,
   paced,
@@ -427,10 +430,11 @@ test('you can answer a commenter under your own post and they reply', () => {
   const p = publish(s, 'New chapter starts today');
   const a = p.replies.find(([x]) => x >= 0 && x < 1000)![0];
   comment(s, p.id, '@' + accountHandle(s, a) + ' thank you, means a lot');
-  const end = last(p.replies);
+  const at = p.replies.findLastIndex(([x]) => x === -1);
+  const end = p.replies[at + 1];
   expect(end[0]).toBe(a);
   expect(end[1].length).toBeGreaterThan(0);
-  expect(p.replies[p.replies.length - 2][0]).toBe(-1);
+  expect(last(p.replies)[0]).toBeGreaterThanOrEqual(1000); // an outside account reacts too
 });
 
 test('stars have a story photo that is not their avatar, and a signature line of their own', () => {
@@ -574,4 +578,23 @@ test('people remember what happened in this world, and someone else joins a thre
   const p = s.posts.find((x) => x.a === b)!;
   comment(s, p.id, 'love this');
   expect(s.mind![b].some((m) => m.includes('love this'))).toBe(true);
+});
+
+test('stories get comments with the owner answering, and commenting gives an outcome without moving the clock', () => {
+  const s = freeform({ name: 'Me', handle: 'me' } as never);
+  const a = addPerson(s, ['Taylor Swift', 'Singer', 'hi', 0, 1], '');
+  const e = storyThread(s, a, 'Studio night');
+  expect(e[3]!.length).toBeGreaterThanOrEqual(3);
+  expect(e[3]!.some(([x]) => x === a)).toBe(true);
+  expect(storyThread(s, a, 'Studio night')).toBe(e);
+  const time = s.time,
+    trust = [...s.trust],
+    f = s.followers;
+  const n = storyComment(s, e, 'this is so good');
+  const o = replyOutcome(s, 'this is so good', trust, n, 'on the story');
+  expect(e[3]!.at(-3)).toEqual([-1, 'this is so good']);
+  expect(s.time).toBe(time);
+  expect(s.followers).toBe(f + o.f);
+  expect(o.changes.find(([x]) => x === a)?.[1]).toBeGreaterThan(0);
+  expect(o.story).toMatch(/replied to you on the story/);
 });

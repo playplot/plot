@@ -2725,3 +2725,28 @@ dialog.online-intro::backdrop {
     transition: none;
   }
 }
+.story-comments-toggle {
+  display: block;
+  margin: 8px auto 0;
+  color: var(--dim);
+  min-height: 44px;
+}
+.story-comments {
+  max-height: 32vh;
+  overflow: auto;
+  padding: 4px 16px 8px;
+  border-top: 1px solid var(--line);
+}
+.story-comments p {
+  margin: 8px 0;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.story-mode {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--dim);
+  min-height: 44px;
+}

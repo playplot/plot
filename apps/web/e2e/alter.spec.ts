@@ -59,8 +59,14 @@ test('a whole day, offline', async ({ page }) => {
   // Open a post and reply under it.
   await page.locator('#feed article .copy').first().click();
   await page.fill('#reply input', 'Great take');
+  const day = await page.locator('.main header').first().textContent();
   await page.click('#reply button');
+  // Replying gives an outcome with no next-day button, and the day does not move.
+  await expect(sheet(page).locator('.outcome')).toContainText('replied to you');
+  await expect(sheet(page).locator('.nextday')).toHaveCount(0);
+  await sheet(page).locator('.primary.full').click();
   await expect(page.locator('.thread .comment', { hasText: 'Great take' }).first()).toBeVisible();
+  expect(await page.locator('.main header').first().textContent()).toBe(day);
   await page.click('[data-a="back"]');
 
   // Follow a star from Explore, open their profile, message them.
@@ -368,4 +374,33 @@ test('Arabic shows no English interface text', async ({ page }) => {
   }
   await page.locator('nav.desktop-nav .settings').click();
   expect(await english(), 'settings').toEqual([]);
+});
+
+test('Freeform: find a leader by category, follow at 0%, comment on a story', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await join(page, 'Freeform');
+  // Stars drop in from outside the world.
+  await expect(page.locator('#feed article .verified').first()).toBeVisible();
+  await go(page, '/explore');
+  await page.locator('.filters button', { hasText: 'World leaders' }).click();
+  await page.locator('.filters.regions button', { hasText: 'Europe' }).click();
+  const macron = page.locator('#stars .account', { hasText: 'Emmanuel Macron' });
+  await expect(macron).toBeVisible();
+  await expect(page.locator('#stars .account', { hasText: 'Taylor Swift' })).toHaveCount(0);
+  await page.locator('.filters button', { hasText: 'For you' }).click(); // back to all types
+  await page.locator('.filters.regions button', { hasText: 'Europe' }).click(); // and all regions
+  await page.fill('#search', 'Taylor Swift');
+  await page.locator('#stars .account', { hasText: 'Taylor Swift' }).locator('.follow').click();
+  await page.locator('#stars .account', { hasText: 'Taylor Swift' }).locator('.row').click();
+  await expect(page.getByText('Trust 0 / 100').first()).toBeAttached(); // inside Account details
+  await go(page, '/');
+  await page.getByRole('button', { name: 'View story by Taylor Swift' }).click();
+  const viewer = page.locator('dialog.story-viewer[open]');
+  await viewer.locator('.story-comments-toggle').click();
+  await expect(viewer.locator('.story-comments p').first()).toBeVisible();
+  await viewer.locator('.story-mode input').check();
+  await viewer.locator('#sreply input').fill('obsessed with this');
+  await viewer.locator('#sreply button').click();
+  await expect(sheet(page).locator('.outcome')).toContainText('story');
+  await expect(sheet(page).locator('.nextday')).toHaveCount(0);
 });
