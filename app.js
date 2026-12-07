@@ -254,7 +254,17 @@ let armed=-1;
 function worlds(){return '<div class="pad"><small>NOW PLAYING</small><h2>'+esc(s.name||'Dubai After Hours')+'</h2><p>Day '+today(s)+' · '+s.followers.toLocaleString()+' followers</p>'+others.map((d,k)=>'<div class="saved">'+btn('world:'+k,'<span class="grow"><b>'+esc(d.s.name||'Dubai After Hours')+'</b><small>Day '+today(d.s)+' · '+d.s.followers.toLocaleString()+' followers</small></span>'+icon('arrow',17),'option')+btn('del:'+k,armed===k?'Tap again to delete':'Delete','danger','Delete '+esc(d.s.name||'Dubai After Hours'))+'</div>').join('')+'<h3>New world</h3></div>'+chooser()+'<form id="world" class="pad" hidden><h3>New world</h3><label for="setting">World setting</label><textarea id="setting" required maxlength="1600" dir="auto" placeholder="Where and when it happens, who is in it, what is going on, and who you are there"></textarea><label for="goal">Main goal</label><input id="goal" maxlength="140" dir="auto" placeholder="e.g. Become the biggest artist in London" autocomplete="off"><button class="primary full">Create with Claude</button><small>'+(aiOn?'Takes about a minute. Your current world stays saved.':'Needs Claude replies: run npm run dev with a key in .env.')+'</small></form>'}
 function feed(ps){let last=today(s);return ps.map(p=>{let d=1+Math.floor((p.time+1080)/1440),h=d<last?'<p class="day">'+(today(s)-d===1?'Yesterday':'Day '+d)+'</p>':'';last=Math.min(last,d);return h+post(p)}).join('')||'<p class="empty">Nothing here yet.</p>'}
 function inputForm(id,ph,value=''){return '<form class="send" id="'+id+'"><input required maxlength="400" dir="auto" autocomplete="off" value="'+esc(value)+'" placeholder="'+ph+'" aria-label="'+ph+'"><button class="primary" aria-label="Send">'+icon('send')+'</button></form>'}
-function storyPeople(){return [...new Set(s.posts.map(p=>p.a).filter(a=>a>=0&&a<1000&&s.following.includes(a)))].slice(0,12)}
+const storyLines={gym:['Leg day. Do not talk to me.','PR today. Still shaking.'],nature:['Phone off, head clear.','Found my quiet place.'],beach:['Salt hair, no plans.','Sunset therapy.'],city:['City still awake. Me too.','Late meeting, later dinner.'],coffee:['Third coffee. Still not human.','Best spot in town, not telling you where.'],anime:['New figure arrived. The shelf is full.','Rewatching it for the 4th time, no shame.'],music:['Headphones on, world off.','Wrote something tonight. Not ready.'],car:['Took the long way home.','She sounds better at night.'],cat:['The real boss of this house.','He sat on my laptop. Meeting cancelled.'],sneakers:['New pair, no regrets.','Wore them once and they are already famous.'],back:['Not ready for my close-up.','Mood today.'],hair:['Hair day. Rare.','Do not ask how long this took.'],star:['Behind the scenes today.','Nobody saw this part.','Quiet day for once. Feels strange.','You only see the highlights.']};
+function storyOf(a){
+ const n=who(s,a)[0],c=starOf(a),own=(s.stories||[]).find(x=>x[0]===a);
+ const kind=c?'star':npcAvatar(who(s,a)[1],n),k=hashOf(n)+((s.time/1440)|0);
+ let img=safePhoto(s.pics?.[a])||'';
+ if(c)img=catalogCover(c)||catalogPhoto(c)||img;
+ else if(!img){const list=npcPool[kind]||npcPool.any,local=typeof npcPhotos!=='undefined'?npcPhotos:{};img=useCommons()?commons(list[(k+1)%list.length],640):local[kind]||local.back||''}
+ const lines=storyLines[kind]||storyLines.back;
+ return {img,text:own?own[1]:lines[k%lines.length],time:own?own[2]:null};
+}
+function storyPeople(){return [...new Set([...(s.stories||[]).map(x=>x[0]).filter(a=>s.following.includes(a)),...s.posts.map(p=>p.a)].filter(a=>a>=0&&a<1000&&s.following.includes(a)))].slice(0,12)}
 function home(){
  const people=storyPeople();
  const stories=people.length?'<div class="story-tray">'+btn('tray:-1',icon('back',16),'','Previous stories')+'<div class="stories">'+people.map(a=>btn('story:'+a,'<span>'+pic(a,53)+'</span>'+name(a).split(' ')[0],s.viewed.includes(a)?'viewed':'','View story by '+name(a))).join('')+'</div>'+btn('tray:1',icon('arrow',16),'','More stories')+'</div>':'';
@@ -272,8 +282,8 @@ function showStory(a){
  storyId=a;
  if(!s.viewed.includes(a)){s.viewed.push(a);save()}
  document.querySelector('[data-a="story:'+a+'"]')?.classList?.add('viewed');
- const last=s.posts.find(p=>p.a===a),img=safePhoto(last?.img);
- pop(name(a),'<div class="story-tools">'+btn('storyStep:-1',icon('back',18),'','Previous story')+btn('pauseStory','Pause')+btn('storyStep:1',icon('arrow',18),'','Next story')+'</div><progress class="story-progress" max="8000" value="0" aria-label="Story progress"></progress><div class="story">'+person(a,64)+(img?'<img class="storyimg" src="'+img+'" alt="Story attachment">':'')+'<strong dir="auto">'+esc(last?.text||C()[a][2])+'</strong><small>'+(last?ago(last):'')+'</small></div>'+(s.blocked.includes(a)?'':'<form class="send" id="sreply" data-to="'+a+'"><input required maxlength="300" dir="auto" autocomplete="off" placeholder="Write a reply" aria-label="Reply to story"><button class="primary" aria-label="Send">'+icon('send')+'</button></form>'),'story-viewer');
+ const st=storyOf(a),img=st.img;
+ pop(name(a),'<div class="story-tools">'+btn('storyStep:-1',icon('back',18),'','Previous story')+btn('pauseStory','Pause')+btn('storyStep:1',icon('arrow',18),'','Next story')+'</div><progress class="story-progress" max="8000" value="0" aria-label="Story progress"></progress><div class="story">'+person(a,64)+(img?'<img class="storyimg" src="'+img+'" alt="Story attachment">':'')+'<strong dir="auto">'+esc(st.text)+'</strong><small>'+(st.time!=null?ago({time:st.time}):'Story')+'</small></div>'+(s.blocked.includes(a)?'':'<form class="send" id="sreply" data-to="'+a+'"><input required maxlength="300" dir="auto" autocomplete="off" placeholder="Write a reply" aria-label="Reply to story"><button class="primary" aria-label="Send">'+icon('send')+'</button></form>'),'story-viewer');
  const progress=$('.story-progress'), area=$('.story');
  let startX=0;
  area.ontouchstart=e=>{startX=e.changedTouches[0].clientX};
@@ -304,7 +314,7 @@ function profile(a,entry){
  const actions=entry?btn('star:'+idx,'Follow','follow')+btn('starChat:'+idx,'Message','secondary'):player?btn('settings','Settings','secondary'):followButton(a)+(s.blocked.includes(a)?'':btn('chat:'+a,'Message','secondary'));
  const avatar=active?pic(a,94):ava(c[0],catalogPhoto(c),94,idx);
  const cover=(active&&safePhoto(s.covers[a]))||catalogCover(c)||(file&&commons(file,640));
- const controls=active?photo(a)+photo(a,true)+(s.pics[a]?btn('restorePic:'+a,'Restore default picture','option'):'')+(s.covers[a]?btn('restoreCover:'+a,'Restore default cover','option'):'')+(player?btn('editProfile','Edit profile','option'):''):'';
+ const controls=active&&!c?photo(a)+photo(a,true)+(s.pics[a]?btn('restorePic:'+a,'Restore default picture','option'):'')+(s.covers[a]?btn('restoreCover:'+a,'Restore default cover','option'):'')+(player?btn('editProfile','Edit profile','option'):''):'';
  const details=active&&!player&&a<1000?'<label for="chem">Your chemistry</label><select id="chem" data-chem="'+a+'"><option value="">None</option>'+Object.keys(chemistry).map(k=>'<option'+(s.chem?.[a]===k?' selected':'')+'>'+k+'</option>').join('')+'</select><p>'+(s.blocked.includes(a)?'Blocked you · ':'')+'Trust '+s.trust[a]+' / 100'+(s.why[a]?' · '+signed(s.why[a][0])+' '+esc(s.why[a][1]):'')+'</p>'+(s.facts[a]?.length?'<h3>What '+n.split(' ')[0]+' remembers</h3>'+s.facts[a].map(f=>'<small>'+esc(f)+'</small>').join(''):''):'';
  return '<div class="profile"><div class="profile-cover">'+(cover?'<img src="'+cover+'" alt="" onerror="this.remove()">':'')+'<span>'+esc(category)+'</span></div><div class="profile-top">'+avatar+'<div class="profile-actions">'+actions+'</div></div><h2>'+n+(c?publicBadge():'')+'</h2><small dir="ltr">@'+user+'</small><p class="profile-bio" dir="auto">'+esc(bio)+'</p><div class="profile-counts"><span><b>'+num(entry?c[3]:player?s.followers:fans(s,a))+'</b> followers</span>'+(player?'<span><b>'+s.following.length+'</b> following</span>':'')+'<span><b>'+posts.length+'</b> posts</span></div>'+
   (c?.[0]==='Cristiano Ronaldo'&&photos==='on'?'<small>Photos by Anna Nessi · <a href="'+credit('Cristiano Ronaldo 2018.jpg')+'" target="_blank" rel="noopener">Portrait</a> · <a href="'+credit('Rui Patrício & Cristiano Ronaldo.jpg')+'" target="_blank" rel="noopener">Cover</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></small>':file?'<small><a href="'+credit(file)+'" target="_blank" rel="noopener">Photo: Wikimedia Commons</a></small>':'')+
@@ -361,6 +371,7 @@ function navLink(n,mobile=false){
  const classes=[selected?'selected':'',n,!mobile&&!mobileLinks.includes(n)?'desktop-only':''].join(' ');
  return btn(n,icon(navIcons[n]||n,22)+'<span>'+pages[n]+'</span>'+badge,classes,pages[n]+(count?' ('+count+' unread)':'')).replace('<button ',selected?'<button aria-current="page" ':'<button ');
 }
+let lastView='';
 function render(){
  document.documentElement.dataset.theme=theme;
  document.documentElement.dir=lang==='ar'?'rtl':'ltr';
@@ -375,7 +386,9 @@ function render(){
  const mobile=mobileLinks.map(n=>navLink(n,true)).join('');
  const back=stack.length&&['chat','post','person','directory','notes'].includes(page);
  const worldName=esc(s.name||'Dubai After Hours');
- app.innerHTML='<div class="shell"><aside>'+codeLogo+'<nav class="desktop-nav" aria-label="Main navigation">'+desktop+'</nav><nav class="mobile-nav" aria-label="Mobile navigation">'+mobile+'</nav><div class="bottom">'+row(-1,'@'+s.me.handle,'profile')+'</div></aside><section class="main"><header>'+
+ try{document.documentElement.dataset.nav=localStorage.getItem('alter.nav')||''}catch{}
+ const entering=page+':'+idx!==lastView;lastView=page+':'+idx;
+ app.innerHTML='<div class="shell"><aside>'+codeLogo+btn('navmini',icon('back',18),'navmini','Collapse or expand the sidebar')+'<nav class="desktop-nav" aria-label="Main navigation">'+desktop+'</nav><nav class="mobile-nav" aria-label="Mobile navigation">'+mobile+'</nav><div class="bottom">'+row(-1,'@'+s.me.handle,'profile')+'</div></aside><section class="main'+(entering?' enter':'')+'"><header>'+
  (back?btn('back',icon('back'),'','Back'):btn('drawer',pic(-1,33),'mobile-only','Open navigation'))+
  '<h3>'+(['person','profile'].includes(page)?name(idx):page==='directory'?esc(celebs[idx][0]):pages[page])+'</h3>'+btn('time',icon('time',16)+clock(),'clock','Timeline')+'</header>'+content()+
  '</section><section class="rail" aria-label="Current world">'+btn('explore',icon('explore',18)+' Search ALTER','rail-search')+
@@ -475,6 +488,7 @@ if(a==='removePhoto'){shot=null;$('#preview').hidden=true;$('#pimg').value='';b.
 if(a==='latest'){const history=$('.history');history.scrollTop=history.scrollHeight;return}
 if(a==='time')return timeView();
 if(a==='plan')return planView();
+if(a==='navmini'){const m=document.documentElement.dataset.nav==='mini'?'':'mini';document.documentElement.dataset.nav=m;try{localStorage.setItem('alter.nav',m)}catch{}return}
 if(a==='story')return showStory(i);
 if(a==='storyStep')return storyStep(i);
 if(a==='pauseStory'){const progress=$('.story-progress');progress.paused=!progress.paused;b.textContent=progress.paused?'Resume':'Pause';return}
@@ -509,7 +523,7 @@ if(a==='advance'){
  const step=(world,dms)=>{advance(w,i,world,dms);tab=0;go('home');if(!runPlans(w))toast(clock())},w=s;
  if(!aiOn)return step();
  if(busy)return toast('Waiting for a reply…');busy=true;toast('Time passes in '+(s.name||'Dubai')+'…');
- claude('life',{hours:i,count:postsFor(i),clock:clock(),me:w.me,trust:w.trust,posts:recent(w,20),world:wd(w,[...relevant(w,'',6),...castOf(w).map((_,i)=>i).filter(i=>(i+w.seq)%7===0)])}).then(r=>{busy=false;step(r?.posts,r?.dms)});return}
+ claude('life',{hours:i,count:postsFor(i),clock:clock(),me:w.me,trust:w.trust,posts:recent(w,20),world:wd(w,[...relevant(w,'',6),...castOf(w).map((_,i)=>i).filter(i=>(i+w.seq)%7===0)])}).then(r=>{busy=false;if(Array.isArray(r?.stories)&&r.stories.length){(w.stories??=[]).unshift(...r.stories.map(([a,x])=>[a,String(x).slice(0,120),w.time]));w.stories.length=Math.min(w.stories.length,30)}step(r?.posts,r?.dms)});return}
 if(a==='theme'){theme=theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;save();return}
 else if(a==='tab'){
  tab=i;const target=$('#feed');
@@ -536,6 +550,7 @@ else if(Object.hasOwn(postActionKeys,a)){
  const k=postActionKeys[a];p[k]=!p[k];
  if(a!=='save')bond(s,p.a,p[k]?1:-1);
  save();updatePostControl(p,a);
+ if(p[k])document.querySelectorAll('[data-a="'+a+':'+i+'"]').forEach(x=>{x.classList.remove('burst');void x.offsetWidth;x.classList.add('burst')});
  if(a!=='like')toast(p[k]?(a==='save'?'Bookmarked':'Reposted to profile'):'Removed');
  return;
 }
@@ -614,5 +629,6 @@ if(f.id==='reply'){let p=s.posts.find(p=>p.id===idx);
  comment(s,idx,t)}
 save();render();f.id==='dm'?$('#dm input').focus():$('#reply input').scrollIntoView()
 });
+try{if(!sessionStorage.getItem('alter.intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.setItem('alter.intro','1');document.body.insertAdjacentHTML('beforeend','<div class="intro" aria-hidden="true">'+codeLogo+'</div>');setTimeout(()=>document.querySelector('.intro')?.remove(),1200)}}catch{}
 render();
 

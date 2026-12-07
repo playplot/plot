@@ -266,3 +266,29 @@ dialog[open]{animation:appear .2s var(--ease) both}
  .chat{height:calc(100dvh - 115px - env(safe-area-inset-bottom))}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Motion system: springs, launch intro, page entry, like burst, press feedback, collapsible sidebar */
+html{--spring:linear(0,.009,.035 2.1%,.141 4.4%,.723 12.9%,.938 16.7%,1.017 19.4%,1.067,1.099 24.3%,1.104 26.2%,1.091 29.4%,1.019 36.9%,.997 40.5%,.99 44.8%,1.001 56.6%,1);--fast:160ms;--med:260ms}
+.intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--bg);animation:introOut .35s ease .8s both;pointer-events:none}
+.intro .logo{transform-origin:center;animation:introPop .7s var(--spring) both;font-size:28px}
+@keyframes introPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+@keyframes introOut{to{opacity:0;visibility:hidden}}
+.main.enter>:not(header){animation:enter var(--med) var(--spring) both}
+.main.enter #feed>article:nth-of-type(2){animation:enter var(--med) var(--spring) 40ms both}.main.enter #feed>article:nth-of-type(3){animation:enter var(--med) var(--spring) 80ms both}.main.enter #feed>article:nth-of-type(4){animation:enter var(--med) var(--spring) 120ms both}
+@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.burst svg{animation:burst .45s var(--spring)}
+@keyframes burst{0%{transform:scale(1)}35%{transform:scale(1.4)}100%{transform:scale(1)}}
+button{transition:transform var(--fast) ease,background-color var(--fast) ease,color var(--fast) ease}
+button:not(:disabled):active{transform:scale(.96)}
+.navmini{display:none}
+@media(min-width:1131px){
+ .navmini{display:inline-flex;align-self:flex-end;margin:4px 0}
+ .shell{transition:grid-template-columns var(--med) ease}
+ [data-nav=mini] .shell{grid-template-columns:76px minmax(0,640px) minmax(250px,326px)}
+ [data-nav=mini] nav span,[data-nav=mini] nav .create span,[data-nav=mini] .bottom .grow,[data-nav=mini] .desktop-label{display:none}
+ [data-nav=mini] nav button{justify-content:center;width:100%}
+ [data-nav=mini] aside .logo{font-size:0;gap:0}
+ [data-nav=mini] .navmini{align-self:center}
+ [data-nav=mini] .navmini svg{transform:rotate(180deg)}
+}
+@media(prefers-reduced-motion:reduce){.intro{display:none}}

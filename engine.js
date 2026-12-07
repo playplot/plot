@@ -42,7 +42,7 @@ const goal='Become the most talked-about founder in Dubai';
 // Level every 100 XP; the main goal completes at 1000 XP.
 const level=s=>1+Math.floor(s.xp/100),goalPct=s=>Math.min(100,Math.floor(s.xp/10));
 // Older saves have no progress fields; fill them in without touching anything else.
-function upgrade(s){s.xp??=0;s.quests??=quests.slice(0,3).map(([t,x])=>[t,x]);s.qn??=3;s.why??={};s.chem??={};s.crowd??=[];s.pics??={};s.covers??={};s.stats??={Clout:10,Networking:10,Sass:10,Humor:10,Aura:10};s.f0??=s.followers;s.miles??=[];s.blocked??=[];s.plans??=[];s.facts??={};s.fol??={};s.events??=0;
+function upgrade(s){s.xp??=0;s.quests??=quests.slice(0,3).map(([t,x])=>[t,x]);s.qn??=3;s.why??={};s.chem??={};s.crowd??=[];s.pics??={};s.covers??={};s.stories??=[];s.stats??={Clout:10,Networking:10,Sass:10,Humor:10,Aura:10};s.f0??=s.followers;s.miles??=[];s.blocked??=[];s.plans??=[];s.facts??={};s.fol??={};s.events??=0;
 // Older worlds labelled real people "(fictional)"; the name alone is enough.
 for(let c of [...s.cast||[],...s.extra||[]])c[0]=c[0].replace(/\s*\(fictional\)/i,'');return s}
 // Finish active quest i and put a new one in its place (Claude's if given, else the next unused one).

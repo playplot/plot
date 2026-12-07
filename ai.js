@@ -70,17 +70,17 @@ async function react({text,me,trust,followers,quests,world}){
 }
 
 const postSchema={type:'array',items:{type:'object',additionalProperties:false,required:['character','name','text','replies'],properties:{character:{type:'integer'},name:{type:'string'},text:{type:'string'},replies:{type:'array',items:voice}}}};
-const lifeSchema={type:'object',additionalProperties:false,required:['posts','dms'],properties:{posts:postSchema,dms:{type:'array',items:said}}};
+const lifeSchema={type:'object',additionalProperties:false,required:['posts','dms','stories'],properties:{posts:postSchema,dms:{type:'array',items:said},stories:{type:'array',items:said}}};
 const postsOf=(list,c)=>(Array.isArray(list)?list:[]).map(p=>{const [one]=voices([p],c);return one&&[one[0],one[1],voices(p?.replies,c).filter(([a])=>a!==one[0]).slice(0,3)]}).filter(Boolean);
 
 // body: {hours, count, clock, me, trust, posts:[[speaker,text]] newest first, world}
 // Characters post about their own lives; only public posts are sent, never DMs.
 async function life({hours,count,clock,me,trust,posts,world}){
  const c=castOf(world),n=Math.min(6,Math.max(1,Number(count)||1));
- const system=about(world)+'\n'+who(me)+'\nYou write what the cast posts on their own while '+Number(hours)+' simulated hour(s) pass (now: '+String(clock).slice(0,40)+'). Write exactly '+n+' new posts. Each character has their own life, work, friends and opinions: most posts are about their own day, plans, wins, frustrations or each other, not the player. If something big happened recently (an event, a bold post by the player), several people post their own opinions about it, and news, gossip or fan pages may cover it. '+crowd+' Keep continuity with the recent posts; never repeat them. Each post may get 0-3 short replies from others who would plausibly answer. Vary voices, length and tone; ordinary moments are fine. dms: 0-2 characters who message the player first during this time, prompted by their own life, a recent post or their relationship (warmer the higher their trust); [] if nobody would. '+guard+'\n\nCast (index. name - bio):\n'+roster(c,trust);
+ const system=about(world)+'\n'+who(me)+'\nYou write what the cast posts on their own while '+Number(hours)+' simulated hour(s) pass (now: '+String(clock).slice(0,40)+'). Write exactly '+n+' new posts. Also write stories: 1-3 Instagram-style story captions (text under 90 characters) from different characters, a private moment right now (gym, studio, coffee, travel, a mood, their pet, anime night), more personal than their posts and never a copy of one. Each character has their own life, work, friends and opinions: most posts are about their own day, plans, wins, frustrations or each other, not the player. If something big happened recently (an event, a bold post by the player), several people post their own opinions about it, and news, gossip or fan pages may cover it. '+crowd+' Keep continuity with the recent posts; never repeat them. Each post may get 0-3 short replies from others who would plausibly answer. Vary voices, length and tone; ordinary moments are fine. dms: 0-2 characters who message the player first during this time, prompted by their own life, a recent post or their relationship (warmer the higher their trust); [] if nobody would. '+guard+'\n\nCast (index. name - bio):\n'+roster(c,trust);
  const content='Recent public posts, newest first:\n'+(posts||[]).slice(0,20).map(([p,t])=>line(c,p,t)).join('\n');
  const out=JSON.parse(await ask(system,content,{type:'json_schema',schema:lifeSchema},12000));
- return {posts:postsOf(out?.posts,c).slice(0,n),dms:pick(out?.dms,c).slice(0,2)};
+ return {posts:postsOf(out?.posts,c).slice(0,n),dms:pick(out?.dms,c).slice(0,2),stories:pick(out?.stories,c).slice(0,3)};
 }
 
 const eventSchema={type:'object',additionalProperties:false,required:['title','story','choices'],properties:{title:{type:'string'},story:{type:'string'},choices:{type:'array',items:{type:'string'}}}};
