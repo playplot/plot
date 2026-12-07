@@ -1,7 +1,17 @@
 // Everything that opens over the page, in one native <dialog> (focus trap and Escape come free).
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { motion } from 'motion/react';
-import { addressed, chemistry, close as closest, plan, today, who, type Id, type Outcome, type State } from '@alter/core';
+import {
+  addressed,
+  chemistry,
+  close as closest,
+  plan,
+  today,
+  who,
+  type Id,
+  type Outcome,
+  type State,
+} from '@alter/core';
 import { closeSheet, commit, open, prefs, say, setPrefs, useStore, world, type Pending } from './store';
 import {
   advanceBy,
@@ -150,6 +160,23 @@ export function revealDay(n: number) {
 }
 
 /** Choose a suggested response, revise it, or write one from scratch. */
+/** Opens straight away while Claude writes the event, so the wait has a place to happen. */
+export function showEventLoading() {
+  open(
+    t('Something is happening…'),
+    <div className="event-loading" role="status" aria-live="polite">
+      <p>{t('Writing what happens next…')}</p>
+      <span className="skeleton" />
+      <span className="skeleton" />
+      <span className="skeleton short" />
+      <span className="skeleton option" />
+      <span className="skeleton option" />
+      <span className="skeleton option" />
+    </div>,
+    'event-sheet',
+  );
+}
+
 export function showEvent() {
   const event = useStore.getState().pending;
   if (event) open(event.title, <EventBody key={JSON.stringify(event)} event={event} />, 'event-sheet');
@@ -175,37 +202,64 @@ function EventBody({ event }: { event: Pending }) {
         </div>
       </div>
       {editing ? (
-        <form className="event-editor" onSubmit={(e) => {
-          e.preventDefault();
-          if (title.trim() && story.trim()) void rewriteEvent(title.trim(), story.trim());
-        }}>
+        <form
+          className="event-editor"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (title.trim() && story.trim()) void rewriteEvent(title.trim(), story.trim());
+          }}
+        >
           <label htmlFor="event-title">{t('Event title')}</label>
           <input id="event-title" value={title} maxLength={90} required onChange={(e) => setTitle(e.target.value)} />
           <label htmlFor="event-story">{t('What happens?')}</label>
           <MentionField multiline id="event-story" value={story} maxLength={500} required onChange={setStory} />
-          <button type="submit" className="primary full" disabled={busy}>{t('Update event')}</button>
+          <button type="submit" className="primary full" disabled={busy}>
+            {t('Update event')}
+          </button>
         </form>
       ) : (
         <>
-          <p className="event-story" dir="auto"><MentionText text={event.story} /></p>
+          <p className="event-story" dir="auto">
+            <MentionText text={event.story} />
+          </p>
           <div className="event-choices" role="group" aria-label={t('Suggested answers')}>
             {event.choices.map((text, i) => (
-              <button type="button" className="option" key={i} aria-pressed={choice === i} disabled={busy} onClick={() => {
-                setChoice(i);
-                setAnswer(text);
-              }}>
+              <button
+                type="button"
+                className="option"
+                key={i}
+                aria-pressed={choice === i}
+                disabled={busy}
+                onClick={() => {
+                  setChoice(i);
+                  setAnswer(text);
+                }}
+              >
                 <span>{text}</span>
                 <Icon n={choice === i ? 'check' : 'arrow'} w={17} />
               </button>
             ))}
           </div>
-          <form id="pick" onSubmit={(e) => {
-            e.preventDefault();
-            if (answer.trim()) void answerEvent(answer.trim());
-          }}>
+          <form
+            id="pick"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (answer.trim()) void answerEvent(answer.trim());
+            }}
+          >
             <label htmlFor="own">{t(choice === null ? 'Write my own response' : 'Your response')}</label>
-            <MentionField multiline id="own" required maxLength={300} value={answer} placeholder={t('Choose an answer above or write your own')} onChange={setAnswer} />
-            <button type="submit" className="primary full" disabled={busy || !answer.trim()}>{t('Send response')}</button>
+            <MentionField
+              multiline
+              id="own"
+              required
+              maxLength={300}
+              value={answer}
+              placeholder={t('Choose an answer above or write your own')}
+              onChange={setAnswer}
+            />
+            <button type="submit" className="primary full" disabled={busy || !answer.trim()}>
+              {t('Send response')}
+            </button>
           </form>
         </>
       )}
@@ -390,9 +444,11 @@ export function settings() {
       <SheetButton onClick={() => (setPrefs({ lang: lang === 'ar' ? 'en' : 'ar' }), settings())}>
         Language · {lang === 'ar' ? 'العربية' : 'English'}
       </SheetButton>
-      {!onlineEdition && <SheetButton onClick={() => (setPrefs({ photos: photos === 'on' ? 'off' : 'on' }), settings())}>
-        Real photos · {photos === 'on' ? 'On' : 'Off'}
-      </SheetButton>}
+      {!onlineEdition && (
+        <SheetButton onClick={() => (setPrefs({ photos: photos === 'on' ? 'off' : 'on' }), settings())}>
+          Real photos · {photos === 'on' ? 'On' : 'Off'}
+        </SheetButton>
+      )}
       <h4>Gameplay</h4>
       <SheetButton onClick={() => nav('/worlds')}>{t('Worlds')}</SheetButton>
       <SheetButton onClick={timeView}>{t('Your timeline')}</SheetButton>
@@ -688,7 +744,9 @@ function Story({ first }: { first: Id }) {
       >
         <Person a={a} w={64} />
         {st.img && <PhotoImage className="storyimg" src={st.img} kind={st.kind} alt="Story attachment" />}
-        <strong dir="auto"><MentionText text={st.text} /></strong>
+        <strong dir="auto">
+          <MentionText text={st.text} />
+        </strong>
         <small>{st.time != null ? ago(s, st.time) : 'Story'}</small>
       </div>
       {!s.blocked.includes(a) && (

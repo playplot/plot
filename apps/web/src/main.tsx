@@ -157,7 +157,18 @@ function Shell() {
               <Pic a={-1} w={33} />
             </button>
           )}
-          <h3>{!back && pathname === '/' ? <><span className="home-title">{title}</span><span className="home-brand"><Logo /></span></> : title}</h3>
+          <h3>
+            {!back && pathname === '/' ? (
+              <>
+                <span className="home-title">{title}</span>
+                <span className="home-brand">
+                  <Logo />
+                </span>
+              </>
+            ) : (
+              title
+            )}
+          </h3>
           <button type="button" className="clock" aria-label="Timeline" title="Timeline" onClick={timeView}>
             <Icon n="time" w={16} />
             {clock()}
@@ -170,15 +181,13 @@ function Shell() {
           <Icon n="explore" w={18} /> Search ALTER
         </button>
         <div className="world">
-          {mosaic.length > 0 &&
-            location.protocol.startsWith('http') &&
-            !import.meta.env.OFFLINE && (
-              <div className="mosaic" aria-hidden="true">
-                {mosaic.slice(0, 8).map((f) => (
-                  <img key={f} src={commons(f)} alt="" loading="lazy" onError={(e) => e.currentTarget.remove()} />
-                ))}
-              </div>
-            )}
+          {mosaic.length > 0 && location.protocol.startsWith('http') && !import.meta.env.OFFLINE && (
+            <div className="mosaic" aria-hidden="true">
+              {mosaic.slice(0, 8).map((f) => (
+                <img key={f} src={commons(f)} alt="" loading="lazy" onError={(e) => e.currentTarget.remove()} />
+              ))}
+            </div>
+          )}
           <small>{clock()}</small>
           <h2>{s.name || 'Dubai After Hours (old save)'}</h2>
         </div>
@@ -220,7 +229,11 @@ function Toast() {
         <>
           {toast.text}
           {toast.action && (
-            <button type="button" className="undo" onClick={() => (useStore.setState({ toast: null }), toast.action?.run())}>
+            <button
+              type="button"
+              className="undo"
+              onClick={() => (useStore.setState({ toast: null }), toast.action?.run())}
+            >
               {toast.action.label}
             </button>
           )}
@@ -260,11 +273,11 @@ function Root() {
 
 /** Play on full hosted page loads. The standalone file keeps its short, once-per-session intro. */
 function Intro() {
-  const offlineKey = 'alter.intro';
+  const key = 'alter.intro';
   const dialog = useRef<HTMLDialogElement>(null);
   const [show, setShow] = useState(() => {
     try {
-      return !matchMedia('(prefers-reduced-motion: reduce)').matches && (onlineEdition || !sessionStorage.getItem(offlineKey));
+      return !matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem(key);
     } catch {
       return false;
     }
@@ -272,19 +285,24 @@ function Intro() {
 
   useEffect(() => {
     if (!show) return;
-    if (!onlineEdition) sessionStorage.setItem(offlineKey, '1');
+    sessionStorage.setItem(key, '1');
     if (dialog.current && !dialog.current.open) dialog.current.showModal();
-    const timer = setTimeout(() => setShow(false), onlineEdition ? 5000 : 620);
+    const timer = setTimeout(() => setShow(false), onlineEdition ? 1450 : 620);
     return () => clearTimeout(timer);
   }, [show]);
 
   if (!show) return null;
   return onlineEdition ? (
     <dialog ref={dialog} className="intro online-intro" aria-label="ALTER" onClose={() => setShow(false)}>
-      <div className="intro-mark"><Logo /></div>
-      <button type="button" className="intro-skip" onClick={() => setShow(false)}>{t('Skip intro')}</button>
+      <div className="intro-mark">
+        <Logo />
+      </div>
     </dialog>
-  ) : <div className="intro" aria-hidden="true"><Logo /></div>;
+  ) : (
+    <div className="intro" aria-hidden="true">
+      <Logo />
+    </div>
+  );
 }
 
 const routes = [

@@ -16,7 +16,7 @@ import nature from './assets/npc-nature.jpg';
 import { onlineEdition } from './api';
 
 const npcFallbacks: Record<string, string> = { anime, back, hair, lips, gym, nature, beach: nature };
-export const npcFallback = (kind: string) => onlineEdition && kind ? (npcFallbacks[kind] || back) : '';
+export const npcFallback = (kind: string) => (onlineEdition && kind ? npcFallbacks[kind] || back : '');
 
 const bundled: Record<string, string> = {
   'Cristiano Ronaldo': ronaldo,
@@ -34,8 +34,7 @@ export const credit = (f: string) =>
   'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(f.replaceAll(' ', '_'));
 export const safePhoto = (src: unknown) =>
   typeof src === 'string' && /^data:image\/(?:jpeg|png|webp|gif);base64,[a-z\d+/=]+$/i.test(src) ? src : '';
-export const commonsOn = () =>
-  onlineEdition && /^https?:$/.test(location.protocol);
+export const commonsOn = () => onlineEdition && /^https?:$/.test(location.protocol);
 export const hashOf = (label: string) => [...label].reduce((total, char) => total + (char.codePointAt(0) || 0), 0);
 
 /** The star behind a cast member, if they are one. */
@@ -87,16 +86,19 @@ function npcProfileTheme(bio: string, name: string) {
   return hashOf(name) % 2 ? 'hair' : 'back';
 }
 
-/** Keep a stable Commons photo from the NPC's theme, preferring an unused file. */
+/** Each made-up person keeps one Commons file of their own (s.avatarFile): their theme first, then any unused file. */
 export function npcFile(a: Id, s: State = world()) {
   if (a < 0 || starOf(a) || safePhoto(s.pics?.[a]) || !commonsOn()) return '';
-  const [n, bio] = who(s, a);
-  const list = npcPool[npcProfileTheme(bio, n)];
-  if (!list?.length) return '';
   const files = (s.avatarFile ??= {});
-  if (files[a] && list.includes(files[a])) return files[a];
-  const used = new Set(Object.values(files).filter((f) => f !== files[a]));
-  return (files[a] = list.find((f) => !used.has(f)) || list[hashOf(n) % list.length]);
+  // A file someone earlier already has is given up (saves from the polish branch stored duplicates).
+  const taken = (f: string) => Object.entries(files).some(([k, g]) => g === f && Number(k) < a);
+  if (files[a] && !taken(files[a])) return files[a];
+  delete files[a];
+  const [n, bio] = who(s, a),
+    used = new Set(Object.values(files)),
+    list = npcPool[npcAvatar(bio, n)] || [],
+    all = [...new Set(Object.values(npcPool).flat())];
+  return (files[a] = list.find((f) => !used.has(f)) || all.find((f) => !used.has(f)) || all[hashOf(n) % all.length]);
 }
 
 /** The picture for anyone in the world: upload, then star photo, then their Commons file. */
@@ -126,7 +128,12 @@ export function storyOf(a: Id) {
     img = commons(list[(k + 1) % list.length], 640);
   }
   const lines = storyLines[kind] || storyLines.back;
-  return { img, kind: c ? undefined : npcProfileTheme(who(s, a)[1], n), text: own ? own[1] : lines[k % lines.length], time: own ? own[2] : null };
+  return {
+    img,
+    kind: c ? undefined : npcProfileTheme(who(s, a)[1], n),
+    text: own ? own[1] : lines[k % lines.length],
+    time: own ? own[2] : null,
+  };
 }
 
 /** Followed characters can post stories online. */

@@ -36,7 +36,7 @@ import {
 import { claude, onlineEdition, recent, thread } from './api';
 import { begin, checkpoint, commit, importSlots, say, useStore, world, type Pending } from './store';
 import { nav } from './nav';
-import { showOutcome, revealDay, showEvent } from './sheets';
+import { showOutcome, revealDay, showEvent, showEventLoading } from './sheets';
 
 export const clock = (s: Pick<State, 'time'> = world()) => {
   const m = s.time + 1080;
@@ -93,20 +93,23 @@ export async function sendDm(a: Id, text: string, story?: string) {
   const started = performance.now();
   const pending = { world: w, id: a, text };
   set({ pendingChat: pending });
-  const r = a >= 1000 ? null : await claude(
-    'chat',
-    () => ({
-      a,
-      me: w.me,
-      trust: w.trust[a],
-      history: [...(w.chat[a] || []), [-1, text]],
-      posts: recent(w, 12),
-      facts: w.facts[a] || [],
-      story: story === undefined ? undefined : { author: who(w, a)[0], caption: story },
-      world: wd(w, [a, ...relevant(w, text, 5)]),
-    }),
-    '',
-  );
+  const r =
+    a >= 1000
+      ? null
+      : await claude(
+          'chat',
+          () => ({
+            a,
+            me: w.me,
+            trust: w.trust[a],
+            history: [...(w.chat[a] || []), [-1, text]],
+            posts: recent(w, 12),
+            facts: w.facts[a] || [],
+            story: story === undefined ? undefined : { author: who(w, a)[0], caption: story },
+            world: wd(w, [a, ...relevant(w, text, 5)]),
+          }),
+          '',
+        );
   await typingTime(started, r?.reply || text);
   if (useStore.getState().pendingChat === pending) set({ pendingChat: null });
   if (useStore.getState().slot.s !== w || r === undefined) return;
@@ -118,7 +121,8 @@ export async function sendDm(a: Id, text: string, story?: string) {
 }
 
 export async function replyToPost(id: number, text: string) {
-  const w = world(), p = w.posts.find((x) => x.id === id);
+  const w = world(),
+    p = w.posts.find((x) => x.id === id);
   if (!p) return;
   if (w.blocked.includes(p.a)) return say('They have blocked you');
   const { busy, pendingReply } = useStore.getState();
@@ -127,13 +131,30 @@ export async function replyToPost(id: number, text: string) {
   const targets = [...new Set([...(p.a < 0 ? [] : [p.a]), ...tagged])];
   const lastSpeaker = p.replies.findLast(([a]) => a >= 0 && a < 1000)?.[0];
   const keep = [...targets, ...(lastSpeaker === undefined ? [] : [lastSpeaker]), ...relevant(w, text, 6)];
-  const pending = { world: w, id, text, typing: targets.length ? who(w, targets[0])[0] : lastSpeaker === undefined ? '' : who(w, lastSpeaker)[0] };
+  const pending = {
+    world: w,
+    id,
+    text,
+    typing: targets.length ? who(w, targets[0])[0] : lastSpeaker === undefined ? '' : who(w, lastSpeaker)[0],
+  };
   const started = performance.now();
   if (onlineEdition) set({ pendingReply: pending });
-  const r = p.a >= 1000 ? null : await claude('reply', () => ({
-    post: [p.a, p.text], thread: thread(w, p.replies).slice(-30), text, targets: targets.slice(0, 12),
-    me: w.me, trust: w.trust, world: wd(w, keep),
-  }), '');
+  const r =
+    p.a >= 1000
+      ? null
+      : await claude(
+          'reply',
+          () => ({
+            post: [p.a, p.text],
+            thread: thread(w, p.replies).slice(-30),
+            text,
+            targets: targets.slice(0, 12),
+            me: w.me,
+            trust: w.trust,
+            world: wd(w, keep),
+          }),
+          '',
+        );
   if (onlineEdition) await typingTime(started, r?.replies[0]?.[1] || text);
   if (useStore.getState().pendingReply === pending) set({ pendingReply: null });
   if (useStore.getState().slot.s !== w || r === undefined || !w.posts.includes(p)) return;
@@ -156,13 +177,19 @@ export async function suggest(k: number): Promise<string | undefined> {
 
 export async function startEvent(previous?: Pending) {
   const w = world();
+  const { aiOn, busy } = useStore.getState();
+  if (aiOn && !busy) showEventLoading();
   const e = await claude(
     'event',
     () => ({
-      me: w.me, trust: w.trust, followers: w.followers, posts: recent(w, 20),
-      world: wd(w, relevant(w)), exclude: previous?.title,
+      me: w.me,
+      trust: w.trust,
+      followers: w.followers,
+      posts: recent(w, 20),
+      world: wd(w, relevant(w)),
+      exclude: previous?.title,
     }),
-    'Finding a new event…',
+    '',
   );
   if (e === undefined || useStore.getState().slot.s !== w) return;
   let next = e && e.title.toLowerCase() !== previous?.title.toLowerCase() ? e : incident(w);
@@ -174,19 +201,30 @@ export async function startEvent(previous?: Pending) {
 
 export async function rewriteEvent(title: string, story: string) {
   const w = world();
-  const e = await claude('event', () => ({
-    me: w.me, trust: w.trust, followers: w.followers, posts: recent(w, 20),
-    world: wd(w, relevant(w, title + ' ' + story)), draft: { title, story },
-  }), 'Updating the response options…');
+  const e = await claude(
+    'event',
+    () => ({
+      me: w.me,
+      trust: w.trust,
+      followers: w.followers,
+      posts: recent(w, 20),
+      world: wd(w, relevant(w, title + ' ' + story)),
+      draft: { title, story },
+    }),
+    'Updating the response options…',
+  );
   if (e === undefined || useStore.getState().slot.s !== w) return;
-  set({ pending: {
-    title, story,
-    choices: e?.choices || [
-      'Ask what happened before I react',
-      'Explain my side publicly',
-      'Step away and revisit it tomorrow',
-    ],
-  } });
+  set({
+    pending: {
+      title,
+      story,
+      choices: e?.choices || [
+        'Ask what happened before I react',
+        'Explain my side publicly',
+        'Step away and revisit it tomorrow',
+      ],
+    },
+  });
   showEvent();
 }
 

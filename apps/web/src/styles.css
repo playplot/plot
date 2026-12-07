@@ -2,15 +2,18 @@
   box-sizing: border-box;
 }
 html {
-  --bg: #101118;
-  --panel: #1a1c27;
+  /* One theme for the website and the offline file. 60% calm surface, 30% panels and lines, 10% one blue accent
+     shared by buttons, links, mentions and focus. No pure white or black: easier on the eyes over long sessions. */
+  --bg: #0f1115;
+  --panel: #181b21;
   --hover: #ffffff0a;
-  --line: #303243;
-  --fg: #f3f2fa;
-  --dim: #a9acc0;
-  --accent: #bcb1ff;
-  --on-accent: #211844;
-  --avatar: #40465b;
+  --line: #2a2f38;
+  --fg: #e7e9ee;
+  --dim: #9aa1ad;
+  --accent: #4ba3ec;
+  --on-accent: #08131f;
+  --mention: var(--accent);
+  --avatar: #3c4350;
   --like: #ff72ae;
   --repost: #6bd5ae;
   --danger: #ff8293;
@@ -18,15 +21,15 @@ html {
   color-scheme: dark;
 }
 html[data-theme='light'] {
-  --bg: #fcfbff;
-  --panel: #efedf8;
-  --hover: #23213a0a;
-  --line: #deddeb;
-  --fg: #1e2031;
-  --dim: #585d73;
-  --accent: #5942b2;
+  --bg: #f7f8fa;
+  --panel: #eceff3;
+  --hover: #14171c0a;
+  --line: #d9dde3;
+  --fg: #14171c;
+  --dim: #566070;
+  --accent: #1666b8;
   --on-accent: #fff;
-  --avatar: #545b73;
+  --avatar: #566070;
   --like: #b81861;
   --repost: #067252;
   --danger: #b72142;
@@ -142,8 +145,8 @@ label {
   font-weight: 700;
 }
 .primary {
-  background: var(--fg);
-  color: var(--bg);
+  background: var(--accent);
+  color: var(--on-accent);
   border-radius: 999px;
   padding: 0 18px;
   min-height: 40px;
@@ -213,7 +216,7 @@ img.face {
   display: inline-grid;
   place-items: center;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   font-weight: 800;
   border-radius: 50%;
 }
@@ -393,8 +396,8 @@ nav .selected {
 }
 nav .create {
   order: 5;
-  background: var(--fg);
-  color: var(--bg);
+  background: var(--accent);
+  color: var(--on-accent);
   width: 100%;
   justify-content: center;
   margin-top: 14px;
@@ -672,7 +675,7 @@ article .portrait {
   height: 17px;
   border-radius: 50%;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   flex: none;
 }
 .copy {
@@ -823,7 +826,7 @@ img.photo {
 .mine {
   align-self: end;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   border-radius: 22px 22px 4px 22px;
 }
 .send {
@@ -904,7 +907,7 @@ dialog::backdrop {
   transform: translateX(-50%);
   padding: 12px 18px;
   border-radius: 6px;
-  color: #fff;
+  color: var(--on-accent);
   background: var(--accent);
   z-index: 50;
   width: max-content;
@@ -1882,7 +1885,6 @@ html {
   );
   --fast: 150ms;
   --med: 220ms;
-  --mention: #66baff;
 }
 .intro {
   position: fixed;
@@ -2031,8 +2033,8 @@ button.more {
   letter-spacing: 1px;
 }
 button.more:hover {
-  background: color-mix(in srgb, #1d9bf0 12%, transparent);
-  color: #1d9bf0;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
 }
 .danger,
 .option.danger {
@@ -2052,7 +2054,7 @@ dialog.sheet {
 }
 #toast .undo {
   margin-inline-start: 12px;
-  color: #1d9bf0;
+  color: var(--accent);
   font-weight: 700;
   background: none;
   border: 0;
@@ -2159,8 +2161,8 @@ dialog.drawer::backdrop {
   font-size: 13px;
 }
 .replyto:hover {
-  color: #1d9bf0;
-  background: color-mix(in srgb, #1d9bf0 12%, transparent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
 }
 
 /* the next-day reveal */
@@ -2206,8 +2208,8 @@ dialog.drawer::backdrop {
   padding: 8px 16px;
   border-radius: 999px;
   border: 0;
-  background: #1d9bf0;
-  color: #fff;
+  background: var(--accent);
+  color: var(--on-accent);
   font-weight: 700;
   box-shadow: 0 6px 20px #0006;
   animation: enter var(--med) var(--spring) both;
@@ -2216,11 +2218,7 @@ dialog.drawer::backdrop {
   transform: rotate(-90deg);
 }
 article.about-me {
-  box-shadow: inset 3px 0 0 #1d9bf0;
-}
-
-html[data-theme='light'] {
-  --mention: #125fb3;
+  box-shadow: inset 3px 0 0 var(--accent);
 }
 
 .main > header .home-brand {
@@ -2338,37 +2336,7 @@ html[data-theme='light'] {
   background: color-mix(in srgb, var(--accent) 11%, var(--bg));
 }
 .mine {
-  --mention: #093876;
-}
-html[data-theme='light'] .mine {
-  --mention: #d9edff;
-}
-
-/* Hosted surfaces and controls use neutral tones. */
-html[data-edition='online'] {
-  --bg: #101010;
-  --panel: #1c1c1c;
-  --line: #383838;
-  --fg: #f5f5f5;
-  --dim: #b3b3b3;
-  --accent: #f5f5f5;
-  --on-accent: #101010;
-  --avatar: #454545;
-  --mention: #79b9ff;
-  --fast: 140ms;
-  --med: 220ms;
-}
-
-html[data-edition='online'][data-theme='light'] {
-  --bg: #fafafa;
-  --panel: #efefef;
-  --line: #d4d4d4;
-  --fg: #151515;
-  --dim: #565656;
-  --accent: #202020;
-  --on-accent: #fff;
-  --avatar: #5b5b5b;
-  --mention: #1859a4;
+  --mention: var(--on-accent);
 }
 
 [data-edition='online'] .world,
@@ -2379,11 +2347,6 @@ html[data-edition='online'][data-theme='light'] {
 [data-edition='online'] .world::before,
 [data-edition='online'] .profile-cover::after {
   background: linear-gradient(155deg, #0002, #000d);
-}
-
-[data-edition='online'] #newpill {
-  background: var(--accent);
-  color: var(--on-accent);
 }
 
 [data-edition='online'] .bubble.mine,
@@ -2502,7 +2465,7 @@ dialog.online-intro[open] {
   place-items: center;
   color: #f5f5f5;
   background: #101010;
-  animation: introOut 320ms var(--ease) 4.68s both;
+  animation: introOut 250ms var(--ease) 1.2s both;
 }
 
 dialog.online-intro::backdrop {
@@ -2510,7 +2473,7 @@ dialog.online-intro::backdrop {
 }
 
 .online-intro .intro-mark {
-  animation: online-mark 4.68s var(--ease) both;
+  animation: online-mark 1.45s var(--ease) both;
 }
 
 .online-intro .logo {
@@ -2521,11 +2484,11 @@ dialog.online-intro::backdrop {
 .online-intro .logo svg {
   width: 1em;
   height: .95em;
-  animation: online-symbol 1.25s var(--ease) both;
+  animation: online-symbol 0.6s var(--ease) both;
 }
 
 .online-intro .logo span {
-  animation: online-wordmark 1.2s var(--ease) .55s both;
+  animation: online-wordmark 0.6s var(--ease) 0.25s both;
 }
 
 @keyframes online-mark {
@@ -2543,20 +2506,43 @@ dialog.online-intro::backdrop {
   to { opacity: 1; transform: none; clip-path: inset(0); }
 }
 
-.online-intro .intro-skip {
-  position: absolute;
-  inset-inline-end: max(16px, env(safe-area-inset-right));
-  inset-block-end: calc(18px + env(safe-area-inset-bottom));
-  min-height: 44px;
-  padding-inline: 16px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  color: var(--fg);
-  background: var(--panel);
-}
 
 @media (prefers-reduced-motion: reduce) {
   dialog.online-intro[open], .typing-dots i {
+    animation: none;
+  }
+}
+
+/* Placeholder while Claude writes an event. */
+.event-loading {
+  display: grid;
+  gap: 12px;
+}
+.event-loading p {
+  margin: 0;
+  color: var(--dim);
+}
+.skeleton {
+  display: block;
+  height: 14px;
+  border-radius: 7px;
+  background: linear-gradient(90deg, var(--panel) 30%, var(--line) 50%, var(--panel) 70%) 0 0 / 300% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+.skeleton.short {
+  width: 60%;
+}
+.skeleton.option {
+  height: 48px;
+  border-radius: 12px;
+}
+@keyframes shimmer {
+  to {
+    background-position: -150% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
     animation: none;
   }
 }
