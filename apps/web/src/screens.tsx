@@ -259,19 +259,23 @@ export function Notifications() {
   const s = world(),
     go = useNavigate();
   const [filter, setFilter] = useState(noteFilter);
+  // New notes sit at the front of s.notes; s.seen counts them. Keep the split for this visit, then clear the badge.
+  const [fresh, setFresh] = useState(s.seen);
   useEffect(() => {
     if (!s.seen) return;
     s.seen = 0;
     commit();
   }, [s]);
-  const grouped = new Map<string, { who: Id[]; text: string; kind: string; id: number }>();
-  for (const [a, text, kind, id] of s.notes) {
-    if (filter && !text.toLowerCase().includes(filter)) continue;
-    const key = text + '|' + kind + '|' + id;
-    if (!grouped.has(key)) grouped.set(key, { who: [], text, kind, id });
-    const g = grouped.get(key)!;
+  type Group = { who: Id[]; text: string; kind: string; id: number; key: string };
+  const sections: Map<string, Group>[] = [new Map(), new Map()];
+  s.notes.forEach(([a, text, kind, id], i) => {
+    if (filter && !text.toLowerCase().includes(filter)) return;
+    const part = sections[i < fresh ? 0 : 1],
+      key = text + '|' + kind + '|' + id;
+    if (!part.has(key)) part.set(key, { who: [], text, kind, id, key });
+    const g = part.get(key)!;
     if (!g.who.includes(a)) g.who.push(a);
-  }
+  });
   const target = (kind: string, id: number) =>
     kind === 'post' ? '/post/' + id : kind === 'chat' ? '/messages/' + id : pathOf(id);
   return (
@@ -289,9 +293,22 @@ export function Notifications() {
         ))}
       </div>
       <div id="notes-results">
-        {grouped.size ? (
-          [...grouped.values()].map(({ who: w, text, kind, id }) => (
-            <div className="notice" key={text + kind + id}>
+        {fresh > 0 && (
+          <div className="notes-head pad">
+            <h4 className="eyebrow">{t('New')}</h4>
+            <button type="button" className="mark-read" onClick={() => setFresh(0)}>
+              {t('Mark all read')}
+            </button>
+          </div>
+        )}
+        {sections.map((part, k) => [
+          k === 1 && fresh > 0 && part.size > 0 && (
+            <h4 className="eyebrow notes-head pad" key="earlier">
+              {t('Earlier')}
+            </h4>
+          ),
+          ...[...part.values()].map(({ who: w, text, kind, id, key }) => (
+            <div className={'notice' + (k ? '' : ' unread')} key={k + key}>
               <span className="stack">
                 {w.slice(0, 3).map((a) => (
                   <Person key={a} a={a} w={35} />
@@ -308,10 +325,9 @@ export function Notifications() {
                 </span>
               </button>
             </div>
-          ))
-        ) : (
-          <p className="empty">No matching activity.</p>
-        )}
+          )),
+        ])}
+        {!sections[0].size && !sections[1].size && <p className="empty">No matching activity.</p>}
       </div>
     </>
   );

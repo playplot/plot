@@ -244,3 +244,20 @@ test('profile totals and blue mentions match the actual actions', async ({ page 
   await page.reload();
   await expect(page.locator('.profile h2 .verified')).toHaveCSS('fill', 'rgb(29, 155, 240)');
 });
+
+test('notifications split into New and Earlier, and Mark all read clears them', async ({ page }) => {
+  await join(page);
+  await page.click('.quick .grow');
+  await page.fill('#publish textarea', 'First post here');
+  await page.click('#publish button.primary');
+  await expect(sheet(page).locator('.outcome')).toBeVisible();
+  await sheet(page).getByRole('button', { name: 'Close' }).click();
+  await expect(page.locator('nav.desktop-nav .notes i')).toBeVisible();
+  await go(page, '/notifications');
+  await expect(page.locator('.notes-head h4')).toHaveText('New');
+  expect(await page.locator('.notice.unread').count()).toBeGreaterThan(0);
+  await expect(page.locator('nav.desktop-nav .notes i')).toHaveCount(0);
+  await page.locator('.mark-read').click();
+  await expect(page.locator('.notice.unread')).toHaveCount(0);
+  await expect(page.locator('.notes-head')).toHaveCount(0);
+});

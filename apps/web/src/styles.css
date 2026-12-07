@@ -326,7 +326,7 @@ img.face {
 .entry h2 {
   font-size: var(--text-3xl);
 }
-.eyebrow {
+.entry .eyebrow {
   display: none;
 }
 .picked {
@@ -2665,4 +2665,21 @@ dialog.online-intro::backdrop {
   .logo-toggle {
     display: none;
   }
+}
+
+/* Notifications: New and Earlier. */
+.notes-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  padding-block: 12px 6px;
+}
+.notice.unread {
+  background: var(--hover);
+}
+.mark-read {
+  color: var(--mention);
+  font-size: var(--text-sm);
+  font-weight: 600;
 }
