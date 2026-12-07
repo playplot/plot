@@ -1,4 +1,4 @@
-import { arabicLines } from './catalog';
+import { arabicLines, ownLines } from './catalog';
 import type { State } from './types';
 
 export const speechKey = (text: string) =>
@@ -53,7 +53,7 @@ export function distinctReply(name: string, bio: string, detail: string, previou
 
 export function distinctPost(name: string, bio: string, seed: number, previous: Set<string>) {
   const { role } = rank(name, bio);
-  const own = arabicLines(name) || role.posts;
+  const own = ownLines(name) || role.posts;
   const offset = (fingerprint(name) + seed) % own.length;
   const posts = [...own.slice(offset), ...own.slice(0, offset)];
   const text = posts.find((line) => !previous.has(speechKey(line)));

@@ -1,6 +1,6 @@
 // The simulation: cast, posts, trust, time, quests and the scripted replies used when Claude is off.
 // A line-for-line port of the old engine.js; behaviour is pinned by engine.test.ts.
-import { arabicLines, celebs, presets, type Celeb } from './catalog';
+import { arabicLines, celebs, ownLines, presets, type Celeb } from './catalog';
 import { distinctPost, distinctReply, recentPublicSpeech, speechKey } from './voices';
 import {
   chemistry,
@@ -178,7 +178,7 @@ function seedHistory(s: State, a: Id, c?: Celeb) {
           'Extra finishing drills after training. Repetition is its own kind of confidence.',
           'Recovery day. Rest is part of the work too.',
         ]
-      : [arabicLines(c[0])?.[0] || historicPosts[c[2]]];
+      : [ownLines(c[0])?.[0] || historicPosts[c[2]]];
   texts.forEach((text, i) =>
     s.posts.push({
       id: s.seq++,
@@ -851,7 +851,7 @@ export function advance(s: State, h: number, world?: RawPost[] | null, dms?: Rep
       const text = topic
         ? aboutYou(s, a, topic)
         : s.cast || !dubaiSecond[a]
-          ? arabicLines(who(s, a)?.[0])?.[(s.seq + k) % 6] || plain[(s.seq + k) % plain.length]
+          ? ownLines(who(s, a)?.[0])?.[(s.seq + k) % 6] || plain[(s.seq + k) % plain.length]
           : dubaiSecond[a] + ' ' + ['#Dubai', '#AfterHours', '#CityLife'][(s.seq + k) % 3];
       if (online) {
         const [name, bio] = who(s, a);

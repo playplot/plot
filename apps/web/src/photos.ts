@@ -1,5 +1,5 @@
 // Online photos use Commons and local fallbacks. The standalone build keeps its existing photo preference.
-import { arabicLines, starStory, star, who, type Celeb, type Id, type State } from '@alter/core';
+import { ownLines, starStory, star, who, type Celeb, type Id, type State } from '@alter/core';
 import { npcPool, storyLines } from './pool';
 import { prefs, world } from './store';
 import ronaldo from './assets/ronaldo.jpg';
@@ -135,7 +135,7 @@ function storyFor(a: Id, usedImg: Set<string>, usedText: Set<string>) {
       .filter((p) => p.a === a)
       .slice(0, 3)
       .map((p) => p.text),
-    ...(c ? [...(arabicLines(c[0]) || []), c[5]] : storyLines[kind] || storyLines.back),
+    ...(c ? [...(ownLines(c[0]) || []), c[5]] : storyLines[kind] || storyLines.back),
   ];
   return {
     img,

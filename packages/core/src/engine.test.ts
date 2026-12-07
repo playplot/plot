@@ -1,6 +1,8 @@
 // The legacy engine.test.js, same assertions. Checks of Claude's output clean-up live with the server.
 import { test, expect } from 'vitest';
 import {
+  loadAllStars,
+  ownLines,
   starArabic,
   addPerson,
   acct,
@@ -512,4 +514,16 @@ test('upgrading an earned milestone preserves its reward and skill scores', () =
 test('an untouched save gets the zero skill baseline', () => {
   const s = upgrade({ ...world(), stats: { Clout: 10, Networking: 10, Sass: 10, Humor: 10, Aura: 10 } });
   expect(Object.values(s.stats)).toEqual([0, 0, 0, 0, 0]);
+});
+
+test('regional stars load after the built-in ones without moving them, each with six lines of their own', async () => {
+  const before = celebs.map((c) => c[0]);
+  await loadAllStars();
+  expect(celebs.slice(0, before.length).map((c) => c[0])).toEqual(before);
+  expect(celebs.length).toBeGreaterThan(before.length);
+  expect(new Set(celebs.map((c) => c[0])).size).toBe(celebs.length);
+  for (const c of celebs.slice(before.length)) {
+    expect(groups[c[2]], c[0]).toBeTruthy();
+    expect(ownLines(c[0])?.length, c[0]).toBe(6);
+  }
 });

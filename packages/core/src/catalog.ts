@@ -202,17 +202,23 @@ export const starArabic: Record<string, [native: string, ...lines: string[]]> = 
 /** Arabic lines for a star who posts in Arabic, or undefined. */
 export const arabicLines = (name: unknown) => starArabic[String(name)]?.slice(1);
 
-/** A star from a region file (packages/core/src/stars): the Celeb fields, then an optional story photo and Arabic name and lines. */
-export type StarRow = [...Celeb, storyPhoto: string, arabic: [native: string, ...lines: string[]] | null];
+/** A star from a region file (packages/core/src/stars): the Celeb fields, then a story photo (or ""), the language they post in, their name in Arabic (or "") and six lines of their own. */
+export type StarRow = [...Celeb, storyPhoto: string, lang: string, native: string, lines: string[]];
+
+/** Six lines of their own for stars who post in English (regional stars); Arabic speakers keep theirs in starArabic. */
+export const starLines: Record<string, string[]> = {};
+/** A star's own lines for posts and stories, in the language they post in, or undefined. */
+export const ownLines = (name: unknown) => arabicLines(name) || starLines[String(name)];
 
 /** Appends stars after the built-in ones, so existing indices, saves and /star/:i links never move. Names already present are skipped. */
 export function addStars(rows: StarRow[]) {
   const have = new Set(celebs.map((c) => c[0]));
-  for (const [n, bio, g, followers, photo, first, story, arabic] of rows) {
+  for (const [n, bio, g, followers, photo, first, story, lang, native, lines] of rows) {
     if (have.has(n)) continue;
     have.add(n);
     celebs.push([n, bio, g, followers, photo, first]);
     if (story) starStory[n] = story;
-    if (arabic) starArabic[n] = arabic;
+    if (lang === 'ar') starArabic[n] = [native, ...lines];
+    else if (lines.length) starLines[n] = lines;
   }
 }

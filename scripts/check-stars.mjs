@@ -46,6 +46,15 @@ for (const part of chunks(batch.stars.map(title))) {
   });
   Object.assign(page, byAsked(q));
 }
+// Not on English Wikipedia: try Arabic Wikipedia under the Arabic name.
+const arOnly = batch.stars.filter((s) => s.arabic_name && (!page[title(s)] || page[title(s)].missing));
+for (const part of chunks(arOnly.map((s) => s.arabic_name))) {
+  const q = await api('ar.wikipedia.org', {
+    action: 'query', prop: 'categories|pageimages', clcategories: 'تصنيف:أشخاص أحياء', cllimit: 'max', piprop: 'name', redirects: '1', titles: part.join('|'),
+  });
+  const got = byAsked(q);
+  for (const s of arOnly) if (got[s.arabic_name] && !got[s.arabic_name].missing) page[title(s)] = got[s.arabic_name];
+}
 if (fix) for (const s of batch.stars) if (!s.photo && page[title(s)]?.pageimage) s.photo = page[title(s)].pageimage.replaceAll('_', ' ');
 
 // Photos: exists on Commons + free licence.

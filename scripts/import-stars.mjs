@@ -25,8 +25,8 @@ for (const f of files) {
     if (s.skip || have.has(s.name)) continue;
     have.add(s.name);
     const story = s.photo && s.story_photo && s.story_photo !== s.photo ? s.story_photo : '';
-    const arabic = s.language === 'ar' ? [s.arabic_name || s.native_name, ...s.story_lines] : null;
-    rows.push([s.name, s.bio, groupOf(category), s.followers, s.photo || s.story_photo || '', s.first_post, story, arabic]);
+    const lang = s.language === 'ar' ? 'ar' : 'en';
+    rows.push([s.name, s.bio, groupOf(category), s.followers, s.photo || s.story_photo || '', s.first_post, story, lang, s.arabic_name || '', s.story_lines]);
   }
 }
 writeFileSync(
