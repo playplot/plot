@@ -1,0 +1,783 @@
+// The simulation: cast, posts, trust, time, quests and the scripted replies used when Claude is off.
+// A line-for-line port of the old engine.js; behaviour is pinned by engine.test.ts.
+import { celebs, presets, type Celeb } from './catalog';
+import {
+  chemistry,
+  dramas,
+  dubaiCast,
+  dubaiGoal,
+  dubaiSecond,
+  examples,
+  firstLines,
+  historicPosts,
+  plain,
+  quests,
+  stats,
+} from './data';
+import type {
+  CastEntry,
+  Change,
+  EventResult,
+  Id,
+  Me,
+  Moment,
+  NewPerson,
+  NoteKind,
+  Outcome,
+  Plan,
+  Post,
+  PostAI,
+  Quest,
+  RawReply,
+  Reply,
+  State,
+  Stats,
+  WorldSpec,
+} from './types';
+
+export { chemistry, stats };
+export const goal = dubaiGoal;
+export const example = (q: string) => examples[q] || 'Big things are coming. Can’t say what yet, but get ready.';
+/** Level every 100 XP; the main goal completes at 1000 XP. */
+export const level = (s: State) => 1 + Math.floor(s.xp / 100);
+export const goalPct = (s: State) => Math.min(100, Math.floor(s.xp / 10));
+
+/** Older saves have no progress fields; fill them in without touching anything else. */
+export function upgrade(raw: Partial<State>): State {
+  const s = raw as State;
+  s.xp ??= 0;
+  s.quests ??= quests.slice(0, 3).map(([t, x]): Quest => [t, x]);
+  s.qn ??= 3;
+  s.why ??= {};
+  s.chem ??= {};
+  s.crowd ??= [];
+  s.pics ??= {};
+  s.covers ??= {};
+  s.stories ??= [];
+  s.stats ??= { Clout: 10, Networking: 10, Sass: 10, Humor: 10, Aura: 10 };
+  s.f0 ??= s.followers;
+  s.miles ??= [];
+  s.blocked ??= [];
+  s.plans ??= [];
+  s.facts ??= {};
+  s.fol ??= {};
+  s.events ??= 0;
+  // Older worlds labelled real people "(fictional)"; the name alone is enough.
+  for (const c of [...(s.cast || []), ...(s.extra || [])]) c[0] = c[0].replace(/\s*\(fictional\)/i, '');
+  return s;
+}
+
+/** Finish active quest i and put a new one in its place (Claude's if given, else the next unused one). */
+function complete(s: State, i: number, next?: Quest): Quest {
+  const [t, x] = s.quests[i];
+  s.xp += x;
+  if (!next)
+    for (let k = 0; k < quests.length && !next; k++) {
+      const q = quests[s.qn++ % quests.length];
+      if (!s.quests.some(([u]) => u === q[0])) next = [q[0], q[1]];
+    }
+  s.quests[i] = next || s.quests[i];
+  return [t, x];
+}
+
+export const star = (n: unknown): Celeb | undefined =>
+  celebs.find((c) => c[0].toLowerCase() === String(n).toLowerCase());
+
+/** A ready-made world k from the catalog (see presets in catalog.ts). */
+export function preset(me: Me, k: number): State {
+  const [name, setting, goal, followers, gs, own] = presets[k];
+  const picked = celebs.filter((c) => gs.includes(c[2])).slice(0, 30);
+  const cast: NewPerson[] = [...own, ...picked.map(([n, b, , , , p], i): NewPerson => [n, b, p, 28 + ((i * 7) % 17)])];
+  const s = create(me, { name, setting, goal, followers, cast, dms: [], quests: [] });
+  picked.forEach((c, i) => seedHistory(s, own.length + i, c));
+  s.posts.forEach((p) => spread(s, p));
+  return s;
+}
+
+/** Characters the player added (s.extra) come after the world's own cast. */
+export const castOf = (s?: Partial<State> | null): CastEntry[] => (s?.cast || dubaiCast).concat(s?.extra || []);
+
+/** Outside accounts (fans, haters, news and gossip pages) get ids from 1000 up, so cast indices never move. */
+export function acct(s: State, x: Id | string): Id {
+  if (typeof x !== 'string') return x;
+  let k = (s.crowd ??= []).indexOf(x);
+  if (k < 0) k = s.crowd.push(x) - 1;
+  return 1000 + k;
+}
+export const who = (s: State, a: Id): [string, string, string?] =>
+  a >= 1000 ? [s.crowd[a - 1000], 'Fan, news or gossip account'] : castOf(s)[a];
+export const accountSlug = (text: unknown) =>
+  String(text)
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, '.')
+    .replace(/^\.|\.$/g, '');
+export const accountHandle = (s: State, a: Id) => (a === -1 ? s.me.handle : accountSlug(who(s, a)?.[0] || ''));
+export const mentionTokens = (text: unknown) =>
+  String(text).matchAll(/(?<![\p{L}\p{N}_.@])@([\p{L}\p{N}_]+(?:\.[\p{L}\p{N}_]+)*)/gu);
+
+/** Position in the text → who an @handle points at. */
+export function resolvedMentions(s: State, text: unknown): Map<number, Id> {
+  const result = new Map<number, Id>();
+  if (!String(text).includes('@')) return result;
+  const ids = [-1, ...castOf(s).map((_, i) => i), ...(s.crowd || []).map((_, i) => 1000 + i)];
+  const accounts = new Map(ids.reverse().map((a) => [accountHandle(s, a).toLowerCase(), a]));
+  for (const match of mentionTokens(text)) {
+    const a = accounts.get(match[1].toLowerCase());
+    if (a !== undefined) result.set(match.index, a);
+  }
+  return result;
+}
+export const addressed = (s: State, t: string) =>
+  [...new Set(resolvedMentions(s, t).values())].filter((a) => a >= 0 && !s.blocked?.includes(a));
+export const mentionPlayer = (s: State, t: string) => '@' + accountHandle(s, -1) + ' ' + t;
+function mentionNotice(s: State, a: Id, t: string, id: number) {
+  if (
+    a >= 0 &&
+    [...resolvedMentions(s, t).values()].includes(-1) &&
+    !s.notes.some(([x, msg, d, k]) => x === a && msg === 'mentioned you' && d === 'post' && k === id)
+  )
+    note(s, a, 'mentioned you', 'post', id);
+}
+
+/** p = [name, bio, first post, trust, followers] */
+export function addPerson(s: State, [n, bio, post, trust, followers]: NewPerson, chem?: string): Id {
+  upgrade(s);
+  (s.extra ??= []).push([n, bio, post]);
+  const a = castOf(s).length - 1;
+  s.trust[a] = trust ?? (chem ? chemistry[chem] : undefined) ?? 36;
+  if (chem) s.chem[a] = chem;
+  if (followers && followers > 0) s.fol[a] = Math.round(followers);
+  s.following.push(a);
+  add(s, a, post, 10);
+  seedHistory(s, a, star(n));
+  return a;
+}
+
+function seedHistory(s: State, a: Id, c?: Celeb) {
+  if (!c) return;
+  const texts =
+    c[0] === 'Cristiano Ronaldo'
+      ? [
+          'Extra finishing drills after training. Repetition is its own kind of confidence.',
+          'Recovery day. Rest is part of the work too.',
+        ]
+      : [historicPosts[c[2]]];
+  texts.forEach((text, i) =>
+    s.posts.push({
+      id: s.seq++,
+      a,
+      text,
+      time: s.time - (i + 2) * 1440 - (a % 20),
+      likes: 21 + ((a * 19 + i * 41) % 230),
+      shares: (a + i) % 11,
+      art: null,
+      replies: [],
+    }),
+  );
+  s.posts.sort((p, q) => q.time - p.time);
+}
+
+/** What someone posts about a moment of the player's, in their own stance: news reports it, rivals mock it, friends back it, strangers gossip. */
+export function aboutYou(s: State, a: Id, m: Moment): string {
+  const [n, bio] = who(s, a),
+    q = '“' + String(m.text).replace(/\s+/g, ' ').trim().slice(0, 70) + '”',
+    at = '@' + accountHandle(s, -1),
+    t = s.trust[a] ?? 0,
+    rival = /rival|enemy|ex/i.test(s.chem?.[a] || ''),
+    hot = (m.heat ?? heat(m.text)) >= 6;
+  if (/^News|gossip|tea|pulse|daily/i.test(bio + ' ' + n))
+    return (
+      (hot ? 'BREAKING: ' : '') +
+      at +
+      ' ' +
+      (m.kind === 'event' ? 'is at the centre of it: ' : 'posted ') +
+      q +
+      (hot ? ' The internet is not okay.' : ' Thoughts?')
+    );
+  if (rival || t < 0)
+    return hot ? 'So we are just saying anything for attention now? ' + at : 'Some people will post anything. ' + q + '… okay.';
+  if (t >= 60) return hot ? 'Whatever happens, I’m with ' + at + '. Let them talk.' : 'Proud of ' + at + '. ' + q + ' is exactly them.';
+  const pick = (l: string[]) => l[(a * 3 + (s.seq || 0)) % l.length];
+  return hot
+    ? pick([
+        'Wait. ' + at + ' really said ' + q + '?? I need context.',
+        'Not ' + at + ' choosing chaos before breakfast.',
+        'Everyone pretending they didn’t screenshot what ' + at + ' posted last night.',
+        'I log off for ONE evening and ' + at + ' does this.',
+        'Receipts or it didn’t happen, ' + at + '.',
+        'The group chat has not recovered from ' + at + '’s post.',
+        'Bold of ' + at + ' to say that out loud. Respect, I guess?',
+      ])
+    : pick([
+        'Saw ' + at + ' post ' + q + '. Not mad at it.',
+        'Okay ' + at + ', I see you.',
+        at + ' woke up and chose to be honest. Fair.',
+        'Me reading ' + at + '’s post at 2am: same.',
+        'Low-key agree with ' + at + ' on this one.',
+      ]);
+}
+
+/** A new world from a spec (Claude's, a preset's or the Make-my-own form). */
+export function create(me: Me, w: WorldSpec): State {
+  const n = w.cast.length,
+    posts: Post[] = w.cast.map(([, , t], i) => ({
+      id: i,
+      a: i,
+      text: t,
+      time: -5 - i * 23,
+      likes: 12 + ((i * 137) % 602),
+      shares: i % 31,
+      art: null,
+      replies: [],
+    })),
+    chat: Record<number, Reply[]> = {};
+  for (const [a, t] of w.dms) chat[a] = [[a, t]];
+  return {
+    me,
+    name: w.name,
+    setting: w.setting,
+    goal: w.goal,
+    cast: w.cast.map((c): CastEntry => [c[0], c[1], c[2]]),
+    time: 0,
+    seq: n,
+    posts,
+    followers: w.followers,
+    trust: w.cast.map(() => 0),
+    following: [],
+    chat: {},
+    unread: [],
+    notes: [],
+    seen: 0,
+    memory: {},
+    choice: null,
+    done: false,
+    viewed: [],
+    log: [],
+    xp: 0,
+    quests: w.quests.length ? w.quests : quests.slice(0, 3).map(([t, x]): Quest => [t, x]),
+    qn: 3,
+    why: {},
+  } as unknown as State;
+}
+
+/** The original Dubai After Hours start. No longer offered; kept for tests and old saves. */
+export function start(me: Me): State {
+  const order = [1, 2, 3, 4, 0, 11];
+  const authors = [
+    ...order,
+    ...Array.from({ length: 24 }, (_, i) => i).filter((i) => !order.includes(i)),
+    ...Array.from({ length: 26 }, (_, i) => i % 24),
+  ];
+  const posts: Post[] = authors.map((a, i) => ({
+    id: i,
+    a,
+    text:
+      i < 24
+        ? dubaiCast[a][2]
+        : i < 48
+          ? dubaiSecond[a]
+          : ['The neighbourhood has changed so much since school.', 'Printing a little photo book this month.'][a],
+    time: -5 - i * 16,
+    likes: 12 + ((i * 137 + 206) % 602),
+    shares: 3 + (i % 31),
+    art: i % 9 === 0 ? i % 4 : null,
+    replies: [
+      [
+        (a + 7) % 24,
+        [
+          'Save me a print.',
+          'I’d like to see the numbers.',
+          'Talk to the people who stayed late.',
+          'I’ll bring the hard questions.',
+          'Count me in.',
+          'Interesting timing.',
+        ][i % 6],
+      ],
+      [
+        (a + 3) % 24,
+        ['That light!', 'You’ve been waiting to say this.', 'There’s more to this story.', 'See you there.', 'Sending you a message.'][
+          i % 5
+        ],
+      ],
+    ],
+  }));
+  return {
+    me,
+    time: 0,
+    seq: 50,
+    posts,
+    followers: 1284,
+    trust: dubaiCast.map((_, i) => (i === 0 ? 82 : i === 2 ? 18 : 36)),
+    following: [0, 1, 3, 4, 5, 6],
+    chat: {
+      0: [[0, 'You signed it! How did the team take the news?']],
+      4: [[4, 'A few founders are having dinner on Thursday. Want a seat?']],
+      3: [[3, 'Could we talk on the record about your contract?']],
+      1: [[1, 'I took a shot of the skyline you might like.']],
+      2: [[2, 'Big announcement. Hope your team is ready.']],
+      5: [[5, 'Coffee in D3 this week?']],
+    },
+    unread: [4, 0],
+    notes: [[1, 'followed you', 'person', 1]],
+    seen: 0,
+    memory: {},
+    choice: null,
+    done: false,
+    viewed: [],
+    log: [],
+    xp: 0,
+    quests: quests.slice(0, 3).map(([t, x]): Quest => [t, x]),
+    qn: 3,
+    why: {},
+  } as unknown as State;
+}
+
+export function note(s: State, a: Id, t: string, d: NoteKind, id: number) {
+  s.notes.unshift([a, t, d, id]);
+  s.seen++;
+}
+export function dm(s: State, a: Id, t: string) {
+  (s.chat[a] ??= []).push([a, t]);
+  if (!s.unread.includes(a)) s.unread.push(a);
+  note(s, a, 'sent you a message', 'chat', a);
+}
+
+/** Trust 5 or less: they block you. It lifts once trust climbs back to 20. */
+export function bond(s: State, i: Id, v: number, why?: string) {
+  if (!(i >= 0 && i < 1000)) return;
+  s.trust[i] = Math.max(0, Math.min(100, s.trust[i] + v));
+  if (why) (s.why ??= {})[i] = [v, why];
+  const b = (s.blocked ??= []);
+  const before = s.trust[i] - v;
+  if (v < 0 && s.trust[i] <= 5 && (before > 5 || v <= -5) && !b.includes(i)) {
+    b.push(i);
+    note(s, i, 'blocked you', 'person', i);
+  } else if (s.trust[i] >= 20 && b.includes(i)) {
+    s.blocked = b.filter((x) => x !== i);
+    note(s, i, 'unblocked you', 'person', i);
+  }
+}
+
+/** Skills move after every post, each 0-100. */
+export function grow(s: State, d?: Partial<Record<string, unknown>>): Partial<Stats> {
+  const out: Partial<Stats> = {};
+  for (const k of stats) {
+    const v = Math.round(Number(d?.[k]) || 0);
+    if (v) {
+      s.stats[k] = Math.max(0, Math.min(100, s.stats[k] + v));
+      out[k] = v;
+    }
+  }
+  return out;
+}
+
+/** Offline: what the post shows about you. */
+function judge(t: string, hot: boolean, kind: boolean, work: boolean): Partial<Stats> {
+  const d: Partial<Stats> = { Clout: 1 + (work ? 2 : 0) };
+  if (hot) {
+    d.Sass = 3;
+    d.Aura = 1;
+  }
+  if (kind) {
+    d.Networking = 2;
+    d.Aura = (d.Aura || 0) + 1;
+  }
+  if (t.includes('?')) d.Networking = (d.Networking || 0) + 1;
+  if (/😂|🤣|lol|haha|lmao|joke|funny|ههه/i.test(t)) d.Humor = 3;
+  return d;
+}
+
+/** Milestones: [task, done when, XP]. Checked after every action; each pays once. */
+export const milestones: [string, (s: State) => boolean, number][] = [
+  ['Follow 3 people', (s) => s.following.length >= 3, 15],
+  ['Make your first post', (s) => s.posts.some((p) => p.a === -1), 20],
+  ['Get your first reply', (s) => s.posts.some((p) => p.a === -1 && p.replies.some(([a]) => a !== -1)), 20],
+  ['Talk to 5 people', (s) => Object.values(s.chat).filter((h) => h.some((m) => m[0] === -1)).length >= 5, 40],
+  ['Add someone to your world', (s) => (s.extra?.length ?? 0) > 0, 30],
+  ['Survive 3 events', (s) => s.events >= 3, 50],
+  ['Double your followers', (s) => s.followers >= 2 * s.f0, 50],
+  ['Reach level 3', (s) => 1 + Math.floor(s.xp / 100) >= 3, 50],
+  ['Get a skill to 30', (s) => Object.values(s.stats).some((v) => v >= 30), 60],
+  ['Have a best friend (trust 95)', (s) => s.trust.some((t) => t >= 95), 60],
+  ['Reach 10x your followers', (s) => s.followers >= 10 * s.f0, 100],
+  ['Reach level 10', (s) => 1 + Math.floor(s.xp / 100) >= 10, 200],
+];
+export function milestone(s: State): [string, number][] {
+  upgrade(s);
+  const got: [string, number][] = [];
+  for (const [t, ok, x] of milestones)
+    if (!s.miles.includes(t) && ok(s)) {
+      s.miles.push(t);
+      s.xp += x;
+      got.push([t, x]);
+    }
+  return got;
+}
+
+/** Plans for a later day: [day, what, people]. They happen when that day arrives. */
+export const today = (s: State) => 1 + Math.floor((s.time + 1080) / 1440);
+export function plan(s: State, day: number, what: string, people: Id[]) {
+  upgrade(s);
+  s.plans.push([day, what, people.slice(0, 4)]);
+}
+export function due(s: State): Plan[] {
+  const d = today(s),
+    now = (s.plans || []).filter((p) => p[0] <= d);
+  s.plans = (s.plans || []).filter((p) => p[0] > d);
+  return now;
+}
+/** Offline result of a plan, in the shape happen() takes. */
+export function hangout(s: State, [day, what, people]: Plan): EventResult {
+  const n = castOf(s).length;
+  people = people.filter((a) => a < n && !s.blocked?.includes(a));
+  return {
+    title: 'Your plan: ' + short(what, 40),
+    story: 'Day ' + day + '. ' + what,
+    followers: 20 + 10 * people.length,
+    posts: people
+      .slice(0, 3)
+      .map((a, k) => [a, ['Best day in a while. Thanks for having me.', 'Still laughing about today.', 'We should do this again soon.'][k], []]),
+    dm: people.length ? [people[0], 'Today was really good. Thank you.'] : null,
+    changes: people.map((a): Change => [a, 3, 'Spent the day with you.']),
+  };
+}
+
+/** A character's follower count: chosen, given by Claude, or a stable number from their name. */
+export const fans = (s: State, a: Id): number =>
+  s.fol?.[a] ??
+  (a < 0
+    ? s.followers
+    : (star(who(s, a)?.[0])?.[3] ??
+      ([...String(who(s, a)?.[0])].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % 4000) * 997 + 1200));
+
+/** How wild a post is, 0-10: shock topics, tags, shouting raise it; a bare "hi" is 0. Claude can judge it instead. */
+const shock =
+  /\b(leak\w*|files?|exposed?|arrest\w*|pregnan\w*|break ?up|broke up|divorc\w*|cheat\w*|fight|scandal|lawsuit|sued|fired|quit|secret|epstein|diddy|banned|died|engaged|married|hack\w*|scam|fraud|confess\w*|truth about|beef|diss)\b|فضيحة|تسريب|طلاق|خيانة/i;
+export function heat(text: unknown): number {
+  const t = String(text).trim();
+  if (/^(hi|hey|hello|yo|gm|good morning|good night)\b[\s!.]*$/i.test(t)) return 0;
+  let h = 1;
+  if (shock.test(t)) h += 5;
+  if (/@[\p{L}\p{N}_]/u.test(t)) h += 1;
+  if (/[!?]{2,}/.test(t)) h += 1;
+  if (/\b[A-Z]{4,}\b/.test(t)) h += 1;
+  if (t.length > 140) h += 1;
+  return Math.min(10, h);
+}
+/** Likes, reposts and reply counts follow the author's followers and the heat, like real X. */
+export function reach(followers: number, h: number, seed = 0) {
+  const r = ((seed * 9301 + 49297) % 233280) / 233280,
+    likes = Math.round(
+      Math.max(0, followers) * Math.min(0.25, 0.004 * 1.6 ** h * (0.7 + 0.6 * r)) +
+        (h >= 6 ? 60 * 3 ** (h - 5) * (0.6 + 0.8 * r) : 0),
+    );
+  return { likes, shares: Math.round(likes * (0.08 + 0.07 * r)), talk: Math.round(likes * (0.02 + 0.02 * r)) };
+}
+export function spread(s: State, p: Post, h = heat(p.text)): Post {
+  return Object.assign(p, reach(fans(s, p.a), h, p.id), { heat: h });
+}
+
+export function add(s: State, a: Id | string, text: string, likes = 0, replies: RawReply[] = []): Post {
+  const p: Post = {
+    id: s.seq++,
+    a: acct(s, a),
+    text,
+    likes,
+    replies: replies.map(([x, t]): Reply => [acct(s, x), t]),
+    time: s.time,
+    shares: 0,
+  };
+  spread(s, p);
+  s.posts.unshift(p);
+  mentionNotice(s, p.a, text, p.id);
+  for (const [x, t] of p.replies) mentionNotice(s, x, t, p.id);
+  return p;
+}
+
+/** The player posts. ai = Claude's verdict; scripted otherwise. */
+export function publish(s: State, t: string, ai?: PostAI | null): Post {
+  upgrade(s);
+  const hot = ai
+      ? ai.tone === 'hot'
+      : /fake|lie|hate|jealous|rival|only|success|wrong|scam|fraud|steal|stole|copy|liar|betray|cancel|كذب|نجاح/i.test(t),
+    kind = ai ? ai.tone === 'kind' : /thank|love|proud|شكرا|grateful/i.test(t),
+    work = /contract|launch|team|company/i.test(t),
+    q = t.includes('?');
+  const n = castOf(s).length;
+  const usual = s.cast ? [s.seq % n] : hot ? [2, 3] : kind ? [0, 1] : work ? [4, 2] : [q ? 1 : 5];
+  const given = (ai?.reactions || []).filter(([a]) => !(s.blocked as (Id | string)[]).includes(a));
+  const targets = addressed(s, t).slice(0, 6);
+  const responses: RawReply[] = (targets.length ? targets : given.length ? [] : usual)
+    .filter((a) => !s.blocked.includes(a))
+    .map(
+      (a): RawReply =>
+        given.find(([id]) => id === a) || [
+          a,
+          targets.length ? mentionPlayer(s, answerText(s, a, t, 'post')) : answerText(s, a, t, 'post'),
+        ],
+    );
+  responses.push(...given.filter(([a]) => !(targets as (Id | string)[]).includes(a)).slice(0, 6 - responses.length));
+  const p = add(s, -1, t, 0, responses);
+  if (Number.isFinite(ai?.heat)) spread(s, p, Math.max(0, Math.min(10, Math.round(ai!.heat!))));
+  for (const [a] of p.replies) note(s, a, 'replied to your post', 'post', p.id);
+  const changes: Change[] = ai
+    ? ai.changes
+    : s.cast
+      ? []
+      : hot
+        ? [
+            [2, -5, 'Took the jab personally.'],
+            [0, 2, 'Worried about you after that post.'],
+          ]
+        : kind
+          ? [
+              [0, 3, 'Felt the gratitude.'],
+              [1, 2, 'Loved the warmth of it.'],
+            ]
+          : work
+            ? [
+                [4, 2, 'Likes founders who talk about delivery.'],
+                [2, -2, 'Sees another threat to Sentinel.'],
+              ]
+            : [];
+  for (const [a, v, r] of changes) bond(s, a, v, r);
+  const f = ai ? ai.followers : Math.max(hot ? 16 : kind ? 7 : 2, Math.round(p.likes * 0.04)),
+    xp = 10;
+  const doneIdx = ai
+    ? ai.done
+    : s.quests.map((_, i) => i).filter((i) => quests.find(([qt]) => qt === s.quests[i][0])?.[2].test(t));
+  const done = doneIdx.map((i, k) => complete(s, i, ai?.quests[k]));
+  s.xp += xp;
+  const st = grow(s, ai?.stats || judge(t, hot, kind, work));
+  const out: Outcome = {
+    f,
+    xp: xp + done.reduce((sum, [, x]) => sum + x, 0),
+    changes,
+    done,
+    stats: st,
+    story:
+      ai?.story ||
+      (s.cast
+        ? 'Your post goes out. A few people react.'
+        : hot
+          ? 'The post spreads fast. Some read it as confidence, others as a dig at Sentinel.'
+          : kind
+            ? 'People share it with kind words. Your circle feels a little closer.'
+            : work
+              ? 'Investors take note of the update.'
+              : 'A quiet post. A few friends check in.'),
+  };
+  p.out = out;
+  if (ai) {
+    if (ai.dm) dm(s, ai.dm[0], ai.dm[1]);
+  } else if (!s.cast) {
+    if (hot) dm(s, 0, 'I saw “' + short(t) + '”. Who upset you? This stays between us.');
+    else if (!s.posts.slice(1).some((x) => x.a === -1)) dm(s, 0, 'Saw your first post. How are you holding up after the deal?');
+  }
+  // Others post about you when it is big enough (Claude decides; news and fan pages included).
+  for (const [a, x] of ai?.buzz || []) {
+    const b = add(s, a, x, Math.round(s.followers * 0.01) + 20);
+    note(s, b.a, 'posted about you', 'post', b.id);
+  }
+  s.followers += f;
+  return p;
+}
+
+const recallAsk = /remember|recall|what did i|my secret\?|تتذكر/i;
+/** A DM. given = Claude's reply; scripted otherwise. */
+export function message(s: State, a: Id, t: string, given?: string): string {
+  const h = (s.chat[a] ??= []),
+    m = (s.memory[a] ??= []);
+  h.push([-1, t]);
+  const prev = m.at(-1);
+  let ans = given;
+  if (!ans)
+    ans = recallAsk.test(t)
+      ? prev
+        ? 'You told me “' + (m.findLast((x) => /secret|between us|private|سرّي/i.test(x)) || prev) + '”.'
+        : 'You haven’t told me anything about that yet.'
+      : /secret|private|between us|don.t tell|سرّي/i.test(t)
+        ? a === 0
+          ? 'You know me. This stays between us.'
+          : 'Understood. I’ll keep that to myself.'
+        : answerText(s, a, t, 'dm');
+  if (!recallAsk.test(t)) m.push(t);
+  h.push([a, ans]);
+  bond(s, a, 2);
+  return ans;
+}
+
+/** Offline replies react to what was said, with relationship and channel guiding the tone. */
+export function answerText(s: State, a: Id, t: string, channel: 'post' | 'dm' | 'reply', talkingAbout = ''): string {
+  const words = t.replace(/(^|\s)@[\p{L}\p{N}_.]+/gu, ' ').trim();
+  const detail = short((words || talkingAbout || t).replace(/[.!?؟]+$/, '').trim(), 65);
+  const bondType = s.chem?.[a] || '';
+  const trust = s.trust[a] ?? 38;
+  const rival = /rival|enemy|ex/i.test(bondType) || trust < 30;
+  const closeFriend = /friend|partner|family|crush|love interest/i.test(bondType) || trust >= 70;
+  const privateChat = channel === 'dm';
+  if (/[ء-ي]/.test(words)) {
+    if (/كذب|خيانة|غيور|غيرة|غضب/.test(words)) return 'عن «' + detail + '»؟ خلّينا نحكي بصراحة. ليش قلت هيك؟';
+    if (/[؟?]/.test(words)) return 'سؤالك عن «' + detail + '» مهم. شو النتيجة اللي بدّك توصل إلها؟';
+    return closeFriend ? 'سمعتك بخصوص «' + detail + '». أنا معك، احكيلي شو صار.' : 'قرأت كلامك عن «' + detail + '». شو اللي صار بالضبط؟';
+  }
+  if (!words) return 'You tagged me. What did you want to ask?';
+  if (/\b(jealous|jealousy|picked .+ over me|replaced me|ignored me|left me out)\b/i.test(words))
+    return rival
+      ? 'Jealous? Don’t flatter yourself. If you’ve got something to say about “' + detail + '”, say it to me.'
+      : privateChat
+        ? 'Yeah, I was jealous. I didn’t like feeling left out, and I should’ve told you.'
+        : 'That hit a nerve. We can talk about “' + detail + '” in private.';
+  if (/\b(hate|lied|liar|betrayed|betrayal|fake|stole|fuck(?:ing)?|pissed|angry|scam|cheat(?:ed|ing)?)\b/i.test(words))
+    return rival
+      ? 'What the hell? If “' + detail + '” is about me, own it and tell me what I supposedly did.'
+      : privateChat
+        ? 'I can tell “' + detail + '” is getting to you. Tell me what happened before I take a side.'
+        : '“' + detail + '” is a hell of a thing to say publicly. What happened?';
+  if (/\b(date|flirt|crush|kiss|miss you|hot)\b/i.test(words) && closeFriend && !star(who(s, a)?.[0]))
+    return privateChat
+      ? '“' + detail + '”? You’re making me blush. What did you have in mind?'
+      : 'You’re bold for putting “' + detail + '” out here. Ask me in private.';
+  if (/\b(thanks?|thank you|proud|congrats|congratulations|grateful|love that)\b/i.test(words))
+    return closeFriend
+      ? '“' + detail + '” actually made me smile. I’m glad you told me.'
+      : 'I appreciate you saying “' + detail + '”. That was kind of you.';
+  if (/\b(sorry|apolog(?:y|ize|ise)|my fault)\b/i.test(words))
+    return rival
+      ? 'I heard the apology. I’m still angry, so give me a little space.'
+      : 'I appreciate you owning that. Can we talk about what to do next?';
+  if (talkingAbout && /\b(see you there|i can make it|count me in)\b/i.test(words))
+    return 'Glad you’re coming. I’ll send the details before we meet.';
+  if (privateChat && /\b(can we meet|want to meet|meet me|are you free)\b/i.test(words))
+    return rival
+      ? 'Tell me what we would be meeting about first. I don’t want another argument.'
+      : 'I can make time. Where did you want to meet, and when?';
+  if (words.includes('?'))
+    return rival
+      ? 'About “' + detail + '”? I’d need more than your side of the story.'
+      : talkingAbout
+        ? 'About “' + detail + '”? What part of “' + short(talkingAbout, 45) + '” did you want me to explain?'
+        : 'About “' + detail + '”? Tell me what you want to happen and I’ll give you my honest take.';
+  if (/\b(hey|hello|hi)\b[!,. ]*$/i.test(words))
+    return closeFriend ? 'Hey, good to hear from you. What are you up to?' : 'Hey. What’s on your mind?';
+  if (rival) return 'I read what you said about “' + detail + '”. I see it differently.';
+  return talkingAbout
+    ? 'I saw your reply. What did you mean by “' + detail + '”?'
+    : closeFriend
+      ? 'I hear you on “' + detail + '”. What happened next?'
+      : '“' + detail + '” caught my attention. What made you bring it up?';
+}
+
+/** Quote a post without cutting a word in half. */
+export function short(t: string, n = 60) {
+  return t.length <= n ? t : t.slice(0, n).replace(/\s+\S*$/, '') + '…';
+}
+/** About one post per three simulated hours, 1 to 6 per advance. */
+export const postsFor = (h: number) => Math.min(6, Math.max(1, Math.round(h / 3)));
+/** Closest people first; the player (-1) never appears here. */
+const close = (s: State) => castOf(s).map((_, i) => i).sort((a, b) => s.trust[b] - s.trust[a]);
+
+/**
+ * Time passes. world = Claude's posts [[a,text,replies]]; scripted otherwise.
+ * dms = characters who message the player first; offline one friend does after 3+ hours.
+ * about = the moment a next-day wave reacts to: 10 posts, 3-5 of them about the player.
+ */
+export function advance(
+  s: State,
+  h: number,
+  world?: [Id | string, string, RawReply[]][] | null,
+  dms?: Reply[] | null,
+  about?: Moment | null,
+) {
+  s.time += h * 60;
+  if (world?.length) for (const [a, text, replies] of world) add(s, a, text, 12 + ((s.seq * 37) % 300), replies);
+  else {
+    const n = castOf(s).length,
+      total = about ? 10 : postsFor(h),
+      mine = about ? ((about.heat ?? heat(about.text)) >= 6 ? 5 : 3) : 0,
+      used = new Set<number>();
+    for (let k = 0; k < total; k++) {
+      let a = (s.seq * 7 + 3 + k * 5) % n;
+      for (let j = 0; used.has(a) && j < n; j++) a = (a + 1) % n;
+      used.add(a);
+      const text =
+        k < mine
+          ? aboutYou(s, a, about!)
+          : s.cast || !dubaiSecond[a]
+            ? plain[(s.seq + k) % plain.length]
+            : dubaiSecond[a] + ' ' + ['#Dubai', '#AfterHours', '#CityLife'][s.seq % 3];
+      add(s, a, text, 0, k < mine ? [] : [[(a + 1) % n, 'Just saw this. Call me?']]);
+    }
+  }
+  if (h >= 24) for (const a of [...(s.blocked || [])]) bond(s, a, 4, 'Cooled off a little.');
+  if (dms) for (const [a, t] of dms) dm(s, a, t);
+  else if (h >= 3) {
+    const a = close(s)[s.seq % 3];
+    dm(s, a, firstLines[s.seq % firstLines.length]);
+  }
+}
+
+/** A sudden situation the player must answer. Offline it is one of four, with three ways to respond. */
+export function incident(s: State) {
+  s.rolls = (s.rolls || 0) + 1;
+  const [title, story] = dramas[(s.seq + s.rolls) % dramas.length];
+  return { title, story, choices: ['Address it head-on', 'Laugh it off in public', 'Say nothing and let it pass'] };
+}
+
+/** What happened after the player answered: Claude's result, or { title, story, k } offline. */
+export function happen(s: State, e: EventResult) {
+  upgrade(s);
+  const n = castOf(s).length;
+  if (!e?.posts) {
+    const i = dramas.findIndex((d) => d[0] === e?.title),
+      [title, story, msg] = dramas[i < 0 ? s.seq % dramas.length : i],
+      k = e?.k ?? 0,
+      a = (s.seq * 5 + 1) % n,
+      b = close(s).find((x) => x !== a)!;
+    e = {
+      title,
+      story: story + ' ' + ['You face it directly.', 'You laugh it off.', 'You stay quiet.'][k],
+      followers: [60, 30, 5][k],
+      posts: [[a, story, [[b, 'Wait, what?']]]],
+      dm: [b, msg],
+      changes: [[a, [-2, 1, -1][k], ['Did not like being called out.', 'Laughed along with you.', 'Read your silence as guilt.'][k]]],
+    };
+  }
+  let first: Post | undefined;
+  for (const [a, t, r] of e.posts!) {
+    const q = add(s, a, t, 40 + ((s.seq * 29) % 400), r);
+    first ??= q;
+  }
+  if (e.dm) dm(s, e.dm[0], e.dm[1]);
+  for (const [a, v, r] of e.changes || []) bond(s, a, v, r);
+  s.followers += e.followers || 0;
+  s.xp += 20;
+  s.log.push(e.title);
+  s.events = (s.events || 0) + 1;
+  if (first) note(s, first.a, 'posted about you', 'post', first.id);
+  return { f: e.followers || 0, xp: 20, changes: e.changes || [], done: [] as Quest[], story: e.title + '. ' + e.story };
+}
+
+/** The player replies to a post. ai = Claude's replies [[a,text]]; the author (and anyone tagged) answers otherwise. */
+export function comment(s: State, id: number, t: string, ai?: RawReply[] | null): Post | undefined {
+  const p = s.posts.find((x) => x.id === id);
+  if (!p) return;
+  p.replies.push([-1, t]);
+  if (p.a >= 0) bond(s, p.a, 2);
+  const responses: RawReply[] = (ai || []).slice();
+  const tagged = addressed(s, t);
+  const targets = [...new Set([p.a, ...tagged])].filter((a) => a >= 0 && !s.blocked?.includes(a));
+  for (const a of targets.slice(0, 6))
+    if (!responses.some(([x]) => x === a)) {
+      const text = answerText(s, a, t, 'reply', p.text);
+      responses.push([a, tagged.includes(a) ? mentionPlayer(s, text) : text]);
+    }
+  for (const [x, r] of responses) {
+    const a = acct(s, x);
+    if (s.blocked?.includes(a)) continue;
+    p.replies.push([a, r]);
+    note(s, a, 'replied to you', 'post', id);
+    mentionNotice(s, a, r, id);
+  }
+  return p;
+}
