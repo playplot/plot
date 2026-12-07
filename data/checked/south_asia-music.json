@@ -1,0 +1,350 @@
+{
+ "region": "south_asia",
+ "category": "music",
+ "stars": [
+  {
+   "name": "Arijit Singh",
+   "bio": "Singer · India",
+   "f": 20000000,
+   "post": "Riyaz this morning.",
+   "lines": [
+    "Riyaz",
+    "Studio",
+    "Concert",
+    "Thank you",
+    "Family",
+    "Scooter ride"
+   ],
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "Riyaz this morning.",
+   "story_lines": [
+    "Riyaz",
+    "Studio",
+    "Concert",
+    "Thank you",
+    "Family",
+    "Scooter ride"
+   ],
+   "photo": "Arijit singh in 2026.jpg"
+  },
+  {
+   "name": "Shreya Ghoshal",
+   "bio": "Singer · India",
+   "f": 30000000,
+   "post": "New song out today 🎶",
+   "lines": [
+    "Riyaz",
+    "Studio",
+    "Concert",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 30000000,
+   "first_post": "New song out today 🎶",
+   "story_lines": [
+    "Riyaz",
+    "Studio",
+    "Concert",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "photo": "Shreya Ghoshal Behindwoods Gold Icons Awards 2023 (cropped).jpg"
+  },
+  {
+   "name": "A. R. Rahman",
+   "bio": "Composer · India",
+   "f": 25000000,
+   "post": "Composing late tonight.",
+   "lines": [
+    "Studio",
+    "Composing",
+    "Concert",
+    "Thank you",
+    "Prayer",
+    "Rehearsal"
+   ],
+   "language": "en",
+   "followers": 25000000,
+   "first_post": "Composing late tonight.",
+   "story_lines": [
+    "Studio",
+    "Composing",
+    "Concert",
+    "Thank you",
+    "Prayer",
+    "Rehearsal"
+   ],
+   "photo": "AR Rahman at Premier Futsal Press Meet (cropped).jpg"
+  },
+  {
+   "name": "Diljit Dosanjh",
+   "bio": "Singer · actor · India",
+   "f": 25000000,
+   "post": "Punjabi aa gaye oye! 🎤",
+   "lines": [
+    "Studio",
+    "Concert",
+    "Cooking",
+    "Thank you",
+    "Set day",
+    "Fit check"
+   ],
+   "language": "en",
+   "followers": 25000000,
+   "first_post": "Punjabi aa gaye oye! 🎤",
+   "story_lines": [
+    "Studio",
+    "Concert",
+    "Cooking",
+    "Thank you",
+    "Set day",
+    "Fit check"
+   ],
+   "photo": null
+  },
+  {
+   "name": "Badshah",
+   "w": "Badshah (rapper)",
+   "bio": "Rapper · India",
+   "g": "hiphop",
+   "f": 15000000,
+   "post": "New track loading.",
+   "lines": [
+    "Studio",
+    "Concert",
+    "Fit check",
+    "Thank you",
+    "Writing",
+    "Gym"
+   ],
+   "wikipedia_title": "Badshah (rapper)",
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "New track loading.",
+   "story_lines": [
+    "Studio",
+    "Concert",
+    "Fit check",
+    "Thank you",
+    "Writing",
+    "Gym"
+   ],
+   "photo": "Badshah in 2017 at Mirchi Music Awards.png"
+  },
+  {
+   "name": "Neha Kakkar",
+   "bio": "Singer · India",
+   "f": 75000000,
+   "post": "Thank you for the love ❤️",
+   "lines": [
+    "Studio",
+    "Concert",
+    "Rehearsal",
+    "Thank you",
+    "Family",
+    "Glam"
+   ],
+   "language": "en",
+   "followers": 75000000,
+   "first_post": "Thank you for the love ❤️",
+   "story_lines": [
+    "Studio",
+    "Concert",
+    "Rehearsal",
+    "Thank you",
+    "Family",
+    "Glam"
+   ],
+   "photo": "Neha Kakkar in January 2020.jpg"
+  },
+  {
+   "name": "Sonu Nigam",
+   "bio": "Singer · India",
+   "f": 5000000,
+   "post": "Riyaz first.",
+   "lines": [
+    "Riyaz",
+    "Studio",
+    "Concert",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Riyaz first.",
+   "story_lines": [
+    "Riyaz",
+    "Studio",
+    "Concert",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "photo": "Sonu Nigam123.jpg"
+  },
+  {
+   "name": "Atif Aslam",
+   "bio": "Singer · Pakistan",
+   "f": 10000000,
+   "post": "New song coming.",
+   "lines": [
+    "Studio",
+    "Concert",
+    "Rehearsal",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "New song coming.",
+   "story_lines": [
+    "Studio",
+    "Concert",
+    "Rehearsal",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "photo": "Atif Aslam at Badlapur (cropped).jpg"
+  },
+  {
+   "name": "Ali Zafar",
+   "bio": "Singer · actor · Pakistan",
+   "f": 5000000,
+   "post": "Music and peace.",
+   "lines": [
+    "Studio",
+    "Concert",
+    "Set day",
+    "Thank you",
+    "Family",
+    "Painting"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Music and peace.",
+   "story_lines": [
+    "Studio",
+    "Concert",
+    "Set day",
+    "Thank you",
+    "Family",
+    "Painting"
+   ],
+   "photo": "Ali Zafar, VOA (1).jpg"
+  },
+  {
+   "name": "Talwiinder",
+   "bio": "Singer · India",
+   "f": 2000000,
+   "post": "Painted face, new song.",
+   "lines": [
+    "Studio",
+    "Concert",
+    "Writing",
+    "Thank you",
+    "Rehearsal",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Painted face, new song.",
+   "story_lines": [
+    "Studio",
+    "Concert",
+    "Writing",
+    "Thank you",
+    "Rehearsal",
+    "Travel"
+   ],
+   "photo": "Talwiinder.jpg"
+  },
+  {
+   "name": "Divine",
+   "w": "Divine (rapper)",
+   "bio": "Rapper · Mumbai",
+   "g": "hiphop",
+   "f": 3000000,
+   "post": "Gully gang!",
+   "lines": [
+    "Studio",
+    "Concert",
+    "Mumbai",
+    "Thank you",
+    "Writing",
+    "Gym"
+   ],
+   "wikipedia_title": "Divine (rapper)",
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Gully gang!",
+   "story_lines": [
+    "Studio",
+    "Concert",
+    "Mumbai",
+    "Thank you",
+    "Writing",
+    "Gym"
+   ],
+   "photo": "Divine (cropped).jpg"
+  },
+  {
+   "name": "Anuv Jain",
+   "bio": "Singer-songwriter · India",
+   "f": 3000000,
+   "post": "Guitar and a quiet song.",
+   "lines": [
+    "Guitar",
+    "Studio",
+    "Concert",
+    "Thank you",
+    "Writing",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Guitar and a quiet song.",
+   "story_lines": [
+    "Guitar",
+    "Studio",
+    "Concert",
+    "Thank you",
+    "Writing",
+    "Coffee"
+   ],
+   "photo": "Anuv Jain at Ludhiana concert.jpg"
+  },
+  {
+   "name": "Karan Aujla",
+   "bio": "Singer · India",
+   "f": 5000000,
+   "post": "Making memories.",
+   "lines": [
+    "Studio",
+    "Concert",
+    "Writing",
+    "Thank you",
+    "Family",
+    "Fit check"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Making memories.",
+   "story_lines": [
+    "Studio",
+    "Concert",
+    "Writing",
+    "Thank you",
+    "Family",
+    "Fit check"
+   ],
+   "photo": "Karan Aujla 2020.jpg"
+  }
+ ]
+}

@@ -1,0 +1,502 @@
+{
+ "region": "south_asia",
+ "category": "film_tv",
+ "stars": [
+  {
+   "name": "Shah Rukh Khan",
+   "bio": "Actor · India",
+   "f": 50000000,
+   "post": "Love you all. Keep smiling.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 50000000,
+   "first_post": "Love you all. Keep smiling.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "photo": "Shah Rukh Khan graces the launch of the new Santro.jpg"
+  },
+  {
+   "name": "Priyanka Chopra",
+   "bio": "Actress · India",
+   "f": 90000000,
+   "post": "Global girl, desi heart.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 90000000,
+   "first_post": "Global girl, desi heart.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "photo": "Priyanka Chopra at Bulgary launch, 2024 (cropped).jpg"
+  },
+  {
+   "name": "Deepika Padukone",
+   "bio": "Actress · India",
+   "f": 80000000,
+   "post": "Grateful for this journey.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 80000000,
+   "first_post": "Grateful for this journey.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "photo": "Deepika Padukone 2025 (1).png"
+  },
+  {
+   "name": "Alia Bhatt",
+   "bio": "Actress · India",
+   "f": 85000000,
+   "post": "Set life ✨",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 85000000,
+   "first_post": "Set life ✨",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "photo": "Alia Bhatt attends at the 2026 Cannes Film Festival (cropped) (cropped).jpg"
+  },
+  {
+   "name": "Ranveer Singh",
+   "bio": "Actor · India",
+   "f": 45000000,
+   "post": "Energy all day!",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 45000000,
+   "first_post": "Energy all day!",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "photo": "Ranveer Singh in 2023 (1) (cropped).jpg"
+  },
+  {
+   "name": "Amitabh Bachchan",
+   "bio": "Actor · legend · India",
+   "f": 40000000,
+   "post": "T 1: grateful for all the love.",
+   "lines": [
+    "Set day",
+    "Blog writing",
+    "Family",
+    "Thank you",
+    "Show taping",
+    "Poetry"
+   ],
+   "language": "en",
+   "followers": 40000000,
+   "first_post": "T 1: grateful for all the love.",
+   "story_lines": [
+    "Set day",
+    "Blog writing",
+    "Family",
+    "Thank you",
+    "Show taping",
+    "Poetry"
+   ],
+   "photo": "Indian actor Amitabh Bachchan.jpg"
+  },
+  {
+   "name": "Akshay Kumar",
+   "bio": "Actor · India",
+   "f": 65000000,
+   "post": "Early morning, early workout.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 65000000,
+   "first_post": "Early morning, early workout.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "photo": null
+  },
+  {
+   "name": "Hrithik Roshan",
+   "bio": "Actor · India",
+   "f": 45000000,
+   "post": "Dance rehearsal today.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 45000000,
+   "first_post": "Dance rehearsal today.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "photo": "Hrithik Roshan in 2024 (cropped).jpg"
+  },
+  {
+   "name": "Katrina Kaif",
+   "bio": "Actress · India",
+   "f": 80000000,
+   "post": "Back on set.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 80000000,
+   "first_post": "Back on set.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "photo": "Katrina Kaif at the Bharat audio launch.jpg"
+  },
+  {
+   "name": "Aamir Khan",
+   "bio": "Actor · India",
+   "f": 10000000,
+   "post": "New film, new learning.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "New film, new learning.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "photo": "Aamir Khan at the success bash of Secret Superstar.jpg"
+  },
+  {
+   "name": "Ranbir Kapoor",
+   "bio": "Actor · India",
+   "f": 5000000,
+   "post": "Set day.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Set day.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "photo": "Ranbir Kapoor at Ramayana special event in Sep 26 (cropped).jpg"
+  },
+  {
+   "name": "Shraddha Kapoor",
+   "bio": "Actress · India",
+   "f": 90000000,
+   "post": "Happy vibes only 🌸",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 90000000,
+   "first_post": "Happy vibes only 🌸",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "photo": "Shraddha Kapoor snapped at Shreya Ghoshal's Unstoppable India Tour kickoff concert in Bengaluru (cropped).jpg"
+  },
+  {
+   "name": "Prabhas",
+   "bio": "Actor · India",
+   "f": 12000000,
+   "post": "Thank you darlings.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 12000000,
+   "first_post": "Thank you darlings.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "photo": "Prabhas at Saaho Pre release event (cropped).jpg"
+  },
+  {
+   "name": "Allu Arjun",
+   "bio": "Actor · India",
+   "f": 28000000,
+   "post": "Thaggedhe Le!",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 28000000,
+   "first_post": "Thaggedhe Le!",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "photo": "AA New (cropped).jpg"
+  },
+  {
+   "name": "Rajinikanth",
+   "bio": "Actor · India",
+   "f": 5000000,
+   "post": "Thank you, God bless.",
+   "lines": [
+    "Set day",
+    "Prayer",
+    "Family",
+    "Thank you",
+    "Premiere",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Thank you, God bless.",
+   "story_lines": [
+    "Set day",
+    "Prayer",
+    "Family",
+    "Thank you",
+    "Premiere",
+    "Travel"
+   ],
+   "photo": "Rajinikanth at Inauguration of MGR Statue (cropped).jpg"
+  },
+  {
+   "name": "Vijay",
+   "w": "Vijay (actor)",
+   "bio": "Actor · India",
+   "f": 10000000,
+   "post": "Thank you nanbas.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "wikipedia_title": "Vijay (actor)",
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Thank you nanbas.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "photo": null
+  },
+  {
+   "name": "Mahira Khan",
+   "bio": "Actress · Pakistan",
+   "f": 10000000,
+   "post": "Set day.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Set day.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "photo": "Mahira Khan 2024 (1).png"
+  },
+  {
+   "name": "Fawad Khan",
+   "bio": "Actor · Pakistan",
+   "f": 3000000,
+   "post": "Back to work.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Back to work.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "photo": "Fawad khan at grazia young faishon awards.jpg"
+  },
+  {
+   "name": "Kapil Sharma",
+   "bio": "Comedian · TV host · India",
+   "f": 20000000,
+   "post": "New episode tonight!",
+   "lines": [
+    "Show taping",
+    "Writing",
+    "Family",
+    "Thank you",
+    "Rehearsal",
+    "Tour"
+   ],
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "New episode tonight!",
+   "story_lines": [
+    "Show taping",
+    "Writing",
+    "Family",
+    "Thank you",
+    "Rehearsal",
+    "Tour"
+   ],
+   "photo": "The-great-Indian-Kapil-show-press-conference-10.jpg"
+  }
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "region": "south_asia",
+ "category": "culture",
+ "stars": [
+  {
+   "name": "Sabyasachi Mukherjee",
+   "bio": "Fashion designer · India",
+   "f": 10000000,
+   "post": "Heritage in every thread.",
+   "lines": [
+    "Studio",
+    "Fittings",
+    "Show",
+    "Thank you",
+    "Sketches",
+    "Kolkata"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Heritage in every thread.",
+   "story_lines": [
+    "Studio",
+    "Fittings",
+    "Show",
+    "Thank you",
+    "Sketches",
+    "Kolkata"
+   ],
+   "photo": "SabyaSachi Mukherji at Lakme Fashion Week's Grand Finale, by SouBoyy, Sourendra Kumar Das..jpg"
+  },
+  {
+   "name": "Manish Malhotra",
+   "bio": "Fashion designer · India",
+   "f": 5000000,
+   "post": "Fittings all day.",
+   "lines": [
+    "Studio",
+    "Fittings",
+    "Show",
+    "Thank you",
+    "Sketches",
+    "Set day"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Fittings all day.",
+   "story_lines": [
+    "Studio",
+    "Fittings",
+    "Show",
+    "Thank you",
+    "Sketches",
+    "Set day"
+   ],
+   "photo": "Manish Malhotra.jpg"
+  },
+  {
+   "name": "Sanjeev Kapoor",
+   "bio": "Chef · India",
+   "f": 5000000,
+   "post": "Recipe of the day.",
+   "lines": [
+    "Kitchen",
+    "Filming",
+    "Recipe",
+    "Thank you",
+    "Restaurant",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Recipe of the day.",
+   "story_lines": [
+    "Kitchen",
+    "Filming",
+    "Recipe",
+    "Thank you",
+    "Restaurant",
+    "Family"
+   ],
+   "photo": "Sanjeev kapoor at the Launch of new restaurant 'Arola' at J W Marriott.jpg"
+  },
+  {
+   "name": "Ranveer Brar",
+   "bio": "Chef · India",
+   "f": 5000000,
+   "post": "Cooking with stories.",
+   "lines": [
+    "Kitchen",
+    "Filming",
+    "Market",
+    "Thank you",
+    "Recipe",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Cooking with stories.",
+   "story_lines": [
+    "Kitchen",
+    "Filming",
+    "Market",
+    "Thank you",
+    "Recipe",
+    "Travel"
+   ],
+   "photo": "RanveerBrar.jpg"
+  },
+  {
+   "name": "Chetan Bhagat",
+   "bio": "Author · India",
+   "f": 3000000,
+   "post": "Writing new chapters.",
+   "lines": [
+    "Writing",
+    "Reading",
+    "Talk",
+    "Thank you readers",
+    "Gym",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Writing new chapters.",
+   "story_lines": [
+    "Writing",
+    "Reading",
+    "Talk",
+    "Thank you readers",
+    "Gym",
+    "Coffee"
+   ],
+   "photo": "Chetan bhagat 1.jpg"
+  },
+  {
+   "name": "Salman Rushdie",
+   "bio": "Author",
+   "f": 1000000,
+   "post": "Writing.",
+   "lines": [
+    "Writing",
+    "Reading",
+    "Talk",
+    "Thank you readers",
+    "Coffee",
+    "Book event"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Writing.",
+   "story_lines": [
+    "Writing",
+    "Reading",
+    "Talk",
+    "Thank you readers",
+    "Coffee",
+    "Book event"
+   ],
+   "photo": "Salman Rushdie, 2024.jpg"
+  }
+ ]
+}
