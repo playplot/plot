@@ -5,8 +5,8 @@
 <p align="center"><b>Live another life.</b> A free life simulator in a social feed: become a rising star, post, DM 1,000+ stars, start drama, and watch the world remember you.</p>
 
 <p align="center">
-  <a href="https://plot-game.github.io/plot/"><b>▶ Play free in your browser</b></a> ·
-  <a href="https://github.com/plot-game/plot/releases/latest"><b>⬇ Download PLOT.html</b></a> ·
+  <a href="https://playplot.github.io/plot/"><b>▶ Play free in your browser</b></a> ·
+  <a href="https://github.com/playplot/plot/releases/latest"><b>⬇ Download PLOT.html</b></a> ·
   <a href="#build-your-own-game-like-this">Build your own</a>
 </p>
 
@@ -36,8 +36,8 @@ English by default, Arabic in Settings. Light and dark mode. Works on phones.
 
 | How                                                                       | What you get                                                    |
 | ------------------------------------------------------------------------- | --------------------------------------------------------------- |
-| [Play in your browser](https://plot-game.github.io/plot/)                 | The full game with built-in replies. Nothing to install.        |
-| [Download `PLOT.html`](https://github.com/plot-game/plot/releases/latest) | One file. Double-click it and play offline, forever.            |
+| [Play in your browser](https://playplot.github.io/plot/)                 | The full game with built-in replies. Nothing to install.        |
+| [Download `PLOT.html`](https://github.com/playplot/plot/releases/latest) | One file. Double-click it and play offline, forever.            |
 | Run it with Claude (below)                                                | Every DM, reply, event and new world is written live by Claude. |
 
 ### With Claude replies
@@ -45,7 +45,7 @@ English by default, Arabic in Settings. Light and dark mode. Works on phones.
 You need [Node.js 24](https://nodejs.org) and an [Anthropic API key](https://console.anthropic.com). Each message costs one small API call, paid from your own key.
 
 ```
-git clone https://github.com/plot-game/plot.git
+git clone https://github.com/playplot/plot.git
 cd plot
 npm install
 ```
@@ -67,7 +67,7 @@ To make your own game from it: change the worlds and cast in `packages/core`, sw
 
 ## Support PLOT
 
-PLOT is free and stays free. If you enjoy it, you can support it on [GitHub Sponsors](https://github.com/sponsors/plot-game) or [Ko-fi](https://ko-fi.com/plotgame), star the repo, and share your best moments on TikTok.
+PLOT is free and stays free. If you enjoy it, you can support it on [GitHub Sponsors](https://github.com/sponsors/playplot) or [Ko-fi](https://ko-fi.com/playplot), star the repo, and share your best moments on TikTok.
 
 ## Credits and disclaimer
 
