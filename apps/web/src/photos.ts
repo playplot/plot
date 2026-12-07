@@ -42,7 +42,7 @@ export const starOf = (a: Id): Celeb | undefined => (a >= 0 && a < 1000 ? star(w
 
 export function catalogPhoto(c?: Celeb) {
   if (!c || (!commonsOn() && prefs().photos !== 'on')) return '';
-  return bundled[c[0]] || (commonsOn() ? commons(c[4]) : '');
+  return bundled[c[0]] || (commonsOn() && c[4] ? commons(c[4]) : '');
 }
 export function catalogCover(c?: Celeb) {
   if (commonsOn()) return catalogPhoto(c);
@@ -51,7 +51,8 @@ export function catalogCover(c?: Celeb) {
 /** A star's story photo is always of that star: their stage or event shot, else their own portrait, larger. */
 function starStoryPhoto(c: Celeb) {
   if (!commonsOn()) return '';
-  return commons(starStory[c[0]] || c[4], 640);
+  const file = starStory[c[0]] || c[4];
+  return file ? commons(file, 640) : '';
 }
 
 export function npcAvatar(bio: string, label: string) {

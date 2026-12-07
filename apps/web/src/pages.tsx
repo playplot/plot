@@ -319,7 +319,7 @@ export function Welcome() {
         <Chooser me={me} />
       </div>
     );
-  const mosaic = commonsOn() ? celebs.filter((_, k) => k % 9 === 0).map((c) => c[4]) : [];
+  const mosaic = commonsOn() ? celebs.filter((c, k) => k % 9 === 0 && c[4]).map((c) => c[4]) : [];
   return (
     <div className="welcome">
       <section className="cover">

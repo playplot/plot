@@ -367,7 +367,8 @@ test('celebrity catalog, preset worlds and no dinner', () => {
   expect(new Set(celebs.map((c) => c[0])).size).toBe(celebs.length);
   for (const c of celebs) {
     expect(groups[c[2]], c[0]).toBeTruthy();
-    expect(c[3] > 0 && !!c[4] && !!c[5], c[0]).toBe(true);
+    // A star with no freely licensed photo has an empty file and shows a letter avatar.
+    expect(c[3] > 0 && typeof c[4] === 'string' && !!c[5], c[0]).toBe(true);
   }
   presets.forEach((_, k) => {
     const s = preset({ name: 'Me', handle: 'me', bio: 'x' }, k),
