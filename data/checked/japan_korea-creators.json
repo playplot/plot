@@ -1,0 +1,116 @@
+{
+ "region": "japan_korea",
+ "category": "creators",
+ "stars": [
+  {
+   "name": "Hikakin",
+   "bio": "YouTuber · Japan",
+   "f": 20000000,
+   "post": "Bun bun hello YouTube!",
+   "lines": [
+    "Recording",
+    "Edit",
+    "Beatbox",
+    "Thank you",
+    "Product review",
+    "Studio"
+   ],
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "Bun bun hello YouTube!",
+   "story_lines": [
+    "Recording",
+    "Edit",
+    "Beatbox",
+    "Thank you",
+    "Product review",
+    "Studio"
+   ],
+   "photo": "Hikakin 2026 - Odaiba (cropped).jpg"
+  },
+  {
+   "name": "Faker",
+   "w": "Faker (gamer)",
+   "bio": "League of Legends · T1",
+   "g": "gaming",
+   "f": 5000000,
+   "post": "Practice never stops.",
+   "lines": [
+    "Scrims",
+    "Stream",
+    "Reading",
+    "Thank you",
+    "Match day",
+    "Practice"
+   ],
+   "wikipedia_title": "Faker (gamer)",
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Practice never stops.",
+   "story_lines": [
+    "Scrims",
+    "Stream",
+    "Reading",
+    "Thank you",
+    "Match day",
+    "Practice"
+   ],
+   "photo": "T1 Faker Lee Sang-Hyeok in a 2026 Interview.png"
+  },
+  {
+   "name": "Daigo Umehara",
+   "bio": "Fighting-game player · Japan",
+   "g": "gaming",
+   "f": 1000000,
+   "post": "Training mode.",
+   "lines": [
+    "Practice",
+    "Stream",
+    "Tournament",
+    "Thank you",
+    "Writing",
+    "Setup"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Training mode.",
+   "story_lines": [
+    "Practice",
+    "Stream",
+    "Tournament",
+    "Thank you",
+    "Writing",
+    "Setup"
+   ],
+   "photo": "Daigo Umehara at Capcom Cup 2018 (cropped).png"
+  },
+  {
+   "name": "Pony Park",
+   "w": "Pony (makeup artist)",
+   "bio": "Makeup creator · Korea",
+   "f": 5000000,
+   "post": "New tutorial up 💄",
+   "lines": [
+    "Tutorial",
+    "Edit",
+    "Shoot",
+    "Thank you",
+    "Product test",
+    "Studio"
+   ],
+   "wikipedia_title": "Pony (makeup artist)",
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "New tutorial up 💄",
+   "story_lines": [
+    "Tutorial",
+    "Edit",
+    "Shoot",
+    "Thank you",
+    "Product test",
+    "Studio"
+   ],
+   "skip": "no Wikipedia page"
+  }
+ ]
+}
