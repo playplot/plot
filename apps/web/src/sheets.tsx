@@ -495,7 +495,7 @@ export function settings() {
       <SheetButton onClick={exportSave}>{t('Download save')}</SheetButton>
       <ImportSave />
       <h4>{t('About PLOT')}</h4>
-      <small>{t('Live another life. Posts and conversations are fictional simulations.')}</small>
+      <small>{t('Live another life. PLOT is a free, open-source fan simulation: what real people say here is written by the game or by AI, not by them, and they are not part of PLOT. Photos: Wikimedia Commons (see CREDITS.md). Intro music generated with Google Gemini.')}</small>
     </>,
     'settings',
   );

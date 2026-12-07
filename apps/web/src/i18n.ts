@@ -311,8 +311,8 @@ Object.assign(ar, {
   Gameplay: 'اللعب',
   'Save management': 'إدارة الحفظ',
   'About PLOT': 'عن PLOT',
-  'Live another life. Posts and conversations are fictional simulations.':
-    'عِش حياة أخرى. المنشورات والمحادثات محاكاة خيالية.',
+  'Live another life. PLOT is a free, open-source fan simulation: what real people say here is written by the game or by AI, not by them, and they are not part of PLOT. Photos: Wikimedia Commons (see CREDITS.md). Intro music generated with Google Gemini.':
+    'عِش حياة أخرى. PLOT محاكاة مجانية ومفتوحة المصدر من صنع المعجبين: كل ما يقوله المشاهير هنا تكتبه اللعبة أو الذكاء الاصطناعي، لا هم، وهم ليسوا جزءًا من PLOT. الصور من ويكيميديا كومنز (انظر CREDITS.md). موسيقى البداية مولّدة بـ Google Gemini.',
   'e.g. Studio session, then dinner at the marina': 'مثلًا: جلسة في الاستوديو ثم عشاء في المارينا',
   'Coming up': 'قريبًا',
   'Save profile': 'احفظ الملف الشخصي',
