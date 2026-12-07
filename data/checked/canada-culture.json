@@ -1,0 +1,84 @@
+{
+ "region": "canada",
+ "category": "culture",
+ "stars": [
+  {
+   "name": "Margaret Atwood",
+   "bio": "Novelist · poet",
+   "f": 2000000,
+   "post": "Writing, birds, tea.",
+   "lines": [
+    "Writing",
+    "Birdwatching",
+    "Reading",
+    "Thank you readers",
+    "Tea",
+    "Edits"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Writing, birds, tea.",
+   "story_lines": [
+    "Writing",
+    "Birdwatching",
+    "Reading",
+    "Thank you readers",
+    "Tea",
+    "Edits"
+   ],
+   "photo": "Margaret Atwood (3x4 cropped).jpg"
+  },
+  {
+   "name": "Rupi Kaur",
+   "bio": "Poet",
+   "f": 4000000,
+   "post": "New poem in the notebook.",
+   "lines": [
+    "Writing",
+    "Reading tour",
+    "Sketching",
+    "Thank you",
+    "Coffee",
+    "Studio"
+   ],
+   "language": "en",
+   "followers": 4000000,
+   "first_post": "New poem in the notebook.",
+   "story_lines": [
+    "Writing",
+    "Reading tour",
+    "Sketching",
+    "Thank you",
+    "Coffee",
+    "Studio"
+   ],
+   "photo": "Rupi Kaur by Baljit Singh.jpg"
+  },
+  {
+   "name": "Yann Martel",
+   "bio": "Novelist",
+   "f": 100000,
+   "post": "Writing every morning.",
+   "lines": [
+    "Writing",
+    "Reading",
+    "Walk",
+    "Thank you",
+    "Tea",
+    "Edits"
+   ],
+   "language": "en",
+   "followers": 100000,
+   "first_post": "Writing every morning.",
+   "story_lines": [
+    "Writing",
+    "Reading",
+    "Walk",
+    "Thank you",
+    "Tea",
+    "Edits"
+   ],
+   "photo": "Yann martel 2007-10-25 Seattle WA USA.jpg"
+  }
+ ]
+}

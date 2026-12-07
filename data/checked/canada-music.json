@@ -1,0 +1,400 @@
+{
+ "region": "canada",
+ "category": "music",
+ "stars": [
+  {
+   "name": "Tate McRae",
+   "bio": "Singer · dancer",
+   "f": 8000000,
+   "post": "Dance rehearsal ran long, worth it.",
+   "lines": [
+    "Rehearsal",
+    "Studio",
+    "Tour bus",
+    "Thank you",
+    "Hockey game",
+    "New choreo"
+   ],
+   "language": "en",
+   "followers": 8000000,
+   "first_post": "Dance rehearsal ran long, worth it.",
+   "story_lines": [
+    "Rehearsal",
+    "Studio",
+    "Tour bus",
+    "Thank you",
+    "Hockey game",
+    "New choreo"
+   ],
+   "photo": "Tate McRae in Manila 01 (cropped) 2.jpg"
+  },
+  {
+   "name": "Celine Dion",
+   "bio": "Singer · legend",
+   "f": 6000000,
+   "post": "Grateful to sing for you.",
+   "lines": [
+    "Vocal practice",
+    "Family time",
+    "Rehearsal",
+    "Thank you",
+    "Studio",
+    "Quiet morning"
+   ],
+   "language": "en",
+   "followers": 6000000,
+   "first_post": "Grateful to sing for you.",
+   "story_lines": [
+    "Vocal practice",
+    "Family time",
+    "Rehearsal",
+    "Thank you",
+    "Studio",
+    "Quiet morning"
+   ],
+   "photo": "Céline Dion 2012.jpg"
+  },
+  {
+   "name": "Avril Lavigne",
+   "bio": "Singer · pop-punk",
+   "f": 10000000,
+   "post": "Skater boots on, let's go 🤘",
+   "lines": [
+    "Rehearsal",
+    "Tour",
+    "Studio",
+    "Thank you",
+    "Soundcheck",
+    "New song"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Skater boots on, let's go 🤘",
+   "story_lines": [
+    "Rehearsal",
+    "Tour",
+    "Studio",
+    "Thank you",
+    "Soundcheck",
+    "New song"
+   ],
+   "photo": "Glaston2024 2806 300624 (129 of 173) (cropped).jpg"
+  },
+  {
+   "name": "Alessia Cara",
+   "bio": "Singer-songwriter",
+   "f": 5000000,
+   "post": "Wrote a song about scrolling too much.",
+   "lines": [
+    "Writing",
+    "Studio",
+    "Tour",
+    "Thank you",
+    "Coffee",
+    "Rehearsal"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Wrote a song about scrolling too much.",
+   "story_lines": [
+    "Writing",
+    "Studio",
+    "Tour",
+    "Thank you",
+    "Coffee",
+    "Rehearsal"
+   ],
+   "photo": "2018.06.10 Alessia Cara at the Capital Pride Concert with a Sony A7III, Washington, DC USA 03651 (42017803734) (cropped).jpg"
+  },
+  {
+   "name": "Michael Bublé",
+   "bio": "Singer · crooner",
+   "f": 5000000,
+   "post": "It's not December, but I'm warming up.",
+   "lines": [
+    "Hockey",
+    "Rehearsal",
+    "Studio",
+    "Thank you",
+    "Family",
+    "Soundcheck"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "It's not December, but I'm warming up.",
+   "story_lines": [
+    "Hockey",
+    "Rehearsal",
+    "Studio",
+    "Thank you",
+    "Family",
+    "Soundcheck"
+   ],
+   "photo": "Michael Bublé (53695559289) (cropped).jpg"
+  },
+  {
+   "name": "Shania Twain",
+   "bio": "Country-pop singer",
+   "f": 3000000,
+   "post": "Let's go girls!",
+   "lines": [
+    "Rehearsal",
+    "Horse ride",
+    "Studio",
+    "Thank you",
+    "Wardrobe",
+    "Tour"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Let's go girls!",
+   "story_lines": [
+    "Rehearsal",
+    "Horse ride",
+    "Studio",
+    "Thank you",
+    "Wardrobe",
+    "Tour"
+   ],
+   "photo": "Shania Twain Glaston2024 2806 300624 (22 of 173) (53838020769) (cropped).jpg"
+  },
+  {
+   "name": "Carly Rae Jepsen",
+   "bio": "Pop singer",
+   "f": 3000000,
+   "post": "New song, call me maybe?",
+   "lines": [
+    "Studio",
+    "Tour",
+    "Writing",
+    "Thank you",
+    "Rehearsal",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "New song, call me maybe?",
+   "story_lines": [
+    "Studio",
+    "Tour",
+    "Writing",
+    "Thank you",
+    "Rehearsal",
+    "Coffee"
+   ],
+   "photo": "Carly Rae Jepsen Primavera19 -146 (48986111926) (cropped).jpg"
+  },
+  {
+   "name": "Bryan Adams",
+   "bio": "Rock singer · photographer",
+   "f": 2000000,
+   "post": "Guitar tuned, camera ready.",
+   "lines": [
+    "Soundcheck",
+    "Photo shoot",
+    "Tour",
+    "Thank you",
+    "Studio",
+    "Rehearsal"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Guitar tuned, camera ready.",
+   "story_lines": [
+    "Soundcheck",
+    "Photo shoot",
+    "Tour",
+    "Thank you",
+    "Studio",
+    "Rehearsal"
+   ]
+  },
+  {
+   "name": "Alanis Morissette",
+   "bio": "Singer-songwriter",
+   "f": 2000000,
+   "post": "Thank you for singing every word.",
+   "lines": [
+    "Rehearsal",
+    "Writing",
+    "Tour",
+    "Thank you",
+    "Studio",
+    "Yoga"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Thank you for singing every word.",
+   "story_lines": [
+    "Rehearsal",
+    "Writing",
+    "Tour",
+    "Thank you",
+    "Studio",
+    "Yoga"
+   ],
+   "photo": "Glasto 2025 (46) - Alanis Morissette (cropped).jpg"
+  },
+  {
+   "name": "Daniel Caesar",
+   "bio": "R&B singer",
+   "g": "hiphop",
+   "f": 3000000,
+   "post": "Quiet studio night.",
+   "lines": [
+    "Studio",
+    "Tour",
+    "Writing",
+    "Thank you",
+    "Rehearsal",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Quiet studio night.",
+   "story_lines": [
+    "Studio",
+    "Tour",
+    "Writing",
+    "Thank you",
+    "Rehearsal",
+    "Coffee"
+   ],
+   "photo": "Daniel Caesar - Coachella 2018.jpg"
+  },
+  {
+   "name": "NAV",
+   "w": "Nav (rapper)",
+   "bio": "Rapper · Toronto",
+   "g": "hiphop",
+   "f": 5000000,
+   "post": "Toronto stand up.",
+   "lines": [
+    "Studio",
+    "Tour",
+    "New fit",
+    "Thank you",
+    "Rehearsal",
+    "Night drive"
+   ],
+   "wikipedia_title": "Nav (rapper)",
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Toronto stand up.",
+   "story_lines": [
+    "Studio",
+    "Tour",
+    "New fit",
+    "Thank you",
+    "Rehearsal",
+    "Night drive"
+   ],
+   "photo": "Nav Denver Co May 7th.jpg"
+  },
+  {
+   "name": "PartyNextDoor",
+   "bio": "Singer · producer",
+   "g": "hiphop",
+   "f": 3000000,
+   "post": "Late night, new tape.",
+   "lines": [
+    "Studio",
+    "Tour",
+    "Producing",
+    "Thank you",
+    "Rehearsal",
+    "Night drive"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Late night, new tape.",
+   "story_lines": [
+    "Studio",
+    "Tour",
+    "Producing",
+    "Thank you",
+    "Rehearsal",
+    "Night drive"
+   ],
+   "photo": "PartyNextDoor November 2016.jpg"
+  },
+  {
+   "name": "Jessie Reyez",
+   "bio": "Singer-songwriter",
+   "f": 2000000,
+   "post": "Raw and honest, always.",
+   "lines": [
+    "Studio",
+    "Tour",
+    "Writing",
+    "Thank you",
+    "Rehearsal",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Raw and honest, always.",
+   "story_lines": [
+    "Studio",
+    "Tour",
+    "Writing",
+    "Thank you",
+    "Rehearsal",
+    "Coffee"
+   ],
+   "photo": "Jessie Reyez - Collision 2019 Toronto (47105669284) (cropped).jpg"
+  },
+  {
+   "name": "Nelly Furtado",
+   "bio": "Singer",
+   "f": 2000000,
+   "post": "Back making music.",
+   "lines": [
+    "Studio",
+    "Rehearsal",
+    "Writing",
+    "Thank you",
+    "Tour",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Back making music.",
+   "story_lines": [
+    "Studio",
+    "Rehearsal",
+    "Writing",
+    "Thank you",
+    "Tour",
+    "Family"
+   ],
+   "photo": "Nelly Furtado at Beyond the Valley 2022 (cropped) (cropped).jpg"
+  },
+  {
+   "name": "Charlotte Cardin",
+   "bio": "Singer · Montréal",
+   "f": 1000000,
+   "post": "Bonjour from the studio.",
+   "lines": [
+    "Studio",
+    "Tour",
+    "Writing",
+    "Merci",
+    "Rehearsal",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Bonjour from the studio.",
+   "story_lines": [
+    "Studio",
+    "Tour",
+    "Writing",
+    "Merci",
+    "Rehearsal",
+    "Coffee"
+   ],
+   "photo": "Charlotte Cardin at 2026 Montreux Jazz Festival-7.jpg"
+  }
+ ]
+}

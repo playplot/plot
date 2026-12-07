@@ -1,0 +1,321 @@
+{
+ "region": "canada",
+ "category": "film_tv",
+ "stars": [
+  {
+   "name": "Ryan Gosling",
+   "bio": "Actor",
+   "f": 1000000,
+   "post": "Back on set.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Rehearsal",
+    "Thank you",
+    "Premiere",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Back on set.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Rehearsal",
+    "Thank you",
+    "Premiere",
+    "Coffee"
+   ],
+   "photo": "GoslingBFI081223 (10 of 30) (53389077811) (cropped).jpg"
+  },
+  {
+   "name": "Jim Carrey",
+   "bio": "Actor · painter",
+   "f": 10000000,
+   "post": "Painted all morning.",
+   "lines": [
+    "Painting",
+    "Set day",
+    "Script read",
+    "Thank you",
+    "Walk",
+    "Studio"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Painted all morning.",
+   "story_lines": [
+    "Painting",
+    "Set day",
+    "Script read",
+    "Thank you",
+    "Walk",
+    "Studio"
+   ],
+   "photo": "Jim Carrey 2020 cropped.jpg"
+  },
+  {
+   "name": "Seth Rogen",
+   "bio": "Actor · writer · potter",
+   "f": 10000000,
+   "post": "Made some pottery today.",
+   "lines": [
+    "Pottery",
+    "Writing",
+    "Set day",
+    "Thank you",
+    "Studio",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Made some pottery today.",
+   "story_lines": [
+    "Pottery",
+    "Writing",
+    "Set day",
+    "Thank you",
+    "Studio",
+    "Coffee"
+   ],
+   "photo": "Seth Rogen at Toronto International Film Festival 2026 - 8.jpg"
+  },
+  {
+   "name": "Michael J. Fox",
+   "bio": "Actor · advocate",
+   "f": 2000000,
+   "post": "Grateful every day.",
+   "lines": [
+    "Family",
+    "Reading",
+    "Foundation event",
+    "Thank you",
+    "Writing",
+    "Walk"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Grateful every day.",
+   "story_lines": [
+    "Family",
+    "Reading",
+    "Foundation event",
+    "Thank you",
+    "Writing",
+    "Walk"
+   ],
+   "photo": "Michael J Fox 2020.jpg"
+  },
+  {
+   "name": "Rachel McAdams",
+   "bio": "Actress",
+   "f": 1000000,
+   "post": "New role, new adventure.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Rehearsal",
+    "Thank you",
+    "Premiere",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "New role, new adventure.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Rehearsal",
+    "Thank you",
+    "Premiere",
+    "Coffee"
+   ],
+   "photo": "Rachel McAdams - Walk of Fame.jpg"
+  },
+  {
+   "name": "Elliot Page",
+   "bio": "Actor",
+   "f": 5000000,
+   "post": "Grateful for this cast.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Skateboarding",
+    "Thank you",
+    "Premiere",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Grateful for this cast.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Skateboarding",
+    "Thank you",
+    "Premiere",
+    "Coffee"
+   ],
+   "photo": "ElliotPage-byPhilipRomano2.jpg"
+  },
+  {
+   "name": "Sandra Oh",
+   "bio": "Actress",
+   "f": 1000000,
+   "post": "Rehearsal day.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Rehearsal",
+    "Thank you",
+    "Premiere",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Rehearsal day.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Rehearsal",
+    "Thank you",
+    "Premiere",
+    "Coffee"
+   ],
+   "photo": "Sandra Oh at the 2024 Toronto International Film Festival. 01 (1).jpg"
+  },
+  {
+   "name": "Simu Liu",
+   "bio": "Actor",
+   "f": 5000000,
+   "post": "Training for the next role.",
+   "lines": [
+    "Workout",
+    "Set day",
+    "Script read",
+    "Thank you",
+    "Premiere",
+    "Gaming"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Training for the next role.",
+   "story_lines": [
+    "Workout",
+    "Set day",
+    "Script read",
+    "Thank you",
+    "Premiere",
+    "Gaming"
+   ],
+   "photo": "Simu Liu by Gage Skidmore 2.jpg"
+  },
+  {
+   "name": "Nina Dobrev",
+   "bio": "Actress",
+   "f": 20000000,
+   "post": "Adventure day ✈️",
+   "lines": [
+    "Set day",
+    "Travel",
+    "Snowboarding",
+    "Thank you",
+    "Premiere",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "Adventure day ✈️",
+   "story_lines": [
+    "Set day",
+    "Travel",
+    "Snowboarding",
+    "Thank you",
+    "Premiere",
+    "Coffee"
+   ],
+   "photo": "NinaDobrev-TIFF2025-01.png"
+  },
+  {
+   "name": "Mike Myers",
+   "bio": "Comedian · actor",
+   "f": 1000000,
+   "post": "Writing something silly.",
+   "lines": [
+    "Writing",
+    "Set day",
+    "Hockey game",
+    "Thank you",
+    "Studio",
+    "Rehearsal"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Writing something silly.",
+   "story_lines": [
+    "Writing",
+    "Set day",
+    "Hockey game",
+    "Thank you",
+    "Studio",
+    "Rehearsal"
+   ],
+   "photo": "MikeMyers-byPhilipRomano.jpg"
+  },
+  {
+   "name": "Dan Levy",
+   "bio": "Actor · writer",
+   "f": 3000000,
+   "post": "Writing room today.",
+   "lines": [
+    "Writing",
+    "Set day",
+    "Coffee",
+    "Thank you",
+    "Premiere",
+    "Rehearsal"
+   ],
+   "wikipedia_title": "Dan Levy (Canadian actor)",
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Writing room today.",
+   "story_lines": [
+    "Writing",
+    "Set day",
+    "Coffee",
+    "Thank you",
+    "Premiere",
+    "Rehearsal"
+   ],
+   "w": "Dan Levy (Canadian actor)",
+   "photo": "Dan Levy at the 2025 Toronto International Film Festival 02 (cropped 2).jpg"
+  },
+  {
+   "name": "Catherine O'Hara",
+   "bio": "Actress · comedian",
+   "f": 1000000,
+   "post": "Back on set, bébé.",
+   "lines": [
+    "Set day",
+    "Rehearsal",
+    "Wig fitting",
+    "Thank you",
+    "Premiere",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Back on set, bébé.",
+   "story_lines": [
+    "Set day",
+    "Rehearsal",
+    "Wig fitting",
+    "Thank you",
+    "Premiere",
+    "Coffee"
+   ],
+   "photo": "CATHERINE OHARA.jpg",
+   "skip": "not in Living people"
+  }
+ ]
+}

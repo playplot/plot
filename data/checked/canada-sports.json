@@ -1,0 +1,317 @@
+{
+ "region": "canada",
+ "category": "sports",
+ "stars": [
+  {
+   "name": "Connor McDavid",
+   "bio": "Hockey · Edmonton",
+   "f": 2000000,
+   "post": "Back on the ice.",
+   "lines": [
+    "Morning skate",
+    "Film",
+    "Recovery",
+    "Thank you fans",
+    "Team dinner",
+    "Game day"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Back on the ice.",
+   "story_lines": [
+    "Morning skate",
+    "Film",
+    "Recovery",
+    "Thank you fans",
+    "Team dinner",
+    "Game day"
+   ],
+   "photo": "Connor McDavid 2-FEB-2022 (cropped).jpg"
+  },
+  {
+   "name": "Sidney Crosby",
+   "bio": "Hockey · Pittsburgh",
+   "f": 2000000,
+   "post": "Another season, same love for the game.",
+   "lines": [
+    "Practice",
+    "Film",
+    "Recovery",
+    "Thank you",
+    "Game day",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Another season, same love for the game.",
+   "story_lines": [
+    "Practice",
+    "Film",
+    "Recovery",
+    "Thank you",
+    "Game day",
+    "Family"
+   ],
+   "photo": "Sidney Crosby 2019-01-06 1.jpg"
+  },
+  {
+   "name": "Shai Gilgeous-Alexander",
+   "bio": "Basketball · Oklahoma City",
+   "f": 3000000,
+   "post": "Fit check, then buckets.",
+   "lines": [
+    "Shootaround",
+    "Fit check",
+    "Film",
+    "Thank you",
+    "Recovery",
+    "Game day"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Fit check, then buckets.",
+   "story_lines": [
+    "Shootaround",
+    "Fit check",
+    "Film",
+    "Thank you",
+    "Recovery",
+    "Game day"
+   ],
+   "photo": "2023-08-09 Deutschland gegen Kanada (Basketball-Länderspiel) by Sandro Halank–109.jpg"
+  },
+  {
+   "name": "Andre De Grasse",
+   "bio": "Sprinter",
+   "f": 1000000,
+   "post": "Race season is here.",
+   "lines": [
+    "Track",
+    "Gym",
+    "Recovery",
+    "Thank you",
+    "Race day",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Race season is here.",
+   "story_lines": [
+    "Track",
+    "Gym",
+    "Recovery",
+    "Thank you",
+    "Race day",
+    "Travel"
+   ],
+   "photo": "Andre De Grasse portrait at TIFF 2026.jpg"
+  },
+  {
+   "name": "Leylah Fernandez",
+   "bio": "Tennis",
+   "f": 500000,
+   "post": "New tournament week 🎾",
+   "lines": [
+    "Practice",
+    "Travel",
+    "Stretching",
+    "Thank you",
+    "Match day",
+    "Gym"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "New tournament week 🎾",
+   "story_lines": [
+    "Practice",
+    "Travel",
+    "Stretching",
+    "Thank you",
+    "Match day",
+    "Gym"
+   ],
+   "photo": "Leylah Fernandez (2025 DC Open) 03 (cropped).jpg"
+  },
+  {
+   "name": "Félix Auger-Aliassime",
+   "bio": "Tennis",
+   "f": 1000000,
+   "post": "Ready for the next match.",
+   "lines": [
+    "Practice",
+    "Travel",
+    "Gym",
+    "Thank you",
+    "Match day",
+    "Recovery"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Ready for the next match.",
+   "story_lines": [
+    "Practice",
+    "Travel",
+    "Gym",
+    "Thank you",
+    "Match day",
+    "Recovery"
+   ],
+   "photo": "Félix Auger-Aliassime (2023 DC Open) 01 (cropped).jpg"
+  },
+  {
+   "name": "Alphonso Davies",
+   "bio": "Footballer · Canada",
+   "f": 5000000,
+   "post": "Canada, let's go! 🇨🇦",
+   "lines": [
+    "Training",
+    "Gaming break",
+    "Recovery",
+    "Thank you",
+    "Match day",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Canada, let's go! 🇨🇦",
+   "story_lines": [
+    "Training",
+    "Gaming break",
+    "Recovery",
+    "Thank you",
+    "Match day",
+    "Travel"
+   ],
+   "photo": "Alphonso Davies Canada v Qatar 18 June 2026-007 (cropped).jpg"
+  },
+  {
+   "name": "Christine Sinclair",
+   "bio": "Football legend",
+   "f": 500000,
+   "post": "Grateful for every game.",
+   "lines": [
+    "Training",
+    "Coaching kids",
+    "Recovery",
+    "Thank you",
+    "Travel",
+    "Match day"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "Grateful for every game.",
+   "story_lines": [
+    "Training",
+    "Coaching kids",
+    "Recovery",
+    "Thank you",
+    "Travel",
+    "Match day"
+   ],
+   "photo": "Christine Sinclair 2016 (3x4 cropped).jpg"
+  },
+  {
+   "name": "Jamal Murray",
+   "bio": "Basketball · Denver",
+   "f": 2000000,
+   "post": "Work in silence.",
+   "lines": [
+    "Shootaround",
+    "Film",
+    "Recovery",
+    "Thank you",
+    "Game day",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Work in silence.",
+   "story_lines": [
+    "Shootaround",
+    "Film",
+    "Recovery",
+    "Thank you",
+    "Game day",
+    "Travel"
+   ],
+   "photo": "Jamal Murray free throw (cropped).jpg"
+  },
+  {
+   "name": "Summer McIntosh",
+   "bio": "Swimmer",
+   "f": 300000,
+   "post": "Laps before sunrise.",
+   "lines": [
+    "Morning swim",
+    "Gym",
+    "Recovery",
+    "Thank you",
+    "Meet day",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 300000,
+   "first_post": "Laps before sunrise.",
+   "story_lines": [
+    "Morning swim",
+    "Gym",
+    "Recovery",
+    "Thank you",
+    "Meet day",
+    "Travel"
+   ]
+  },
+  {
+   "name": "Wayne Gretzky",
+   "bio": "Hockey legend",
+   "f": 2000000,
+   "post": "Still love the game.",
+   "lines": [
+    "Golf",
+    "Family",
+    "Watching hockey",
+    "Thank you",
+    "Travel",
+    "Broadcast"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Still love the game.",
+   "story_lines": [
+    "Golf",
+    "Family",
+    "Watching hockey",
+    "Thank you",
+    "Travel",
+    "Broadcast"
+   ],
+   "photo": "Andrew Scheer with Wayne Gretzky (48055697168) (cropped).jpg"
+  },
+  {
+   "name": "Auston Matthews",
+   "bio": "Hockey · Toronto",
+   "f": 1000000,
+   "post": "Toronto, here we go.",
+   "lines": [
+    "Practice",
+    "Film",
+    "Recovery",
+    "Thank you",
+    "Game day",
+    "Team dinner"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Toronto, here we go.",
+   "story_lines": [
+    "Practice",
+    "Film",
+    "Recovery",
+    "Thank you",
+    "Game day",
+    "Team dinner"
+   ],
+   "photo": "Auston Matthews playing with the Maple Leafs in 2022 (Quintin Soloviev).jpg"
+  }
+ ]
+}
