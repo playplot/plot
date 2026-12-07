@@ -1,0 +1,449 @@
+{
+ "region": "usa",
+ "category": "creators",
+ "stars": [
+  {
+   "name": "Jake Paul",
+   "bio": "Creator · boxer",
+   "f": 25000000,
+   "post": "Fight camp starts today 🥊",
+   "lines": [
+    "Sparring session",
+    "Vlog edit",
+    "Press day",
+    "Thank you fans",
+    "Ice bath",
+    "Fight week"
+   ],
+   "language": "en",
+   "followers": 25000000,
+   "first_post": "Fight camp starts today 🥊",
+   "story_lines": [
+    "Sparring session",
+    "Vlog edit",
+    "Press day",
+    "Thank you fans",
+    "Ice bath",
+    "Fight week"
+   ],
+   "photo": "Jake Paul March 2026 (3x4 cropped).jpg"
+  },
+  {
+   "name": "Dixie D'Amelio",
+   "bio": "Creator · singer",
+   "f": 20000000,
+   "post": "New song idea in my notes app.",
+   "lines": [
+    "Studio day",
+    "Family dinner",
+    "Get ready with me",
+    "Thank you",
+    "Shoot day",
+    "Coffee run"
+   ],
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "New song idea in my notes app.",
+   "story_lines": [
+    "Studio day",
+    "Family dinner",
+    "Get ready with me",
+    "Thank you",
+    "Shoot day",
+    "Coffee run"
+   ],
+   "photo": "Dixie D'Amelio Performing in Chicago.jpg"
+  },
+  {
+   "name": "Bella Poarch",
+   "bio": "Creator · singer",
+   "f": 90000000,
+   "post": "New video, new song 🎶",
+   "lines": [
+    "Studio session",
+    "Dance practice",
+    "Behind the scenes",
+    "Thank you",
+    "Gaming break",
+    "Shoot day"
+   ],
+   "language": "en",
+   "followers": 90000000,
+   "first_post": "New video, new song 🎶",
+   "story_lines": [
+    "Studio session",
+    "Dance practice",
+    "Behind the scenes",
+    "Thank you",
+    "Gaming break",
+    "Shoot day"
+   ],
+   "photo": "Bella Poarch - Pink Aura Tour.jpg"
+  },
+  {
+   "name": "Emma Chamberlain",
+   "bio": "Creator · coffee founder",
+   "f": 15000000,
+   "post": "Coffee first, everything else later ☕",
+   "lines": [
+    "Podcast recording",
+    "Thrift haul",
+    "Coffee tasting",
+    "Thank you",
+    "Fashion week",
+    "Edit day"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Coffee first, everything else later ☕",
+   "story_lines": [
+    "Podcast recording",
+    "Thrift haul",
+    "Coffee tasting",
+    "Thank you",
+    "Fashion week",
+    "Edit day"
+   ],
+   "photo": "Emma Chamberlain for Chamberlain Coffee, 2020 (1).png"
+  },
+  {
+   "name": "Zach King",
+   "bio": "Magic video creator",
+   "f": 80000000,
+   "post": "Wait for it… ✨",
+   "lines": [
+    "Planning a new trick",
+    "Green screen day",
+    "Editing frame by frame",
+    "Thank you",
+    "Behind the magic",
+    "Family shoot"
+   ],
+   "language": "en",
+   "followers": 80000000,
+   "first_post": "Wait for it… ✨",
+   "story_lines": [
+    "Planning a new trick",
+    "Green screen day",
+    "Editing frame by frame",
+    "Thank you",
+    "Behind the magic",
+    "Family shoot"
+   ],
+   "photo": "Zach King Photo.jpg"
+  },
+  {
+   "name": "Marques Brownlee",
+   "bio": "Tech reviewer · MKBHD",
+   "f": 20000000,
+   "post": "New phone on the desk. Review soon.",
+   "lines": [
+    "Unboxing day",
+    "Studio lights",
+    "Car review",
+    "Thank you",
+    "Podcast recording",
+    "Frisbee break"
+   ],
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "New phone on the desk. Review soon.",
+   "story_lines": [
+    "Unboxing day",
+    "Studio lights",
+    "Car review",
+    "Thank you",
+    "Podcast recording",
+    "Frisbee break"
+   ],
+   "photo": "Marques Brownlee cropped.jpg"
+  },
+  {
+   "name": "Joe Rogan",
+   "bio": "Podcast host · comedian",
+   "f": 20000000,
+   "post": "Great conversation today.",
+   "lines": [
+    "Podcast recording",
+    "Workout",
+    "Stand-up tonight",
+    "Thank you",
+    "Sauna",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "Great conversation today.",
+   "story_lines": [
+    "Podcast recording",
+    "Workout",
+    "Stand-up tonight",
+    "Thank you",
+    "Sauna",
+    "Coffee"
+   ],
+   "photo": "2026 Joe Rogan at the White House (cropped).jpg"
+  },
+  {
+   "name": "Alex Cooper",
+   "bio": "Podcast host",
+   "f": 5000000,
+   "post": "New episode is live 🎙️",
+   "lines": [
+    "Recording today",
+    "Guest prep",
+    "Studio",
+    "Thank you",
+    "Coffee",
+    "Behind the scenes"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "New episode is live 🎙️",
+   "story_lines": [
+    "Recording today",
+    "Guest prep",
+    "Studio",
+    "Thank you",
+    "Coffee",
+    "Behind the scenes"
+   ],
+   "wikipedia_title": "Alex Cooper (podcaster)",
+   "w": "Alex Cooper (podcaster)",
+   "photo": "Alex Cooper on Barstool Radio Clips (cropped).jpg"
+  },
+  {
+   "name": "Liza Koshy",
+   "bio": "Creator · actress",
+   "f": 20000000,
+   "post": "Back with something silly 😂",
+   "lines": [
+    "Sketch shoot",
+    "Writing",
+    "Set day",
+    "Thank you",
+    "Family time",
+    "Behind the scenes"
+   ],
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "Back with something silly 😂",
+   "story_lines": [
+    "Sketch shoot",
+    "Writing",
+    "Set day",
+    "Thank you",
+    "Family time",
+    "Behind the scenes"
+   ],
+   "photo": "Pachanga to the Polls event for the Kamala Harris for President campaign at Ocotillo in Phoenix, Arizona on 3 November 2024 - 46 (cropped).jpg"
+  },
+  {
+   "name": "David Dobrik",
+   "bio": "Vlogger",
+   "f": 15000000,
+   "post": "Vlog is up. Chaos as always.",
+   "lines": [
+    "Filming with friends",
+    "Car surprise",
+    "Edit day",
+    "Thank you",
+    "Pizza night",
+    "Behind the scenes"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Vlog is up. Chaos as always.",
+   "story_lines": [
+    "Filming with friends",
+    "Car surprise",
+    "Edit day",
+    "Thank you",
+    "Pizza night",
+    "Behind the scenes"
+   ],
+   "photo": "DavidDobrikAMMF2019 (cropped).jpg"
+  },
+  {
+   "name": "James Charles",
+   "bio": "Beauty creator",
+   "f": 20000000,
+   "post": "New look tutorial is up 💄",
+   "lines": [
+    "Glam session",
+    "Palette swatches",
+    "Filming",
+    "Thank you sisters",
+    "Edit day",
+    "Shoot"
+   ],
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "New look tutorial is up 💄",
+   "story_lines": [
+    "Glam session",
+    "Palette swatches",
+    "Filming",
+    "Thank you sisters",
+    "Edit day",
+    "Shoot"
+   ],
+   "photo": "James Charles - GLAAD Media Awards 2024 (cropped).png"
+  },
+  {
+   "name": "Bretman Rock",
+   "bio": "Beauty creator · Hawaii",
+   "f": 18000000,
+   "post": "Aloha, babes 🌺",
+   "lines": [
+    "Beach day",
+    "Makeup tutorial",
+    "Plant shopping",
+    "Thank you",
+    "Shoot day",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 18000000,
+   "first_post": "Aloha, babes 🌺",
+   "story_lines": [
+    "Beach day",
+    "Makeup tutorial",
+    "Plant shopping",
+    "Thank you",
+    "Shoot day",
+    "Family"
+   ],
+   "photo": "Bretman Rock 2019.jpg"
+  },
+  {
+   "name": "Ryan Trahan",
+   "bio": "YouTuber · challenges",
+   "f": 15000000,
+   "post": "New challenge starts tomorrow.",
+   "lines": [
+    "Filming day 1",
+    "Travel",
+    "Edit day",
+    "Thank you",
+    "Planning",
+    "Behind the scenes"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "New challenge starts tomorrow.",
+   "story_lines": [
+    "Filming day 1",
+    "Travel",
+    "Edit day",
+    "Thank you",
+    "Planning",
+    "Behind the scenes"
+   ],
+   "photo": "RyanTrahan Interview.png"
+  },
+  {
+   "name": "Airrack",
+   "bio": "YouTuber",
+   "f": 15000000,
+   "post": "Doing something very dumb this week.",
+   "lines": [
+    "Planning",
+    "Shoot day",
+    "Edit",
+    "Thank you",
+    "Team meeting",
+    "Behind the scenes"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Doing something very dumb this week.",
+   "story_lines": [
+    "Planning",
+    "Shoot day",
+    "Edit",
+    "Thank you",
+    "Team meeting",
+    "Behind the scenes"
+   ],
+   "photo": "Airrack in 2021.png"
+  },
+  {
+   "name": "Brent Rivera",
+   "bio": "Creator · YouTube",
+   "f": 30000000,
+   "post": "Squad video is up!",
+   "lines": [
+    "Filming with friends",
+    "Challenge day",
+    "Edit",
+    "Thank you",
+    "Behind the scenes",
+    "Planning"
+   ],
+   "language": "en",
+   "followers": 30000000,
+   "first_post": "Squad video is up!",
+   "story_lines": [
+    "Filming with friends",
+    "Challenge day",
+    "Edit",
+    "Thank you",
+    "Behind the scenes",
+    "Planning"
+   ],
+   "photo": "Brent Rivera 2020 (cropped) 5.jpg"
+  },
+  {
+   "name": "Alix Earle",
+   "bio": "Creator · GRWM",
+   "f": 7000000,
+   "post": "Get ready with me, it's a long one.",
+   "lines": [
+    "GRWM",
+    "Podcast",
+    "Beach day",
+    "Thank you",
+    "Travel",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 7000000,
+   "first_post": "Get ready with me, it's a long one.",
+   "story_lines": [
+    "GRWM",
+    "Podcast",
+    "Beach day",
+    "Thank you",
+    "Travel",
+    "Coffee"
+   ],
+   "photo": "Alix Earle in 2023.png"
+  },
+  {
+   "name": "Mikayla Nogueira",
+   "bio": "Beauty creator",
+   "f": 15000000,
+   "post": "Trying the viral product so you don't have to.",
+   "lines": [
+    "Makeup testing",
+    "Filming",
+    "Swatches",
+    "Thank you",
+    "Edit",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Trying the viral product so you don't have to.",
+   "story_lines": [
+    "Makeup testing",
+    "Filming",
+    "Swatches",
+    "Thank you",
+    "Edit",
+    "Coffee"
+   ]
+  }
+ ]
+}

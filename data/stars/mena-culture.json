@@ -1,0 +1,395 @@
+{
+ "region": "mena",
+ "category": "culture",
+ "stars": [
+  {
+   "name": "Elie Saab",
+   "ar": "إيلي صعب",
+   "bio": "Fashion designer · Lebanon",
+   "f": 13000000,
+   "post": "كل فستان بيبلش بخط واحد على الورق ✨",
+   "lines": [
+    "بروفة المجموعة الجديدة",
+    "تفاصيل التطريز عن قرب",
+    "باريس على الطريق",
+    "الأتيليه اليوم",
+    "شكراً لفريقي",
+    "ألوان الموسم الجاي"
+   ],
+   "arabic_name": "إيلي صعب",
+   "language": "ar",
+   "followers": 13000000,
+   "first_post": "كل فستان بيبلش بخط واحد على الورق ✨",
+   "story_lines": [
+    "بروفة المجموعة الجديدة",
+    "تفاصيل التطريز عن قرب",
+    "باريس على الطريق",
+    "الأتيليه اليوم",
+    "شكراً لفريقي",
+    "ألوان الموسم الجاي"
+   ],
+   "photo": "Elie Saab at his Spring 2012 Fashion Show.jpg"
+  },
+  {
+   "name": "Zuhair Murad",
+   "ar": "زهير مراد",
+   "bio": "Fashion designer · Lebanon",
+   "f": 10000000,
+   "post": "الأناقة تفاصيل صغيرة بتعمل فرق كبير",
+   "lines": [
+    "قياسات اليوم بالأتيليه",
+    "قماش جديد وصل",
+    "التحضير لعرض الأزياء",
+    "سكتشات الصبح",
+    "شكراً للفريق",
+    "لمسة أخيرة"
+   ],
+   "arabic_name": "زهير مراد",
+   "language": "ar",
+   "followers": 10000000,
+   "first_post": "الأناقة تفاصيل صغيرة بتعمل فرق كبير",
+   "story_lines": [
+    "قياسات اليوم بالأتيليه",
+    "قماش جديد وصل",
+    "التحضير لعرض الأزياء",
+    "سكتشات الصبح",
+    "شكراً للفريق",
+    "لمسة أخيرة"
+   ],
+   "photo": "Zuhair Murad 2024, Beirut.png"
+  },
+  {
+   "name": "Georges Hobeika",
+   "ar": "جورج حبيقة",
+   "bio": "Fashion designer · Lebanon",
+   "f": 3000000,
+   "post": "الحلم بيصير حقيقة غرزة غرزة",
+   "lines": [
+    "يوم طويل بالأتيليه",
+    "تطريز يدوي",
+    "العرض قرب",
+    "ألوان جديدة",
+    "شكراً لفريقي",
+    "كواليس الجلسة"
+   ],
+   "arabic_name": "جورج حبيقة",
+   "language": "ar",
+   "followers": 3000000,
+   "first_post": "الحلم بيصير حقيقة غرزة غرزة",
+   "story_lines": [
+    "يوم طويل بالأتيليه",
+    "تطريز يدوي",
+    "العرض قرب",
+    "ألوان جديدة",
+    "شكراً لفريقي",
+    "كواليس الجلسة"
+   ],
+   "photo": "Georges & Jad Hobeika - Couture Fall 2023 Runway Show - by Giovanni Giannoni.jpg"
+  },
+  {
+   "name": "Reem Acra",
+   "bio": "Fashion designer · Lebanon · New York",
+   "f": 1000000,
+   "post": "Every gown begins with a quiet sketch",
+   "lines": [
+    "Fittings all afternoon",
+    "Lace samples arrived",
+    "New York studio morning",
+    "Final touches before the show",
+    "Thank you to my team",
+    "Sketchbook open"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Every gown begins with a quiet sketch",
+   "story_lines": [
+    "Fittings all afternoon",
+    "Lace samples arrived",
+    "New York studio morning",
+    "Final touches before the show",
+    "Thank you to my team",
+    "Sketchbook open"
+   ],
+   "photo": "Fashion Designer Reem Acra.jpg"
+  },
+  {
+   "name": "Ahmed Mourad",
+   "ar": "أحمد مراد",
+   "bio": "Novelist · Egypt",
+   "f": 2000000,
+   "post": "الرواية الجاية فيها سر كبير 📖",
+   "lines": [
+    "بكتب الفصل الجديد",
+    "قهوة وورق",
+    "توقيع الكتاب الأسبوع الجاي",
+    "بقرأ رواية قديمة",
+    "شكراً للقراء",
+    "مين خلص الرواية الأخيرة؟"
+   ],
+   "arabic_name": "أحمد مراد",
+   "language": "ar",
+   "followers": 2000000,
+   "first_post": "الرواية الجاية فيها سر كبير 📖",
+   "story_lines": [
+    "بكتب الفصل الجديد",
+    "قهوة وورق",
+    "توقيع الكتاب الأسبوع الجاي",
+    "بقرأ رواية قديمة",
+    "شكراً للقراء",
+    "مين خلص الرواية الأخيرة؟"
+   ]
+  },
+  {
+   "name": "Alaa Al Aswany",
+   "ar": "علاء الأسواني",
+   "bio": "Novelist · Egypt",
+   "f": 2000000,
+   "post": "الأدب يسمح لنا أن نعيش حيوات كثيرة",
+   "lines": [
+    "صباح الكتابة",
+    "قراءة في المكتبة",
+    "ندوة أدبية الليلة",
+    "شكراً للقراء",
+    "رواية أعود إليها",
+    "قهوة الصباح"
+   ],
+   "arabic_name": "علاء الأسواني",
+   "language": "ar",
+   "followers": 2000000,
+   "first_post": "الأدب يسمح لنا أن نعيش حيوات كثيرة",
+   "story_lines": [
+    "صباح الكتابة",
+    "قراءة في المكتبة",
+    "ندوة أدبية الليلة",
+    "شكراً للقراء",
+    "رواية أعود إليها",
+    "قهوة الصباح"
+   ],
+   "photo": "Alaa Al Aswany.jpg"
+  },
+  {
+   "name": "Ahlam Mosteghanemi",
+   "ar": "أحلام مستغانمي",
+   "bio": "Novelist · Algeria",
+   "f": 12000000,
+   "post": "الكلمات تسافر حيث لا نستطيع",
+   "lines": [
+    "صباح الحروف",
+    "قراءة جديدة",
+    "حفل توقيع قريب",
+    "الجزائر في القلب",
+    "شكراً لقرائي",
+    "سطر كتبته اليوم"
+   ],
+   "arabic_name": "أحلام مستغانمي",
+   "language": "ar",
+   "followers": 12000000,
+   "first_post": "الكلمات تسافر حيث لا نستطيع",
+   "story_lines": [
+    "صباح الحروف",
+    "قراءة جديدة",
+    "حفل توقيع قريب",
+    "الجزائر في القلب",
+    "شكراً لقرائي",
+    "سطر كتبته اليوم"
+   ],
+   "photo": "Ahlem Mosteghanemi at Beirut Book Fair 2012.JPG"
+  },
+  {
+   "name": "Amin Maalouf",
+   "ar": "أمين معلوف",
+   "bio": "Novelist · Lebanon · France",
+   "f": 300000,
+   "post": "Every book is a journey between shores",
+   "lines": [
+    "Writing in the morning light",
+    "A library visit",
+    "Notes for a new chapter",
+    "Grateful to readers",
+    "Reading old letters",
+    "Paris rain, quiet desk"
+   ],
+   "arabic_name": "أمين معلوف",
+   "language": "ar",
+   "followers": 300000,
+   "first_post": "Every book is a journey between shores",
+   "story_lines": [
+    "Writing in the morning light",
+    "A library visit",
+    "Notes for a new chapter",
+    "Grateful to readers",
+    "Reading old letters",
+    "Paris rain, quiet desk"
+   ],
+   "photo": "Amin Maalouf 05.jpg"
+  },
+  {
+   "name": "eL Seed",
+   "w": "eL Seed",
+   "ar": "السيد",
+   "bio": "Calligraffiti artist · Tunisia",
+   "f": 500000,
+   "post": "الحرف العربي يرقص على الجدران",
+   "lines": [
+    "جدار جديد ينتظر",
+    "الألوان جاهزة",
+    "سكيتش اليوم",
+    "السفر لمشروع جديد",
+    "شكراً للفريق",
+    "الخط فن حي"
+   ],
+   "wikipedia_title": "eL Seed",
+   "arabic_name": "السيد",
+   "language": "ar",
+   "followers": 500000,
+   "first_post": "الحرف العربي يرقص على الجدران",
+   "story_lines": [
+    "جدار جديد ينتظر",
+    "الألوان جاهزة",
+    "سكيتش اليوم",
+    "السفر لمشروع جديد",
+    "شكراً للفريق",
+    "الخط فن حي"
+   ],
+   "photo": "ELSeed.jpg"
+  },
+  {
+   "name": "Hassan Hajjaj",
+   "bio": "Artist · photographer · Morocco",
+   "f": 200000,
+   "post": "Colour, pattern and friends in front of the lens",
+   "lines": [
+    "Studio day in Marrakech",
+    "New frames ready",
+    "Exhibition opening soon",
+    "Fabric shopping",
+    "Thank you to everyone who came",
+    "Portrait session"
+   ],
+   "language": "en",
+   "followers": 200000,
+   "first_post": "Colour, pattern and friends in front of the lens",
+   "story_lines": [
+    "Studio day in Marrakech",
+    "New frames ready",
+    "Exhibition opening soon",
+    "Fabric shopping",
+    "Thank you to everyone who came",
+    "Portrait session"
+   ],
+   "photo": "Hassan Hajjaj portrait.jpg"
+  },
+  {
+   "name": "Osama El-Sayed",
+   "w": "Osama El-Sayed",
+   "ar": "أسامة السيد",
+   "bio": "Chef · TV host · Egypt",
+   "f": 5000000,
+   "post": "الأكلة الحلوة سرها في الحب 🍲",
+   "lines": [
+    "وصفة جديدة النهارده",
+    "تصوير حلقة",
+    "البهارات المصرية",
+    "حلويات رمضان",
+    "شكراً على تجاربكم",
+    "مين جرب الوصفة؟"
+   ],
+   "wikipedia_title": "Osama El-Sayed",
+   "arabic_name": "أسامة السيد",
+   "language": "ar",
+   "followers": 5000000,
+   "first_post": "الأكلة الحلوة سرها في الحب 🍲",
+   "story_lines": [
+    "وصفة جديدة النهارده",
+    "تصوير حلقة",
+    "البهارات المصرية",
+    "حلويات رمضان",
+    "شكراً على تجاربكم",
+    "مين جرب الوصفة؟"
+   ],
+   "photo": "Chef Osama Elsayed.jpg",
+   "skip": "not in Living people"
+  },
+  {
+   "name": "Manal Al Alem",
+   "ar": "منال العالم",
+   "bio": "Chef · TV host · Jordan",
+   "f": 9000000,
+   "post": "طبخة اليوم من القلب 🍽️",
+   "lines": [
+    "وصفة سهلة اليوم",
+    "المطبخ جاهز",
+    "حلقة جديدة",
+    "حلى بسيط ولذيذ",
+    "شكراً على رسايلكم",
+    "شو بدكم وصفة بكرة؟"
+   ],
+   "arabic_name": "منال العالم",
+   "language": "ar",
+   "followers": 9000000,
+   "first_post": "طبخة اليوم من القلب 🍽️",
+   "story_lines": [
+    "وصفة سهلة اليوم",
+    "المطبخ جاهز",
+    "حلقة جديدة",
+    "حلى بسيط ولذيذ",
+    "شكراً على رسايلكم",
+    "شو بدكم وصفة بكرة؟"
+   ],
+   "skip": "not in Living people"
+  },
+  {
+   "name": "Rabih Kayrouz",
+   "bio": "Fashion designer · Lebanon · Paris",
+   "f": 300000,
+   "post": "Simplicity takes the most work",
+   "lines": [
+    "Paris atelier morning",
+    "Fabric tests",
+    "Show preparations",
+    "Fittings",
+    "Thank you team",
+    "New sketches"
+   ],
+   "language": "en",
+   "followers": 300000,
+   "first_post": "Simplicity takes the most work",
+   "story_lines": [
+    "Paris atelier morning",
+    "Fabric tests",
+    "Show preparations",
+    "Fittings",
+    "Thank you team",
+    "New sketches"
+   ]
+  },
+  {
+   "name": "Youssef Ziedan",
+   "ar": "يوسف زيدان",
+   "bio": "Novelist · Egypt",
+   "f": 1000000,
+   "post": "المخطوطات القديمة تحكي أسراراً جميلة",
+   "lines": [
+    "قراءة في مخطوطة",
+    "فصل جديد",
+    "محاضرة الليلة",
+    "المكتبة صباحاً",
+    "شكراً للقراء",
+    "سؤال لكم عن التاريخ"
+   ],
+   "arabic_name": "يوسف زيدان",
+   "language": "ar",
+   "followers": 1000000,
+   "first_post": "المخطوطات القديمة تحكي أسراراً جميلة",
+   "story_lines": [
+    "قراءة في مخطوطة",
+    "فصل جديد",
+    "محاضرة الليلة",
+    "المكتبة صباحاً",
+    "شكراً للقراء",
+    "سؤال لكم عن التاريخ"
+   ],
+   "photo": "Yousef Ziedan.jpg"
+  }
+ ]
+}

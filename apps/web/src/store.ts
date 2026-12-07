@@ -2,7 +2,7 @@
 // ends with commit(): save, then bump `v` so React draws the new state.
 import type { ReactNode } from 'react';
 import { create } from 'zustand';
-import { KEYS, localSaveStore, milestone, upgrade, type KeyValue, type Moment, type Slot, type State } from '@alter/core';
+import { KEYS, localSaveStore, milestone, upgrade, type KeyValue, type Slot, type State } from '@alter/core';
 
 export type Prefs = { theme: 'dark' | 'light'; photos: 'on' | 'off'; lang: 'en' | 'ar' };
 export interface Sheet {
@@ -34,9 +34,9 @@ interface Store {
   /** Shown above the feed after "See tomorrow's reactions". */
   newPosts: number;
   pending: Pending | null;
-  lastMoment: Moment | null;
   /** A player message on its way to Claude, drawn in the chat until the reply lands. */
   pendingChat: { world: State; id: number; text: string } | null;
+  pendingReply: { world: State; id: number; text: string; typing: string } | null;
 }
 
 // Private mode and some embedded browsers throw on storage: play on in memory and say so.
@@ -73,8 +73,8 @@ export const useStore = create<Store>(() => ({
   sheet: null,
   newPosts: 0,
   pending: null,
-  lastMoment: null,
   pendingChat: null,
+  pendingReply: null,
 }));
 
 const get = useStore.getState,
@@ -135,14 +135,14 @@ export const dropUndo = () => {
 export function begin(w: State) {
   upgrade(w);
   const { slot, others } = get();
-  set({ slot: { s: w }, others: slot.s ? [...others, slot] : others, newPosts: 0 });
+  set({ slot: { s: w }, others: slot.s ? [...others, slot] : others, newPosts: 0, pending: null });
   commit();
 }
 export function switchTo(k: number) {
   const { slot, others } = get();
   const next = others[k];
   if (!next) return;
-  set({ slot: next, others: [...others.filter((_, i) => i !== k), slot], newPosts: 0 });
+  set({ slot: next, others: [...others.filter((_, i) => i !== k), slot], newPosts: 0, pending: null });
   commit();
 }
 export function removeWorld(k: number) {

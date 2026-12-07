@@ -1,0 +1,33 @@
+{
+ "region": "japan_korea",
+ "category": "leaders",
+ "stars": [
+  {
+   "name": "Kim Jong Un",
+   "leader_type": "head_of_state",
+   "bio": "Supreme Leader · North Korea",
+   "f": 1000000,
+   "post": "Warm greetings to everyone in North Korea.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Warm greetings to everyone in North Korea.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "Kim Jong-un and Vladimir Putin (2023-09-13) 12 (cropped 2).jpg"
+  }
+ ]
+}

@@ -16,7 +16,7 @@ if (production) {
 }
 serve({ fetch: app.fetch, hostname: process.env.HOST || '127.0.0.1', port }, () =>
   console.log(
-    'ALTER ' +
+    'PLOT ' +
       (production ? 'app' : 'API') +
       '  http://127.0.0.1:' +
       port +

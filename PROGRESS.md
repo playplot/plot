@@ -46,3 +46,78 @@ New worlds start from zero: 0% trust with everyone, nobody followed, no opening 
 - Dev: `npm run dev` runs Vite on 127.0.0.1:4317 (same origin as before, so saves load) and the API on 4318.
 - Done: Playwright e2e replaced browser.js and flow.test.js; the legacy files are deleted; README, ARCHITECTURE, DECISIONS and the agent instructions describe the new layout.
 - Small things: the API auto-restarts in dev again (`.env` loads from `env.ts` before anything else), `npm audit` is clean, and e2e now also covers stories, the photo crop and the written event answer.
+
+NPC defaults now use local real images chosen from the character bio or a stable hair/back-view choice, with anime artwork reserved for characters whose bios mention it. Existing uploads continue to take priority. The custom-world picker shows celebrity photos and keeps checked stars selected when the search changes. A world can be created from selected stars alone.
+
+## Hosted experience pass (2026-12-07)
+
+- Celebrity profiles use the same image for the avatar and cover. The hosted edition enables photos and adds six bundled NPC fallbacks chosen by bio or a stable portrait style. Four celebrity portraits are bundled. Other celebrity portraits still rely on Wikimedia.
+- Server prompts use per-character voice directions and reject repeated wording in the same batch. Hosted gameplay checks recent dialogue, routes mentions from posts, comments, stories and event text, and keeps event follow-up posts scheduled for the next simulated day.
+- Hosted comments and DMs show paced typing. The ALTER intro plays for up to five seconds once per session, with Skip and reduced-motion support. Hosted dark and light themes have distinct text, mention and action colors.
+- Unit tests, lint, typecheck and both builds passed. The browser checks and source asset credits are recorded in TESTING.md and the web assets README.
+
+## Blue verification (2026-12-07)
+
+- All verification badges use the same blue, including news and celebrity accounts. Players earn verification at 1,000,000 total followers and keep it once the new milestone is recorded. Existing saves keep their followers and XP. The previous 10,000-follower milestone no longer grants verification.
+- The hosted Chrome check verified the player at exactly 1,000,000, confirmed that 999,999 did not qualify even with the legacy milestone, and checked the computed color for celebrity, news and player badges.
+
+## Monochrome and progress update (2026-12-07)
+
+- The hosted edition uses black, white and neutral grays in both dark and light modes. Mentions and verification badges retain blue.
+- The hosted ALTER intro animates on each full load with a separate symbol and wordmark reveal. It closes after five seconds, offers Skip and respects reduced motion.
+- Clout, Networking, Sass, Humor and Aura display 0–100% and start at 0% in new worlds. Untouched legacy saves with the old default start at 0%. Earned scores stay in the save, and outcomes report the actual percentage-point change at the bounds.
+- Milestones include gaining 1,000 and 10,000 followers, reaching 30% in any skill, and the blue badge at 100,000 total followers. Prior earned verification and skill milestone rewards are carried forward without paying XP twice.
+
+## Audit fixes (2026-12-07)
+
+- Made-up people have their own photo again (duplicates stored in saves get a fresh one); the intro is short and once per session; Start an event opens a placeholder sheet at once.
+- One theme for the website and the offline file: off-black and off-white surfaces, one blue accent for buttons, links, mentions and focus, all text at 4.5:1 or better. One type scale of eight sizes (`--text-xs` to `--text-4xl`).
+- Posts from a time skip are spread over its last hours instead of all reading "now"; full names in the stories bar; Progress shows separate goal and level bars; the phone menu button has a menu mark; Worlds and Settings have their own icons; the Home heading reads "Home" to screen readers.
+
+## Monochrome redesign and polish (2026-12-07)
+
+- X-style black and white: pure black or white surfaces, the main button is white on dark and black on light. Blue is kept only for mentions and the verified badge; pink likes, green reposts and trust gains, red losses.
+- Phones: 44 px tap areas, 16 px inputs (no iPhone zoom), a tidier menu drawer, no collapse strip. Easier reading: 1.48 line height (1.6 in Arabic).
+- Motion: three speeds (140, 240, 420 ms), a press effect on buttons, a sliding tab underline, and posts no longer re-animate when new ones arrive.
+- Faster first load: secondary screens and animation code load when needed (first-load script 225 KB to 193 KB gzip).
+- Notifications show New and Earlier with Mark all read. `N` writes a post; Ctrl/Cmd+Enter sends. The post outcome shows its heat and the next quest. A broken screen shows a Reload card instead of a blank page.
+
+## English-only interface (2026-12-07)
+
+- Removed the Arabic interface and its Language setting (it was only partly translated). Arabic stars and Arabic replies from Claude are unchanged. The old `alter.lang` browser setting is ignored.
+- The intro plays for 3 seconds on every load, at the player's request (2026-12-07).
+- The Username box no longer copies the display name as you type; players type their own (2026-12-07).
+- Stories: every celebrity shows a photo of themselves (their stage shot, else their portrait) and their own words (their latest posts or signature line). Nobody in the story bar shares a photo or line with another person (2026-12-07).
+
+## Arabic interface, complete (2026-12-07)
+
+- Arabic is back (Settings › Language), now fully translated: menus, buttons, labels read aloud, toasts, post times, quests, milestones and the ready-made worlds. Right-to-left layout as before.
+- Arab stars speak Arabic in their own dialect: Amr Diab, Nancy Ajram, Elissa, Haifa Wehbe, Assala, Mohamed Ramadan, Ahmed Helmy, Wegz, Riyad Mahrez, Achraf Hakimi and Mohammed Assaf post, reply and tell stories in Arabic, offline and with Claude. Their profile shows their name in Arabic. Ramy Youssef stays in English because that is how he posts (`starArabic` in `catalog.ts`).
+- First research batch imported (`data/stars/mena-music.json`, from the celebrity prompt): 23 Arab singers added after the existing stars, all speaking Arabic in their own dialect, which brings the catalog to 131. `scripts/check-stars.mjs` checks a batch against Wikimedia (every photo exists under a free licence, every person has a Wikipedia page in "Living people", nobody is already in the game); `scripts/import-stars.mjs` appends it. Saad Lamjarred and Fadel Chaker were held back at first, then added at the player's request (133 stars). Ahlam, Al Shami and Yara have no free photo yet and show a letter avatar.
+- Regional stars: 770 more real public figures across 10 regions (MENA 93, USA 122, Canada 48, Latin America 83, Europe 122, Africa 70, Japan & Korea 70, South Asia 65, Greater China 40, Southeast Asia & Oceania 57), for 903 in all. Each region lives in `packages/core/src/stars/<region>.ts`, generated from the checked research in `data/checked/`, and loads after the first screen (`loadAllStars`), so the first-load script is unchanged and indices of the 133 built-in stars never move. Two new groups: Gaming and World leaders. Leaders post only neutral, ceremonial lines (visits, national days, thanks), offline and with Claude. Each regional star has six lines of their own; Arab stars speak Arabic. People Wikipedia lists as no longer living, groups and bands, and anyone without a Wikipedia page were left out by the checker. Stars without a free Commons photo show a letter avatar. Greater China lists business leaders only, no heads of state.
+- Freeform world (first card in the picker): only a news page and a gossip page; every star can be found, and 1-3 stars from outside your world drop into the feed as time passes, verified and with their photo, but with no relationship. Following one brings them in at 0% trust; trust then moves at a speed set by your chemistry (partner and best friend ×1.5 down to enemy ×0.4, and rivals cool off faster). Trust is shown only for people you follow, in every world.
+- Categories: Explore and the "Make my own" star picker have type chips and a second row of region chips (USA, Canada, Latin America, Europe, Middle East & North Africa, Africa, Japan & Korea, South Asia, Greater China, Southeast Asia & Oceania) that combine, e.g. World leaders + Europe.
+- Characters have their own mind per world: each person keeps their last 12 memories (`s.mind`: replies, story comments, follows, check-ins, relationship changes) and a personality (clingy, warm, chill, proud, sassy, dramatic), and both go to Claude with every request. Threads are fuller: Claude writes 2-4 replies including characters answering each other; offline someone who knows the author and an outside account join in.
+- Stories have comments: fans and people in the world comment, and the owner answers. Tick "Public comment" in the story viewer to comment publicly; otherwise the reply goes to DMs as before.
+- Replying under a post or on a story shows a small outcome (who answered, trust changes with people you follow, a few followers, +3 XP) with "Back to the thread" and no next-day button; the clock does not move.
+- Left on read: clingy people check in after a day, warm and dramatic ones after two (once per silence, costing a little trust); proud, sassy and chill people stay quiet. Writing back after a gap gets a reaction that fits them ("oh, NOW you remember me?"), and Claude is told how many days it was.
+- Relationships drift with trust: a rival or enemy past 60 becomes "It's complicated", past 75 a love interest; a friend, crush or partner below 15 becomes a rival, with a notification and a memory. Made-up characters can be flirty, teasing and dramatic when the relationship allows (never explicit); real stars can tease and be playfully flirty but never sexual; leaders stay neutral.
+- 148 more heads of state and government (all checked on Wikipedia), including Vladimir Putin, Volodymyr Zelenskyy, Recep Tayyip Erdoğan, Xi Jinping, Lai Ching-te, Kim Jong Un, Benjamin Netanyahu, Masoud Pezeshkian and Pope Leo XIV: 1,043 stars in all. Wikipedia lists Harald V and Ali Khamenei as no longer living, so they were left out. Countries whose leader changed in a recent or disputed transition (for example Venezuela, Peru, Bangladesh, Nepal, the Netherlands, Hungary) were left out rather than risk the wrong person.
+- Checked live with Claude: a Freeform world, three stars followed at 0%, a public story comment, replies to replies. Fixed two bugs it found: a star you follow from Freeform no longer posts the same thing twice, and the comment count in the story viewer shows right away.
+
+## PLOT: new name, logo and intro (2026-12-08)
+
+- The game is now called PLOT. Every visible "ALTER" changed: the sidebar logo (the P mark cut from the new artwork, drawn as a mask so it follows light and dark mode), the tab title, the app icon (192 and 512 px PNGs), the installed-app name, "Search PLOT", "About PLOT", the start screen and the save-file error. The offline file is now `apps/web/dist/PLOT.html`. Internal names stay (`alter.*` storage keys, `@alter/*` packages, `ALTER_MODEL`), so every existing save still loads.
+- New intro: the PLOT logo artwork for 3 seconds with the drop of "View From The Balcony" (3 s cut from 16.3 s, fades in and out; `apps/web/src/assets/plot-intro.mp3`, 36 KB). Browsers only allow sound after a tap, so the first open in a browser session shows the logo with "Tap to enter"; later reloads play the intro silently. The logo pops in on the drop, pushes in slowly with one light sweep, then fades into Home. Esc or a tap skips it. Off for reduced motion and in test browsers.
+- Language: English is the default for everyone; Arabic only appears if a player picks it in Settings (this was already how it worked).
+- The song now plays on the start screen until you press: the clip is 20 s from the drop (16.3 s) and loops. If the browser allows autoplay for the site, it starts with the "Tap to enter" screen and the press fades it out and goes straight into the game; if the browser blocks sound until a tap, the press starts it with the 3-second intro as before.
+- Full check pass on phone (375×812), desktop (1280×800), light mode and Arabic, on a separate test origin. Fixed: the "waiting for Claude" note now stays up until the answer arrives (it used to vanish after 3 s while Claude still took 10-25 s); the Explore "Trending" heading lost its padding; the star count now says 1,000+; checkboxes no longer stretch across the row (the story's "Public comment" box and its label were split apart and cut off on phones); world cards on the Worlds page no longer touch the screen edges; Freeform's card shows one star from each group instead of the same faces as Pop Stars; "Import a save" matches the other Settings rows; in Arabic the PLOT logo no longer flips and "#NewEra" no longer shows as "NewEra#".
+
+## Getting ready to go public (2026-12-08)
+
+- MIT licence for the code (holder: "The PLOT contributors"); the PLOT name and logo stay out of the licence.
+- `CREDITS.md` lists all 1,173 Wikimedia Commons photos the game can show, with author and licence, generated by `node scripts/credits.mjs` from the Commons API (run it again after adding stars). The intro music is credited as generated with Google Gemini.
+- The About PLOT box (Settings) and the README say PLOT is a fan simulation: what real people say is written by the game or by AI, and they are not part of it.
+- New README for players first (play in the browser, download one file, or run with your own Claude key) and builders second (how core, web and server fit together). Added CONTRIBUTING.md, bug and idea issue templates, and a funding file (GitHub Sponsors and Ko-fi, to be set up).
+- New `Play online` workflow: on every push to `main` it builds the offline `PLOT.html` and publishes it to GitHub Pages, so anyone can play free with built-in replies and no API cost; on every Release it attaches `PLOT.html`. It needs the repo public (or a paid plan) and Pages set to "GitHub Actions".
+- Links point to `plot-game/plot`, the planned organization and repo name.

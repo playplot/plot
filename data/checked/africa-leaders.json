@@ -1,0 +1,222 @@
+{
+ "region": "africa",
+ "category": "leaders",
+ "stars": [
+  {
+   "name": "Bola Tinubu",
+   "leader_type": "head_of_state",
+   "bio": "President · Nigeria",
+   "f": 5000000,
+   "post": "Happy Independence Day, Nigeria 🇳🇬",
+   "lines": [
+    "Congratulations to the Super Eagles",
+    "Visiting a factory",
+    "Thank you to the volunteers",
+    "Independence Day",
+    "Morning walk",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Happy Independence Day, Nigeria 🇳🇬",
+   "story_lines": [
+    "Congratulations to the Super Eagles",
+    "Visiting a factory",
+    "Thank you to the volunteers",
+    "Independence Day",
+    "Morning walk",
+    "Thank you to the staff"
+   ],
+   "photo": "Bola Tinubu portrait.jpg"
+  },
+  {
+   "name": "Cyril Ramaphosa",
+   "leader_type": "head_of_state",
+   "bio": "President · South Africa",
+   "f": 3000000,
+   "post": "Happy Freedom Day 🇿🇦",
+   "lines": [
+    "Congratulations to the Springboks",
+    "Visiting a school",
+    "Thank you to the volunteers",
+    "Freedom Day",
+    "Morning walk",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Happy Freedom Day 🇿🇦",
+   "story_lines": [
+    "Congratulations to the Springboks",
+    "Visiting a school",
+    "Thank you to the volunteers",
+    "Freedom Day",
+    "Morning walk",
+    "Thank you to the staff"
+   ],
+   "photo": "Cyril Ramaphosa e Michel Temer 2 (cropped).jpg"
+  },
+  {
+   "name": "William Ruto",
+   "leader_type": "head_of_state",
+   "bio": "President · Kenya",
+   "f": 5000000,
+   "post": "Happy Jamhuri Day 🇰🇪",
+   "lines": [
+    "Congratulations to our athletes",
+    "Visiting a farm",
+    "Thank you to the volunteers",
+    "Jamhuri Day",
+    "Morning walk",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Happy Jamhuri Day 🇰🇪",
+   "story_lines": [
+    "Congratulations to our athletes",
+    "Visiting a farm",
+    "Thank you to the volunteers",
+    "Jamhuri Day",
+    "Morning walk",
+    "Thank you to the staff"
+   ],
+   "photo": "President Ruto Potrait 2022 (cropped).jpg"
+  },
+  {
+   "name": "Paul Kagame",
+   "leader_type": "head_of_state",
+   "bio": "President · Rwanda",
+   "f": 5000000,
+   "post": "Umuganda day: thank you all.",
+   "lines": [
+    "Umuganda",
+    "Visiting a school",
+    "Thank you to the volunteers",
+    "Liberation Day",
+    "Basketball game",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Umuganda day: thank you all.",
+   "story_lines": [
+    "Umuganda",
+    "Visiting a school",
+    "Thank you to the volunteers",
+    "Liberation Day",
+    "Basketball game",
+    "Thank you to the staff"
+   ],
+   "photo": "Paul Kagame 2024 (cropped).jpg"
+  },
+  {
+   "name": "Aliko Dangote",
+   "leader_type": "business",
+   "bio": "Founder · Dangote Group",
+   "f": 1000000,
+   "post": "Visiting the refinery today.",
+   "lines": [
+    "Plant visit",
+    "Meeting",
+    "Thank you team",
+    "Foundation",
+    "Football",
+    "Reading"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Visiting the refinery today.",
+   "story_lines": [
+    "Plant visit",
+    "Meeting",
+    "Thank you team",
+    "Foundation",
+    "Football",
+    "Reading"
+   ],
+   "photo": "Al Shabani at the acquisition of Dangote Cement by ICD in 2014 (cropped).jpg"
+  },
+  {
+   "name": "Strive Masiyiwa",
+   "leader_type": "business",
+   "bio": "Founder · Econet",
+   "f": 5000000,
+   "post": "Lessons for young entrepreneurs.",
+   "lines": [
+    "Meeting",
+    "Writing",
+    "Thank you team",
+    "Foundation",
+    "Reading",
+    "Church"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Lessons for young entrepreneurs.",
+   "story_lines": [
+    "Meeting",
+    "Writing",
+    "Thank you team",
+    "Foundation",
+    "Reading",
+    "Church"
+   ],
+   "photo": "Strive Masiyawa, Africa Leadership Academy, Nairobi, Kenya, 2019 (cropped).jpg"
+  },
+  {
+   "name": "Patrice Motsepe",
+   "leader_type": "business",
+   "bio": "President · CAF · businessman",
+   "f": 500000,
+   "post": "Congratulations to all the teams.",
+   "lines": [
+    "Match",
+    "Meeting",
+    "Thank you",
+    "Foundation",
+    "Travel",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "Congratulations to all the teams.",
+   "story_lines": [
+    "Match",
+    "Meeting",
+    "Thank you",
+    "Foundation",
+    "Travel",
+    "Family"
+   ],
+   "photo": "Patrice Motsepe.jpg"
+  },
+  {
+   "name": "Ngozi Okonjo-Iweala",
+   "leader_type": "royal_public",
+   "bio": "Director-General · WTO",
+   "f": 2000000,
+   "post": "Trade can lift people up.",
+   "lines": [
+    "Meeting",
+    "Conference",
+    "Thank you to the staff",
+    "Visit",
+    "Reading",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Trade can lift people up.",
+   "story_lines": [
+    "Meeting",
+    "Conference",
+    "Thank you to the staff",
+    "Visit",
+    "Reading",
+    "Family"
+   ],
+   "photo": "Ngozi Okonjo-Iweala takes over as new WTO Director-General, 1 March 2021 (50993534756) (cropped).jpg"
+  }
+ ]
+}

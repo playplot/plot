@@ -1,0 +1,474 @@
+{
+ "region": "africa",
+ "category": "sports",
+ "stars": [
+  {
+   "name": "Sadio Mané",
+   "bio": "Forward · Senegal",
+   "f": 15000000,
+   "post": "Alhamdulillah for today.",
+   "lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Thank you",
+    "Bambali",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Alhamdulillah for today.",
+   "story_lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Thank you",
+    "Bambali",
+    "Family"
+   ],
+   "photo": "Sadio Mane France v Senegal 16 June 2026-450.jpg"
+  },
+  {
+   "name": "Victor Osimhen",
+   "bio": "Striker · Nigeria",
+   "f": 5000000,
+   "post": "Goals loading.",
+   "lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Goals loading.",
+   "story_lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "photo": "Victor-osimhen-nigeria-2024-3-4.jpg"
+  },
+  {
+   "name": "Ademola Lookman",
+   "bio": "Forward · Nigeria",
+   "f": 2000000,
+   "post": "Grateful.",
+   "lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Grateful.",
+   "story_lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "photo": "Ademola Lookman (2019) (cropped).jpg"
+  },
+  {
+   "name": "Mohammed Kudus",
+   "bio": "Midfielder · Ghana",
+   "f": 2000000,
+   "post": "Back on the pitch.",
+   "lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Back on the pitch.",
+   "story_lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "photo": "Mohammed Kudus of West Ham United.jpeg"
+  },
+  {
+   "name": "Didier Drogba",
+   "bio": "Football legend · Ivory Coast",
+   "f": 10000000,
+   "post": "Foundation visit today.",
+   "lines": [
+    "Foundation",
+    "Golf",
+    "Family",
+    "Merci",
+    "Travel",
+    "Meeting"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Foundation visit today.",
+   "story_lines": [
+    "Foundation",
+    "Golf",
+    "Family",
+    "Merci",
+    "Travel",
+    "Meeting"
+   ],
+   "photo": "Didier Drogba (2019) (cropped2).jpg"
+  },
+  {
+   "name": "Samuel Eto'o",
+   "bio": "Football legend · Cameroon",
+   "f": 5000000,
+   "post": "Football is life.",
+   "lines": [
+    "Meeting",
+    "Training ground",
+    "Family",
+    "Merci",
+    "Travel",
+    "Match"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Football is life.",
+   "story_lines": [
+    "Meeting",
+    "Training ground",
+    "Family",
+    "Merci",
+    "Travel",
+    "Match"
+   ],
+   "photo": "Sammuel Eto'o Fils 02.jpg"
+  },
+  {
+   "name": "André Onana",
+   "bio": "Goalkeeper · Cameroon",
+   "f": 3000000,
+   "post": "Clean sheet mindset.",
+   "lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Merci",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Clean sheet mindset.",
+   "story_lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Merci",
+    "Family",
+    "Travel"
+   ],
+   "photo": "André Onana.jpg"
+  },
+  {
+   "name": "Bryan Mbeumo",
+   "bio": "Forward · Cameroon",
+   "f": 1000000,
+   "post": "Training day.",
+   "lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Merci",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Training day.",
+   "story_lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Merci",
+    "Family",
+    "Travel"
+   ],
+   "photo": "Bryan Mbeumo 00-02-31.18.png"
+  },
+  {
+   "name": "Serhou Guirassy",
+   "bio": "Striker · Guinea",
+   "f": 1000000,
+   "post": "More goals.",
+   "lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Merci",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "More goals.",
+   "story_lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Merci",
+    "Family",
+    "Travel"
+   ],
+   "photo": "Serhou Guirassy 2024 (cropped).jpg"
+  },
+  {
+   "name": "Eliud Kipchoge",
+   "bio": "Marathoner · Kenya",
+   "f": 2000000,
+   "post": "No human is limited.",
+   "lines": [
+    "Long run",
+    "Track session",
+    "Recovery",
+    "Asante",
+    "Reading",
+    "Farm"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "No human is limited.",
+   "story_lines": [
+    "Long run",
+    "Track session",
+    "Recovery",
+    "Asante",
+    "Reading",
+    "Farm"
+   ],
+   "photo": "Eliud Kipchoge in Berlin - 2015 (cropped).jpg"
+  },
+  {
+   "name": "Faith Kipyegon",
+   "bio": "Runner · Kenya",
+   "f": 500000,
+   "post": "Track session done.",
+   "lines": [
+    "Track session",
+    "Long run",
+    "Recovery",
+    "Asante",
+    "Family",
+    "Race"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "Track session done.",
+   "story_lines": [
+    "Track session",
+    "Long run",
+    "Recovery",
+    "Asante",
+    "Family",
+    "Race"
+   ],
+   "photo": null
+  },
+  {
+   "name": "Francis Ngannou",
+   "bio": "Fighter · Cameroon",
+   "f": 8000000,
+   "post": "From the sand mines to the top.",
+   "lines": [
+    "Training",
+    "Sparring",
+    "Gym",
+    "Merci",
+    "Foundation",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 8000000,
+   "first_post": "From the sand mines to the top.",
+   "story_lines": [
+    "Training",
+    "Sparring",
+    "Gym",
+    "Merci",
+    "Foundation",
+    "Travel"
+   ],
+   "photo": "Francis Ngannou 2023 (cropped).png"
+  },
+  {
+   "name": "Israel Adesanya",
+   "bio": "MMA fighter · Nigeria · NZ",
+   "f": 8000000,
+   "post": "Style bender.",
+   "lines": [
+    "Training",
+    "Sparring",
+    "Anime",
+    "Thank you",
+    "Dance",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 8000000,
+   "first_post": "Style bender.",
+   "story_lines": [
+    "Training",
+    "Sparring",
+    "Anime",
+    "Thank you",
+    "Dance",
+    "Travel"
+   ],
+   "photo": "Israel Adesanya at UFC 230.jpg"
+  },
+  {
+   "name": "Kamaru Usman",
+   "bio": "MMA fighter · Nigeria",
+   "f": 3000000,
+   "post": "Nigerian Nightmare.",
+   "lines": [
+    "Training",
+    "Sparring",
+    "Gym",
+    "Thank you",
+    "Family",
+    "Podcast"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Nigerian Nightmare.",
+   "story_lines": [
+    "Training",
+    "Sparring",
+    "Gym",
+    "Thank you",
+    "Family",
+    "Podcast"
+   ],
+   "photo": "KamaruUsmanPress2018.png"
+  },
+  {
+   "name": "Siya Kolisi",
+   "bio": "Rugby captain · South Africa",
+   "f": 3000000,
+   "post": "Stronger together 🇿🇦",
+   "lines": [
+    "Training",
+    "Gym",
+    "Match day",
+    "Thank you",
+    "Foundation",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Stronger together 🇿🇦",
+   "story_lines": [
+    "Training",
+    "Gym",
+    "Match day",
+    "Thank you",
+    "Foundation",
+    "Family"
+   ],
+   "photo": "Siya Kolisi 2022.jpg"
+  },
+  {
+   "name": "Joel Embiid",
+   "bio": "Basketball · Cameroon",
+   "f": 10000000,
+   "post": "Trust the process.",
+   "lines": [
+    "Practice",
+    "Film",
+    "Recovery",
+    "Merci",
+    "Game day",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Trust the process.",
+   "story_lines": [
+    "Practice",
+    "Film",
+    "Recovery",
+    "Merci",
+    "Game day",
+    "Family"
+   ],
+   "photo": "Joel Embiid 2019.jpg"
+  },
+  {
+   "name": "Pascal Siakam",
+   "bio": "Basketball · Cameroon",
+   "f": 2000000,
+   "post": "Work.",
+   "lines": [
+    "Practice",
+    "Film",
+    "Recovery",
+    "Merci",
+    "Game day",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Work.",
+   "story_lines": [
+    "Practice",
+    "Film",
+    "Recovery",
+    "Merci",
+    "Game day",
+    "Travel"
+   ],
+   "photo": "1 pascal siakam 2025 (cropped).jpg"
+  },
+  {
+   "name": "Tobi Amusan",
+   "bio": "Hurdler · Nigeria",
+   "f": 500000,
+   "post": "Over every barrier.",
+   "lines": [
+    "Track session",
+    "Gym",
+    "Recovery",
+    "Thank you",
+    "Race",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "Over every barrier.",
+   "story_lines": [
+    "Track session",
+    "Gym",
+    "Recovery",
+    "Thank you",
+    "Race",
+    "Travel"
+   ],
+   "photo": "Tobi Amusan (2024).jpg"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+name: A world, star or idea
+description: Ask for a new world, a star to add, or a feature
+labels: [idea]
+body:
+  - type: textarea
+    attributes:
+      label: Your idea
+      description: For a star, give their name and a link to their Wikipedia page.
+    validations:
+      required: true

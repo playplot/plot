@@ -1,0 +1,66 @@
+{
+ "region": "greater_china",
+ "category": "leaders",
+ "stars": [
+  {
+   "name": "Xi Jinping",
+   "leader_type": "head_of_state",
+   "bio": "President · China",
+   "f": 5000000,
+   "post": "Warm greetings to everyone in China.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Li Qiang",
+   "leader_type": "head_of_state",
+   "bio": "Premier · China",
+   "f": 500000,
+   "post": "Warm greetings to everyone in China.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Lai Ching-te",
+   "leader_type": "head_of_state",
+   "bio": "President · Taiwan",
+   "f": 2000000,
+   "post": "Warm greetings to everyone in Taiwan.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "John Lee Ka-chiu",
+   "leader_type": "head_of_state",
+   "bio": "Chief Executive · Hong Kong",
+   "f": 300000,
+   "post": "Warm greetings to everyone in Hong Kong.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,760 @@
+{
+ "region": "europe",
+ "category": "sports",
+ "stars": [
+  {
+   "name": "Luka Modrić",
+   "bio": "Midfielder · Croatia",
+   "f": 35000000,
+   "post": "Still loving every game.",
+   "lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Hvala",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 35000000,
+   "first_post": "Still loving every game.",
+   "story_lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Hvala",
+    "Family",
+    "Travel"
+   ],
+   "photo": "Luka Modric Croatia v Portugal 2 July 2026-055.jpg"
+  },
+  {
+   "name": "Kevin De Bruyne",
+   "bio": "Midfielder · Belgium",
+   "f": 20000000,
+   "post": "Assist mode on.",
+   "lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "Assist mode on.",
+   "story_lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "photo": "Kevin De Bruyne USMNT v Belgium Mar 28 2026-64 (cropped).jpg"
+  },
+  {
+   "name": "Harry Kane",
+   "bio": "Striker · England",
+   "f": 20000000,
+   "post": "Goals and golf.",
+   "lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Thank you",
+    "Golf",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "Goals and golf.",
+   "story_lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Thank you",
+    "Golf",
+    "Family"
+   ],
+   "photo": "Harry Kane England v Ghana 23 June 2026-219 (cropped).jpg"
+  },
+  {
+   "name": "Robert Lewandowski",
+   "bio": "Striker · Poland",
+   "f": 35000000,
+   "post": "Discipline every day.",
+   "lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Dziękuję",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 35000000,
+   "first_post": "Discipline every day.",
+   "story_lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Dziękuję",
+    "Family",
+    "Travel"
+   ],
+   "photo": "Robert Lewandowski NYCFC v Chicago 25 July 2026-383.jpg"
+  },
+  {
+   "name": "Bukayo Saka",
+   "bio": "Winger · England",
+   "f": 10000000,
+   "post": "Smile and play.",
+   "lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Smile and play.",
+   "story_lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "photo": "Bukayo Saka England v Ghana 23 June 2026-057 (cropped).jpg"
+  },
+  {
+   "name": "Phil Foden",
+   "bio": "Midfielder · England",
+   "f": 7000000,
+   "post": "Back to work.",
+   "lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Thank you",
+    "Fishing",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 7000000,
+   "first_post": "Back to work.",
+   "story_lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Thank you",
+    "Fishing",
+    "Family"
+   ],
+   "photo": "2023-10-04 Fußball, Männer, UEFA Champions League, RB Leipzig - Manchester City FC 1DX 2613, Phil Foden.jpg"
+  },
+  {
+   "name": "Pedri",
+   "bio": "Midfielder · Spain",
+   "f": 20000000,
+   "post": "Vamos!",
+   "lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Gracias",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "Vamos!",
+   "story_lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Gracias",
+    "Family",
+    "Travel"
+   ],
+   "photo": "Pedri France v Spain 7.24.26-245.jpg"
+  },
+  {
+   "name": "Antoine Griezmann",
+   "bio": "Forward · France",
+   "f": 40000000,
+   "post": "Bonne journée !",
+   "lines": [
+    "Training",
+    "Gaming",
+    "Match day",
+    "Merci",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 40000000,
+   "first_post": "Bonne journée !",
+   "story_lines": [
+    "Training",
+    "Gaming",
+    "Match day",
+    "Merci",
+    "Family",
+    "Travel"
+   ],
+   "photo": "FRA-ARG (10) (cropped).jpg"
+  },
+  {
+   "name": "Ousmane Dembélé",
+   "bio": "Winger · France",
+   "f": 10000000,
+   "post": "Back on the pitch.",
+   "lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Merci",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Back on the pitch.",
+   "story_lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Merci",
+    "Family",
+    "Travel"
+   ],
+   "photo": "Ousmane Dembele France v Senegal 16 June 2026-341 (cropped).jpg"
+  },
+  {
+   "name": "Florian Wirtz",
+   "bio": "Midfielder · Germany",
+   "f": 5000000,
+   "post": "Training day.",
+   "lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Danke",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Training day.",
+   "story_lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Danke",
+    "Family",
+    "Travel"
+   ],
+   "photo": "Florian Wirtz Ecuador v Germany 25 June 2026-181 (cropped).jpg"
+  },
+  {
+   "name": "Jamal Musiala",
+   "bio": "Midfielder · Germany",
+   "f": 10000000,
+   "post": "Bambi mode.",
+   "lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Danke",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Bambi mode.",
+   "story_lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Danke",
+    "Family",
+    "Travel"
+   ],
+   "photo": "Jamal Musiala Ecuador v Germany 25 June 2026-174 (cropped).jpg"
+  },
+  {
+   "name": "Toni Kroos",
+   "bio": "Football legend · Germany",
+   "f": 40000000,
+   "post": "Podcast recording today.",
+   "lines": [
+    "Podcast",
+    "Academy",
+    "Family",
+    "Danke",
+    "Padel",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 40000000,
+   "first_post": "Podcast recording today.",
+   "story_lines": [
+    "Podcast",
+    "Academy",
+    "Family",
+    "Danke",
+    "Padel",
+    "Travel"
+   ],
+   "photo": "Toni Kroos Real Madrid 2021.jpg"
+  },
+  {
+   "name": "Zlatan Ibrahimović",
+   "bio": "Football legend · Sweden",
+   "f": 60000000,
+   "post": "Zlatan doesn't rest, Zlatan recovers.",
+   "lines": [
+    "Workout",
+    "Taekwondo",
+    "Meeting",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 60000000,
+   "first_post": "Zlatan doesn't rest, Zlatan recovers.",
+   "story_lines": [
+    "Workout",
+    "Taekwondo",
+    "Meeting",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "photo": "Zlatan Ibrahimović nyc.jpg"
+  },
+  {
+   "name": "Rafael Nadal",
+   "bio": "Tennis legend · Spain",
+   "f": 20000000,
+   "post": "Vamos, always.",
+   "lines": [
+    "Academy",
+    "Fishing",
+    "Golf",
+    "Gracias",
+    "Family",
+    "Padel"
+   ],
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "Vamos, always.",
+   "story_lines": [
+    "Academy",
+    "Fishing",
+    "Golf",
+    "Gracias",
+    "Family",
+    "Padel"
+   ],
+   "photo": "Rafael Nadal en 2024 (cropped).jpg"
+  },
+  {
+   "name": "Roger Federer",
+   "bio": "Tennis legend · Switzerland",
+   "f": 15000000,
+   "post": "Grateful for the journey.",
+   "lines": [
+    "Family",
+    "Hit with friends",
+    "Skiing",
+    "Thank you",
+    "Foundation",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Grateful for the journey.",
+   "story_lines": [
+    "Family",
+    "Hit with friends",
+    "Skiing",
+    "Thank you",
+    "Foundation",
+    "Travel"
+   ],
+   "photo": "Roger Federer 2015 (cropped).jpg"
+  },
+  {
+   "name": "Jannik Sinner",
+   "bio": "Tennis · Italy",
+   "f": 3000000,
+   "post": "Good practice today.",
+   "lines": [
+    "Practice",
+    "Gym",
+    "Travel",
+    "Grazie",
+    "Match day",
+    "Skiing"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Good practice today.",
+   "story_lines": [
+    "Practice",
+    "Gym",
+    "Travel",
+    "Grazie",
+    "Match day",
+    "Skiing"
+   ],
+   "photo": "Jannik Sinner 2025 US Open.jpg"
+  },
+  {
+   "name": "Iga Świątek",
+   "bio": "Tennis · Poland",
+   "f": 3000000,
+   "post": "Focused and happy.",
+   "lines": [
+    "Practice",
+    "Reading",
+    "Travel",
+    "Dziękuję",
+    "Match day",
+    "Gym"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Focused and happy.",
+   "story_lines": [
+    "Practice",
+    "Reading",
+    "Travel",
+    "Dziękuję",
+    "Match day",
+    "Gym"
+   ],
+   "photo": "Iga Swiatek 2023 Cropped + Retouched.jpg"
+  },
+  {
+   "name": "Aryna Sabalenka",
+   "bio": "Tennis · Belarus",
+   "f": 3000000,
+   "post": "Tiger mode 🐯",
+   "lines": [
+    "Practice",
+    "Gym",
+    "Travel",
+    "Thank you",
+    "Match day",
+    "Dance break"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Tiger mode 🐯",
+   "story_lines": [
+    "Practice",
+    "Gym",
+    "Travel",
+    "Thank you",
+    "Match day",
+    "Dance break"
+   ],
+   "photo": "Aryna Sabalenka Miami Open Final.jpg"
+  },
+  {
+   "name": "Giannis Antetokounmpo",
+   "bio": "Basketball · Greece",
+   "f": 15000000,
+   "post": "Greek Freak, humble work.",
+   "lines": [
+    "Practice",
+    "Film",
+    "Recovery",
+    "Thank you",
+    "Family",
+    "Game day"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Greek Freak, humble work.",
+   "story_lines": [
+    "Practice",
+    "Film",
+    "Recovery",
+    "Thank you",
+    "Family",
+    "Game day"
+   ],
+   "photo": "Giannis Antetokounmpo (51915153421) (cropped).jpg"
+  },
+  {
+   "name": "Luka Dončić",
+   "bio": "Basketball · Slovenia",
+   "f": 15000000,
+   "post": "Ready.",
+   "lines": [
+    "Practice",
+    "Film",
+    "Recovery",
+    "Thank you",
+    "Game day",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Ready.",
+   "story_lines": [
+    "Practice",
+    "Film",
+    "Recovery",
+    "Thank you",
+    "Game day",
+    "Travel"
+   ],
+   "photo": "Luka Dončić and Marines, 2026 (cropped).jpg"
+  },
+  {
+   "name": "Nikola Jokić",
+   "bio": "Basketball · Serbia",
+   "f": 3000000,
+   "post": "Horses and basketball.",
+   "lines": [
+    "Practice",
+    "Horses",
+    "Recovery",
+    "Thank you",
+    "Game day",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Horses and basketball.",
+   "story_lines": [
+    "Practice",
+    "Horses",
+    "Recovery",
+    "Thank you",
+    "Game day",
+    "Family"
+   ],
+   "photo": "Nikola Jokic free throw (cropped).jpg"
+  },
+  {
+   "name": "Charles Leclerc",
+   "bio": "Racing driver · Monaco",
+   "f": 15000000,
+   "post": "Piano, then the car.",
+   "lines": [
+    "Simulator",
+    "Piano",
+    "Race weekend",
+    "Merci",
+    "Gym",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Piano, then the car.",
+   "story_lines": [
+    "Simulator",
+    "Piano",
+    "Race weekend",
+    "Merci",
+    "Gym",
+    "Travel"
+   ],
+   "photo": "Charles Leclerc at the 2026 Cannes Film Festival (cropped).jpg"
+  },
+  {
+   "name": "Lando Norris",
+   "bio": "Racing driver · UK",
+   "f": 10000000,
+   "post": "Race week!",
+   "lines": [
+    "Simulator",
+    "Gaming",
+    "Race weekend",
+    "Thank you",
+    "Gym",
+    "Golf"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Race week!",
+   "story_lines": [
+    "Simulator",
+    "Gaming",
+    "Race weekend",
+    "Thank you",
+    "Gym",
+    "Golf"
+   ],
+   "photo": "2024-08-25 Motorsport, Formel 1, Großer Preis der Niederlande 2024 STP 3968 by Stepro (cropped2).jpg"
+  },
+  {
+   "name": "Conor McGregor",
+   "bio": "MMA fighter · Ireland",
+   "f": 45000000,
+   "post": "Training camp.",
+   "lines": [
+    "Training",
+    "Gym",
+    "Travel",
+    "Thank you",
+    "Family",
+    "Sparring"
+   ],
+   "language": "en",
+   "followers": 45000000,
+   "first_post": "Training camp.",
+   "story_lines": [
+    "Training",
+    "Gym",
+    "Travel",
+    "Thank you",
+    "Family",
+    "Sparring"
+   ],
+   "photo": "Conor McGregor 2025.jpeg"
+  },
+  {
+   "name": "Armand Duplantis",
+   "bio": "Pole vaulter · Sweden",
+   "f": 2000000,
+   "post": "Higher every time.",
+   "lines": [
+    "Training",
+    "Gym",
+    "Competition",
+    "Thank you",
+    "Travel",
+    "Recovery"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Higher every time.",
+   "story_lines": [
+    "Training",
+    "Gym",
+    "Competition",
+    "Thank you",
+    "Travel",
+    "Recovery"
+   ],
+   "photo": "Armand Duplantis wins the Pole Vault at the 2026 Wanda Diamond League’s Weltklasse Zürich athletics competition.jpg"
+  },
+  {
+   "name": "Tadej Pogačar",
+   "bio": "Cyclist · Slovenia",
+   "f": 2000000,
+   "post": "Long ride today.",
+   "lines": [
+    "Ride",
+    "Recovery",
+    "Race",
+    "Hvala",
+    "Travel",
+    "Gym"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Long ride today.",
+   "story_lines": [
+    "Ride",
+    "Recovery",
+    "Race",
+    "Hvala",
+    "Travel",
+    "Gym"
+   ],
+   "photo": "2022 Tour of Slovenia (Stage 3, Tadej Pogačar celebrating victory on Celje Castle v2).jpg"
+  },
+  {
+   "name": "Cole Palmer",
+   "bio": "Forward · England",
+   "f": 5000000,
+   "post": "Cold.",
+   "lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Cold.",
+   "story_lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "photo": "Cole Palmer 2025 FIFA Club World Cup Final.jpg"
+  },
+  {
+   "name": "David Beckham",
+   "bio": "Football legend · UK",
+   "f": 85000000,
+   "post": "Family, football, fishing.",
+   "lines": [
+    "Fishing",
+    "Family",
+    "Club meeting",
+    "Thank you",
+    "Cooking",
+    "Bees"
+   ],
+   "language": "en",
+   "followers": 85000000,
+   "first_post": "Family, football, fishing.",
+   "story_lines": [
+    "Fishing",
+    "Family",
+    "Club meeting",
+    "Thank you",
+    "Cooking",
+    "Bees"
+   ],
+   "photo": "David Beckham UNICEF (cropped2).jpg"
+  },
+  {
+   "name": "Virgil van Dijk",
+   "bio": "Defender · Netherlands",
+   "f": 15000000,
+   "post": "Leadership is daily work.",
+   "lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Leadership is daily work.",
+   "story_lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "photo": "20160604 AUT NED 8876 (cropped).jpg"
+  }
+ ]
+}

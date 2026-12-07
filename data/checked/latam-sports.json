@@ -1,0 +1,536 @@
+{
+ "region": "latam",
+ "category": "sports",
+ "stars": [
+  {
+   "name": "Luis Suárez",
+   "bio": "Striker · Uruguay",
+   "f": 45000000,
+   "post": "Still hungry for goals.",
+   "lines": [
+    "Training",
+    "Family",
+    "Recovery",
+    "Gracias",
+    "Match day",
+    "Travel"
+   ],
+   "wikipedia_title": "Luis Suárez (Uruguayan footballer)",
+   "language": "en",
+   "followers": 45000000,
+   "first_post": "Still hungry for goals.",
+   "story_lines": [
+    "Training",
+    "Family",
+    "Recovery",
+    "Gracias",
+    "Match day",
+    "Travel"
+   ],
+   "w": "Luis Suárez (Uruguayan footballer)",
+   "photo": "Luis Suárez 2026 (cropped).jpg"
+  },
+  {
+   "name": "Sergio Agüero",
+   "bio": "Football legend · streamer",
+   "f": 25000000,
+   "post": "Stream tonight, Kun style 🎮",
+   "lines": [
+    "Stream",
+    "Padel",
+    "Family",
+    "Gracias",
+    "Football on TV",
+    "Gaming"
+   ],
+   "language": "en",
+   "followers": 25000000,
+   "first_post": "Stream tonight, Kun style 🎮",
+   "story_lines": [
+    "Stream",
+    "Padel",
+    "Family",
+    "Gracias",
+    "Football on TV",
+    "Gaming"
+   ],
+   "photo": "Agüero in 2018.jpg"
+  },
+  {
+   "name": "Ángel Di María",
+   "bio": "Winger · Argentina",
+   "f": 25000000,
+   "post": "Fideo, always grateful.",
+   "lines": [
+    "Training",
+    "Family",
+    "Recovery",
+    "Gracias",
+    "Match day",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 25000000,
+   "first_post": "Fideo, always grateful.",
+   "story_lines": [
+    "Training",
+    "Family",
+    "Recovery",
+    "Gracias",
+    "Match day",
+    "Travel"
+   ],
+   "photo": "NIG-ARG (5).jpg"
+  },
+  {
+   "name": "Lautaro Martínez",
+   "bio": "Striker · Argentina",
+   "f": 15000000,
+   "post": "Toro mode on 🐂",
+   "lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Gracias",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Toro mode on 🐂",
+   "story_lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Gracias",
+    "Family",
+    "Travel"
+   ],
+   "photo": "Lautaro Martinez Argentina v Spain 19 July 2026-049 (cropped).jpg"
+  },
+  {
+   "name": "Julián Álvarez",
+   "bio": "Striker · Argentina",
+   "f": 15000000,
+   "post": "Arañita working.",
+   "lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Gracias",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Arañita working.",
+   "story_lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Gracias",
+    "Family",
+    "Travel"
+   ],
+   "photo": "Julian Alvarez Argentina v Spain 19 July 2026-052 (cropped).jpg"
+  },
+  {
+   "name": "Emiliano Martínez",
+   "bio": "Goalkeeper · Argentina",
+   "f": 15000000,
+   "post": "Dibu ready 🧤",
+   "lines": [
+    "Keeper training",
+    "Recovery",
+    "Match day",
+    "Gracias",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Dibu ready 🧤",
+   "story_lines": [
+    "Keeper training",
+    "Recovery",
+    "Match day",
+    "Gracias",
+    "Family",
+    "Travel"
+   ],
+   "photo": "Emiliano Martinez Argentina v Spain 19 July 2026-269.jpg"
+  },
+  {
+   "name": "Rodrygo",
+   "bio": "Winger · Brazil",
+   "f": 30000000,
+   "post": "Bora! ⚽",
+   "lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Obrigado",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 30000000,
+   "first_post": "Bora! ⚽",
+   "story_lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Obrigado",
+    "Family",
+    "Travel"
+   ],
+   "photo": "Rodrygo 2023 (cropped).jpg"
+  },
+  {
+   "name": "Raphinha",
+   "bio": "Winger · Brazil",
+   "f": 15000000,
+   "post": "Training hard.",
+   "lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Obrigado",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Training hard.",
+   "story_lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Obrigado",
+    "Family",
+    "Travel"
+   ],
+   "photo": "Raphinha Brazil V Morocco 13 June 2026-133 (cropped).jpg"
+  },
+  {
+   "name": "Endrick",
+   "w": "Endrick (footballer)",
+   "bio": "Striker · Brazil",
+   "f": 20000000,
+   "post": "Dreaming big.",
+   "lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Obrigado",
+    "Family",
+    "Travel"
+   ],
+   "wikipedia_title": "Endrick (footballer)",
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "Dreaming big.",
+   "story_lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Obrigado",
+    "Family",
+    "Travel"
+   ],
+   "photo": "Team Brazil at 2026 FIFA World Cup by YantsImages (Endrick).jpg"
+  },
+  {
+   "name": "Luis Díaz",
+   "bio": "Winger · Colombia",
+   "f": 15000000,
+   "post": "Lucho, always smiling.",
+   "lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Gracias",
+    "Family",
+    "Travel"
+   ],
+   "wikipedia_title": "Luis Díaz (racing driver)",
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Lucho, always smiling.",
+   "story_lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Gracias",
+    "Family",
+    "Travel"
+   ],
+   "w": "Luis Díaz (racing driver)",
+   "photo": null
+  },
+  {
+   "name": "James Rodríguez",
+   "bio": "Playmaker · Colombia",
+   "f": 50000000,
+   "post": "Football is joy.",
+   "lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Gracias",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 50000000,
+   "first_post": "Football is joy.",
+   "story_lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Gracias",
+    "Family",
+    "Travel"
+   ],
+   "photo": "Argentina - Colombia 2022 (28) (cropped 2).jpg"
+  },
+  {
+   "name": "Federico Valverde",
+   "bio": "Midfielder · Uruguay",
+   "f": 10000000,
+   "post": "Pajarito flying.",
+   "lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Gracias",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Pajarito flying.",
+   "story_lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Gracias",
+    "Family",
+    "Travel"
+   ],
+   "photo": "Federico Valverde 2021 (cropped).jpg"
+  },
+  {
+   "name": "Enzo Fernández",
+   "bio": "Midfielder · Argentina",
+   "f": 15000000,
+   "post": "Back to work.",
+   "lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Gracias",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Back to work.",
+   "story_lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Gracias",
+    "Family",
+    "Travel"
+   ],
+   "photo": "Enzo Fernandez Argentina v Spain 19 July 2026-050 (cropped).jpg"
+  },
+  {
+   "name": "Canelo Álvarez",
+   "bio": "Boxer · Mexico",
+   "f": 20000000,
+   "post": "Camp starts now 🥊",
+   "lines": [
+    "Sparring",
+    "Golf",
+    "Running",
+    "Gracias",
+    "Family",
+    "Fight week"
+   ],
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "Camp starts now 🥊",
+   "story_lines": [
+    "Sparring",
+    "Golf",
+    "Running",
+    "Gracias",
+    "Family",
+    "Fight week"
+   ],
+   "photo": "Saúl Álvarez.png"
+  },
+  {
+   "name": "Sergio Pérez",
+   "bio": "Racing driver · Mexico",
+   "f": 15000000,
+   "post": "Checo is back on track 🏎️",
+   "lines": [
+    "Simulator",
+    "Gym",
+    "Race weekend",
+    "Gracias",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Checo is back on track 🏎️",
+   "story_lines": [
+    "Simulator",
+    "Gym",
+    "Race weekend",
+    "Gracias",
+    "Family",
+    "Travel"
+   ],
+   "photo": "Sergio Pérez 2019 (cropped).jpg"
+  },
+  {
+   "name": "Rebeca Andrade",
+   "bio": "Gymnast · Brazil",
+   "f": 10000000,
+   "post": "Every routine, all heart.",
+   "lines": [
+    "Training",
+    "Recovery",
+    "Competition",
+    "Obrigada",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Every routine, all heart.",
+   "story_lines": [
+    "Training",
+    "Recovery",
+    "Competition",
+    "Obrigada",
+    "Family",
+    "Travel"
+   ],
+   "photo": "Rebeca Andrade in 2023.jpg"
+  },
+  {
+   "name": "Ronaldinho",
+   "bio": "Football legend",
+   "f": 75000000,
+   "post": "Smile and play 😁",
+   "lines": [
+    "Charity match",
+    "Music",
+    "Family",
+    "Obrigado",
+    "Travel",
+    "Football"
+   ],
+   "language": "en",
+   "followers": 75000000,
+   "first_post": "Smile and play 😁",
+   "story_lines": [
+    "Charity match",
+    "Music",
+    "Family",
+    "Obrigado",
+    "Travel",
+    "Football"
+   ],
+   "photo": "2019 - Press conferences - Day 1 ENX 6950 (49019873887) (cropped).jpg"
+  },
+  {
+   "name": "Ronaldo Nazário",
+   "w": "Ronaldo (Brazilian footballer)",
+   "bio": "Football legend",
+   "f": 25000000,
+   "post": "O Fenômeno says hi.",
+   "lines": [
+    "Business meeting",
+    "Golf",
+    "Family",
+    "Obrigado",
+    "Travel",
+    "Football"
+   ],
+   "wikipedia_title": "Ronaldo (Brazilian footballer)",
+   "language": "en",
+   "followers": 25000000,
+   "first_post": "O Fenômeno says hi.",
+   "story_lines": [
+    "Business meeting",
+    "Golf",
+    "Family",
+    "Obrigado",
+    "Travel",
+    "Football"
+   ],
+   "photo": "12.12.2025 – Cerimônia de lançamento do SBT News - 54980664160 (cropped2).jpg"
+  },
+  {
+   "name": "Kaká",
+   "bio": "Football legend",
+   "f": 40000000,
+   "post": "Grateful, always.",
+   "lines": [
+    "Family",
+    "Charity",
+    "Training",
+    "Obrigado",
+    "Travel",
+    "Reading"
+   ],
+   "language": "en",
+   "followers": 40000000,
+   "first_post": "Grateful, always.",
+   "story_lines": [
+    "Family",
+    "Charity",
+    "Training",
+    "Obrigado",
+    "Travel",
+    "Reading"
+   ],
+   "photo": "Kaká visited Stadium St. Petersburg.jpg"
+  },
+  {
+   "name": "Marta",
+   "w": "Marta (footballer)",
+   "bio": "Football legend · Brazil",
+   "f": 3000000,
+   "post": "Still playing with joy.",
+   "lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Obrigada",
+    "Family",
+    "Travel"
+   ],
+   "wikipedia_title": "Marta (footballer)",
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Still playing with joy.",
+   "story_lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Obrigada",
+    "Family",
+    "Travel"
+   ],
+   "photo": "NC Courage vs Orlando Pride (Jun 2024) 073 (cropped).jpg"
+  }
+ ]
+}

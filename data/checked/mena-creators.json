@@ -1,0 +1,388 @@
+{
+ "region": "mena",
+ "category": "creators",
+ "stars": [
+  {
+   "name": "Noor Stars",
+   "ar": "نور ستارز",
+   "bio": "YouTuber · Lebanon",
+   "f": 20000000,
+   "post": "فيديو جديد نازل الليلة، جاهزين؟ 🎬",
+   "lines": [
+    "عم صوّر تحدي جديد",
+    "كواليس الفيديو الجاي",
+    "شو بدكن فيديو الأسبوع الجاي؟",
+    "سفر جديد ✈️",
+    "روتين الصبح",
+    "شكراً لكل المشتركين ❤️"
+   ],
+   "arabic_name": "نور ستارز",
+   "language": "ar",
+   "followers": 20000000,
+   "first_post": "فيديو جديد نازل الليلة، جاهزين؟ 🎬",
+   "story_lines": [
+    "عم صوّر تحدي جديد",
+    "كواليس الفيديو الجاي",
+    "شو بدكن فيديو الأسبوع الجاي؟",
+    "سفر جديد ✈️",
+    "روتين الصبح",
+    "شكراً لكل المشتركين ❤️"
+   ],
+   "skip": "no Wikipedia page"
+  },
+  {
+   "name": "Mo Vlogs",
+   "ar": "مو فلوقز",
+   "bio": "Vlogger · Dubai",
+   "f": 10000000,
+   "post": "Dubai never sleeps and neither do my vlogs 🚗",
+   "lines": [
+    "سيارة جديدة بالفلوق الجاي",
+    "دبي من فوق",
+    "يوم كامل معي",
+    "تحدي مع العيلة",
+    "شكراً على الدعم",
+    "الفيديو نزل!"
+   ],
+   "arabic_name": "مو فلوقز",
+   "language": "ar",
+   "followers": 10000000,
+   "first_post": "Dubai never sleeps and neither do my vlogs 🚗",
+   "story_lines": [
+    "سيارة جديدة بالفلوق الجاي",
+    "دبي من فوق",
+    "يوم كامل معي",
+    "تحدي مع العيلة",
+    "شكراً على الدعم",
+    "الفيديو نزل!"
+   ],
+   "skip": "no Wikipedia page"
+  },
+  {
+   "name": "Ahmed El Ghandour",
+   "ar": "أحمد الغندور",
+   "bio": "El Da7ee7 · science YouTuber",
+   "f": 6000000,
+   "post": "سؤال النهارده: ليه السما زرقا؟ 🤓",
+   "lines": [
+    "بقرأ عن الفضاء",
+    "حلقة جديدة بتتصور",
+    "معلومة غريبة النهارده",
+    "المكتبة مليانة كتب",
+    "شكراً على أسئلتكم",
+    "مين عنده سؤال للحلقة الجاية؟"
+   ],
+   "arabic_name": "أحمد الغندور",
+   "language": "ar",
+   "followers": 6000000,
+   "first_post": "سؤال النهارده: ليه السما زرقا؟ 🤓",
+   "story_lines": [
+    "بقرأ عن الفضاء",
+    "حلقة جديدة بتتصور",
+    "معلومة غريبة النهارده",
+    "المكتبة مليانة كتب",
+    "شكراً على أسئلتكم",
+    "مين عنده سؤال للحلقة الجاية؟"
+   ],
+   "skip": "not in Living people"
+  },
+  {
+   "name": "Anas Bukhash",
+   "ar": "أنس بوخش",
+   "bio": "Podcast host · UAE",
+   "f": 3000000,
+   "post": "كل ضيف عنده قصة تستاهل تتسمع 🎙️",
+   "lines": [
+    "تسجيل حلقة جديدة",
+    "الضيف الجاي مفاجأة",
+    "قهوة قبل التسجيل",
+    "كواليس البودكاست",
+    "شكراً على متابعتكم",
+    "سؤال اليوم لكم"
+   ],
+   "arabic_name": "أنس بوخش",
+   "language": "ar",
+   "followers": 3000000,
+   "first_post": "كل ضيف عنده قصة تستاهل تتسمع 🎙️",
+   "story_lines": [
+    "تسجيل حلقة جديدة",
+    "الضيف الجاي مفاجأة",
+    "قهوة قبل التسجيل",
+    "كواليس البودكاست",
+    "شكراً على متابعتكم",
+    "سؤال اليوم لكم"
+   ]
+  },
+  {
+   "name": "Joe Hattab",
+   "ar": "جو حطاب",
+   "bio": "Travel creator · Jordan",
+   "f": 12000000,
+   "post": "وين نسافر المرة الجاية؟ 🌍",
+   "lines": [
+    "مطار جديد ومغامرة جديدة",
+    "أكل الشارع هنا خرافي",
+    "منظر من فوق الجبل",
+    "تصوير حلقة جديدة",
+    "شكراً لكم",
+    "اقتراحاتكم للرحلة الجاية؟"
+   ],
+   "arabic_name": "جو حطاب",
+   "language": "ar",
+   "followers": 12000000,
+   "first_post": "وين نسافر المرة الجاية؟ 🌍",
+   "story_lines": [
+    "مطار جديد ومغامرة جديدة",
+    "أكل الشارع هنا خرافي",
+    "منظر من فوق الجبل",
+    "تصوير حلقة جديدة",
+    "شكراً لكم",
+    "اقتراحاتكم للرحلة الجاية؟"
+   ]
+  },
+  {
+   "name": "Khalid Al Ameri",
+   "ar": "خالد العامري",
+   "bio": "Creator · UAE",
+   "f": 5000000,
+   "post": "قصص الناس الحلوة لازم تنحكى ❤️",
+   "lines": [
+    "تصوير قصة جديدة",
+    "يوم مع العيلة",
+    "مكان جديد في الإمارات",
+    "قهوة الصبح",
+    "شكراً على الدعم",
+    "مين عنده قصة يشاركها؟"
+   ],
+   "arabic_name": "خالد العامري",
+   "language": "ar",
+   "followers": 5000000,
+   "first_post": "قصص الناس الحلوة لازم تنحكى ❤️",
+   "story_lines": [
+    "تصوير قصة جديدة",
+    "يوم مع العيلة",
+    "مكان جديد في الإمارات",
+    "قهوة الصبح",
+    "شكراً على الدعم",
+    "مين عنده قصة يشاركها؟"
+   ]
+  },
+  {
+   "name": "Huda Kattan",
+   "bio": "Beauty creator · founder",
+   "f": 55000000,
+   "post": "New shade, same obsession 💄",
+   "lines": [
+    "Testing a new formula today",
+    "Studio day with the team",
+    "Morning skincare",
+    "Swatches, swatches, swatches",
+    "Thank you for the love",
+    "Behind the scenes of the shoot"
+   ],
+   "language": "en",
+   "followers": 55000000,
+   "first_post": "New shade, same obsession 💄",
+   "story_lines": [
+    "Testing a new formula today",
+    "Studio day with the team",
+    "Morning skincare",
+    "Swatches, swatches, swatches",
+    "Thank you for the love",
+    "Behind the scenes of the shoot"
+   ],
+   "photo": "HudaKattan.jpg"
+  },
+  {
+   "name": "Mona Kattan",
+   "bio": "Fragrance founder · Dubai",
+   "f": 3000000,
+   "post": "A scent can hold a whole memory ✨",
+   "lines": [
+    "Testing a new blend",
+    "Morning coffee and notes",
+    "Shoot day",
+    "Dubai sunset walk",
+    "Thank you for the support",
+    "Packing for a trip"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "A scent can hold a whole memory ✨",
+   "story_lines": [
+    "Testing a new blend",
+    "Morning coffee and notes",
+    "Shoot day",
+    "Dubai sunset walk",
+    "Thank you for the support",
+    "Packing for a trip"
+   ]
+  },
+  {
+   "name": "Karen Wazen",
+   "bio": "Fashion creator · Dubai",
+   "f": 7000000,
+   "post": "Outfit of the day, coffee of the day ☕",
+   "lines": [
+    "New collection fitting",
+    "Morning in Dubai",
+    "Shoot day with the team",
+    "Family time",
+    "Thank you for your messages",
+    "Packing for fashion week"
+   ],
+   "language": "en",
+   "followers": 7000000,
+   "first_post": "Outfit of the day, coffee of the day ☕",
+   "story_lines": [
+    "New collection fitting",
+    "Morning in Dubai",
+    "Shoot day with the team",
+    "Family time",
+    "Thank you for your messages",
+    "Packing for fashion week"
+   ],
+   "skip": "no Wikipedia page"
+  },
+  {
+   "name": "Lojain Omran",
+   "ar": "لجين عمران",
+   "bio": "TV host · creator · Saudi Arabia",
+   "f": 12000000,
+   "post": "صباح الخير من الاستوديو ☀️",
+   "lines": [
+    "تصوير حلقة جديدة",
+    "لوك اليوم",
+    "سفر جديد",
+    "قهوة الصبح",
+    "شكراً على محبتكم",
+    "كواليس البرنامج"
+   ],
+   "arabic_name": "لجين عمران",
+   "language": "ar",
+   "followers": 12000000,
+   "first_post": "صباح الخير من الاستوديو ☀️",
+   "story_lines": [
+    "تصوير حلقة جديدة",
+    "لوك اليوم",
+    "سفر جديد",
+    "قهوة الصبح",
+    "شكراً على محبتكم",
+    "كواليس البرنامج"
+   ],
+   "photo": "Lojain Omran advertises a kitchen 01.png"
+  },
+  {
+   "name": "Ghaith Marwan",
+   "ar": "غيث مروان",
+   "bio": "Creator · Syria",
+   "f": 10000000,
+   "post": "فيديو جديد مع العيلة قريباً 😄",
+   "lines": [
+    "تحدي جديد",
+    "يوم عائلي",
+    "كواليس التصوير",
+    "شو رأيكن بالفكرة؟",
+    "شكراً للمتابعين",
+    "الفيديو نزل"
+   ],
+   "arabic_name": "غيث مروان",
+   "language": "ar",
+   "followers": 10000000,
+   "first_post": "فيديو جديد مع العيلة قريباً 😄",
+   "story_lines": [
+    "تحدي جديد",
+    "يوم عائلي",
+    "كواليس التصوير",
+    "شو رأيكن بالفكرة؟",
+    "شكراً للمتابعين",
+    "الفيديو نزل"
+   ],
+   "skip": "no Wikipedia page"
+  },
+  {
+   "name": "Nas Daily",
+   "w": "Nas Daily",
+   "bio": "Creator · one-minute videos",
+   "f": 20000000,
+   "post": "That's one minute, see you tomorrow! 🌍",
+   "lines": [
+    "Filming in a new country",
+    "One minute is enough",
+    "Editing late tonight",
+    "Met an amazing person today",
+    "Thank you for watching",
+    "Where should we go next?"
+   ],
+   "wikipedia_title": "Nas Daily",
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "That's one minute, see you tomorrow! 🌍",
+   "story_lines": [
+    "Filming in a new country",
+    "One minute is enough",
+    "Editing late tonight",
+    "Met an amazing person today",
+    "Thank you for watching",
+    "Where should we go next?"
+   ],
+   "photo": "Cropped Nas Daily Meetup Sri Lanka.png"
+  },
+  {
+   "name": "Hamza Namira",
+   "ar": "حمزة نمرة",
+   "bio": "Singer · YouTube · Egypt",
+   "f": 4000000,
+   "post": "حلقة جديدة من ريمكسات نازلة قريب 🎸",
+   "lines": [
+    "بروفة مع الفرقة",
+    "لحن قديم بروح جديدة",
+    "الجيتار والعود سوا",
+    "شكراً على حبكم",
+    "تصوير حلقة",
+    "مين عنده اقتراح أغنية؟"
+   ],
+   "arabic_name": "حمزة نمرة",
+   "language": "ar",
+   "followers": 4000000,
+   "first_post": "حلقة جديدة من ريمكسات نازلة قريب 🎸",
+   "story_lines": [
+    "بروفة مع الفرقة",
+    "لحن قديم بروح جديدة",
+    "الجيتار والعود سوا",
+    "شكراً على حبكم",
+    "تصوير حلقة",
+    "مين عنده اقتراح أغنية؟"
+   ],
+   "photo": "Hamza Namira Concert.jpeg"
+  },
+  {
+   "name": "Bader Saleh",
+   "ar": "بدر صالح",
+   "bio": "Comedian · creator · Saudi Arabia",
+   "f": 3000000,
+   "post": "فكرة الفيديو الجاي مجنونة شوي 😂",
+   "lines": [
+    "كتابة سكتش جديد",
+    "الكواليس كلها ضحك",
+    "تصوير طويل",
+    "شكراً على الدعم",
+    "يوم هادي",
+    "وش تبون الفيديو الجاي؟"
+   ],
+   "arabic_name": "بدر صالح",
+   "language": "ar",
+   "followers": 3000000,
+   "first_post": "فكرة الفيديو الجاي مجنونة شوي 😂",
+   "story_lines": [
+    "كتابة سكتش جديد",
+    "الكواليس كلها ضحك",
+    "تصوير طويل",
+    "شكراً على الدعم",
+    "يوم هادي",
+    "وش تبون الفيديو الجاي؟"
+   ],
+   "photo": "Bader Saleh Profile Picture.jpg"
+  }
+ ]
+}

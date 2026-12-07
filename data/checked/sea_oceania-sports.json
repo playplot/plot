@@ -1,0 +1,317 @@
+{
+ "region": "sea_oceania",
+ "category": "sports",
+ "stars": [
+  {
+   "name": "Manny Pacquiao",
+   "bio": "Boxing legend · Philippines",
+   "f": 10000000,
+   "post": "Training camp, salamat!",
+   "lines": [
+    "Training",
+    "Roadwork",
+    "Sparring",
+    "Salamat",
+    "Family",
+    "Church"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Training camp, salamat!",
+   "story_lines": [
+    "Training",
+    "Roadwork",
+    "Sparring",
+    "Salamat",
+    "Family",
+    "Church"
+   ],
+   "photo": "Former senator Manny Pacquiao speaks in event (10-01-2025) (cropped).jpg"
+  },
+  {
+   "name": "Lydia Ko",
+   "bio": "Golfer · New Zealand",
+   "f": 1000000,
+   "post": "Range session.",
+   "lines": [
+    "Range",
+    "Putting",
+    "Recovery",
+    "Thank you",
+    "Tournament",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Range session.",
+   "story_lines": [
+    "Range",
+    "Putting",
+    "Recovery",
+    "Thank you",
+    "Tournament",
+    "Travel"
+   ],
+   "photo": "Lydia Ko 240215.png"
+  },
+  {
+   "name": "Ash Barty",
+   "bio": "Tennis legend · Australia",
+   "f": 1000000,
+   "post": "Golf and family.",
+   "lines": [
+    "Golf",
+    "Family",
+    "Foundation",
+    "Thank you",
+    "Tennis clinic",
+    "Walk"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Golf and family.",
+   "story_lines": [
+    "Golf",
+    "Family",
+    "Foundation",
+    "Thank you",
+    "Tennis clinic",
+    "Walk"
+   ],
+   "photo": "Sydney International WTA Players Cruise (31974227527) (cropped 2).jpg"
+  },
+  {
+   "name": "Oscar Piastri",
+   "bio": "Racing driver · Australia",
+   "f": 3000000,
+   "post": "Race weekend.",
+   "lines": [
+    "Simulator",
+    "Gym",
+    "Race weekend",
+    "Thank you",
+    "Travel",
+    "Debrief"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Race weekend.",
+   "story_lines": [
+    "Simulator",
+    "Gym",
+    "Race weekend",
+    "Thank you",
+    "Travel",
+    "Debrief"
+   ],
+   "photo": "2026 Chinese GP - Oscar Piastri (cropped) (cropped).jpg"
+  },
+  {
+   "name": "Daniel Ricciardo",
+   "bio": "Racing driver · Australia",
+   "f": 8000000,
+   "post": "Shoey time! 👟",
+   "lines": [
+    "Ranch",
+    "Gym",
+    "Travel",
+    "Thank you",
+    "Merch",
+    "Ride"
+   ],
+   "language": "en",
+   "followers": 8000000,
+   "first_post": "Shoey time! 👟",
+   "story_lines": [
+    "Ranch",
+    "Gym",
+    "Travel",
+    "Thank you",
+    "Merch",
+    "Ride"
+   ],
+   "photo": "Daniel Ricciardo January 2024.jpg"
+  },
+  {
+   "name": "Alex de Minaur",
+   "bio": "Tennis · Australia",
+   "f": 1000000,
+   "post": "Practice done.",
+   "lines": [
+    "Practice",
+    "Gym",
+    "Recovery",
+    "Thank you",
+    "Match day",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Practice done.",
+   "story_lines": [
+    "Practice",
+    "Gym",
+    "Recovery",
+    "Thank you",
+    "Match day",
+    "Travel"
+   ],
+   "photo": "Alex de Minaur 2024.jpg"
+  },
+  {
+   "name": "Patty Mills",
+   "bio": "Basketball · Australia",
+   "f": 1000000,
+   "post": "Boomers!",
+   "lines": [
+    "Practice",
+    "Film",
+    "Recovery",
+    "Thank you",
+    "Game day",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Boomers!",
+   "story_lines": [
+    "Practice",
+    "Film",
+    "Recovery",
+    "Thank you",
+    "Game day",
+    "Family"
+   ],
+   "photo": "Patty Mills 20261117 (1).JPG"
+  },
+  {
+   "name": "Josh Giddey",
+   "bio": "Basketball · Australia",
+   "f": 1000000,
+   "post": "Game day.",
+   "lines": [
+    "Practice",
+    "Film",
+    "Recovery",
+    "Thank you",
+    "Game day",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Game day.",
+   "story_lines": [
+    "Practice",
+    "Film",
+    "Recovery",
+    "Thank you",
+    "Game day",
+    "Travel"
+   ],
+   "photo": "Josh Giddey 2022.jpg"
+  },
+  {
+   "name": "Ariarne Titmus",
+   "bio": "Swimmer · Australia",
+   "f": 500000,
+   "post": "Laps done.",
+   "lines": [
+    "Training",
+    "Recovery",
+    "Competition",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "Laps done.",
+   "story_lines": [
+    "Training",
+    "Recovery",
+    "Competition",
+    "Thank you",
+    "Family",
+    "Travel"
+   ]
+  },
+  {
+   "name": "Joseph Schooling",
+   "bio": "Swimmer · Singapore",
+   "f": 500000,
+   "post": "Pool time.",
+   "lines": [
+    "Training",
+    "Recovery",
+    "Competition",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "Pool time.",
+   "story_lines": [
+    "Training",
+    "Recovery",
+    "Competition",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "photo": "Joseph Schooling Kazan 2015.jpg"
+  },
+  {
+   "name": "Hidilyn Diaz",
+   "bio": "Weightlifter · Philippines",
+   "f": 1000000,
+   "post": "Lift and pray.",
+   "lines": [
+    "Training",
+    "Recovery",
+    "Competition",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Lift and pray.",
+   "story_lines": [
+    "Training",
+    "Recovery",
+    "Competition",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "photo": "Hidilyn Diaz with her gold medal 2021 (1-44 screenshot).jpg"
+  },
+  {
+   "name": "Kunlavut Vitidsarn",
+   "bio": "Badminton · Thailand",
+   "f": 500000,
+   "post": "Training.",
+   "lines": [
+    "Training",
+    "Recovery",
+    "Competition",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "Training.",
+   "story_lines": [
+    "Training",
+    "Recovery",
+    "Competition",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "photo": "Kunlavut Vitidsarn Indonesia Masters 2025.jpg"
+  }
+ ]
+}

@@ -1,11 +1,12 @@
 // Small building blocks shared by every screen, ported from the old string helpers (icon, ava, pic, row, …).
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router';
-import { animate } from 'motion/react';
-import { accountHandle, mentionTokens, resolvedMentions, who, type Id } from '@alter/core';
-import { photoOf, starOf } from './photos';
-import { closeSheet, commit, open, world } from './store';
-import { t } from './i18n';
+import { useReducedMotion } from 'motion/react';
+import { accountHandle, addPerson, castOf, celebs, mentionTokens, resolvedMentions, who, type Celeb, type Id } from '@alter/core';
+import { npcFallback, photoOf, starOf } from './photos';
+import { closeSheet, commit, open, say, world } from './store';
+import { t, tv } from './i18n';
+import plotMark from './assets/plot-mark.webp';
 
 const paths = {
   home: 'M3 10L12 3L21 10V21H15V14H9V21H3Z',
@@ -30,6 +31,10 @@ const paths = {
   check: 'M5 12L10 17L19 7',
   image: 'M3 5H21V19H3Z M3 16L9 11L14 15L17 12L21 16 M15 8.5A1.5 1.5 0 1 1 18 8.5A1.5 1.5 0 0 1 15 8.5',
   views: 'M4 20V12M10 20V6M16 20V10M22 20V3',
+  menu: 'M4 7H20M4 12H20M4 17H20',
+  worlds: 'M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M3 12H21M12 3C15 6 15 18 12 21C9 18 9 6 12 3',
+  settings:
+    'M15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12M12 2V5M12 19V22M2 12H5M19 12H22M4.9 4.9L7 7M17 17L19.1 19.1M4.9 19.1L7 17M17 7L19.1 4.9',
 };
 export type IconName = keyof typeof paths;
 export const Icon = ({ n, w = 21 }: { n: IconName; w?: number }) => (
@@ -49,38 +54,92 @@ export const Icon = ({ n, w = 21 }: { n: IconName; w?: number }) => (
 );
 
 export const Logo = () => (
-  <div className="logo">
-    <svg aria-hidden="true" width="31" height="29" viewBox="0 0 32 30">
-      <path fill="currentColor" d="M0 28L14 2H20L7 28ZM17 13L21 6L32 28H14L17 22H22Z" />
-    </svg>
-    ALTER
-  </div>
+  <span className="logo">
+    <span className="logo-mark" aria-hidden="true" style={{ maskImage: `url(${plotMark})`, WebkitMaskImage: `url(${plotMark})` }} />
+    <span>PLOT</span>
+  </span>
 );
 
 export const num = (n: number) => Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(n);
-export const Bar = ({ n }: { n: number }) => (
-  <div className="bar">
+/** Motion timings in seconds, the same three steps as --motion-fast / -base / -slow in styles.css. */
+export const motionTime = { fast: 0.14, base: 0.24, slow: 0.42 } as const;
+export const easeOut = [0.2, 0.8, 0.2, 1] as const;
+
+export const Bar = ({ n, label }: { n: number; label?: string }) => (
+  <div
+    className="bar"
+    role={label ? 'meter' : undefined}
+    aria-label={label}
+    aria-valuemin={label ? 0 : undefined}
+    aria-valuemax={label ? 100 : undefined}
+    aria-valuenow={label ? n : undefined}
+  >
     <i style={{ width: n + '%' }} />
   </div>
 );
-export const Signed = ({ v }: { v: number }) => <span className={v < 0 ? 'down' : 'up'}>{(v > 0 ? '+' : '') + v}</span>;
+export const Signed = ({ v, unit = '' }: { v: number; unit?: string }) => (
+  <span className={v < 0 ? 'down' : 'up'}>{(v > 0 ? '+' : '') + v + unit}</span>
+);
 
 /** A number that counts to its new value (followers after a post). Instant for reduced motion via MotionConfig. */
 export function Count({ n }: { n: number }) {
   const [shown, setShown] = useState(n);
+  const reduce = useReducedMotion();
   const from = useRef(n);
   useEffect(() => {
+    if (reduce) {
+      from.current = n;
+      return;
+    }
     if (from.current === n) return;
-    const c = animate(from.current, n, { duration: 0.8, ease: 'easeOut', onUpdate: (x) => setShown(Math.round(x)) });
-    from.current = n;
-    return () => c.stop();
-  }, [n]);
-  return <>{num(shown)}</>;
+    const a = from.current,
+      start = performance.now();
+    let id = 0;
+    // Ease-out cubic over --motion-base; plain rAF so the number needs none of Motion's engine.
+    const tick = (now: number) => {
+      const p = Math.min((now - start) / (motionTime.base * 1000), 1);
+      from.current = Math.round(a + (n - a) * (1 - (1 - p) ** 3));
+      setShown(from.current);
+      if (p < 1) id = requestAnimationFrame(tick);
+    };
+    id = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(id);
+  }, [n, reduce]);
+  return <>{num(reduce ? n : shown)}</>;
 }
 
-/** A plain letter avatar with the photo on top when there is one; a broken photo just disappears. */
+export function PhotoImage({
+  src,
+  alt = '',
+  className,
+  kind,
+}: {
+  src?: string;
+  alt?: string;
+  className?: string;
+  kind?: string;
+}) {
+  const [failed, setFailed] = useState<string[]>([]);
+  const fallback = kind
+    ? npcFallback(kind)
+    : src?.startsWith('https://commons.wikimedia.org/wiki/Special:FilePath/')
+      ? src.replace(/width=\d+$/, 'width=500')
+      : '';
+  const image = [src, fallback].find((x) => x && !failed.includes(x));
+  if (!image) return null;
+  return (
+    <img
+      className={className}
+      src={image}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      onError={() => setFailed((previous) => [...previous, image])}
+    />
+  );
+}
+
 export function Ava({ n, src, w, kind }: { n: string; src?: string; w: number; kind?: string }) {
-  const [broken, setBroken] = useState('');
   return (
     <span
       className="face mono"
@@ -88,7 +147,21 @@ export function Ava({ n, src, w, kind }: { n: string; src?: string; w: number; k
       style={{ width: w, height: w, fontSize: Math.round(w * 0.42), background: 'var(--avatar)' }}
     >
       {([...(n || '?')][0] || '?').toUpperCase()}
-      {src && broken !== src && <img src={src} alt="" loading="lazy" onError={() => setBroken(src)} />}
+      <PhotoImage src={src} kind={kind} />
+    </span>
+  );
+}
+
+/** The timer adds no motion when the player prefers reduced motion. */
+export function Typing({ name }: { name: string }) {
+  return (
+    <span className="typing" role="status">
+      <span className="typing-dots" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+      </span>
+      {name ? name + ' ' + t('is typing…') : t('People are replying…')}
     </span>
   );
 }
@@ -99,7 +172,11 @@ export function Pic({ a, w }: { a: Id; w: number }) {
 
 export const nameOf = (a: Id) => (a === -1 ? world().me.name : who(world(), a)[0]);
 export const handleOf = (a: Id) => accountHandle(world(), a);
-export const pathOf = (a: Id) => (a === -1 ? '/profile' : '/u/' + a);
+/** A star posting from outside the world (Freeform) opens their catalog page, where you can follow them in. */
+export const pathOf = (a: Id) => {
+  const c = a >= 1000 ? starOf(a) : undefined;
+  return a === -1 ? '/profile' : c ? '/star/' + celebs.indexOf(c) : '/u/' + a;
+};
 
 export function Person({ a, w = 44 }: { a: Id; w?: number }) {
   const go = useNavigate();
@@ -107,8 +184,8 @@ export function Person({ a, w = 44 }: { a: Id; w?: number }) {
     <button
       type="button"
       className="portrait"
-      aria-label={'View ' + (a === -1 ? 'your profile' : nameOf(a))}
-      title={'View ' + (a === -1 ? 'your profile' : nameOf(a))}
+      aria-label={a === -1 ? t('View your profile') : tv('View {name}', { name: nameOf(a) })}
+      title={a === -1 ? t('View your profile') : tv('View {name}', { name: nameOf(a) })}
       onClick={() => go(pathOf(a))}
     >
       <Pic a={a} w={w} />
@@ -140,15 +217,8 @@ const badgePath = (() => {
   }
   return d + 'Z';
 })();
-export const Badge = ({ gold = false }: { gold?: boolean }) => (
-  <svg
-    className={'verified' + (gold ? ' gold' : '')}
-    viewBox="0 0 24 24"
-    width="18"
-    height="18"
-    role="img"
-    aria-label={gold ? 'Verified organisation' : 'Verified account'}
-  >
+export const Badge = () => (
+  <svg className="verified" viewBox="0 0 24 24" width="18" height="18" role="img" aria-label={t('Verified account')}>
     <path d={badgePath} strokeWidth="2.4" strokeLinejoin="round" />
     <path
       d="M7.6 12.4l3 3 5.8-6.2"
@@ -202,11 +272,11 @@ export function FollowButton({ a }: { a: Id }) {
       return open(
         'Unfollow ' + nameOf(a) + '?',
         <>
-          <p>Their posts will leave your Following feed.</p>
+          <p>{t('Their posts will leave your Following feed.')}</p>
           <SheetButton className="primary" onClick={() => setFollow(a, false)}>
-            Unfollow
+            {t('Unfollow')}
           </SheetButton>
-          <SheetButton className="secondary">Cancel</SheetButton>
+          <SheetButton className="secondary">{t('Cancel')}</SheetButton>
         </>,
       );
     setFollow(a, true);
@@ -217,7 +287,16 @@ export function FollowButton({ a }: { a: Id }) {
     </button>
   );
 }
+/** A star from outside the world joins it at 0% trust, followed. */
+function followIn(c: Celeb) {
+  const s = world();
+  if (!castOf(s).some((x) => x[0] === c[0])) addPerson(s, [c[0], c[1], c[5], 0, c[3]], '');
+  commit();
+  say(c[0] + ' is In your world');
+}
 export function setFollow(a: Id, on: boolean) {
+  const c = a >= 1000 && on ? starOf(a) : undefined;
+  if (c) return void followIn(c);
   const s = world();
   s.following = on ? [...new Set([...s.following, a])] : s.following.filter((x) => x !== a);
   commit();

@@ -41,3 +41,96 @@ On 2026-12-07 Milestone 10 was checked. 18 engine tests and the DOM flow pass (n
 - `npm test` core 19, server 7; `npm run typecheck`, `npm run lint`, `npm run build`: clean after regenerating the lockfile.
 - `npm audit`: 0 vulnerabilities (a `glob` override to 15.0.2 for workbox-build; the PWA still precaches 9 files).
 - `npm run dev -w @alter/server` (`tsx watch`) restarts on edits again and answered `/api/status`.
+
+## Gameplay polish review (2026-12-07)
+
+- Chrome and Playwright passed all 17 checks on a fresh save, including 12 widths, the post and story loops, event reroll and rewrite, editing a suggested answer, the next-day feed, exact reply and profile totals, blue mentions, and the player verification threshold.
+- The core and server suites passed 29 tests. These cover save and reload of scheduled follow-ups, meaningful offline event results, a next-day 9 AM transition, verification earned by gaining 10,000 followers, and a mocked Claude rewrite.
+- The hosted and standalone builds passed. The standalone bundle passed a credential-pattern scan. The review used an isolated test origin and made zero paid Claude calls. The Chrome suite used a temporary preview with Vite's command lock bypassed to keep the review preview online.
+
+## Hosted experience pass (2026-12-07)
+
+- `npm test`: 31 passed (22 core, 9 server). Added coverage for mention routing, distinct model output and story context. Provider calls were mocked.
+- `npm run typecheck` and `npm run lint`: passed. `npm run build`: both editions passed. The hosted initial JavaScript chunk is approximately 675 kB minified (224 kB gzip), and Vite reported its chunk-size warning.
+- `npm run e2e`: 17 browser tests passed in Chrome using an isolated preview configuration to bypass an existing Vite preview lock. The suite exercises the standalone build, including 12 viewport widths and save and reload.
+- Hosted theme contrast on panels, calculated with the WCAG sRGB formula. Dark primary text 13.17:1, secondary text 7.38:1, mentions 7.70:1. Light primary text 12.68:1, secondary text 6.12:1, mentions 6.03:1.
+- Hosted Chrome smoke test passed at 390 px and 1280 px with a fresh save, a stubbed AI status, and Wikimedia requests blocked. It covered a bundled themed NPC image, Messi's shared cover and avatar, a Story mention copied into a second recipient's inbox after visible typing, clickable post mentions, exact thread counts and a paced comment, event reroll and rewrite, three editable answers, and a tagged event response the next day.
+- The hosted intro timed out around 5 seconds, could be skipped, stayed dismissed after reload, and was bypassed with reduced motion. The production-style local preview reported Claude ready. No live inference calls were made during checks.
+
+## Blue verification (2026-12-07)
+
+- Hosted Chrome checked the badge fill (`#1d9bf0`) on news, celebrity, and player accounts. A player save with the legacy milestone stayed unverified at 999,999 followers and earned the badge at 1,000,000 total followers.
+- `npm test` passed 31 tests, including the exact cutoff and retaining an earned badge after a follower drop. Typecheck and lint passed. The isolated Chrome end-to-end run passed all 17 tests.
+- `npm run build` passed for the hosted and standalone editions.
+
+## Monochrome and progress update (2026-12-07)
+
+- `npm test` passed 33 tests (24 core and 9 server). Core coverage includes zero starting skills, migration of untouched saves, preserved earned progress, and the 99,999 versus 100,000 verification boundary.
+- `npm run build` passed for the hosted and standalone editions. The isolated Chrome `npm run e2e` run passed all 17 tests, including initial skill percentages, the new milestone, and the blue badge at 100,000.
+- The hosted Chrome smoke check covered intro animation and replay, Skip, reduced motion, both monochrome themes, Pop Pulse's blue badge, and the Progress screen at 390 px. The running preview also showed all five skills at 0% after migrating the existing unplayed save and played the intro on reload.
+- `npm run typecheck` and `npm run lint` passed.
+
+## Audit fixes (2026-12-07, PR #3)
+
+- `npm test`: core 24, server 9. `npm run typecheck`, `npm run lint`, both builds: clean. `npm run e2e`: 17 passed (run with `E2E_PORT` because leftover Codex previews held 4330; the test preview now passes `--bypass-lock`).
+- Live on 127.0.0.1:4317 with the real save (nothing written by the checks): feed avatars went from 3 shared photos to one per person; the intro shows once per session for about 1.4 s; the event placeholder sheet, one blue accent in dark and light mode, full names in the stories bar, the Progress goal and level bars, the phone menu mark and the globe and gear icons were checked by eye at 375 and 1024 px. No sideways scroll.
+- Not checked live: a real Claude event (the placeholder was opened directly) and post times after a real time skip (covered by the engine test; posts already in a save keep their old times).
+
+## Monochrome redesign and polish (2026-12-07, PR #3, commits 022ffbf to b8e0087)
+
+- `npm test`: core 24, server 9. `npm run typecheck`, `npm run lint`, both builds: clean. `E2E_PORT=4364 npm run e2e`: 20 passed. New tests cover the New/Earlier notifications split with Mark all read, the `N` and Ctrl+Enter shortcuts, and 44 px tap areas on every visible control at 375 px. The tap test found the Profile "Edit photo" toggle at 20 px tall; it is now 44 px.
+- Hosted first-load script (`index-*.js`): 677.15 KB / 224.64 KB gzip before, 585.97 KB / 193.47 KB gzip after. Secondary screens are an 18 KB chunk; Motion's animation features are a 53 KB chunk fetched after first paint. `ALTER.html` is still one file with no outside scripts.
+- Live on 127.0.0.1:4317 with the real save (still 53 posts, 66,680 followers afterwards): dark at 1280 px, light and Arabic right-to-left at 375 px, no sideways scroll, the tab underline slides and mirrors in right-to-left, Progress loads as a lazy screen and shows its Main goal label.
+- Not checked live: the error boundary's Reload card (no screen throws on purpose), and Notifications on the real save (opening it marks the notes read; e2e covers it).
+
+Contrast (text on bg / panel / raised; WCAG AA needs 4.5):
+
+| Theme | Text | Ratio |
+| --- | --- | --- |
+| Dark | fg #e7e9ea | 17.24 / 16.44 / 15.38 |
+| Dark | dim #7a7f84 | 5.20 / 4.96 / 4.64 |
+| Dark | mention #1d9bf0 | 7.00 / 6.67 / 6.24 |
+| Dark | danger #f4212e | 5.10 / 4.87 / 4.55 |
+| Dark | repost #00ba7c | 8.31 / 7.93 / 7.42 |
+| Dark | #0f1419 on the #eff3f4 button | 16.57 |
+| Light | fg #0f1419 | 18.51 / 17.52 / 16.57 |
+| Light | dim #536471 | 6.12 / 5.80 / 5.48 |
+| Light | mention #0f6fc6 | 5.11 / 4.84 / 4.57 |
+| Light | danger #d0182a | 5.46 / 5.17 / 4.89 |
+| Light | repost #007a55 | 5.36 / 5.08 / 4.80 |
+| Light | #fff on the #0f1419 button | 18.51 |
+
+## English-only interface (2026-12-07)
+
+- `npm test`: core 24, server 9. `npm run typecheck`, `npm run lint`, both builds: clean. `E2E_PORT=4364 npm run e2e`: 20 passed. The whole-day test now checks that Settings has no Language option and that the light theme survives a reload.
+- Live on 127.0.0.1:4317 with the real save (53 posts afterwards): Settings and the phone drawer have no Language option; Home, Explore and Profile fit at 375 and 1024 px with no error card. The error boundary was checked by making Progress throw on purpose (change not kept): the Reload card showed, the sidebar kept working and the save was untouched.
+
+## 3-second intro (2026-12-07)
+
+- The intro now plays for 3 s on every load (Esc skips it on the website; still off for reduced motion). `npm test` 33, typecheck, lint, both builds clean; `E2E_PORT=4364 npm run e2e`: 20 passed. Live on 127.0.0.1:4317 the intro dialog stayed open about 3 s after each reload.
+- Username auto-fill removed (the e2e join step now types a username). `npm test` 33, typecheck, lint, both builds clean; `E2E_PORT=4364 npm run e2e`: 20 passed.
+- Stories: `npm test` 33 (new check: all 108 stars have their own signature line), lint, typecheck clean; `E2E_PORT=4364 npm run e2e`: 20 passed. On the real save's story bar (6 people), all 6 photos and all 6 lines were different; Sabrina Carpenter and Drake showed their own photos and words. Nothing was written to the save.
+
+## Arabic interface, complete (2026-12-07)
+
+- Reverted the removal, then translated the 150+ strings a TypeScript scan found outside `t()`. `npm test` 33, typecheck, lint, both builds clean; `E2E_PORT=4364 npm run e2e`: 21 passed. The new test switches to Arabic and fails on any English word in interface text on Home, Explore, Notifications, Messages, Progress, Profile, Worlds, Bookmarks and Settings (posts, names and bios are content and excluded).
+- Arab stars in Arabic: `npm test` 34 (new: all 11 have an Arabic name and 6 Arabic lines, and Amr Diab replies in Arabic offline and online-fallback), typecheck, lint clean; `E2E_PORT=4364 npm run e2e`: 22 passed (new: follow Amr Diab, his profile shows عمرو دياب and his story caption is Arabic).
+- MENA music batch: `node scripts/check-stars.mjs data/stars/mena-music.json`: 25 clean (the checker was confirmed to reject a made-up file name and a name already in the game). `npm test` 34, typecheck, lint clean; `E2E_PORT=4364 npm run e2e`: 22 passed. Hosted first-load script unchanged at 195.8 KB gzip.
+- Regional stars (all 10 regions): every batch went through `node scripts/check-stars.mjs --fix` (Wikipedia "Living people", free Commons licences, no duplicates); 770 imported, 903 stars in total. `npm test` 35 (26 core + 9 web), typecheck and lint clean (fixed a comma expression in the checker), `npm run build` OK (offline `ALTER.html` 1.16 MB), `E2E_PORT=4364 npm run e2e`: 22 passed. Not checked live in the browser this round.
+- Freeform, categories, memory, story comments, reply outcomes, check-ins, drift and heads of state: `npm test` 42 (33 core + 9 server; new: Freeform start and drop-ins, trust pace, regions, memory and cross-replies, story comments and reply outcome with the clock unchanged, check-ins by personality and welcome-back, rival drifting to "It's complicated"), typecheck and lint clean, `npm run build` OK (hosted first-load script 211.0 KB gzip, up from 195.8 KB; offline `ALTER.html` 1.22 MB). `E2E_PORT=4364 npm run e2e`: 23 passed (new: Freeform, World leaders + Europe shows Vladimir Putin, follow Taylor Swift at Trust 0, open her story's comments, comment publicly and get an outcome with no next-day button; the offline whole-day test now checks that a reply shows an outcome and the Day label does not change). Found and fixed: the story order reshuffled while stepping through stories.
+- Live with Claude (claude-sonnet-5-5) on a separate test origin, localhost:4319, so the real 127.0.0.1:4317 save was not touched: started a Freeform world, followed Jung Kook, Samuel Eto'o and Gong Li from the feed (each showed Trust 0 / 100), commented publicly on Jung Kook's story, replied under Eto'o's post, then answered Daily Buzz's and Eto'o's replies. Claude answered in character, 2-4 others joined each thread, and Tea Spill pushed back on a "comeback soon" claim by quoting what Jung Kook had said on his story, so characters do use what happened earlier. Each reply showed an outcome ("4 people replied to you on Jung Kook's story", +12 followers, +3 XP, Jung Kook +2 trust) with only "Back to the thread", and the clock stayed at Day 1. Two bugs found and fixed: following a drop-in star posted their first post a second time and left their earlier post under the outside account (`addPerson` now moves their posts and replies to the new account and skips the repeat; new core check); and the story viewer showed "Comments (0)" until reopened (it now redraws once the thread is seeded). After the fixes: `npm test` 42 (33 core + 9 server), typecheck, lint, `npm run build` clean; `E2E_PORT=4364 npm run e2e`: 23 passed.
+
+## PLOT name, logo and intro (2026-12-08)
+
+- `npm test` 42 (33 core + 9 server), typecheck and lint clean, `npm run build` OK (offline `PLOT.html` 1.28 MB, up from 1.22 MB for the logo image and the 3-second song; hosted first-load script 211.4 KB gzip). `E2E_PORT=4364 npm run e2e`: 23 passed (the intro is skipped in test browsers).
+- Live on the test origin localhost:4319, not the real save: the first load showed the dimmed logo and "Tap to enter"; a tap loaded and played `plot-intro.mp3` and the intro closed about 3 s later; a reload in the same tab played it silently with no tap; Esc skipped it. The logo is centred at 1024×768 and fits a 375 px phone. After the rename the tab title, sidebar logo text and icon read PLOT, and the P mark showed in the collapsed sidebar in light mode. The sound itself was not listened to.
+- Song on the start screen: `npm test` 42, typecheck, lint, `npm run build` clean (offline `PLOT.html` 1.50 MB, up from 1.28 MB for the 20-second clip). `E2E_PORT=4364 npm run e2e`: first run 21 passed, 2 failed while the computer was also running the dev server; the rerun passed all 23 (the intro is skipped in test browsers). Live on 127.0.0.1:4317: the browser allowed autoplay, the clip loaded on the start screen, and pressing "Tap to enter" faded the screen out and opened the player's save on Day 4 within about 0.6 s.
+- Phone pass at 375×812 on 127.0.0.1:4317 (looking only, nothing posted): Home, Explore, Messages, Notifications, the side menu, Profile and the post composer all fit and read well. Two bugs found and fixed: on a slow load the intro showed a broken-image "PLOT" label and a grey box before the logo arrived (the logo is now inlined in the page, 7 KB); and the P mark in the phone Home header was pinned over the Day clock, because the game styles every `<i>` in a header as an unread dot (the mark is now a `<span>`). typecheck, lint, `npm test` 42 and `npm run build` clean.
+- Full check pass on a separate test origin over Wi-Fi (not the real save), with Claude on. At 375×812: new player and world, every screen, a post outcome, a DM, the next day, replying under Cardi B's post (outcome shown, clock stayed at 12:00), a story with comments, Notifications, Progress, Worlds and Settings. Also checked at 1280×800, in light mode and in Arabic. The fixes are listed in PROGRESS.md. After the fixes: `npm test` 42 (33 core + 9 server), typecheck, lint and `npm run build` clean (offline `PLOT.html` 1.50 MB); `E2E_PORT=4364 npm run e2e`: the first run failed and its output was cut off, the rerun passed all 23. Not fixed: a story photo comes from a pool that fits the person, and Claude writes the caption separately, so the two can disagree (a cake caption over a books photo).
+
+## Going public (2026-12-08)
+
+- `node scripts/credits.mjs`: 1,173 Commons files found in the code, all 1,173 with author and licence from the Commons API (the script waits and retries when Commons rate-limits). File names that contain escaped quotes are read whole.
+- `npm test` 42 (33 core + 9 server), typecheck and lint clean, `npm run build` OK (offline `PLOT.html` 1.50 MB). `E2E_PORT=4364 npm run e2e`: the first run caught "CREDITS", "Google" and "Gemini" in the Arabic About text; they are names, so they were added to the test's list of allowed words; rerun: 23 passed.
+- Before publishing: no Anthropic API key in any commit, no personal email in the history (every commit uses the GitHub noreply address), `.env` and the chat log were never committed, and the one Wi-Fi address in the docs was removed.
+- Not checked yet: the `Play online` workflow. It can only run once the repo is public and Pages is set to "GitHub Actions".

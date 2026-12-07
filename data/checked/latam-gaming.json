@@ -1,0 +1,136 @@
+{
+ "region": "latam",
+ "category": "gaming",
+ "stars": [
+  {
+   "name": "Fernanfloo",
+   "bio": "Gaming YouTuber · El Salvador",
+   "f": 45000000,
+   "post": "New video soon 🎮",
+   "lines": [
+    "Recording",
+    "Edit",
+    "New game",
+    "Gracias",
+    "Setup",
+    "Behind the scenes"
+   ],
+   "language": "en",
+   "followers": 45000000,
+   "first_post": "New video soon 🎮",
+   "story_lines": [
+    "Recording",
+    "Edit",
+    "New game",
+    "Gracias",
+    "Setup",
+    "Behind the scenes"
+   ],
+   "photo": "Fernanfloo Creatour Social Media Day.jpg"
+  },
+  {
+   "name": "JuegaGerman",
+   "bio": "Gaming YouTuber · Chile",
+   "f": 50000000,
+   "post": "Holaaa, new video 🎮",
+   "lines": [
+    "Recording",
+    "Edit",
+    "Horror game",
+    "Gracias",
+    "Studio",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 50000000,
+   "first_post": "Holaaa, new video 🎮",
+   "story_lines": [
+    "Recording",
+    "Edit",
+    "Horror game",
+    "Gracias",
+    "Studio",
+    "Family"
+   ],
+   "photo": "German Garmendia 2023.png"
+  },
+  {
+   "name": "Coscu",
+   "bio": "Streamer · Argentina",
+   "f": 10000000,
+   "post": "Stream starting!",
+   "lines": [
+    "Stream",
+    "Event",
+    "Gaming",
+    "Gracias",
+    "Setup",
+    "Football"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Stream starting!",
+   "story_lines": [
+    "Stream",
+    "Event",
+    "Gaming",
+    "Gracias",
+    "Setup",
+    "Football"
+   ],
+   "photo": "Coscu in 2021.jpg"
+  },
+  {
+   "name": "Gaules",
+   "bio": "Streamer · Brazil",
+   "f": 10000000,
+   "post": "Tribo, live now!",
+   "lines": [
+    "Stream",
+    "CS match",
+    "Reacting",
+    "Obrigado",
+    "Setup",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Tribo, live now!",
+   "story_lines": [
+    "Stream",
+    "CS match",
+    "Reacting",
+    "Obrigado",
+    "Setup",
+    "Coffee"
+   ],
+   "skip": "not in Living people"
+  },
+  {
+   "name": "Alanzoka",
+   "bio": "Streamer · Brazil",
+   "f": 10000000,
+   "post": "New game today.",
+   "lines": [
+    "Stream",
+    "New game",
+    "Edit",
+    "Obrigado",
+    "Setup",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "New game today.",
+   "story_lines": [
+    "Stream",
+    "New game",
+    "Edit",
+    "Obrigado",
+    "Setup",
+    "Coffee"
+   ],
+   "photo": "Alanzoka 2021.png"
+  }
+ ]
+}

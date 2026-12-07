@@ -4,10 +4,11 @@ import { expect, test, type Page } from '@playwright/test';
 const widths = [320, 360, 375, 390, 393, 412, 430, 768, 1024, 1280, 1440, 1920];
 
 async function join(page: Page, world = 'Football & Sports') {
-  await page.goto('ALTER.html');
+  await page.goto('PLOT.html');
   await page.evaluate(() => localStorage.setItem('alter.photos', 'off'));
   await page.reload();
   await page.fill('#name', 'Sam Test');
+  await page.fill('#handle', 'sam.test');
   await page.fill('#bio', 'A fictional sports writer');
   await page.click('#join button.primary');
   await page.locator('.worldcard', { hasText: world }).click();
@@ -20,7 +21,7 @@ const go = (page: Page, path: string) => page.evaluate((p) => (location.hash = '
 for (const width of widths)
   test(`fits at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 840 });
-    await page.goto('ALTER.html');
+    await page.goto('PLOT.html');
     expect(await fits(page)).toBe(true);
     await join(page);
     for (const path of [
@@ -58,8 +59,14 @@ test('a whole day, offline', async ({ page }) => {
   // Open a post and reply under it.
   await page.locator('#feed article .copy').first().click();
   await page.fill('#reply input', 'Great take');
+  const day = await page.locator('.main header').first().textContent();
   await page.click('#reply button');
+  // Replying gives an outcome with no next-day button, and the day does not move.
+  await expect(sheet(page).locator('.outcome')).toContainText('replied to you');
+  await expect(sheet(page).locator('.nextday')).toHaveCount(0);
+  await sheet(page).locator('.primary.full').click();
   await expect(page.locator('.thread .comment', { hasText: 'Great take' }).first()).toBeVisible();
+  expect(await page.locator('.main header').first().textContent()).toBe(day);
   await page.click('[data-a="back"]');
 
   // Follow a star from Explore, open their profile, message them.
@@ -76,7 +83,8 @@ test('a whole day, offline', async ({ page }) => {
   // A sudden event and a chosen answer.
   await go(page, '/');
   await page.locator('.rail-actions button').nth(1).click();
-  await sheet(page).locator('.option').first().click();
+  await sheet(page).locator('.event-choices .option').first().click();
+  await sheet(page).getByRole('button', { name: 'Send response' }).click();
   await expect(sheet(page).locator('.outcome')).toBeVisible();
   await sheet(page).locator('header button').click();
 
@@ -117,6 +125,23 @@ test('a whole day, offline', async ({ page }) => {
     ),
   ).toBe(true);
   expect(errors).toEqual([]);
+});
+
+test('an Arab star posts stories in Arabic', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await join(page, 'Pop Stars');
+  await go(page, '/explore');
+  await page.fill('#search', 'Amr Diab');
+  await page.locator('#stars .account', { hasText: 'Amr Diab' }).locator('.follow').click();
+  await page.locator('#stars .account', { hasText: 'Amr Diab' }).locator('.row').click();
+  await expect(page.locator('.profile .native-name')).toHaveText('عمرو دياب');
+  // Regional stars load after the first screen and are searchable like the built-in ones.
+  await go(page, '/explore');
+  await page.fill('#search', 'Yassine Bounou');
+  await expect(page.locator('#stars .account', { hasText: 'Yassine Bounou' })).toBeVisible();
+  await go(page, '/');
+  await page.getByRole('button', { name: 'View story by Amr Diab' }).click();
+  await expect(page.locator('dialog.story-viewer[open] .story strong')).toHaveText(/[ء-ي]/);
 });
 
 test('stories: open, step, pause, reply', async ({ page }) => {
@@ -175,12 +200,207 @@ test('a new profile photo is positioned, saved and restorable', async ({ page })
   await expect(page.locator('.profile-top .face img')).toHaveCount(0);
 });
 
-test('an event answered in your own words', async ({ page }) => {
+test('reroll and rewrite an event, edit an answer, publish reactions tomorrow', async ({ page }) => {
   await join(page);
   await page.locator('.quick [aria-label="Start an event"]').click();
-  await expect(sheet(page).locator('.option').first()).toBeVisible();
-  await sheet(page).locator('#own').fill('I call a press conference and tell the truth');
-  await sheet(page).locator('#pick button.primary').click();
+  const event = sheet(page);
+  const first = await event.locator('#dialog-title').innerText();
+  await event.getByRole('button', { name: 'Reroll' }).click();
+  await expect(event.locator('#dialog-title')).not.toHaveText(first);
+  await event.getByRole('button', { name: 'Rewrite event' }).click();
+  await event.locator('#event-title').fill('A radio interview');
+  await event.locator('#event-story').fill('A producer invites you to explain your announcement live.');
+  await event.getByRole('button', { name: 'Update event' }).click();
+  await expect(event.locator('#dialog-title')).toHaveText('A radio interview');
+  const choices = event.locator('.event-choices button');
+  await expect(choices).toHaveCount(3);
+  const picked = await choices.first().innerText();
+  const before = await page.locator('#feed article').count();
+  await choices.first().click();
+  await expect(event.locator('#own')).toHaveValue(picked);
+  const custom = 'Cancel the interview and donate the appearance fee.';
+  await event.locator('#own').fill(custom);
+  await event.getByRole('button', { name: 'Send response' }).click();
+  await expect(event.locator('.outcome')).toContainText(custom);
+  await expect(page.locator('#feed article')).toHaveCount(before);
+  await event.locator('.nextday').click();
+  await expect(event.locator('.daycard')).toContainText('Day 2');
+  await event.locator('.primary.full').click();
+  await expect(page.locator('#feed article').first()).toContainText(custom);
+  await expect(page.locator('.day').filter({ hasText: 'Yesterday' })).toBeVisible();
+});
+
+test('profile totals and blue mentions match the actual actions', async ({ page }) => {
+  await join(page);
+  await go(page, '/progress');
+  await expect(page.locator('.progress .stat b')).toHaveText(['0%', '0%', '0%', '0%', '0%']);
+  await expect(page.getByRole('meter', { name: 'Clout' })).toHaveAttribute('aria-valuenow', '0');
+  await expect(page.locator('.pad.progress')).toContainText('Reach 100,000 followers for verification');
+  await go(page, '/explore');
+  await page.fill('#search', 'Cristiano Ronaldo');
+  await page.locator('#stars .account', { hasText: 'Cristiano Ronaldo' }).locator('.follow').click();
+  await go(page, '/profile');
+  const counts = page.locator('.profile-counts b');
+  await expect(counts.nth(1)).toHaveText('1');
+  await expect(counts.nth(2)).toHaveText('0');
+
+  await go(page, '/');
+  await page.click('.quick .grow');
+  await page.fill('#publish textarea', '@cristiano.ronaldo did you see our training session?');
+  await page.click('#publish button.primary');
   await expect(sheet(page).locator('.outcome')).toBeVisible();
-  await expect(sheet(page).locator('.nextday')).toBeVisible();
+  await sheet(page).getByRole('button', { name: 'Close' }).click();
+  const playerPost = page.locator('#feed article').first();
+  await expect(playerPost.locator('.mention').first()).toHaveCSS('color', 'rgb(29, 155, 240)');
+  const displayedReplies = Number(await playerPost.locator('.reply').innerText());
+  expect(displayedReplies).toBeGreaterThan(0);
+  await playerPost.locator('.reply').click();
+  await expect(page.locator('.thread .comment')).toHaveCount(displayedReplies);
+
+  await go(page, '/profile');
+  await expect(counts.nth(2)).toHaveText('1');
+  await expect(page.locator('.profile h2 .verified')).toHaveCount(0);
+  await page.evaluate(() => {
+    const slot = JSON.parse(localStorage.getItem('alter.afterhours.1')!);
+    slot.s.followers = 100_000;
+    localStorage.setItem('alter.afterhours.1', JSON.stringify(slot));
+  });
+  await page.reload();
+  await expect(page.locator('.profile h2 .verified')).toHaveCSS('fill', 'rgb(29, 155, 240)');
+});
+
+test('notifications split into New and Earlier, and Mark all read clears them', async ({ page }) => {
+  await join(page);
+  await page.click('.quick .grow');
+  await page.fill('#publish textarea', 'First post here');
+  await page.click('#publish button.primary');
+  await expect(sheet(page).locator('.outcome')).toBeVisible();
+  await sheet(page).getByRole('button', { name: 'Close' }).click();
+  await expect(page.locator('nav.desktop-nav .notes i')).toBeVisible();
+  await go(page, '/notifications');
+  await expect(page.locator('.notes-head h4')).toHaveText('New');
+  expect(await page.locator('.notice.unread').count()).toBeGreaterThan(0);
+  await expect(page.locator('nav.desktop-nav .notes i')).toHaveCount(0);
+  await page.locator('.mark-read').click();
+  await expect(page.locator('.notice.unread')).toHaveCount(0);
+  await expect(page.locator('.notes-head')).toHaveCount(0);
+});
+
+test('N opens the composer and Ctrl+Enter posts', async ({ page }) => {
+  await join(page);
+  await page.keyboard.press('n');
+  await page.fill('#publish textarea', 'Posted from the keyboard');
+  await page.keyboard.press('Control+Enter');
+  await expect(sheet(page).locator('.outcome')).toContainText('Heat');
+  // N does nothing while a sheet is open or a field is focused.
+  await page.keyboard.press('n');
+  await expect(page.locator('#publish')).toHaveCount(0);
+});
+
+test('every visible control on a 375px phone has a 44px tap area', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await join(page);
+  for (const path of ['/', '/explore', '/notifications', '/progress', '/profile']) {
+    await go(page, path);
+    await expect(page.locator('.main header h3')).toBeVisible();
+    const small = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>('button, a[href], summary')]
+        .filter((b) => {
+          const r = b.getBoundingClientRect();
+          return r.width && r.height && r.bottom > 0 && r.top < innerHeight && !b.closest('.by');
+        })
+        .map((b) => {
+          const r = b.getBoundingClientRect(),
+            p = getComputedStyle(b, '::before'),
+            hit = p.content !== 'none' && getComputedStyle(b).position !== 'static';
+          const h = hit ? r.height - parseFloat(p.top) - parseFloat(p.bottom) : r.height,
+            w = hit ? r.width - parseFloat(p.left) - parseFloat(p.right) : r.width;
+          return Math.min(h, w) < 43.5
+            ? `${b.className || b.tagName} ${b.textContent?.trim().slice(0, 20)} ${Math.round(w)}x${Math.round(h)}`
+            : '';
+        })
+        .filter(Boolean),
+    );
+    expect(small, path).toEqual([]);
+  }
+});
+
+test('Arabic shows no English interface text', async ({ page }) => {
+  await join(page);
+  await page.locator('nav.desktop-nav .settings').click();
+  await sheet(page).locator('.option', { hasText: 'Language' }).click();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  // Interface only: posts, people's names, bios and chat bubbles are content, not interface.
+  const english = () =>
+    page.evaluate(() => {
+      const skip =
+        'article, .row, .account, .notice .grow b, .bubble, .story, .who, .mention, .worldcard, .profile-top, .history, .rail h2, .goal-card h2, .profile h2, .profile-bio, .profile small[dir=ltr], .stories, .trend, #toast';
+      const allow =
+        /^(PLOT|Claude|XP|Wikimedia|Commons|CREDITS|Google|Gemini|CC|BY|SA|Dubai|After|Hours|English|PM|AM|Sam|Test|npm|run|dev)$/; // Sam Test is the test player; npm run dev is a command.
+      const words = new Set<string>();
+      for (const el of document.querySelectorAll<HTMLElement>(
+        'button, h2, h3, h4, label, small, .empty, p, summary, [aria-label], [placeholder], [title]',
+      )) {
+        if (el.closest(skip) || !el.getClientRects().length) continue;
+        const own = [...el.childNodes]
+          .filter((n) => n.nodeType === 3)
+          .map((n) => n.textContent)
+          .join(' ');
+        const text = [
+          own,
+          el.getAttribute('aria-label'),
+          el.getAttribute('placeholder'),
+          el.getAttribute('title'),
+        ].join(' ');
+        for (const w of text.match(/[A-Za-z]{3,}/g) || []) if (!allow.test(w)) words.add(w);
+      }
+      return [...words];
+    });
+  for (const path of [
+    '/',
+    '/explore',
+    '/notifications',
+    '/messages',
+    '/progress',
+    '/profile',
+    '/worlds',
+    '/bookmarks',
+  ]) {
+    await go(page, path);
+    await expect(page.locator('.main header h3')).toBeVisible();
+    await expect(page.locator('.main [aria-busy]')).toHaveCount(0);
+    expect(await english(), path).toEqual([]);
+  }
+  await page.locator('nav.desktop-nav .settings').click();
+  expect(await english(), 'settings').toEqual([]);
+});
+
+test('Freeform: find a leader by category, follow at 0%, comment on a story', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await join(page, 'Freeform');
+  // Stars drop in from outside the world.
+  await expect(page.locator('#feed article .verified').first()).toBeVisible();
+  await go(page, '/explore');
+  await page.locator('.filters button', { hasText: 'World leaders' }).click();
+  await page.locator('.filters.regions button', { hasText: 'Europe' }).click();
+  const macron = page.locator('#stars .account', { hasText: 'Vladimir Putin' });
+  await expect(macron).toBeVisible();
+  await expect(page.locator('#stars .account', { hasText: 'Taylor Swift' })).toHaveCount(0);
+  await page.locator('.filters button', { hasText: 'For you' }).click(); // back to all types
+  await page.locator('.filters.regions button', { hasText: 'Europe' }).click(); // and all regions
+  await page.fill('#search', 'Taylor Swift');
+  await page.locator('#stars .account', { hasText: 'Taylor Swift' }).locator('.follow').click();
+  await page.locator('#stars .account', { hasText: 'Taylor Swift' }).locator('.row').click();
+  await expect(page.getByText('Trust 0 / 100').first()).toBeAttached(); // inside Account details
+  await go(page, '/');
+  await page.getByRole('button', { name: 'View story by Taylor Swift' }).click();
+  const viewer = page.locator('dialog.story-viewer[open]');
+  await viewer.locator('.story-comments-toggle').click();
+  await expect(viewer.locator('.story-comments p').first()).toBeVisible();
+  await viewer.locator('.story-mode input').check();
+  await viewer.locator('#sreply input').fill('obsessed with this');
+  await viewer.locator('#sreply button').click();
+  await expect(sheet(page).locator('.outcome')).toContainText('story');
+  await expect(sheet(page).locator('.nextday')).toHaveCount(0);
 });

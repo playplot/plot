@@ -1,0 +1,84 @@
+{
+ "region": "sea_oceania",
+ "category": "culture",
+ "stars": [
+  {
+   "name": "Curtis Stone",
+   "bio": "Chef · Australia",
+   "f": 1000000,
+   "post": "Market to table.",
+   "lines": [
+    "Kitchen",
+    "Market",
+    "Filming",
+    "Thank you",
+    "Restaurant",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Market to table.",
+   "story_lines": [
+    "Kitchen",
+    "Market",
+    "Filming",
+    "Thank you",
+    "Restaurant",
+    "Family"
+   ],
+   "photo": "Curtis Stone 2012.jpg"
+  },
+  {
+   "name": "Poh Ling Yeow",
+   "bio": "Cook · artist · Australia",
+   "f": 500000,
+   "post": "Painting, then baking.",
+   "lines": [
+    "Baking",
+    "Painting",
+    "Filming",
+    "Thank you",
+    "Market",
+    "Garden"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "Painting, then baking.",
+   "story_lines": [
+    "Baking",
+    "Painting",
+    "Filming",
+    "Thank you",
+    "Market",
+    "Garden"
+   ],
+   "photo": "Poh Ling Yeow in May 2013 (cropped).jpg"
+  },
+  {
+   "name": "Peter Jackson",
+   "bio": "Filmmaker · New Zealand",
+   "f": 1000000,
+   "post": "Restoring old film.",
+   "lines": [
+    "Edit",
+    "Set",
+    "Workshop",
+    "Thank you",
+    "Planes",
+    "Archive"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Restoring old film.",
+   "story_lines": [
+    "Edit",
+    "Set",
+    "Workshop",
+    "Thank you",
+    "Planes",
+    "Archive"
+   ],
+   "photo": "Peter Jackson SDCC 2014.jpg"
+  }
+ ]
+}

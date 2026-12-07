@@ -1,0 +1,201 @@
+{
+ "region": "south_asia",
+ "category": "leaders",
+ "stars": [
+  {
+   "name": "Droupadi Murmu",
+   "leader_type": "head_of_state",
+   "bio": "President · India",
+   "f": 5000000,
+   "post": "Warm greetings to everyone in India.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Asif Ali Zardari",
+   "leader_type": "head_of_state",
+   "bio": "President · Pakistan",
+   "f": 2000000,
+   "post": "Warm greetings to everyone in Pakistan.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Anura Kumara Dissanayake",
+   "leader_type": "head_of_state",
+   "bio": "President · Sri Lanka",
+   "f": 1000000,
+   "post": "Warm greetings to everyone in Sri Lanka.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Harini Amarasuriya",
+   "leader_type": "head_of_state",
+   "bio": "Prime Minister · Sri Lanka",
+   "f": 300000,
+   "post": "Warm greetings to everyone in Sri Lanka.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Mohamed Muizzu",
+   "leader_type": "head_of_state",
+   "bio": "President · Maldives",
+   "f": 300000,
+   "post": "Warm greetings to everyone in Maldives.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Tshering Tobgay",
+   "leader_type": "head_of_state",
+   "bio": "Prime Minister · Bhutan",
+   "f": 300000,
+   "post": "Warm greetings to everyone in Bhutan.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Jigme Khesar Namgyel Wangchuck",
+   "leader_type": "head_of_state",
+   "bio": "King · Bhutan",
+   "f": 1000000,
+   "post": "Warm greetings to everyone in Bhutan.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Meeting young people today",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Hibatullah Akhundzada",
+   "leader_type": "head_of_state",
+   "bio": "Supreme Leader · Afghanistan",
+   "f": 100000,
+   "post": "Warm greetings to everyone in Afghanistan.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Kassym-Jomart Tokayev",
+   "leader_type": "head_of_state",
+   "bio": "President · Kazakhstan",
+   "f": 1000000,
+   "post": "Warm greetings to everyone in Kazakhstan.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Shavkat Mirziyoyev",
+   "leader_type": "head_of_state",
+   "bio": "President · Uzbekistan",
+   "f": 1000000,
+   "post": "Warm greetings to everyone in Uzbekistan.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Sadyr Japarov",
+   "leader_type": "head_of_state",
+   "bio": "President · Kyrgyzstan",
+   "f": 500000,
+   "post": "Warm greetings to everyone in Kyrgyzstan.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Emomali Rahmon",
+   "leader_type": "head_of_state",
+   "bio": "President · Tajikistan",
+   "f": 200000,
+   "post": "Warm greetings to everyone in Tajikistan.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Serdar Berdimuhamedow",
+   "leader_type": "head_of_state",
+   "bio": "President · Turkmenistan",
+   "f": 100000,
+   "post": "Warm greetings to everyone in Turkmenistan.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  }
+ ]
+}

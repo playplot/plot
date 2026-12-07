@@ -1,0 +1,474 @@
+{
+ "region": "japan_korea",
+ "category": "film_tv",
+ "stars": [
+  {
+   "name": "Lee Min-ho",
+   "bio": "Actor · Korea",
+   "f": 30000000,
+   "post": "Thank you for waiting.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Fan meeting",
+    "Shoot"
+   ],
+   "language": "en",
+   "followers": 30000000,
+   "first_post": "Thank you for waiting.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Fan meeting",
+    "Shoot"
+   ],
+   "photo": "TIFF-2026-THE-ASSASSINS-LEE-MIN-HO-02.png"
+  },
+  {
+   "name": "Park Seo-joon",
+   "bio": "Actor · Korea",
+   "f": 20000000,
+   "post": "Back on set.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "Back on set.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Coffee"
+   ],
+   "photo": "Park Seo-joon in March 2026.png"
+  },
+  {
+   "name": "Song Joong-ki",
+   "bio": "Actor · Korea",
+   "f": 5000000,
+   "post": "New drama soon.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Family",
+    "Thank you",
+    "Premiere",
+    "Football"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "New drama soon.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Family",
+    "Thank you",
+    "Premiere",
+    "Football"
+   ],
+   "photo": "Song Joong-ki at Style Icon Asia 2016.jpg"
+  },
+  {
+   "name": "Hyun Bin",
+   "bio": "Actor · Korea",
+   "f": 5000000,
+   "post": "Set day.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Family",
+    "Thank you",
+    "Premiere",
+    "Gym"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Set day.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Family",
+    "Thank you",
+    "Premiere",
+    "Gym"
+   ],
+   "photo": "Hyun Bin at the 2024 Toronto International Film Festival 2 (cropped).jpg"
+  },
+  {
+   "name": "Son Ye-jin",
+   "bio": "Actress · Korea",
+   "f": 10000000,
+   "post": "Thank you always.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Family",
+    "Thank you",
+    "Premiere",
+    "Shoot"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Thank you always.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Family",
+    "Thank you",
+    "Premiere",
+    "Shoot"
+   ],
+   "photo": "Son Ye-jin in May 2026.png"
+  },
+  {
+   "name": "Bae Suzy",
+   "bio": "Actress · singer · Korea",
+   "f": 15000000,
+   "post": "Shooting today.",
+   "lines": [
+    "Set day",
+    "Shoot",
+    "Studio",
+    "Thank you",
+    "Premiere",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Shooting today.",
+   "story_lines": [
+    "Set day",
+    "Shoot",
+    "Studio",
+    "Thank you",
+    "Premiere",
+    "Coffee"
+   ],
+   "photo": "Suzy at the Longines 2026 new product presentation, 25 March 2026 04.png"
+  },
+  {
+   "name": "Lee Jung-jae",
+   "bio": "Actor · Korea",
+   "f": 5000000,
+   "post": "Round 2 begins.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Premiere",
+    "Thank you",
+    "Shoot",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Round 2 begins.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Premiere",
+    "Thank you",
+    "Shoot",
+    "Coffee"
+   ],
+   "photo": "240305 Lee Jung-jae (cropped).jpg"
+  },
+  {
+   "name": "Gong Yoo",
+   "bio": "Actor · Korea",
+   "f": 3000000,
+   "post": "Quiet day.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Premiere",
+    "Thank you",
+    "Coffee",
+    "Reading"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Quiet day.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Premiere",
+    "Thank you",
+    "Coffee",
+    "Reading"
+   ],
+   "photo": "Gong Yoo in 2021 - 3.png"
+  },
+  {
+   "name": "Park Bo-gum",
+   "bio": "Actor · Korea",
+   "f": 10000000,
+   "post": "Piano break on set.",
+   "lines": [
+    "Set day",
+    "Piano",
+    "Script read",
+    "Thank you",
+    "Fan meeting",
+    "Premiere"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Piano break on set.",
+   "story_lines": [
+    "Set day",
+    "Piano",
+    "Script read",
+    "Thank you",
+    "Fan meeting",
+    "Premiere"
+   ],
+   "photo": "Park Bo-gum 박보검 朴寶劍 for Marie Claire Korea, April 2025 4.png"
+  },
+  {
+   "name": "Kim Soo-hyun",
+   "bio": "Actor · Korea",
+   "f": 20000000,
+   "post": "Thank you for watching.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Fan meeting",
+    "Shoot"
+   ],
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "Thank you for watching.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Fan meeting",
+    "Shoot"
+   ],
+   "photo": "Kim Soo-hyun in August 2024 - 2.png"
+  },
+  {
+   "name": "Ma Dong-seok",
+   "bio": "Actor · Korea",
+   "f": 3000000,
+   "post": "Training then filming.",
+   "lines": [
+    "Set day",
+    "Boxing",
+    "Script read",
+    "Thank you",
+    "Premiere",
+    "Gym"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Training then filming.",
+   "story_lines": [
+    "Set day",
+    "Boxing",
+    "Script read",
+    "Thank you",
+    "Premiere",
+    "Gym"
+   ],
+   "photo": "Don Lee by Gage Skidmore.jpg"
+  },
+  {
+   "name": "Jun Ji-hyun",
+   "bio": "Actress · Korea",
+   "f": 3000000,
+   "post": "Shoot day.",
+   "lines": [
+    "Set day",
+    "Shoot",
+    "Family",
+    "Thank you",
+    "Premiere",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Shoot day.",
+   "story_lines": [
+    "Set day",
+    "Shoot",
+    "Family",
+    "Thank you",
+    "Premiere",
+    "Coffee"
+   ],
+   "photo": "Jun Ji-hyun in April 2026.png"
+  },
+  {
+   "name": "Bong Joon-ho",
+   "bio": "Director · Korea",
+   "f": 500000,
+   "post": "Storyboards all day.",
+   "lines": [
+    "Storyboards",
+    "Set day",
+    "Edit",
+    "Thank you",
+    "Premiere",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "Storyboards all day.",
+   "story_lines": [
+    "Storyboards",
+    "Set day",
+    "Edit",
+    "Thank you",
+    "Premiere",
+    "Coffee"
+   ],
+   "photo": "Bong Joon Ho at Busan Film Festival, smaller (cropped).jpg"
+  },
+  {
+   "name": "Park Chan-wook",
+   "bio": "Director · Korea",
+   "f": 300000,
+   "post": "Editing.",
+   "lines": [
+    "Edit",
+    "Set day",
+    "Storyboards",
+    "Thank you",
+    "Premiere",
+    "Photography"
+   ],
+   "language": "en",
+   "followers": 300000,
+   "first_post": "Editing.",
+   "story_lines": [
+    "Edit",
+    "Set day",
+    "Storyboards",
+    "Thank you",
+    "Premiere",
+    "Photography"
+   ],
+   "photo": "Park Chan-wook, 2026 Cannes Film Festival.jpg"
+  },
+  {
+   "name": "Ken Watanabe",
+   "bio": "Actor · Japan",
+   "f": 1000000,
+   "post": "Back on set.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Golf",
+    "Thank you",
+    "Premiere",
+    "Tea"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Back on set.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Golf",
+    "Thank you",
+    "Premiere",
+    "Tea"
+   ],
+   "photo": "Ken Watanabe 20220615.jpg"
+  },
+  {
+   "name": "Hiroyuki Sanada",
+   "bio": "Actor · producer · Japan",
+   "f": 2000000,
+   "post": "Thank you for watching.",
+   "lines": [
+    "Set day",
+    "Sword practice",
+    "Edit",
+    "Thank you",
+    "Premiere",
+    "Tea"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Thank you for watching.",
+   "story_lines": [
+    "Set day",
+    "Sword practice",
+    "Edit",
+    "Thank you",
+    "Premiere",
+    "Tea"
+   ],
+   "photo": "Hiroyuki Sanada 20240220.jpg"
+  },
+  {
+   "name": "Kento Yamazaki",
+   "bio": "Actor · Japan",
+   "f": 5000000,
+   "post": "Filming today.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Filming today.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Coffee"
+   ],
+   "photo": "Kingdom+Singapore+Premiere+Press+Conference+caagvhp5Gwax.jpg"
+  },
+  {
+   "name": "Haruka Ayase",
+   "bio": "Actress · Japan",
+   "f": 3000000,
+   "post": "Shoot today.",
+   "lines": [
+    "Set day",
+    "Shoot",
+    "Cooking",
+    "Thank you",
+    "Premiere",
+    "Tea"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Shoot today.",
+   "story_lines": [
+    "Set day",
+    "Shoot",
+    "Cooking",
+    "Thank you",
+    "Premiere",
+    "Tea"
+   ],
+   "photo": "Ayase Haruka from \"Route29\" at Red Carpet of the Tokyo International Film Festival 2024 (54578012879) (cropped).jpg"
+  }
+ ]
+}

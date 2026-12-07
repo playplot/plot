@@ -1,0 +1,405 @@
+{
+ "region": "europe",
+ "category": "creators",
+ "stars": [
+  {
+   "name": "Ibai Llanos",
+   "bio": "Streamer · Spain",
+   "f": 20000000,
+   "post": "Evento nuevo, preparaos 🎉",
+   "lines": [
+    "Stream",
+    "Event planning",
+    "Football",
+    "Gracias",
+    "Studio",
+    "Food"
+   ],
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "Evento nuevo, preparaos 🎉",
+   "story_lines": [
+    "Stream",
+    "Event planning",
+    "Football",
+    "Gracias",
+    "Studio",
+    "Food"
+   ],
+   "photo": "Así fue la Presentación de la Velada del Año 5 24.jpg"
+  },
+  {
+   "name": "AuronPlay",
+   "bio": "Streamer · Spain",
+   "g": "gaming",
+   "f": 30000000,
+   "post": "Directo en un rato.",
+   "lines": [
+    "Stream",
+    "Gaming",
+    "Reacting",
+    "Gracias",
+    "Setup",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 30000000,
+   "first_post": "Directo en un rato.",
+   "story_lines": [
+    "Stream",
+    "Gaming",
+    "Reacting",
+    "Gracias",
+    "Setup",
+    "Family"
+   ],
+   "photo": "AuronPlay (2014).jpg"
+  },
+  {
+   "name": "El Rubius",
+   "w": "Rubén Doblas Gundersen",
+   "bio": "YouTuber · Spain",
+   "g": "gaming",
+   "f": 40000000,
+   "post": "Video nuevo 🎮",
+   "lines": [
+    "Recording",
+    "Edit",
+    "Gaming",
+    "Gracias",
+    "Setup",
+    "Anime"
+   ],
+   "wikipedia_title": "Rubén Doblas Gundersen",
+   "language": "en",
+   "followers": 40000000,
+   "first_post": "Video nuevo 🎮",
+   "story_lines": [
+    "Recording",
+    "Edit",
+    "Gaming",
+    "Gracias",
+    "Setup",
+    "Anime"
+   ],
+   "photo": "El Rubius en el Festival de cinema de Sitges 2018 (recorte).jpg"
+  },
+  {
+   "name": "TheGrefg",
+   "bio": "Streamer · Spain",
+   "g": "gaming",
+   "f": 20000000,
+   "post": "Live soon.",
+   "lines": [
+    "Stream",
+    "Gaming",
+    "Gym",
+    "Gracias",
+    "Setup",
+    "Edit"
+   ],
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "Live soon.",
+   "story_lines": [
+    "Stream",
+    "Gaming",
+    "Gym",
+    "Gracias",
+    "Setup",
+    "Edit"
+   ],
+   "photo": "TheGrefg en el torneo de pádel de Ibai (2021).png"
+  },
+  {
+   "name": "Squeezie",
+   "bio": "YouTuber · France",
+   "f": 20000000,
+   "post": "Nouvelle vidéo !",
+   "lines": [
+    "Recording",
+    "Edit",
+    "Gaming",
+    "Merci",
+    "Studio",
+    "Event"
+   ],
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "Nouvelle vidéo !",
+   "story_lines": [
+    "Recording",
+    "Edit",
+    "Gaming",
+    "Merci",
+    "Studio",
+    "Event"
+   ],
+   "photo": "Squeezie Zack en Roue Libre 2025.png"
+  },
+  {
+   "name": "Jay Shetty",
+   "bio": "Podcast host · author",
+   "f": 15000000,
+   "post": "Think like a monk, act with kindness.",
+   "lines": [
+    "Podcast",
+    "Meditation",
+    "Writing",
+    "Thank you",
+    "Tea",
+    "Workshop"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Think like a monk, act with kindness.",
+   "story_lines": [
+    "Podcast",
+    "Meditation",
+    "Writing",
+    "Thank you",
+    "Tea",
+    "Workshop"
+   ],
+   "photo": "Jay Shetty Headshot 2021.jpg"
+  },
+  {
+   "name": "Molly-Mae Hague",
+   "bio": "Creator · UK",
+   "f": 7000000,
+   "post": "Day in the life vlog up.",
+   "lines": [
+    "Vlog",
+    "Family",
+    "Shoot",
+    "Thank you",
+    "Coffee",
+    "Business"
+   ],
+   "language": "en",
+   "followers": 7000000,
+   "first_post": "Day in the life vlog up.",
+   "story_lines": [
+    "Vlog",
+    "Family",
+    "Shoot",
+    "Thank you",
+    "Coffee",
+    "Business"
+   ],
+   "photo": "Molly Mae Hague at the National Television Awards.jpg"
+  },
+  {
+   "name": "Zoella",
+   "bio": "Creator · UK",
+   "f": 10000000,
+   "post": "Cosy vlog is up.",
+   "lines": [
+    "Vlog",
+    "Baking",
+    "Reading",
+    "Thank you",
+    "Shopping",
+    "Tea"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Cosy vlog is up.",
+   "story_lines": [
+    "Vlog",
+    "Baking",
+    "Reading",
+    "Thank you",
+    "Shopping",
+    "Tea"
+   ],
+   "photo": "Zoe Sugg by Gage Skidmore.jpg"
+  },
+  {
+   "name": "Joe Wicks",
+   "bio": "Fitness creator · UK",
+   "f": 5000000,
+   "post": "PE with Joe is back!",
+   "lines": [
+    "Workout",
+    "Cooking",
+    "Family",
+    "Thank you",
+    "Filming",
+    "Run"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "PE with Joe is back!",
+   "story_lines": [
+    "Workout",
+    "Cooking",
+    "Family",
+    "Thank you",
+    "Filming",
+    "Run"
+   ],
+   "skip": "not in Living people"
+  },
+  {
+   "name": "Gianluca Vacchi",
+   "bio": "Creator · DJ · Italy",
+   "f": 20000000,
+   "post": "Dance every day 💃",
+   "lines": [
+    "Dance",
+    "DJ set",
+    "Boat",
+    "Grazie",
+    "Gym",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "Dance every day 💃",
+   "story_lines": [
+    "Dance",
+    "DJ set",
+    "Boat",
+    "Grazie",
+    "Gym",
+    "Family"
+   ],
+   "skip": "no Wikipedia page"
+  },
+  {
+   "name": "Chiara Ferragni",
+   "bio": "Fashion creator · Italy",
+   "f": 25000000,
+   "post": "Outfit of the day ✨",
+   "lines": [
+    "Shoot",
+    "Fashion week",
+    "Family",
+    "Grazie",
+    "Coffee",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 25000000,
+   "first_post": "Outfit of the day ✨",
+   "story_lines": [
+    "Shoot",
+    "Fashion week",
+    "Family",
+    "Grazie",
+    "Coffee",
+    "Travel"
+   ],
+   "photo": "Premios Goya 2026 - Chiara Ferragni (cropped).jpg"
+  },
+  {
+   "name": "PewDiePie",
+   "bio": "YouTuber · Sweden",
+   "g": "gaming",
+   "f": 100000000,
+   "post": "Back with a new video.",
+   "lines": [
+    "Recording",
+    "Japan walk",
+    "Gaming",
+    "Thank you",
+    "Edit",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 100000000,
+   "first_post": "Back with a new video.",
+   "story_lines": [
+    "Recording",
+    "Japan walk",
+    "Gaming",
+    "Thank you",
+    "Edit",
+    "Coffee"
+   ],
+   "photo": "Pewdiepie head shot (3x4 cropped).jpg"
+  },
+  {
+   "name": "TommyInnit",
+   "bio": "Streamer · UK",
+   "g": "gaming",
+   "f": 15000000,
+   "post": "Live soon, chat.",
+   "lines": [
+    "Stream",
+    "Minecraft",
+    "Edit",
+    "Thank you",
+    "Setup",
+    "Tea"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Live soon, chat.",
+   "story_lines": [
+    "Stream",
+    "Minecraft",
+    "Edit",
+    "Thank you",
+    "Setup",
+    "Tea"
+   ],
+   "photo": "HMX 3271 (53332035431) (cropped).jpg"
+  },
+  {
+   "name": "Jacksepticeye",
+   "bio": "YouTuber · Ireland",
+   "g": "gaming",
+   "f": 30000000,
+   "post": "Top of the mornin'!",
+   "lines": [
+    "Recording",
+    "Edit",
+    "New game",
+    "Thank you",
+    "Setup",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 30000000,
+   "first_post": "Top of the mornin'!",
+   "story_lines": [
+    "Recording",
+    "Edit",
+    "New game",
+    "Thank you",
+    "Setup",
+    "Coffee"
+   ],
+   "photo": "Jacksepticeye by Gage Skidmore (3x4 cropped).jpg"
+  },
+  {
+   "name": "Vikkstar123",
+   "bio": "YouTuber · Sidemen",
+   "g": "gaming",
+   "f": 10000000,
+   "post": "Sidemen Sunday!",
+   "lines": [
+    "Recording",
+    "Edit",
+    "Gaming",
+    "Thank you",
+    "Football",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Sidemen Sunday!",
+   "story_lines": [
+    "Recording",
+    "Edit",
+    "Gaming",
+    "Thank you",
+    "Football",
+    "Coffee"
+   ],
+   "photo": "Vikkstar123 2022 (cropped).jpg"
+  }
+ ]
+}

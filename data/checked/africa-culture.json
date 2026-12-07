@@ -1,0 +1,136 @@
+{
+ "region": "africa",
+ "category": "culture",
+ "stars": [
+  {
+   "name": "Chimamanda Ngozi Adichie",
+   "bio": "Author · Nigeria",
+   "f": 2000000,
+   "post": "Writing quietly today.",
+   "lines": [
+    "Writing",
+    "Reading",
+    "Family",
+    "Thank you readers",
+    "Lagos",
+    "Book event"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Writing quietly today.",
+   "story_lines": [
+    "Writing",
+    "Reading",
+    "Family",
+    "Thank you readers",
+    "Lagos",
+    "Book event"
+   ],
+   "photo": "Chimamanda Ngozi Adichie (2015).png"
+  },
+  {
+   "name": "Wole Soyinka",
+   "bio": "Writer · Nobel laureate · Nigeria",
+   "f": 500000,
+   "post": "Words still matter.",
+   "lines": [
+    "Writing",
+    "Reading",
+    "Lecture",
+    "Thank you",
+    "Garden",
+    "Theatre"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "Words still matter.",
+   "story_lines": [
+    "Writing",
+    "Reading",
+    "Lecture",
+    "Thank you",
+    "Garden",
+    "Theatre"
+   ],
+   "photo": "Wole Soyinka in 2018 (3x4 cropped).jpg"
+  },
+  {
+   "name": "Ngũgĩ wa Thiong'o",
+   "bio": "Writer · Kenya",
+   "f": 200000,
+   "post": "Writing in Gĩkũyũ.",
+   "lines": [
+    "Writing",
+    "Reading",
+    "Lecture",
+    "Thank you",
+    "Family",
+    "Book event"
+   ],
+   "language": "en",
+   "followers": 200000,
+   "first_post": "Writing in Gĩkũyũ.",
+   "story_lines": [
+    "Writing",
+    "Reading",
+    "Lecture",
+    "Thank you",
+    "Family",
+    "Book event"
+   ],
+   "photo": "Ngugi wa Thiong'o - Festivaletteratura 2012.JPG",
+   "skip": "not in Living people"
+  },
+  {
+   "name": "Esther Mahlangu",
+   "bio": "Artist · South Africa",
+   "f": 200000,
+   "post": "Ndebele patterns, bright and bold.",
+   "lines": [
+    "Painting",
+    "Studio",
+    "Exhibition",
+    "Thank you",
+    "Teaching",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 200000,
+   "first_post": "Ndebele patterns, bright and bold.",
+   "story_lines": [
+    "Painting",
+    "Studio",
+    "Exhibition",
+    "Thank you",
+    "Teaching",
+    "Family"
+   ],
+   "photo": "Esther Mahlangu in 2015.jpg"
+  },
+  {
+   "name": "Laduma Ngxokolo",
+   "bio": "Fashion designer · South Africa",
+   "f": 500000,
+   "post": "Knitwear with heritage.",
+   "lines": [
+    "Studio",
+    "Fittings",
+    "Show",
+    "Thank you",
+    "Sketches",
+    "Cape Town"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "Knitwear with heritage.",
+   "story_lines": [
+    "Studio",
+    "Fittings",
+    "Show",
+    "Thank you",
+    "Sketches",
+    "Cape Town"
+   ]
+  }
+ ]
+}

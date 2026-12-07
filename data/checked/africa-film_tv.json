@@ -1,0 +1,317 @@
+{
+ "region": "africa",
+ "category": "film_tv",
+ "stars": [
+  {
+   "name": "Lupita Nyong'o",
+   "bio": "Actress · Kenya",
+   "f": 10000000,
+   "post": "Grateful for every story.",
+   "lines": [
+    "Set day",
+    "Rehearsal",
+    "Reading",
+    "Asante",
+    "Premiere",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Grateful for every story.",
+   "story_lines": [
+    "Set day",
+    "Rehearsal",
+    "Reading",
+    "Asante",
+    "Premiere",
+    "Family"
+   ],
+   "photo": "LupitaNyongo-byPhilipRomano3.jpg"
+  },
+  {
+   "name": "Trevor Noah",
+   "bio": "Comedian · South Africa",
+   "f": 12000000,
+   "post": "New stand-up dates!",
+   "lines": [
+    "Writing",
+    "Stand-up",
+    "Podcast",
+    "Thank you",
+    "Travel",
+    "Language practice"
+   ],
+   "language": "en",
+   "followers": 12000000,
+   "first_post": "New stand-up dates!",
+   "story_lines": [
+    "Writing",
+    "Stand-up",
+    "Podcast",
+    "Thank you",
+    "Travel",
+    "Language practice"
+   ],
+   "photo": "Trevor Noah (53554114243) (portrait crop).jpg"
+  },
+  {
+   "name": "Funke Akindele",
+   "bio": "Actress · filmmaker · Nigeria",
+   "f": 18000000,
+   "post": "New movie in cinemas!",
+   "lines": [
+    "Set day",
+    "Edit",
+    "Premiere",
+    "Thank you",
+    "Family",
+    "Script read"
+   ],
+   "language": "en",
+   "followers": 18000000,
+   "first_post": "New movie in cinemas!",
+   "story_lines": [
+    "Set day",
+    "Edit",
+    "Premiere",
+    "Thank you",
+    "Family",
+    "Script read"
+   ],
+   "photo": "Funke Akindele (cropped).jpg"
+  },
+  {
+   "name": "Genevieve Nnaji",
+   "bio": "Actress · Nigeria",
+   "f": 8000000,
+   "post": "Back on set.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Premiere",
+    "Thank you",
+    "Family",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 8000000,
+   "first_post": "Back on set.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Premiere",
+    "Thank you",
+    "Family",
+    "Coffee"
+   ],
+   "photo": "Genevieve Nnaji in Weekend Getaway.png"
+  },
+  {
+   "name": "Omotola Jalade Ekeinde",
+   "bio": "Actress · Nigeria",
+   "f": 8000000,
+   "post": "Omosexy says hi.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Premiere",
+    "Thank you",
+    "Family",
+    "Glam"
+   ],
+   "language": "en",
+   "followers": 8000000,
+   "first_post": "Omosexy says hi.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Premiere",
+    "Thank you",
+    "Family",
+    "Glam"
+   ],
+   "photo": "Omotola Jalade Ekeinde WEF 2015.png"
+  },
+  {
+   "name": "Richard Mofe-Damijo",
+   "bio": "Actor · Nigeria",
+   "f": 3000000,
+   "post": "RMD on set.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Premiere",
+    "Thank you",
+    "Family",
+    "Golf"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "RMD on set.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Premiere",
+    "Thank you",
+    "Family",
+    "Golf"
+   ],
+   "photo": "Richard Mofe-Damijo.png"
+  },
+  {
+   "name": "Basketmouth",
+   "bio": "Comedian · Nigeria",
+   "f": 8000000,
+   "post": "Laugh with me tonight.",
+   "lines": [
+    "Stand-up",
+    "Writing",
+    "Tour",
+    "Thank you",
+    "Family",
+    "Set day"
+   ],
+   "language": "en",
+   "followers": 8000000,
+   "first_post": "Laugh with me tonight.",
+   "story_lines": [
+    "Stand-up",
+    "Writing",
+    "Tour",
+    "Thank you",
+    "Family",
+    "Set day"
+   ],
+   "photo": "BasketMouth at AMVCA 2020 63 (cropped).jpg"
+  },
+  {
+   "name": "Mr Macaroni",
+   "bio": "Comedian · Nigeria",
+   "f": 4000000,
+   "post": "You are doing well!",
+   "lines": [
+    "Skit shoot",
+    "Writing",
+    "Lagos",
+    "Thank you",
+    "Set day",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 4000000,
+   "first_post": "You are doing well!",
+   "story_lines": [
+    "Skit shoot",
+    "Writing",
+    "Lagos",
+    "Thank you",
+    "Set day",
+    "Family"
+   ],
+   "photo": "Debo Adedayo.jpg"
+  },
+  {
+   "name": "Pearl Thusi",
+   "bio": "Actress · South Africa",
+   "f": 5000000,
+   "post": "Set life.",
+   "lines": [
+    "Set day",
+    "Glam",
+    "Premiere",
+    "Thank you",
+    "Family",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Set life.",
+   "story_lines": [
+    "Set day",
+    "Glam",
+    "Premiere",
+    "Thank you",
+    "Family",
+    "Coffee"
+   ]
+  },
+  {
+   "name": "Thuso Mbedu",
+   "bio": "Actress · South Africa",
+   "f": 1000000,
+   "post": "Rehearsal day.",
+   "lines": [
+    "Set day",
+    "Rehearsal",
+    "Reading",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Rehearsal day.",
+   "story_lines": [
+    "Set day",
+    "Rehearsal",
+    "Reading",
+    "Thank you",
+    "Premiere",
+    "Family"
+   ],
+   "photo": "Thuso Mbedu at 83rd Venice International Film Festival-17 (cropped).jpg"
+  },
+  {
+   "name": "Djimon Hounsou",
+   "bio": "Actor · Benin",
+   "f": 1000000,
+   "post": "Back on set.",
+   "lines": [
+    "Set day",
+    "Gym",
+    "Reading",
+    "Merci",
+    "Premiere",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Back on set.",
+   "story_lines": [
+    "Set day",
+    "Gym",
+    "Reading",
+    "Merci",
+    "Premiere",
+    "Family"
+   ],
+   "photo": "Djimon Hounsou by Gage Skidmore 2.jpg"
+  },
+  {
+   "name": "Bonang Matheba",
+   "bio": "TV host · South Africa",
+   "f": 5000000,
+   "post": "Queen B on air.",
+   "lines": [
+    "Studio",
+    "Glam",
+    "Event",
+    "Thank you",
+    "Shoot",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Queen B on air.",
+   "story_lines": [
+    "Studio",
+    "Glam",
+    "Event",
+    "Thank you",
+    "Shoot",
+    "Travel"
+   ],
+   "photo": "Bonang Matheba.jpg"
+  }
+ ]
+}

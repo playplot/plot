@@ -1,0 +1,372 @@
+{
+ "region": "south_asia",
+ "category": "sports",
+ "stars": [
+  {
+   "name": "Virat Kohli",
+   "bio": "Cricketer · India",
+   "f": 270000000,
+   "post": "Grateful for every innings.",
+   "lines": [
+    "Nets",
+    "Gym",
+    "Match day",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 270000000,
+   "first_post": "Grateful for every innings.",
+   "story_lines": [
+    "Nets",
+    "Gym",
+    "Match day",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "photo": null
+  },
+  {
+   "name": "Rohit Sharma",
+   "bio": "Cricketer · India",
+   "f": 40000000,
+   "post": "Hitman ready.",
+   "lines": [
+    "Nets",
+    "Gym",
+    "Match day",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 40000000,
+   "first_post": "Hitman ready.",
+   "story_lines": [
+    "Nets",
+    "Gym",
+    "Match day",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "photo": null
+  },
+  {
+   "name": "MS Dhoni",
+   "w": "MS Dhoni",
+   "bio": "Cricketer · India",
+   "f": 50000000,
+   "post": "Bikes and cricket.",
+   "lines": [
+    "Nets",
+    "Bike ride",
+    "Farm",
+    "Thank you",
+    "Family",
+    "Match day"
+   ],
+   "wikipedia_title": "MS Dhoni",
+   "language": "en",
+   "followers": 50000000,
+   "first_post": "Bikes and cricket.",
+   "story_lines": [
+    "Nets",
+    "Bike ride",
+    "Farm",
+    "Thank you",
+    "Family",
+    "Match day"
+   ],
+   "photo": "MS Dhoni (Prabhav '23 - RiGI 2023).jpg"
+  },
+  {
+   "name": "Sachin Tendulkar",
+   "bio": "Cricket legend · India",
+   "f": 50000000,
+   "post": "Cricket is my first love.",
+   "lines": [
+    "Foundation",
+    "Family",
+    "Match",
+    "Thank you",
+    "Travel",
+    "Cooking"
+   ],
+   "language": "en",
+   "followers": 50000000,
+   "first_post": "Cricket is my first love.",
+   "story_lines": [
+    "Foundation",
+    "Family",
+    "Match",
+    "Thank you",
+    "Travel",
+    "Cooking"
+   ],
+   "photo": "The cricket legend Sachin Tendulkar at the Oval Maidan in Mumbai During the Duke and Duchess of Cambridge Visit(26271019082).jpg"
+  },
+  {
+   "name": "Jasprit Bumrah",
+   "bio": "Fast bowler · India",
+   "f": 20000000,
+   "post": "Back to the nets.",
+   "lines": [
+    "Nets",
+    "Gym",
+    "Match day",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "Back to the nets.",
+   "story_lines": [
+    "Nets",
+    "Gym",
+    "Match day",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "photo": null
+  },
+  {
+   "name": "Hardik Pandya",
+   "bio": "All-rounder · India",
+   "f": 40000000,
+   "post": "Gym, then nets.",
+   "lines": [
+    "Nets",
+    "Gym",
+    "Match day",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 40000000,
+   "first_post": "Gym, then nets.",
+   "story_lines": [
+    "Nets",
+    "Gym",
+    "Match day",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "photo": null
+  },
+  {
+   "name": "Shubman Gill",
+   "bio": "Cricketer · India",
+   "f": 15000000,
+   "post": "Focused.",
+   "lines": [
+    "Nets",
+    "Gym",
+    "Match day",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Focused.",
+   "story_lines": [
+    "Nets",
+    "Gym",
+    "Match day",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "photo": "Shubman Gill 2023 (cropped).jpg"
+  },
+  {
+   "name": "Babar Azam",
+   "bio": "Cricketer · Pakistan",
+   "f": 10000000,
+   "post": "Alhamdulillah.",
+   "lines": [
+    "Nets",
+    "Gym",
+    "Match day",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Alhamdulillah.",
+   "story_lines": [
+    "Nets",
+    "Gym",
+    "Match day",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "photo": "Babar azam 2023.jpg"
+  },
+  {
+   "name": "Shaheen Afridi",
+   "bio": "Fast bowler · Pakistan",
+   "f": 5000000,
+   "post": "New ball ready.",
+   "lines": [
+    "Nets",
+    "Gym",
+    "Match day",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "New ball ready.",
+   "story_lines": [
+    "Nets",
+    "Gym",
+    "Match day",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "photo": "Shaheen Shah Afridi vs Sri Lanka 2023 second Test (cropped 1).jpg"
+  },
+  {
+   "name": "Shakib Al Hasan",
+   "bio": "All-rounder · Bangladesh",
+   "f": 10000000,
+   "post": "Thank you, Bangladesh.",
+   "lines": [
+    "Nets",
+    "Gym",
+    "Match day",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Thank you, Bangladesh.",
+   "story_lines": [
+    "Nets",
+    "Gym",
+    "Match day",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "photo": "Shakib Al Hasan (4) (cropped).jpg"
+  },
+  {
+   "name": "Rashid Khan",
+   "bio": "Spinner · Afghanistan",
+   "f": 10000000,
+   "post": "Spin to win.",
+   "lines": [
+    "Nets",
+    "Gym",
+    "Match day",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Spin to win.",
+   "story_lines": [
+    "Nets",
+    "Gym",
+    "Match day",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "photo": "Rashid Khan.jpg"
+  },
+  {
+   "name": "Neeraj Chopra",
+   "bio": "Javelin · India",
+   "f": 10000000,
+   "post": "Another throw, another lesson.",
+   "lines": [
+    "Training",
+    "Gym",
+    "Recovery",
+    "Thank you",
+    "Competition",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Another throw, another lesson.",
+   "story_lines": [
+    "Training",
+    "Gym",
+    "Recovery",
+    "Thank you",
+    "Competition",
+    "Family"
+   ],
+   "photo": "Neeraj Chopra Olympic gold medalist.jpg"
+  },
+  {
+   "name": "P. V. Sindhu",
+   "bio": "Badminton · India",
+   "f": 5000000,
+   "post": "Back to the court.",
+   "lines": [
+    "Practice",
+    "Gym",
+    "Recovery",
+    "Thank you",
+    "Match day",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Back to the court.",
+   "story_lines": [
+    "Practice",
+    "Gym",
+    "Recovery",
+    "Thank you",
+    "Match day",
+    "Travel"
+   ],
+   "photo": "NAC Jewellers Honors Olympic Silver Medalist PV Sindhu.jpg"
+  },
+  {
+   "name": "Sunil Chhetri",
+   "bio": "Footballer · India",
+   "f": 5000000,
+   "post": "Blue tigers!",
+   "lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Thank you",
+    "Family",
+    "Reading"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Blue tigers!",
+   "story_lines": [
+    "Training",
+    "Recovery",
+    "Match day",
+    "Thank you",
+    "Family",
+    "Reading"
+   ],
+   "photo": null
+  }
+ ]
+}

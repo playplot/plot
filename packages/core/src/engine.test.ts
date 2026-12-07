@@ -1,6 +1,21 @@
 // The legacy engine.test.js, same assertions. Checks of Claude's output clean-up live with the server.
 import { test, expect } from 'vitest';
 import {
+  freeform,
+  bond,
+  checkIns,
+  temper,
+  dm,
+  replyOutcome,
+  storyThread,
+  storyComment,
+  remember,
+  minded,
+  paced,
+  regionOf,
+  loadAllStars,
+  ownLines,
+  starArabic,
   addPerson,
   acct,
   accountHandle,
@@ -15,6 +30,7 @@ import {
   groups,
   hangout,
   happen,
+  hoursUntilTomorrow,
   heat,
   incident,
   level,
@@ -26,12 +42,14 @@ import {
   presets,
   publish,
   reach,
+  replyToStoryMentions,
   resolvedMentions,
   star,
-  starCovers,
   starStory,
   start,
+  speechKey,
   upgrade,
+  verifiedPlayer,
   who,
   celebs,
   due,
@@ -56,6 +74,31 @@ const cleaned = (x: Partial<PostAI>): PostAI => ({
   ...x,
 });
 const last = <T>(a: T[]) => a[a.length - 1];
+
+test('online mentions route to each character without repeating a model reply', () => {
+  const s = world();
+  const rami = '@' + accountHandle(s, 0),
+    nadia = '@' + accountHandle(s, 3);
+  const post = publish(
+    s,
+    `${rami} ${nadia} What did you hear at Meridian?`,
+    cleaned({
+      reactions: [
+        [0, 'Meet me on the roof.'],
+        [3, 'Meet me on the roof!'],
+      ],
+    }),
+    true,
+  );
+  expect(post.replies.map(([a]) => a)).toEqual([0, 3]);
+  expect(new Set(post.replies.map(([, text]) => speechKey(text))).size).toBe(2);
+  expect(post.replies[1][1]).toContain('Meridian');
+  comment(s, post.id, `${nadia} Who was there?`, null, true);
+  expect(last(post.replies)[0]).toBe(3);
+  const recipients = replyToStoryMentions(s, 0, `${nadia} What do you think of the rooftop?`, 'View from Meridian');
+  expect(recipients).toEqual([3]);
+  expect(last(s.chat[3])[1]).toContain('rooftop');
+});
 
 test('population and conversation seeds', () => {
   const s = world();
@@ -116,6 +159,11 @@ test('advancing time adds more posts for longer gaps, or Claude posts when given
   expect([1, 3, 24].map(postsFor)).toEqual([1, 1, 6]);
   advance(s, 24);
   expect(s.posts.length).toBe(56);
+  // A day's new posts are spread over the last hours, newest now, not all stamped "now".
+  const fresh = s.posts.slice(0, 6).map((p) => s.time - p.time);
+  expect(fresh[0]).toBe(0);
+  expect(new Set(fresh).size).toBe(6);
+  expect(Math.max(...fresh)).toBeLessThan(240);
   advance(s, 3, [
     [4, 'Tables set for Friday.', [[6, 'Save me a spot.']]],
     [9, 'Courtyard sketches today.', []],
@@ -145,7 +193,11 @@ test('posts give XP, finish side quests and explain relationship changes', () =>
   expect(s.why[2][0]).toBe(-5);
   expect(level(s)).toBe(2);
   expect(goalPct(s)).toBe(11);
-  expect(s.quests.map((q) => q[0])).toEqual(['Tease your next launch', 'Share a win from your team', 'Post about the city at night']);
+  expect(s.quests.map((q) => q[0])).toEqual([
+    'Tease your next launch',
+    'Share a win from your team',
+    'Post about the city at night',
+  ]);
   const ai = cleaned({
     tone: 'hot',
     story: 'It blew up.',
@@ -176,7 +228,12 @@ test('a custom world uses its own cast offline and with Claude, and never Dubai 
     setting: 'Music scene in London',
     goal: 'Headline Wembley',
     followers: 900,
-    cast: Array.from({ length: 10 }, (_, i): [string, string, string, number] => ['Star ' + i, 'Singer · London', 'First post ' + i, i * 10]),
+    cast: Array.from({ length: 10 }, (_, i): [string, string, string, number] => [
+      'Star ' + i,
+      'Singer · London',
+      'First post ' + i,
+      i * 10,
+    ]),
     dms: [[3, 'Studio tonight?']] as [number, string][],
     quests: [['Drop a teaser', 40]] as [string, number][],
   };
@@ -217,7 +274,7 @@ test('the world moves on its own: first messages, events and replies on posts', 
   expect(s.followers).toBe(f + 60);
   expect(o.xp).toBe(20);
   expect(o.story.length).toBeGreaterThan(20);
-  expect(s.notes[0][1]).toBe('posted about you');
+  expect(s.notes.some(([, text]) => text === 'posted about you')).toBe(false);
   expect(o.changes[0][1]).toBeLessThan(0);
   o = happen(s, {
     title: 'Leak',
@@ -227,14 +284,18 @@ test('the world moves on its own: first messages, events and replies on posts', 
     dm: [0, 'Call me now.'],
     changes: [[2, -4, 'Suspected of the leak.']],
   });
+  expect(s.posts.some((p) => p.text === 'Who leaked it?')).toBe(false);
+  advance(s, hoursUntilTomorrow(s), null, []);
   expect(s.posts[0].text).toBe('Who leaked it?');
+  expect(s.notes[0][1]).toBe('posted about you');
   expect(last(s.chat[0])[1]).toBe('Call me now.');
   expect(s.why[2]).toEqual([-4, 'Suspected of the leak.']);
   expect(o.story).toBe('Leak. Your deck leaked.');
   const p = s.posts.find((x) => x.a === 4)!,
     t = s.trust[4];
   comment(s, p.id, 'See you there');
-  expect(p.replies.slice(-2)).toEqual([
+  const at = p.replies.findIndex(([, x]) => x === 'See you there');
+  expect(p.replies.slice(at, at + 2)).toEqual([
     [-1, 'See you there'],
     [4, 'Glad you’re coming. I’ll send the details before we meet.'],
   ]);
@@ -274,16 +335,19 @@ test('added characters, chemistry and outside accounts', () => {
   const k = acct(s, 'Fame Drop');
   expect(k).toBe(1000);
   expect(who(s, k)[0]).toBe('Fame Drop');
-  expect(s.posts[0].a).toBe(k);
+  expect(s.posts[0].a).toBe(-1);
   expect(p.replies[0][0]).toBe(k);
+  advance(s, hoursUntilTomorrow(s), null, []);
+  expect(s.posts[0].a).toBe(k);
   expect(s.crowd.length).toBe(1);
 });
 
 test('skills, milestones, blocking, plans and follower counts', () => {
-  const s = world();
+  const s = upgrade(world());
+  expect(Object.values(s.stats)).toEqual([0, 0, 0, 0, 0]);
   const p = publish(s, 'Thank you all, haha, what a week?');
   expect(p.out!.stats!.Humor! > 0 && p.out!.stats!.Networking! > 0).toBe(true);
-  expect(s.stats.Humor).toBe(13);
+  expect(s.stats.Humor).toBe(3);
   const m = milestone(s);
   expect(m.map((x) => x[0])).toEqual(['Follow 3 people', 'Make your first post', 'Get your first reply']);
   expect(milestone(s).length).toBe(0);
@@ -318,7 +382,8 @@ test('celebrity catalog, preset worlds and no dinner', () => {
   expect(new Set(celebs.map((c) => c[0])).size).toBe(celebs.length);
   for (const c of celebs) {
     expect(groups[c[2]], c[0]).toBeTruthy();
-    expect(c[3] > 0 && !!c[4] && !!c[5], c[0]).toBe(true);
+    // A star with no freely licensed photo has an empty file and shows a letter avatar.
+    expect(c[3] > 0 && typeof c[4] === 'string' && !!c[5], c[0]).toBe(true);
   }
   presets.forEach((_, k) => {
     const s = preset({ name: 'Me', handle: 'me', bio: 'x' }, k),
@@ -369,24 +434,208 @@ test('you can answer a commenter under your own post and they reply', () => {
   const p = publish(s, 'New chapter starts today');
   const a = p.replies.find(([x]) => x >= 0 && x < 1000)![0];
   comment(s, p.id, '@' + accountHandle(s, a) + ' thank you, means a lot');
-  const end = last(p.replies);
+  const at = p.replies.findLastIndex(([x]) => x === -1);
+  const end = p.replies[at + 1];
   expect(end[0]).toBe(a);
   expect(end[1].length).toBeGreaterThan(0);
-  expect(p.replies[p.replies.length - 2][0]).toBe(-1);
+  expect(last(p.replies)[0]).toBeGreaterThanOrEqual(1000); // an outside account reacts too
 });
 
-test('stars have a story photo that is not their avatar, and covers for every field', () => {
+test('stars have a story photo that is not their avatar, and a signature line of their own', () => {
   for (const c of celebs) if (starStory[c[0]]) expect(starStory[c[0]], c[0]).not.toBe(c[4]);
-  for (const k of ['music', 'sport', 'city', 'creators'] as const) expect(starCovers[k].length, k).toBeGreaterThanOrEqual(4);
+  expect(new Set(celebs.map((c) => c[5])).size).toBe(celebs.length);
   expect(Object.keys(starStory).length).toBeGreaterThanOrEqual(40);
 });
 
+test('Arab stars post and reply in Arabic', () => {
+  const arabic = /[ء-ي]/;
+  for (const [name, [native, ...lines]] of Object.entries(starArabic)) {
+    expect(star(name), name).toBeTruthy();
+    expect(native).toMatch(arabic);
+    expect(lines.length, name).toBe(6);
+    for (const line of lines) expect(line, name).toMatch(arabic);
+  }
+  const s = preset({ name: 'Me', handle: 'me', bio: 'x' }, 0);
+  const c = star('Amr Diab')!;
+  const a = addPerson(s, [c[0], c[1], c[5], 0, c[3]], '');
+  expect(message(s, a, 'Hey, how was the concert?')).toMatch(arabic);
+  expect(message(s, a, 'What are you working on?', undefined, true)).toMatch(arabic);
+});
+
 test('the next-day wave writes 10 posts, 3-5 about the player, from different people', () => {
-  const s = preset({ name: 'Me', handle: 'me', bio: 'x' }, 0),
-    before = s.posts.length;
-  advance(s, 15, null, [], { kind: 'post', text: 'I got the Epstein files!!' });
+  const s = preset({ name: 'Me', handle: 'me', bio: 'x' }, 0);
+  publish(s, 'I got the Epstein files!!');
+  const before = s.posts.length;
+  advance(s, hoursUntilTomorrow(s), null, []);
   const fresh = s.posts.slice(0, s.posts.length - before);
   expect(fresh.length).toBe(10);
   expect(fresh.filter((p) => p.text.includes('@me')).length).toBe(5);
   expect(new Set(fresh.map((p) => p.a)).size).toBe(10);
+});
+
+test('rewritten event respects a custom answer and releases its posts once, even after reload', () => {
+  let s = world();
+  const before = s.posts.length;
+  const response = 'Cancel the interview and send the prize money to the youth club.';
+  const outcome = happen(s, {
+    title: 'A live interview',
+    story: 'The radio station invites you to their studio.',
+    choice: response,
+  });
+  expect(outcome.story).toContain(response);
+  expect(outcome.story).toContain('The attention fades');
+  expect(s.posts).toHaveLength(before);
+  advance(s, 1, null, []);
+  expect(s.posts.some((p) => p.text.includes('youth club'))).toBe(false);
+  s = JSON.parse(JSON.stringify(s));
+  const hours = hoursUntilTomorrow(s);
+  advance(s, hours, null, []);
+  expect((s.time + 1080) % 1440).toBe(540);
+  expect(s.posts[0].text).toContain('youth club');
+  expect(s.scheduledReactions).toHaveLength(0);
+  expect(hoursUntilTomorrow(s)).toBe(24);
+  const count = s.posts.filter((p) => p.text === s.posts[0].text).length;
+  expect(count).toBe(1);
+  advance(s, 24, null, []);
+  expect(s.posts.filter((p) => p.text.includes('A live interview')).length).toBe(1);
+});
+
+test('player earns and keeps blue verification at 100,000 total followers', () => {
+  const s = upgrade({ ...world(), followers: 30_000, f0: 30_000 });
+  expect(verifiedPlayer(s)).toBe(false);
+  s.miles.push('Gain 10,000 followers for verification');
+  s.followers = 99_999;
+  expect(verifiedPlayer(s)).toBe(false);
+  s.followers = 100_000;
+  expect(verifiedPlayer(s)).toBe(true);
+  milestone(s);
+  s.followers = 99_999;
+  expect(verifiedPlayer(s)).toBe(true);
+});
+
+test('upgrading an earned milestone preserves its reward and skill scores', () => {
+  const s = upgrade(world());
+  s.stats.Clout = 42;
+  s.miles.push('Reach 1,000,000 followers for verification', 'Get a skill to 30');
+  const xp = s.xp;
+  upgrade(s);
+  expect(s.miles).toEqual(['Reach 100,000 followers for verification', 'Reach 30% in any skill']);
+  expect(s.xp).toBe(xp);
+  expect(s.stats.Clout).toBe(42);
+  expect(verifiedPlayer(s)).toBe(true);
+});
+
+test('an untouched save gets the zero skill baseline', () => {
+  const s = upgrade({ ...world(), stats: { Clout: 10, Networking: 10, Sass: 10, Humor: 10, Aura: 10 } });
+  expect(Object.values(s.stats)).toEqual([0, 0, 0, 0, 0]);
+});
+
+test('regional stars load after the built-in ones without moving them, each with six lines of their own', async () => {
+  const before = celebs.map((c) => c[0]);
+  await loadAllStars();
+  expect(celebs.slice(0, before.length).map((c) => c[0])).toEqual(before);
+  expect(celebs.length).toBeGreaterThan(before.length);
+  expect(new Set(celebs.map((c) => c[0])).size).toBe(celebs.length);
+  for (const c of celebs.slice(before.length)) {
+    expect(groups[c[2]], c[0]).toBeTruthy();
+    expect(ownLines(c[0])?.length, c[0]).toBe(6);
+  }
+});
+
+test('Freeform starts with nobody followed and stars dropping in from outside, with no trust', () => {
+  const s = freeform({ name: 'Me', handle: 'me' } as never);
+  expect(s.free).toBe(true);
+  expect(s.following).toEqual([]);
+  expect(castOf(s).length).toBe(2);
+  const outside = s.posts.filter((p) => p.a >= 1000);
+  expect(outside.length).toBeGreaterThan(0);
+  const before = s.posts.length;
+  advance(s, 6);
+  expect(s.posts.filter((p) => p.a >= 1000).length).toBeGreaterThan(outside.length);
+  expect(s.posts.length).toBeGreaterThan(before);
+  const id = addPerson(s, ['Taylor Swift', 'Singer', 'hi', 0, 1], '');
+  expect(s.trust[id]).toBe(0);
+  // Following a drop-in star moves their posts to their new account without posting them twice.
+  const drop = s.posts.find((p) => p.a >= 1000)!;
+  const name = s.crowd[drop.a - 1000];
+  const was = drop.a;
+  const them = addPerson(s, [name, 'Star', drop.text, 0, 1], '');
+  expect(drop.a).toBe(them);
+  expect(s.posts.some((p) => p.a === was)).toBe(false);
+  expect(s.posts.filter((p) => p.a === them && p.text === drop.text).length).toBe(1);
+});
+
+test('trust moves faster with close people and slower with rivals', () => {
+  expect(paced('Partner', 4)).toBeGreaterThan(paced(undefined, 4));
+  expect(paced('Rival', 4)).toBeLessThan(paced(undefined, 4));
+  expect(paced('Enemy', -4)).toBeLessThan(-4);
+  expect(paced('Rival', 1)).toBe(1);
+});
+
+test('every star has a region', async () => {
+  await loadAllStars();
+  expect(regionOf(celebs.find((c) => c[0] === 'Drake')!)).toBe('canada');
+  expect(regionOf(celebs.find((c) => c[0] === 'Amr Diab')!)).toBe('mena');
+  expect(regionOf(celebs.find((c) => c[0] === 'Burna Boy')!)).toBe('africa');
+});
+
+test('people remember what happened in this world, and someone else joins a thread offline', () => {
+  const s = freeform({ name: 'Me', handle: 'me' } as never);
+  const a = addPerson(s, ['Taylor Swift', 'Singer', 'hi', 0, 1], '');
+  for (let k = 0; k < 15; k++) remember(s, a, 'thing ' + k);
+  expect(s.mind![a].length).toBe(12);
+  expect(s.mind![a].at(-1)).toMatch(/^Day \d+: thing 14$/);
+  expect(minded(s, a)).toMatch(/Personality: \w+ · Remembers: .*thing 14/);
+  const b = addPerson(s, ['Drake', 'Rapper', 'yo', 0, 1], '');
+  const p = s.posts.find((x) => x.a === b)!;
+  comment(s, p.id, 'love this');
+  expect(s.mind![b].some((m) => m.includes('love this'))).toBe(true);
+});
+
+test('stories get comments with the owner answering, and commenting gives an outcome without moving the clock', () => {
+  const s = freeform({ name: 'Me', handle: 'me' } as never);
+  const a = addPerson(s, ['Taylor Swift', 'Singer', 'hi', 0, 1], '');
+  const e = storyThread(s, a, 'Studio night');
+  expect(e[3]!.length).toBeGreaterThanOrEqual(3);
+  expect(e[3]!.some(([x]) => x === a)).toBe(true);
+  expect(storyThread(s, a, 'Studio night')).toBe(e);
+  const time = s.time,
+    trust = [...s.trust],
+    f = s.followers;
+  const n = storyComment(s, e, 'this is so good');
+  const o = replyOutcome(s, 'this is so good', trust, n, 'on the story');
+  expect(e[3]!.at(-3)).toEqual([-1, 'this is so good']);
+  expect(s.time).toBe(time);
+  expect(s.followers).toBe(f + o.f);
+  expect(o.changes.find(([x]) => x === a)?.[1]).toBeGreaterThan(0);
+  expect(o.story).toMatch(/replied to you on the story/);
+});
+
+test('left on read: clingy people check in once, proud ones stay quiet, and coming back gets a reaction', () => {
+  const s = freeform({ name: 'Me', handle: 'me' } as never);
+  const ids = ['Taylor Swift', 'Drake', 'Rihanna', 'Adele', 'Zendaya', 'Ed Sheeran', 'Dua Lipa', 'SZA'].map((n) =>
+    addPerson(s, [n, 'Star', 'hi', 40, 1], ''),
+  );
+  for (const a of ids) dm(s, a, 'hey');
+  s.time += 2 * 1440 + 10;
+  checkIns(s);
+  for (const a of ids) {
+    const mood = temper(s, a),
+      pinged = s.chat[a].length > 1;
+    expect(pinged, mood).toBe(['clingy', 'warm', 'dramatic'].includes(mood));
+  }
+  const n = s.chat[ids[0]].length;
+  checkIns(s);
+  expect(s.chat[ids[0]].length).toBe(n); // once per silence
+  const sassy = ids.find((a) => temper(s, a) === 'sassy' || temper(s, a) === 'proud');
+  if (sassy !== undefined) expect(message(s, sassy, 'hi')).toMatch(/NOW you remember me|look who/);
+});
+
+test('a rival who warms up becomes complicated, with a note and a memory', () => {
+  const s = freeform({ name: 'Me', handle: 'me' } as never);
+  const a = addPerson(s, ['Drake', 'Rapper', 'yo', 55, 1], 'Rival');
+  bond(s, a, 10, 'Respect');
+  expect(s.chem[a]).toBe("It's complicated");
+  expect(s.notes.some((x) => String(x[1]).includes("it's complicated"))).toBe(true);
+  expect(s.mind![a].at(-1)).toMatch(/Rival → It's complicated/);
 });

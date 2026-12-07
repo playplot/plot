@@ -1,0 +1,195 @@
+{
+ "region": "japan_korea",
+ "category": "leaders",
+ "stars": [
+  {
+   "name": "Lee Jae-myung",
+   "leader_type": "head_of_state",
+   "bio": "President · South Korea",
+   "f": 2000000,
+   "post": "Happy Liberation Day 🇰🇷",
+   "lines": [
+    "Congratulations to our athletes",
+    "Visiting a factory",
+    "Thank you to the volunteers",
+    "Liberation Day",
+    "Morning walk",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Happy Liberation Day 🇰🇷",
+   "story_lines": [
+    "Congratulations to our athletes",
+    "Visiting a factory",
+    "Thank you to the volunteers",
+    "Liberation Day",
+    "Morning walk",
+    "Thank you to the staff"
+   ],
+   "photo": "President Lee Jae Myung 20260306.jpg"
+  },
+  {
+   "name": "Sanae Takaichi",
+   "leader_type": "head_of_state",
+   "bio": "Prime Minister · Japan",
+   "f": 1000000,
+   "post": "Happy New Year 🇯🇵",
+   "lines": [
+    "Congratulations to Samurai Japan",
+    "Visiting a school",
+    "Thank you to the volunteers",
+    "National Foundation Day",
+    "Morning walk",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Happy New Year 🇯🇵",
+   "story_lines": [
+    "Congratulations to Samurai Japan",
+    "Visiting a school",
+    "Thank you to the volunteers",
+    "National Foundation Day",
+    "Morning walk",
+    "Thank you to the staff"
+   ],
+   "photo": "Official portrait of Sanae Takaichi, Prime Minister of Japan (HD).jpg"
+  },
+  {
+   "name": "Naruhito",
+   "leader_type": "head_of_state",
+   "bio": "Emperor · Japan",
+   "f": 1000000,
+   "post": "New Year greetings to all.",
+   "lines": [
+    "Garden party",
+    "Visiting a town",
+    "Thank you to the volunteers",
+    "New Year greeting",
+    "Viola",
+    "Mountain walk"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "New Year greetings to all.",
+   "story_lines": [
+    "Garden party",
+    "Visiting a town",
+    "Thank you to the volunteers",
+    "New Year greeting",
+    "Viola",
+    "Mountain walk"
+   ],
+   "photo": "Emperor Naruhito 20250611 (54582524056, cropped).jpg"
+  },
+  {
+   "name": "Lee Jae-yong",
+   "leader_type": "business",
+   "bio": "Chairman · Samsung",
+   "f": 500000,
+   "post": "Visiting the fab today.",
+   "lines": [
+    "Fab visit",
+    "Meeting",
+    "Thank you team",
+    "Conference",
+    "Reading",
+    "Walk"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "Visiting the fab today.",
+   "story_lines": [
+    "Fab visit",
+    "Meeting",
+    "Thank you team",
+    "Conference",
+    "Reading",
+    "Walk"
+   ],
+   "photo": "Lee Jae-yong in 2016.jpg"
+  },
+  {
+   "name": "Masayoshi Son",
+   "leader_type": "business",
+   "bio": "Founder · SoftBank",
+   "f": 3000000,
+   "post": "Information revolution.",
+   "lines": [
+    "Meeting",
+    "Keynote",
+    "Thank you team",
+    "Conference",
+    "Reading",
+    "Golf"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Information revolution.",
+   "story_lines": [
+    "Meeting",
+    "Keynote",
+    "Thank you team",
+    "Conference",
+    "Reading",
+    "Golf"
+   ],
+   "photo": "Masayoshi Son (P066533-522034, cropped).jpg"
+  },
+  {
+   "name": "Tadashi Yanai",
+   "leader_type": "business",
+   "bio": "Founder · Uniqlo",
+   "f": 200000,
+   "post": "Clothing for everyone.",
+   "lines": [
+    "Store visit",
+    "Meeting",
+    "Thank you team",
+    "Golf",
+    "Reading",
+    "Walk"
+   ],
+   "language": "en",
+   "followers": 200000,
+   "first_post": "Clothing for everyone.",
+   "story_lines": [
+    "Store visit",
+    "Meeting",
+    "Thank you team",
+    "Golf",
+    "Reading",
+    "Walk"
+   ],
+   "photo": null
+  },
+  {
+   "name": "Akio Toyoda",
+   "leader_type": "business",
+   "bio": "Chairman · Toyota",
+   "f": 500000,
+   "post": "Race day at the track.",
+   "lines": [
+    "Track day",
+    "Plant visit",
+    "Thank you team",
+    "Conference",
+    "Test drive",
+    "Meeting"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "Race day at the track.",
+   "story_lines": [
+    "Track day",
+    "Plant visit",
+    "Thank you team",
+    "Conference",
+    "Test drive",
+    "Meeting"
+   ],
+   "photo": "Akio Toyoda cropped 2 Mark Templin and Akio Toyoda 20110818 2.jpg"
+  }
+ ]
+}

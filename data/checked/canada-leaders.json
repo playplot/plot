@@ -1,0 +1,86 @@
+{
+ "region": "canada",
+ "category": "leaders",
+ "stars": [
+  {
+   "name": "Mark Carney",
+   "leader_type": "head_of_state",
+   "bio": "Prime Minister · Canada",
+   "f": 1000000,
+   "post": "Happy Canada Day! 🇨🇦",
+   "lines": [
+    "Congratulations to Team Canada",
+    "Visiting a community centre",
+    "Thank you to volunteers",
+    "Canada Day celebration",
+    "Morning run",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Happy Canada Day! 🇨🇦",
+   "story_lines": [
+    "Congratulations to Team Canada",
+    "Visiting a community centre",
+    "Thank you to volunteers",
+    "Canada Day celebration",
+    "Morning run",
+    "Thank you to the staff"
+   ],
+   "photo": "Mark Carney Argentina v Spain 19 July 2026-303 (3x4 close up cropped).jpg"
+  },
+  {
+   "name": "Tobias Lütke",
+   "leader_type": "business",
+   "bio": "CEO · Shopify",
+   "f": 500000,
+   "post": "Builders, keep building.",
+   "lines": [
+    "Team meeting",
+    "Coding",
+    "Reading",
+    "Thank you team",
+    "Conference",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "Builders, keep building.",
+   "story_lines": [
+    "Team meeting",
+    "Coding",
+    "Reading",
+    "Thank you team",
+    "Conference",
+    "Coffee"
+   ],
+   "photo": "NYC-Commerce-Tobi-Lütki-561.jpg"
+  },
+  {
+   "name": "Chip Wilson",
+   "leader_type": "business",
+   "bio": "Founder · Lululemon",
+   "f": 100000,
+   "post": "Morning yoga, then work.",
+   "lines": [
+    "Yoga",
+    "Meeting",
+    "Hike",
+    "Thank you",
+    "Reading",
+    "Walk"
+   ],
+   "language": "en",
+   "followers": 100000,
+   "first_post": "Morning yoga, then work.",
+   "story_lines": [
+    "Yoga",
+    "Meeting",
+    "Hike",
+    "Thank you",
+    "Reading",
+    "Walk"
+   ]
+  }
+ ]
+}

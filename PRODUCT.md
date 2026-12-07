@@ -1,4 +1,4 @@
-# ALTER
+# PLOT
 A social-network life simulator: you post, DM and make choices on an X-style feed, and a world of characters (real public figures or made-up people) reacts, remembers and changes its mind about you. It runs offline with scripted replies, and with Claude through the local server.
 
 After creating a persona you choose a world: six ready-made ones built from 108 real stars (pop, Hollywood, sports, K-pop, tech, Arab stars), the Dubai start, or your own from a description, a goal and stars you pick. The Meridian dinner was removed on 2026-12-07.

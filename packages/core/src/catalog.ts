@@ -2,13 +2,12 @@
 // Photos are freely licensed Wikimedia Commons files, loaded only when real photos are on.
 // Generated once from the old celebs.js; edit here from now on.
 
-export type Group = "pop" | "hiphop" | "film" | "sport" | "kpop" | "tech" | "creators" | "arab";
+export type Group = "pop" | "hiphop" | "film" | "sport" | "kpop" | "tech" | "creators" | "arab" | "gaming" | "leaders";
 export type Celeb = [name: string, bio: string, group: Group, followers: number, photo: string, firstPost: string];
 /** [name, setting, goal, starting followers, star groups, own cast [name, bio, first post, trust]] */
 export type Preset = [name: string, setting: string, goal: string, followers: number, groups: Group[], own: [string, string, string, number][]];
-export type CoverField = "music" | "sport" | "city" | "creators";
 
-export const groups: Record<Group, string> = {"pop":"Pop","hiphop":"Hip-hop & R&B","film":"Hollywood","sport":"Sports","kpop":"K-pop","tech":"Tech & business","creators":"Creators","arab":"Arab stars"};
+export const groups: Record<Group, string> = {"pop":"Pop","hiphop":"Hip-hop & R&B","film":"Hollywood","sport":"Sports","kpop":"K-pop","tech":"Tech & business","creators":"Creators","arab":"Arab stars","gaming":"Gaming","leaders":"World leaders"};
 
 export const celebs: Celeb[] = [
   ["Taylor Swift","Singer-songwriter · Eras era forever","pop",95000000,"Taylor Swift at the 2023 MTV Video Music Awards (3).png","Writing something new tonight. You’ll hear it when it’s ready."],
@@ -109,16 +108,41 @@ export const celebs: Celeb[] = [
   ["Khaby Lame","Creator","creators",5000000,"KhabyLame.jpg","Simple."],
   ["Amr Diab","Singer · The Plateau","arab",8000000,"Amr Diab With World Music Awards.jpg","ألبوم جديد قريب جدا ❤️"],
   ["Nancy Ajram","Singer · Lebanon","arab",13000000,"Nancy Ajram signing ceremony.jpg","بحبكم كتير، شكرا على كل الحب"],
-  ["Elissa","Singer · Lebanon","arab",16000000,"Elissa - August 24, 2012 (2).jpg","Grateful for every concert, every fan."],
-  ["Haifa Wehbe","Singer · actress","arab",6000000,"Haifa Wehbe 2016 (cropped).jpg","New look, same energy."],
+  ["Elissa","Singer · Lebanon","arab",16000000,"Elissa - August 24, 2012 (2).jpg","ممتنة لكل حفلة ولكل واحد فيكن"],
+  ["Haifa Wehbe","Singer · actress","arab",6000000,"Haifa Wehbe 2016 (cropped).jpg","لوك جديد، نفس الطاقة ✨"],
   ["Assala","Singer · Syria","arab",8000000,"أصالة نصري.jpg","صوتكم هو اللي بيكملني"],
   ["Mohamed Ramadan","Actor · singer · Egypt","arab",8000000,"محمد رمضان.jpg","نمبر وان. خليك فاكر."],
-  ["Ahmed Helmy","Actor · comedian · Egypt","arab",11000000,"Ahmed Helmy in Sawiris 2018.jpg","Laughing is the best medicine. Still true."],
-  ["Wegz","Rapper · Egypt","arab",1000000,"Wegz 2023.jpg","Alexandria nights. New track soon."],
-  ["Riyad Mahrez","Footballer · Algeria · Al Ahli","arab",3000000,"Mahrez 2021.jpg","Dima Algeria 🇩🇿"],
-  ["Achraf Hakimi","Footballer · PSG · Morocco","arab",2000000,"Achraf Hakimi Morocco v Norway 7 June 2026-16.jpg","Dima Maghrib 🇲🇦"],
+  ["Ahmed Helmy","Actor · comedian · Egypt","arab",11000000,"Ahmed Helmy in Sawiris 2018.jpg","الضحك أحسن علاج. لسه الكلام ده صح"],
+  ["Wegz","Rapper · Egypt","arab",1000000,"Wegz 2023.jpg","ليالي إسكندرية. تراك جديد قريب"],
+  ["Riyad Mahrez","Footballer · Algeria · Al Ahli","arab",3000000,"Mahrez 2021.jpg","ديما الجزائر 🇩🇿"],
+  ["Achraf Hakimi","Footballer · PSG · Morocco","arab",2000000,"Achraf Hakimi Morocco v Norway 7 June 2026-16.jpg","ديما مغرب 🇲🇦"],
   ["Ramy Youssef","Comedian · actor · writer","arab",1000000,"Ramy Youssef Cropped.png","Writing jokes my mom won’t like."],
   ["Mohammed Assaf","Singer · Palestine","arab",2000000,"Mohamamd Assaf.jpg","غنيت الليلة من القلب"],
+  ["Tamer Hosny","Singer · Actor · Songwriter 🇪🇬","arab",49700000,"Hosny Official.jpg","يا جماعة أنا عندي فكرة مجنونة للكليب الجديد ومحتاج رأيكم قبل ما أتحمس زيادة 😂❤️"],
+  ["Sherine","Egyptian singer · شيرين عبد الوهاب","arab",12700000,"Shereen.jpg","طب أقولكم على حاجة؟ ساعات بغني الأغنية في البروفة بإحساس مختلف خالص وبحتار أختار أنهي نسخة ❤️"],
+  ["Myriam Fares","Queen of Stage · Lebanese performer","arab",31900000,"Myriam Fares.png","كل ما اسمع إيقاع جديد بتخيّل المسرح والرقصة والألوان قبل ما تخلص الأغنية ✨"],
+  ["Ramy Sabry","Singer · Composer · Egyptian pop","arab",14300000,"Ramy Sabry.jpg","عندي لحنين لنفس الكلام وكل واحد واخد الأغنية في حتة تانية خالص. تحبوا تسمعوا الاتنين؟ 🎹"],
+  ["Hussain Al Jassmi","Emirati singer · حسين الجسمي 🇦🇪","arab",10500000,"Hussain Al Jassmi Profile Picture.jpg","يا مرحبا بمحبّين الفن والذوق، أجمل ما في الغنا يوم أسمع أصواتكم تكمل اللحن معاي 🤍"],
+  ["Ahlam","Queen of Khaleeji music 👑","arab",14600000,"","جمهوري الغالي أبي منكم أغنية طربية ثقيلة أضيفها للوصلة الجاية، خلّوني أشوف ذوقكم 👑"],
+  ["Mohamed Hamaki","Egyptian pop singer · Hamaki","arab",12600000,"Mohamed Hamaki 2.jpg","إيه رأيكم نعمل حفلة تختاروا إنتوا كل أغانيها؟ حتى ترتيب الأغاني هسيبهولكم 😎"],
+  ["Najwa Karam","Sun of Lebanese Song ☀️","arab",14300000,"Najwa Karam.jpg","بس يبلّش صوت المجوز، بعرف إنّو السهرة رح تصير لبنانية عَ أصولها ☀️"],
+  ["Kadim Al Sahir","Singer · Composer · قيصر الغناء العربي","arab",6000000,"Kathem Al Saher.jpg","أحياناً تكفيني كلمة واحدة حتى أسمع لحن القصيدة كاملاً. ما أجمل تلك اللحظة بين الورق والبيانو."],
+  ["Fairuz","Lebanese singer · جارة القمر","arab",1770000,"Fairuz in btd concert 2001 (cropped).jpg","من شبّاك الصبح، بيمرق لحن قديم وبيترك عَ الطاولة شوية ضو."],
+  ["Ahmed Saad","Egyptian singer · أحمد سعد 🔥","arab",7300000,"Ahmed Saad.png","أنا دخلت الاستوديو عشان أسجل أغنية هادية، لقيت نفسي برقص بعد خمس دقايق 😂🔥"],
+  ["Balqees","Yemeni-Emirati singer · بلقيس","arab",15200000,"Balqees 2021.png","أستمتع وايد يوم أجرّب أغنّي بلهجة يديدة، كل لهجة تفتح لي باب مختلف في الموسيقى ✨"],
+  ["Al Shami","Syrian singer-songwriter · الشامي","arab",7000000,"","الساعة متأخرة، السماعات ع راسي، وفي جملة غنائية كل شوي عم ترجعلي بشكل جديد 🖤"],
+  ["Nassif Zeytoun","Syrian singer · ناصيف زيتون","arab",7300000,"ناصيف زيتون 01.jpg","شو حلو لما بلّش أغنية وبلاقيكن حافظين حتى التفاصيل الصغيرة اللي بين الكوبليهات ❤️"],
+  ["Angham","Egyptian singer · صوت مصر","arab",6200000,"Anghamsinger.jpg","ممكن أغنّي نفس الجملة عشر مرات، وفي المرة الحادية عشرة ألاقي الإحساس اللي كنت بدوّر عليه."],
+  ["Rashed Al-Majed","Saudi singer · سندباد الأغنية الخليجية","arab",4000000,"Rashed Al-Majed (cropped).jpg","بعض الأغاني مهما مرّ عليها وقت، أول ما يبدأ لحنها يرجع للمكان طعم الجلسات القديمة."],
+  ["Majid Al Mohandis","Iraqi-Saudi singer · برنس الغناء العربي","arab",3600000,"Majid Al Muhandis (cropped).jpg","يا أهل الذوق، شكد حلو من يجتمع اللحن العراقي ويا الإيقاع الخليجي بأغنية وحدة 🤍"],
+  ["Didine Canon 16","Algerian rapper · Didine Canon 16 🇩🇿","arab",8260000,"Didine Canon 16.jpg","راني فالستوديو نجرّب فلو جديد على بيت ثقيل، واش رايكم نسمّعلكم شوية؟ 🇩🇿🔥"],
+  ["Rahma Riad","Iraqi singer · رحمة رياض 🤍","arab",9400000,"Rahma Riad, Souq Wagif Festival, Doha - Mar 28, 2019 (05).jpg","شكد أحب من أسمعكم تغنّون باللهجة العراقية حتى لو مو من العراق، أحلى جمهور إنتو 🤍"],
+  ["Tamer Ashour","Egyptian singer · Composer 🎹","arab",4600000,"Tamer Ashor, Benchmark ksa - Jan 24, 2020.jpg","جربت أعمل لحن مبهج النهارده، البيانو كان عنده رأي تاني كالعادة 😂"],
+  ["Abdul Majeed Abdullah","Saudi singer · أمير الطرب","arab",2900000,"Abdul Majid Abdullah.jpg","وش الأغنية اللي ودّكم تسمعونها كاملة من أول المقدمة لين آخر نغمة في الحفلة الجاية؟"],
+  ["Ragheb Alama","Lebanese singer · Super Star","arab",5300000,"Ragheb Alama, Merit Park Hotel & Casino (01).jpg","بعد كل هالسنين، بعدني بتحمّس متل أوّل مرة بس إسمع الموسيقى قبل طلّتي عَ المسرح 😎"],
+  ["Yara","Lebanese pop singer · يارا 🌸","arab",12200000,"","اليوم محتارة بين أغنية لبنانية خفيفة وأغنية خليجية هادية، شو حابّين تسمعوا بالأوّل؟ 🌸"],
+  ["Saad Lamjarred","Moroccan pop · Music & dance 🇲🇦","arab",15900000,"Saad Lamjarred Star Academy 2015.jpg","واش واجدين لشي إيقاع مغربي يخليكم تنوضو ترقصو من أول ثانية؟ 🇲🇦🔥"],
+  ["Fadel Chaker","Lebanese singer · فضل شاكر","arab",3350000,"Fadl Shaker.jpg","بحبّ الأغنية اللي بتوصل من أوّل جملة، حتى لو كان معها بس صوت عود خفيف."],
 ];
 
 export const presets: Preset[] = [
@@ -131,7 +155,91 @@ export const presets: Preset[] = [
 ];
 
 /** A second vetted Commons photo of each star for their story (never their avatar); stars without one use a scene from their field. */
-export const starStory: Record<string, string> = {"Beyoncé":"Beyoncé Ave Maria.JPG","Rihanna":"Rihanna-DSC 3377- 3.24.2013 (8588359265).jpg","Ariana Grande":"Ariana Grande Eternal Sunshine Tour on Stage.jpg","Dua Lipa":"Dua Lipa-69803.jpg","The Weeknd":"The Weeknd Universal Studios Hollywood.jpg","Katy Perry":"Katy Perry - The Prismatic (Newark) 23.jpg","Shawn Mendes":"Shawn Mendes Live in Concert.jpg","Camila Cabello":"Camila Cabello Sundance 2024.jpg","Charli XCX":"Charli XCX at the 2025 Toronto International Film Festival. 02.jpg","Kendrick Lamar":"Kendrick Lamar 3 F.I.B. 2016.jpg","Nicki Minaj":"Nicki Minaj (55022755074).jpg","Doja Cat":"Doja Cat Planet Her Day Party 2.jpg","Post Malone":"Post Malone (28150758223).jpg","Megan Thee Stallion":"Megan Thee Stallion 2019 2.jpg","J. Cole":"COLE ZEKE WIKI.jpg","Ice Spice":"Ice Spice, 2024 2.jpg","Zendaya":"Zendaya 2012.jpg","Tom Holland":"Tom Holland Bali 2019 2.jpg","Leonardo DiCaprio":"Leonardo DiCaprio at the One Battle After Another's premiere in Mexico City.jpg","Scarlett Johansson":"Scarlett Ingrid Johansson.jpg","Florence Pugh":"Florence Pugh in 2019.jpg","Sydney Sweeney":"Sydney Sweeney 2019 by Glenn Francis.jpg","Chris Hemsworth":"Chris Hemsworth (48470840671).jpg","Anya Taylor-Joy":"Anya Taylor-Joy by Gage Skidmore.jpg","Jenna Ortega":"Jenna Ortega-63800.jpg","Austin Butler":"Austin Butler 2019 by Glenn Francis.jpg","Erling Haaland":"Erling Haaland 2023.jpg","Jude Bellingham":"25th Laureus World Sports Awards - Red Carpet - Jude Bellingham - 240422 190626-2.jpg","Lamine Yamal":"Lamine Yamal in 2025.jpg","Serena Williams":"Serena Williams July 2008.jpg","Max Verstappen":"Max Verstappen during Hungarian Formula 1 GP.jpg","Usain Bolt":"Usain Bolt 2011-09-04 001.jpg","Novak Djokovic":"Novak Djokovic Hopman Cup 2011.jpg","Carlos Alcaraz":"Carlos Alcaraz (cropped).jpg","JENNIE":"170514 Jennie Kim at YG x UNICEF Walking Festival 05.jpg","JISOO":"Jisoo at YG x UNICEF Walking Festival on May 14th, 2017 03.jpg","Jung Kook":"Jeon Jung-kook accepting the Order of Cultural Merit, 24 October 2018 03.jpg","Jimin":"Jimin on Melon Music Awards 2016.jpg","Mark Zuckerberg":"Mark Zuckerberg at the 37th G8 Summit in Deauville 018 v1.jpg","Bill Gates":"Bill Gates at Telluride Film Festival.jpg","Sam Altman":"“Sam Altman” by Village Global (Cropped).jpg","Jensen Huang":"Jensen Huang at NVIDIA GTC in Washington, DC. On 2 December 2026 3.jpg","Kai Cenat":"Kai Cenat July 2025.jpg","IShowSpeed":"IShowSpeed at Trifecta Somerset, Singapore.jpg","Logan Paul":"Logan Paul (48086787847).jpg","Charli D'Amelio":"Charli D'Amelio 2.jpg","Amr Diab":"Arash Mohseni, Amr Diab.jpg","Nancy Ajram":"Nancy Ajram.jpg","Haifa Wehbe":"Haifa Wehbe in Murex D’or 2011 (3).jpg","Ahmed Helmy":"Ahmed Helmy conf2018.jpg","Achraf Hakimi":"AdliHakimi.jpg","Ramy Youssef":"Ramy Youssef.jpg","Mohammed Assaf":"Mohammed assaf in nazareth 2014.JPG"};
+export const starStory: Record<string, string> = {"Beyoncé":"Beyoncé Ave Maria.JPG","Rihanna":"Rihanna-DSC 3377- 3.24.2013 (8588359265).jpg","Ariana Grande":"Ariana Grande Eternal Sunshine Tour on Stage.jpg","Dua Lipa":"Dua Lipa-69803.jpg","The Weeknd":"The Weeknd Universal Studios Hollywood.jpg","Katy Perry":"Katy Perry - The Prismatic (Newark) 23.jpg","Shawn Mendes":"Shawn Mendes Live in Concert.jpg","Camila Cabello":"Camila Cabello Sundance 2024.jpg","Charli XCX":"Charli XCX at the 2025 Toronto International Film Festival. 02.jpg","Kendrick Lamar":"Kendrick Lamar 3 F.I.B. 2016.jpg","Nicki Minaj":"Nicki Minaj (55022755074).jpg","Doja Cat":"Doja Cat Planet Her Day Party 2.jpg","Post Malone":"Post Malone (28150758223).jpg","Megan Thee Stallion":"Megan Thee Stallion 2019 2.jpg","J. Cole":"COLE ZEKE WIKI.jpg","Ice Spice":"Ice Spice, 2024 2.jpg","Zendaya":"Zendaya 2012.jpg","Tom Holland":"Tom Holland Bali 2019 2.jpg","Leonardo DiCaprio":"Leonardo DiCaprio at the One Battle After Another's premiere in Mexico City.jpg","Scarlett Johansson":"Scarlett Ingrid Johansson.jpg","Florence Pugh":"Florence Pugh in 2019.jpg","Sydney Sweeney":"Sydney Sweeney 2019 by Glenn Francis.jpg","Chris Hemsworth":"Chris Hemsworth (48470840671).jpg","Anya Taylor-Joy":"Anya Taylor-Joy by Gage Skidmore.jpg","Jenna Ortega":"Jenna Ortega-63800.jpg","Austin Butler":"Austin Butler 2019 by Glenn Francis.jpg","Erling Haaland":"Erling Haaland 2023.jpg","Jude Bellingham":"25th Laureus World Sports Awards - Red Carpet - Jude Bellingham - 240422 190626-2.jpg","Lamine Yamal":"Lamine Yamal in 2025.jpg","Serena Williams":"Serena Williams July 2008.jpg","Max Verstappen":"Max Verstappen during Hungarian Formula 1 GP.jpg","Usain Bolt":"Usain Bolt 2011-09-04 001.jpg","Novak Djokovic":"Novak Djokovic Hopman Cup 2011.jpg","Carlos Alcaraz":"Carlos Alcaraz (cropped).jpg","JENNIE":"170514 Jennie Kim at YG x UNICEF Walking Festival 05.jpg","JISOO":"Jisoo at YG x UNICEF Walking Festival on May 14th, 2017 03.jpg","Jung Kook":"Jeon Jung-kook accepting the Order of Cultural Merit, 24 October 2018 03.jpg","Jimin":"Jimin on Melon Music Awards 2016.jpg","Mark Zuckerberg":"Mark Zuckerberg at the 37th G8 Summit in Deauville 018 v1.jpg","Bill Gates":"Bill Gates at Telluride Film Festival.jpg","Sam Altman":"“Sam Altman” by Village Global (Cropped).jpg","Jensen Huang":"Jensen Huang at NVIDIA GTC in Washington, DC. On 2 December 2026 3.jpg","Kai Cenat":"Kai Cenat July 2025.jpg","IShowSpeed":"IShowSpeed at Trifecta Somerset, Singapore.jpg","Logan Paul":"Logan Paul (48086787847).jpg","Charli D'Amelio":"Charli D'Amelio 2.jpg","Amr Diab":"Arash Mohseni, Amr Diab.jpg","Nancy Ajram":"Nancy Ajram.jpg","Haifa Wehbe":"Haifa Wehbe in Murex D’or 2011 (3).jpg","Ahmed Helmy":"Ahmed Helmy conf2018.jpg","Achraf Hakimi":"AdliHakimi.jpg","Ramy Youssef":"Ramy Youssef.jpg","Mohammed Assaf":"Mohammed assaf in nazareth 2014.JPG","Tamer Hosny":"Tamer Hosny's NYE Concert (2025) (2).png","Sherine":"شيرين.jpg","Ramy Sabry":"رامي صبري - مقابلة الفجر 2018.png","Hussain Al Jassmi":"Hussain al-Jassmi, Layali Al Qassim concert, Buraidah - Jan 15, 2020.jpg","Najwa Karam":"Najwa Karam, New Year's Eve (1).jpg","Kadim Al Sahir":"Kazem Main.jpg","Ahmed Saad":"Ahmed Saad 3.png","Nassif Zeytoun":"ناصيف زيتون 09.jpg","Angham":"Anghamwithfans.jpg","Majid Al Mohandis":"MAJID AL MOHANDIS concert at NAHDA stage.jpg","Rahma Riad":"Rahma Riad, Souq Wagif Festival, Doha - Mar 28, 2019 (03).jpg"};
 
 /** Wide free-licence scenes for star covers, by field. */
-export const starCovers: Record<CoverField, string[]> = {"music":["Musicians performing on stage at a night concert featuring vibrant lights and energetic atmosphere.jpg","DFC 3516 A vibrant live concert on stage with colorful lights dancers and a large illuminated sign in Thai reading รกเพชร Rak Phet - performers entertain a cheering crowd in Khon Kaen.jpg","Drummer performing on stage under green lights during a live music event at night.jpg","Enjoying a live rock concert at an outdoor venue with vibrant lights and enthusiastic fans.jpg","Live band performance at an outdoor concert with lights and energetic crowd during nighttime.jpg","Live rock band performance under stage lights during an outdoor festival in the evening.jpg"],"sport":["Kinchostadium1008081.JPG","Kinchostadium1008082.JPG","Kinchostadium1008083.JPG","Kinchostadium1008084.JPG","Gym, Katowice (LRM 20240811 093821).jpg","Kinchostadium1008081.JPG","Kinchostadium1008082.JPG","Kinchostadium1008083.JPG","Kinchostadium1008084.JPG"],"city":["New York City at night HDR.jpg","New York Midtown Skyline at night - Jan 2006 edit1.jpg","Kansas City, MO skyline at night.jpg","Manhattan from Weehawken, NJ.jpg","Hong Kong skyscrapers in a night of typhoon.jpg","Lower Manhattan from Jersey City November 2014 panorama 3.jpg","Neon.JPG","Wrocławskie ZOO neon fot BMaliszewska.jpg","Night in Shinjuku 3.JPG","Dülmen, Viktorkirmes auf dem Overbergplatz -- 2014 -- 3738 (2).jpg","NEON in Wrocław (Breslau).jpg"],"creators":["Neon.JPG","Wrocławskie ZOO neon fot BMaliszewska.jpg","Night in Shinjuku 3.JPG","Dülmen, Viktorkirmes auf dem Overbergplatz -- 2014 -- 3738 (2).jpg","NEON in Wrocław (Breslau).jpg","Vintage Kodak Brownie 8mm Movie Camera, Turret f-1.9 (12160983035).jpg","Vintage Kodak Brownie 8mm Movie Camera, Turret f-1.9 (12161761246).jpg","Group of Vintage Minature Novelty Cameras- HIT Camera, Minetta Camera & Kent Camera (8453592003).jpg","Vintage Camera (Unsplash).jpg"]};
+
+/** Arab stars who post in Arabic, in their own dialect: their name in Arabic, then six lines about their public work and day. Ramy Youssef posts in English, so he is not here. */
+export const starArabic: Record<string, [native: string, ...lines: string[]]> = {
+  "Amr Diab": ["عمرو دياب", "بروفة طويلة النهارده، والفرقة في أحلى حالاتها 🎶", "الجمهور امبارح كان حاجة تانية. شكراً من قلبي", "تمرين الصبح الأول، وبعدين الاستوديو", "لحن جديد مش راضي يسيبني من امبارح", "مستنيكم في الحفلة الجاية ❤️", "البحر والهدوء وشوية موسيقى. يوم مثالي"],
+  "Nancy Ajram": ["نانسي عجرم", "صباح الخير ☀️ يوم حلو للتسجيل", "شكراً على الحب يلي وصلني بالحفلة، ما في أحلى منكن", "بروفات الحفلة الجاية بلّشت 💃", "قعدة عيلة وغنية جديدة عم تنسمع بالسيارة", "لبست الفستان وجاهزة للمسرح", "كل كلمة منكن بتفرّحني، بحبكن"],
+  "Elissa": ["إليسا", "بالاستوديو لساعة متأخرة، الصوت هيك بيطلع أصدق", "بروفة اليوم كانت طويلة بس بتستاهل", "قهوة الصبح وكتاب حلو قبل الشغل", "شو بحب لما بتغنّوا معي كل كلمة", "سفر جديد وحفلة جديدة، ناطرتكن ✈️", "الموسيقى بتشفي، هيدا يلي بعرفو"],
+  "Haifa Wehbe": ["هيفاء وهبي", "يوم تصوير طويل بس الأجواء كانت حلوة", "جلسة تصوير اليوم، ناطرين الصور؟", "بروفة رقص قبل الحفلة 💃", "شكراً لكل حدا بعتلي رسالة حلوة", "استراحة صغيرة بين التصوير والسفر", "المسرح بيتي التاني"],
+  "Assala": ["أصالة", "بروفة الليلة مع الفرقة، صوتي مشتاق للمسرح", "شكراً لكل حدا حضر الحفلة، كنتوا رائعين", "قهوة وعود وشوية دندنة", "عم سجّل أغنية جديدة، قريباً بتسمعوها", "ولادي أحلى جمهور عندي", "كل حفلة بتحسسني إنها الأولى"],
+  "Mohamed Ramadan": ["محمد رمضان", "يوم تصوير طويل في اللوكيشن 🎬", "التمرين قبل أي حاجة", "الكليب الجديد قرب ينزل، جاهزين؟", "شكراً لجمهوري الحبيب في كل مكان", "رايح الحفلة دلوقتي، استعدوا", "شغل وتعب ونجاح. ده المبدأ"],
+  "Ahmed Helmy": ["أحمد حلمي", "قريت سيناريو النهارده ضحكني جداً", "يوم تصوير طويل والفريق كله عسل", "قعدة هادية مع العيلة بعد التصوير", "شكراً على كل الرسايل الحلوة", "بنحضّر لحاجة جديدة، استنوا 😄", "أحلى حاجة إن الناس تضحك من قلبها"],
+  "Wegz": ["ويجز", "في الاستوديو لحد الفجر 🎧", "إسكندرية دايماً في القلب", "الحفلة امبارح كانت نار، شكراً", "بكتب على بيت جديد مش راضي يخلص", "راحة يوم وبعدين نرجع للشغل", "الجمهور هو اللي بيعمل الحفلة"],
+  "Riyad Mahrez": ["رياض محرز", "تمرين الصبح مع الفريق 💪", "فوز مهم الليلة، شكراً للجماهير", "يوم استشفاء، الراحة جزء من الشغل", "التركيز على الماتش الجاي", "الأجواء في جدة رائعة", "عائلتي هي قوتي"],
+  "Achraf Hakimi": ["أشرف حكيمي", "تمرين قوي اليوم 💪", "ماتش كبير الليلة، يلا", "شكراً على الدعم ديما", "نهار راحة مع العائلة", "خدمة وصبر. هادي هي الطريقة", "الأسود ديما مع بعض 🦁"],
+  "Mohammed Assaf": ["محمد عساف", "بروفة الحفلة الليلة، يا رب تنبسطوا", "شكراً لكل حدا غنّى معي", "سفر جديد وحفلة جديدة ✈️", "عم سجّل أغنية جديدة", "صباح الخير، قهوة ودندنة", "المسرح والجمهور، أحلى إحساس"],
+  "Tamer Hosny": ["تامر حسني","مين حافظ الأغاني القديمة أكتر مني؟ 😂","الاستوديو ده بيخليني أنسى الساعة كام","بصوا الحركة دي تنفع في الكليب؟","أحلى حاجة لما تلاقوا نفسكم بتغنوا مكاني ❤️","النهارده بروفة فيها شوية شقاوة","اختاروا معايا أغنية نبدأ بيها الحفلة"],
+  "Sherine": ["شيرين عبد الوهاب","أنا عايزة أسمع صوتكم في الحتة دي","الكوبليه ده محتاج يتغنى على رواقة","قهوة ومزيكا قديمة وأحلى صباح","هو أنا بس اللي بحب صوت الكمان كده؟","خدوا الحتة دي من غير موسيقى خالص","ضحكتوني بتعليقاتكم على البروفة 😂"],
+  "Myriam Fares": ["ميريام فارس","اليوم عم نجرّب رقصة فيها كتير تفاصيل","شو رأيكن بهالفستان تحت ضو المسرح؟","الشعر الكيرلي جاهز للاستعراض 💃","هيدي الحركة أخدت منّي عشرين محاولة","خلّينا نخلط الدبكة بشي جديد","من الكواليس لعندكن بكل هالطاقة ✨"],
+  "Ramy Sabry": ["رامي صبري","الفكرة دي بدأت بنغمتين على البيانو","سامعين الجيتار اللي في الخلفية؟","بجرب توزيع أسرع شوية للمذهب","أنهي أغنية بتحطوها في أول البلاي ليست؟","مشوار طويل وأغاني الألبوم في العربية","آخر تعديل في الميكس وبعدين نسمعها سوا"],
+  "Hussain Al Jassmi": ["حسين الجسمي","صباحكم نغم وابتسامة من الإمارات","فنجان قهوة إماراتية وله نكهة غير","شو تقولون نرد نغنّيها بالعود؟","هالمنظر من فوق المسرح يسوى وايد","كل مدينة لها إيقاعها الخاص","تسلمون على هالاستقبال الطيّب يا أهل الذوق"],
+  "Ahlam": ["أحلام الشامسي","هالليلة المزاج طرب خليجي أصيل","تستاهلون وصلة كاملة من القديم 👑","شوفوا فخامة التطريز عن قرب","أبي الإيقاع يدخل عقب الموال بالضبط","الصف الأول مستعد للطرب ولا بعد؟","يا زين المسرح يوم يتزيّن بحضوركم"],
+  "Mohamed Hamaki": ["محمد حماقي","المسرح فاضي دلوقتي، استنوا بعد شوية","مين بيحب النسخ الأكوستيك هنا؟","الصيف بالنسبة لي لازم يبقى ليه أغنية","جربنا بداية مختلفة للحفلة النهارده","الصوت واصل لآخر صف كده؟","لقطة من فوق قبل ما النور يطفي 🎤"],
+  "Najwa Karam": ["نجوى كرم","بدّي شوف صف الدبكة من أوّل الساحة لآخرها","لهجة الجبل إلها رنّة بالغنا","هالموال رح خلّيه مفاجأة للسهرة","يا صباح الشمس عَ كل يلّي عم يسمعونا","من زحلة جايي هالنسيم الحلو","هيدي الطبقة العالية بدها تصفيقكن"],
+  "Kadim Al Sahir": ["كاظم الساهر","مساء القصائد التي تنتظر ألحانها","للعود العراقي حكاية مع كل مقام","أحبّ أن أترك للصمت مكاناً بين النغمات","هذه النوتة الصغيرة غيّرت مسار اللحن","ما أروع بغداد حين تسكن الموسيقى","أيّ قصيدة تتمنّون سماعها مع الأوركسترا؟"],
+  "Fairuz": ["فيروز","صوت الشتي عَ قرميد الضيعة","بعدا الأسطوانة بتدور عَ مهلها","فنجان صغير وصبح واسع","عالطريق بين الصنوبر، في نغمة","ستارة المسرح بتخبّي حكايات كتيرة","بيروت من بعيد، وموسيقى خفيفة"],
+  "Ahmed Saad": ["أحمد سعد","حد يفهمني الرقصة دي طلعت مني إزاي 😂","الطبلة دي لوحدها تعمل حفلة","يلا كله يصفق معايا على الواحدة","البدلة دي جامدة ولا أزوّد الألوان؟","اسمعوا القرار ده بس يا جماعة","الكواليس عندنا مهرجان لوحدها 🔥"],
+  "Balqees": ["بلقيس فتحي","اليوم نجرّب إيقاع يمني بلمسة عصرية","أي لون يناسب هالمسرح أكثر؟","هذي الزخرفة الصوتية أحبها من زمان","جولة صغيرة بين أزياء الكليب","قهوتي جاهزة ودفتر الأفكار مفتوح","منو يميّز اللهجة من أول كلمة؟"],
+  "Al Shami": ["الشامي","هاد الديمو مسجّله ع الموبايل","جربوا تسمعوها بالليل بسماعات","لسّا ما لقيت اسم بيشبه هاللحن","مين بدّو يسمع أول عشر ثواني؟","ضو خفيف وصدى صوت وبس","كتبت آخر سطر قبل ما يطلع الصبح"],
+  "Nassif Zeytoun": ["ناصيف زيتون","اليوم في شوية دبكة حورانية","مين بيقدر يطوّل بهالنغمة معي؟","هيك بتكون القعدة الحلوة مع العود","من الطيارة للبروفة دغري","هالمقطع كل مرة بتغنّوه بطريقة أحلى","شو رأيكن بسهرة كلها أغاني سريعة؟"],
+  "Angham": ["أنغام","تفصيلة صغيرة في الوتريات فرقت كتير","بحب أسمع المقدمة كاملة قبل ما أغنّي","النهارده اخترت أغنية من أرشيفي القديم","اللون الأسود دايمًا له هيبة على المسرح","نفس الكلمة بإحساسين مختلفين تمامًا","مساء هادي يليق بصوت البيانو"],
+  "Rashed Al-Majed": ["راشد الماجد","وش أكثر أغنية تبونها بجلسة عود؟","هذي من التسجيلات اللي لها طابع خاص","على البحر يصير للحن مزاج ثاني","يا هلا بأهل الشرقية وذوقهم","نرجع شوي لأجواء التسعينات؟","جلسة مسائية وإيقاع سامري"],
+  "Majid Al Mohandis": ["ماجد المهندس","نغمة من بغداد أهديها لمسامعكم","هالوصلة اخترتها على ذوقكم الراقي","البيانو اليوم ماخذ مساحة أكبر باللحن","شرايكم بلون الإضاءة الذهبية؟","لحظة هدوء قبل افتتاح الستار","أجمل ختام يوم أسمع تصفيقكم"],
+  "Didine Canon 16": ["ديدين كانون 16","هاد الكوبلي كتبتو في عشر دقايق","ديرو الكاسك وركّزو مع الفلو","الجزاير عندها السون تاعها 🔥","نخلي الريفران ولا نزيد فيرس؟","لقطة من التورناج تاع اليوم","البيت هذا راه داير حالة فالستوديو"],
+  "Rahma Riad": ["رحمة رياض","ها شنو تختارون، موال لو أغنية سريعة؟","هاي اللقطة من تحضيرات المسرح","طعم الكليجة العراقية ما يتكرر","عندي مقطع صغير أريد أسمع رأيكم بيه","شوفوا شلون تغيّر اللوك بالإضاءة","هوساتكم بالحفلة بعدها بأذني 😍"],
+  "Tamer Ashour": ["تامر عاشور","أهو المرة دي التوزيع سريع فعلًا","ثلاث نغمات ولسه بندوّر على الرابعة","الكوبليه التاني محتاج مساحة أكتر","مين سمع الأغنية عشر مرات ورا بعض؟","بنعمل نسخة بيانو لوحده للتجربة","واضح إن السلم الصغير كسب تاني 😂"],
+  "Abdul Majeed Abdullah": ["عبد المجيد عبد الله","هذي من الأغاني اللي أستمتع بغناها مباشر","مساء الخير من بين النوتات والألحان","للجلسات الحجازية نكهة ما تتغيّر","وش رايكم نطوّل المقدمة شوي؟","اليوم رجعت أسمع تسجيل عمره سنين","يا زين تناغم أصواتكم مع الفرقة"],
+  "Ragheb Alama": ["راغب علامة","صباح البحر والشمس من لبنان","مين بعدو حافظ رقصات الكليبات القديمة؟","النظارات جاهزة، ناقصنا شوية شمس","عم نختار أغاني للسهرات الصيفية","هيدي صورة من أحلى زاوية بالمسرح","بدنا نخلّي السهرة كلّها غنا ورقص"],
+  "Yara": ["يارا","صباح الورد مع أوّل رشفة قهوة 🌷","هاللون الزهري مناسب للتصوير؟","عم جرّب أغنّي المقطع بصوت أوطى","مشوار صغير بين البروفة والتسجيل","شو أكتر أغنية بتسمعوها بطريق السفر؟","ختمنا النهار بلحن خفيف وابتسامة"],
+  "Saad Lamjarred": ["سعد لمجرد","شكون يقدر يعاود هاد الخطوة؟ 🕺","هاد الإيقاع فيه واحد الطاقة زوينة بزاف","أتاي بالنعناع قبل ما نبداو التصوير","عجباتكم هاد الألوان ديال الكليب؟","كنقلب على قافية بالدارجة تجي خفيفة","زيدو شوية فالصوت وسمعو الباص 🔥"],
+  "Fadel Chaker": ["فضل شاكر","هالمقدمة الموسيقية بتاخدني لمحل بعيد","عم بسمع التسجيل الأوّل للأغنية","أوقات البساطة بتعطي اللحن مساحة","أي مقطع بتحبّوا تسمعوه بصوت مجرّد؟","مساء النغم الهادي لكل المستمعين","هيدي آخر جملة سجّلتها اليوم"],
+};
+
+/** Arabic lines for a star who posts in Arabic, or undefined. */
+export const arabicLines = (name: unknown) => starArabic[String(name)]?.slice(1);
+
+/** A star from a region file (packages/core/src/stars): the Celeb fields, then a story photo (or ""), the language they post in, their name in Arabic (or "") and six lines of their own. */
+export type StarRow = [...Celeb, storyPhoto: string, lang: string, native: string, lines: string[]];
+
+/** Six lines of their own for stars who post in English (regional stars); Arabic speakers keep theirs in starArabic. */
+export const starLines: Record<string, string[]> = {};
+/** A star's own lines for posts and stories, in the language they post in, or undefined. */
+export const ownLines = (name: unknown) => arabicLines(name) || starLines[String(name)];
+
+/** Appends stars after the built-in ones, so existing indices, saves and /star/:i links never move. Names already present are skipped. */
+export function addStars(rows: StarRow[], region?: Region) {
+  const have = new Set(celebs.map((c) => c[0]));
+  for (const [n, bio, g, followers, photo, first, story, lang, native, lines] of rows) {
+    if (have.has(n)) continue;
+    have.add(n);
+    celebs.push([n, bio, g, followers, photo, first]);
+    if (region) starRegion[n] = region;
+    if (story) starStory[n] = story;
+    if (lang === 'ar') starArabic[n] = [native, ...lines];
+    else if (lines.length) starLines[n] = lines;
+  }
+}
+
+export type Region = 'usa' | 'canada' | 'latam' | 'europe' | 'mena' | 'africa' | 'japan_korea' | 'south_asia' | 'greater_china' | 'sea_oceania';
+export const regions: Record<Region, string> = {
+  usa: 'USA', canada: 'Canada', latam: 'Latin America', europe: 'Europe', mena: 'Middle East & North Africa', africa: 'Africa',
+  japan_korea: 'Japan & Korea', south_asia: 'South Asia', greater_china: 'Greater China', sea_oceania: 'Southeast Asia & Oceania',
+};
+/** Where each regional star comes from, filled by addStars. Built-in stars use regionOf below. */
+export const starRegion: Record<string, Region> = {};
+const builtinRegion: Record<string, Region> = Object.fromEntries(
+  ([
+    ['canada', 'Justin Bieber|The Weeknd|Shawn Mendes|Drake|Ryan Reynolds|Keanu Reeves'],
+    ['latam', 'Camila Cabello|Bad Bunny|Neymar|Vinícius Júnior|Lionel Messi|Rihanna|Usain Bolt'],
+    ['europe', 'Dua Lipa|Ed Sheeran|Harry Styles|Charli XCX|Tom Holland|Florence Pugh|Anya Taylor-Joy|Cristiano Ronaldo|Kylian Mbappé|Erling Haaland|Jude Bellingham|Lamine Yamal|Lewis Hamilton|Max Verstappen|Novak Djokovic|Carlos Alcaraz|KSI|Khaby Lame'],
+    ['sea_oceania', 'Margot Robbie|Chris Hemsworth|LISA'],
+    ['mena', 'Mohamed Salah'],
+  ] as [Region, string][]).flatMap(([r, names]) => names.split('|').map((n) => [n, r])),
+);
+/** A star's region: regional stars from their file, built-in stars from the list above, K-pop in Japan & Korea, Arab stars in MENA, the rest in the USA. */
+export const regionOf = (c: Celeb): Region =>
+  starRegion[c[0]] || builtinRegion[c[0]] || (c[2] === 'kpop' ? 'japan_korea' : c[2] === 'arab' ? 'mena' : 'usa');

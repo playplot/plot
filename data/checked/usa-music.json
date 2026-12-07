@@ -1,0 +1,646 @@
+{
+ "region": "usa",
+ "category": "music",
+ "stars": [
+  {
+   "name": "Morgan Wallen",
+   "bio": "Country singer",
+   "f": 12000000,
+   "post": "Back on the road soon. Bring your voices.",
+   "lines": [
+    "Soundcheck in the heat",
+    "Tour bus breakfast",
+    "Wrote half a song on the porch",
+    "Thank y'all for last night",
+    "Fishing on the day off",
+    "Band's sounding tight"
+   ],
+   "language": "en",
+   "followers": 12000000,
+   "first_post": "Back on the road soon. Bring your voices.",
+   "story_lines": [
+    "Soundcheck in the heat",
+    "Tour bus breakfast",
+    "Wrote half a song on the porch",
+    "Thank y'all for last night",
+    "Fishing on the day off",
+    "Band's sounding tight"
+   ],
+   "photo": "Morgan Wallen performing at Bank of America Stadium.png"
+  },
+  {
+   "name": "Zach Bryan",
+   "bio": "Singer-songwriter",
+   "f": 5000000,
+   "post": "Wrote this one at 2am, figured you should hear it.",
+   "lines": [
+    "Old guitar, new song",
+    "Long drive between shows",
+    "Campfire setlist",
+    "Crowd sang the whole bridge",
+    "Notebook full again",
+    "Quiet morning, coffee"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Wrote this one at 2am, figured you should hear it.",
+   "story_lines": [
+    "Old guitar, new song",
+    "Long drive between shows",
+    "Campfire setlist",
+    "Crowd sang the whole bridge",
+    "Notebook full again",
+    "Quiet morning, coffee"
+   ],
+   "photo": null
+  },
+  {
+   "name": "Chappell Roan",
+   "bio": "Pop singer · Midwest Princess",
+   "f": 6000000,
+   "post": "Getting dressed for the show takes longer than the show.",
+   "lines": [
+    "Glitter everywhere",
+    "Rehearsal in full costume",
+    "Drag queens opening tonight",
+    "Wig check",
+    "Thank you for screaming the words",
+    "Pink pony club forever"
+   ],
+   "language": "en",
+   "followers": 6000000,
+   "first_post": "Getting dressed for the show takes longer than the show.",
+   "story_lines": [
+    "Glitter everywhere",
+    "Rehearsal in full costume",
+    "Drag queens opening tonight",
+    "Wig check",
+    "Thank you for screaming the words",
+    "Pink pony club forever"
+   ],
+   "photo": "ChappellRoanRockES200825-198 (cropped).jpg"
+  },
+  {
+   "name": "Gracie Abrams",
+   "bio": "Singer-songwriter",
+   "f": 5000000,
+   "post": "Journal entry turned into a song again.",
+   "lines": [
+    "Writing at the kitchen table",
+    "Soundcheck feelings",
+    "Tour diary, day 12",
+    "Piano version coming",
+    "Thank you for every bracelet",
+    "Rainy morning, new lyric"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Journal entry turned into a song again.",
+   "story_lines": [
+    "Writing at the kitchen table",
+    "Soundcheck feelings",
+    "Tour diary, day 12",
+    "Piano version coming",
+    "Thank you for every bracelet",
+    "Rainy morning, new lyric"
+   ],
+   "photo": "Gracie Abrams at the 2026 Met Gala 268 (cropped).jpg"
+  },
+  {
+   "name": "Benson Boone",
+   "bio": "Singer · backflips",
+   "f": 9000000,
+   "post": "Yes, I'll do the flip tonight.",
+   "lines": [
+    "Stretching before the flip",
+    "Piano warmups",
+    "Tour bus snacks",
+    "The crowd was insane",
+    "Writing a new chorus",
+    "Thank you for singing loud"
+   ],
+   "language": "en",
+   "followers": 9000000,
+   "first_post": "Yes, I'll do the flip tonight.",
+   "story_lines": [
+    "Stretching before the flip",
+    "Piano warmups",
+    "Tour bus snacks",
+    "The crowd was insane",
+    "Writing a new chorus",
+    "Thank you for singing loud"
+   ],
+   "photo": "Benson Boone Press Copy Warner Records (cropped).png"
+  },
+  {
+   "name": "Lizzo",
+   "bio": "Singer · flautist",
+   "f": 14000000,
+   "post": "Sasha Flute says good morning 🎶",
+   "lines": [
+    "Flute practice",
+    "Dance rehearsal",
+    "Self-care Sunday",
+    "Studio vibes",
+    "Thank you for the love",
+    "New look, who dis"
+   ],
+   "language": "en",
+   "followers": 14000000,
+   "first_post": "Sasha Flute says good morning 🎶",
+   "story_lines": [
+    "Flute practice",
+    "Dance rehearsal",
+    "Self-care Sunday",
+    "Studio vibes",
+    "Thank you for the love",
+    "New look, who dis"
+   ],
+   "photo": "Lizzo September 2025.png"
+  },
+  {
+   "name": "Pharrell Williams",
+   "bio": "Producer · designer",
+   "f": 15000000,
+   "post": "Every beat starts with a feeling.",
+   "lines": [
+    "Studio all night",
+    "Fitting for the show",
+    "New sketch, new idea",
+    "Happy, always",
+    "Thank you to the team",
+    "Listening back in the car"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Every beat starts with a feeling.",
+   "story_lines": [
+    "Studio all night",
+    "Fitting for the show",
+    "New sketch, new idea",
+    "Happy, always",
+    "Thank you to the team",
+    "Listening back in the car"
+   ],
+   "photo": "Pharrell Williams 2024 (54133384149).jpg"
+  },
+  {
+   "name": "Alicia Keys",
+   "bio": "Singer · pianist",
+   "f": 30000000,
+   "post": "Piano first, then the world.",
+   "lines": [
+    "Morning keys",
+    "Rehearsal with the band",
+    "Writing with friends",
+    "Thank you for singing along",
+    "Studio candles on",
+    "New York, always"
+   ],
+   "language": "en",
+   "followers": 30000000,
+   "first_post": "Piano first, then the world.",
+   "story_lines": [
+    "Morning keys",
+    "Rehearsal with the band",
+    "Writing with friends",
+    "Thank you for singing along",
+    "Studio candles on",
+    "New York, always"
+   ],
+   "photo": "Alicia Keys (2025).jpg"
+  },
+  {
+   "name": "Usher",
+   "bio": "Singer · performer",
+   "f": 12000000,
+   "post": "Skates are laced. Show time.",
+   "lines": [
+    "Dance rehearsal",
+    "Vocal warmups",
+    "Backstage ready",
+    "Thank you to the crowd",
+    "Studio session",
+    "Fitting for tonight"
+   ],
+   "language": "en",
+   "followers": 12000000,
+   "first_post": "Skates are laced. Show time.",
+   "story_lines": [
+    "Dance rehearsal",
+    "Vocal warmups",
+    "Backstage ready",
+    "Thank you to the crowd",
+    "Studio session",
+    "Fitting for tonight"
+   ],
+   "wikipedia_title": "Usher (musician)",
+   "w": "Usher (musician)",
+   "photo": "Usher Milan 2026.jpg"
+  },
+  {
+   "name": "John Legend",
+   "bio": "Singer · songwriter",
+   "f": 14000000,
+   "post": "Love songs never go out of style.",
+   "lines": [
+    "Piano warmup",
+    "Studio session",
+    "Coffee and lyrics",
+    "Thank you for coming out",
+    "Rehearsal with the band",
+    "New song brewing"
+   ],
+   "language": "en",
+   "followers": 14000000,
+   "first_post": "Love songs never go out of style.",
+   "story_lines": [
+    "Piano warmup",
+    "Studio session",
+    "Coffee and lyrics",
+    "Thank you for coming out",
+    "Rehearsal with the band",
+    "New song brewing"
+   ],
+   "photo": "JohnLegend-byPhilipRomano.jpg"
+  },
+  {
+   "name": "Mariah Carey",
+   "bio": "Singer · songbird supreme",
+   "f": 11000000,
+   "post": "Whistle notes and good vibes, dahling 🦋",
+   "lines": [
+    "Vocal rest day",
+    "Glam time",
+    "Studio session",
+    "Thank you lambs",
+    "Butterflies everywhere",
+    "Rehearsal tonight"
+   ],
+   "language": "en",
+   "followers": 11000000,
+   "first_post": "Whistle notes and good vibes, dahling 🦋",
+   "story_lines": [
+    "Vocal rest day",
+    "Glam time",
+    "Studio session",
+    "Thank you lambs",
+    "Butterflies everywhere",
+    "Rehearsal tonight"
+   ],
+   "photo": "Mariah Carey Library of Congress 2023 1 Cropped 3.png"
+  },
+  {
+   "name": "Demi Lovato",
+   "bio": "Singer",
+   "f": 150000000,
+   "post": "Rock and pop and everything in between 🤘",
+   "lines": [
+    "Rehearsal with the band",
+    "Studio day",
+    "New tattoo idea",
+    "Thank you for the love",
+    "Soundcheck",
+    "Writing session"
+   ],
+   "language": "en",
+   "followers": 150000000,
+   "first_post": "Rock and pop and everything in between 🤘",
+   "story_lines": [
+    "Rehearsal with the band",
+    "Studio day",
+    "New tattoo idea",
+    "Thank you for the love",
+    "Soundcheck",
+    "Writing session"
+   ],
+   "photo": "Demi Lovato (Red carpet) - Global Citizen Festival Hamburg 06.jpg"
+  },
+  {
+   "name": "Kelly Clarkson",
+   "bio": "Singer · TV host",
+   "f": 8000000,
+   "post": "Kellyoke request line is open!",
+   "lines": [
+    "Show taping today",
+    "Vocal warmups",
+    "Family time",
+    "Thank you for watching",
+    "Studio session",
+    "Coffee and a cover song"
+   ],
+   "language": "en",
+   "followers": 8000000,
+   "first_post": "Kellyoke request line is open!",
+   "story_lines": [
+    "Show taping today",
+    "Vocal warmups",
+    "Family time",
+    "Thank you for watching",
+    "Studio session",
+    "Coffee and a cover song"
+   ],
+   "photo": "Kelly Clarkson 2018 DoD Warrior Games Opening Ceremony 14 - Cropped 01.jpg"
+  },
+  {
+   "name": "P!nk",
+   "w": "Pink (singer)",
+   "bio": "Singer · acrobat",
+   "f": 10000000,
+   "post": "Harness on, let's fly 🤸",
+   "lines": [
+    "Aerial rehearsal",
+    "Soundcheck",
+    "Family time",
+    "Thank you for screaming",
+    "Gym day",
+    "Backstage ready"
+   ],
+   "wikipedia_title": "Pink (singer)",
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Harness on, let's fly 🤸",
+   "story_lines": [
+    "Aerial rehearsal",
+    "Soundcheck",
+    "Family time",
+    "Thank you for screaming",
+    "Gym day",
+    "Backstage ready"
+   ],
+   "photo": "PinkSpurs160624 (33 of 156) (cropped).jpg"
+  },
+  {
+   "name": "Lana Del Rey",
+   "bio": "Singer-songwriter",
+   "f": 20000000,
+   "post": "Summer light and old records.",
+   "lines": [
+    "Writing by the water",
+    "Studio session",
+    "Vintage find",
+    "Thank you for coming",
+    "Soundcheck",
+    "Sunset drive"
+   ],
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "Summer light and old records.",
+   "story_lines": [
+    "Writing by the water",
+    "Studio session",
+    "Vintage find",
+    "Thank you for coming",
+    "Soundcheck",
+    "Sunset drive"
+   ],
+   "photo": "LanaDRPrimavera310524 (32 of 147) (53765476960) (cropped).jpg"
+  },
+  {
+   "name": "Halsey",
+   "bio": "Singer · songwriter",
+   "f": 20000000,
+   "post": "New era, same heart.",
+   "lines": [
+    "Studio session",
+    "Makeup testing",
+    "Writing at night",
+    "Thank you for the love",
+    "Rehearsal",
+    "Sketching outfits"
+   ],
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "New era, same heart.",
+   "story_lines": [
+    "Studio session",
+    "Makeup testing",
+    "Writing at night",
+    "Thank you for the love",
+    "Rehearsal",
+    "Sketching outfits"
+   ],
+   "wikipedia_title": "Halsey (singer)",
+   "w": "Halsey (singer)",
+   "photo": "Halsey @ Hollywood Forever 10 14 2025 (54925500921).jpg"
+  },
+  {
+   "name": "Jack Harlow",
+   "bio": "Rapper · Louisville",
+   "g": "hiphop",
+   "f": 7000000,
+   "post": "Louisville stand up.",
+   "lines": [
+    "Studio late night",
+    "Hometown show",
+    "Writing verses",
+    "Thank you for showing up",
+    "Basketball break",
+    "New fit"
+   ],
+   "language": "en",
+   "followers": 7000000,
+   "first_post": "Louisville stand up.",
+   "story_lines": [
+    "Studio late night",
+    "Hometown show",
+    "Writing verses",
+    "Thank you for showing up",
+    "Basketball break",
+    "New fit"
+   ],
+   "photo": "Glasto2023 (365 of 468) (53008938551) (cropped).jpg"
+  },
+  {
+   "name": "Future",
+   "bio": "Rapper · Atlanta",
+   "g": "hiphop",
+   "f": 15000000,
+   "post": "Studio is home.",
+   "lines": [
+    "Late night session",
+    "Atlanta nights",
+    "New beat",
+    "Thank you for the love",
+    "Rehearsal",
+    "Wave"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Studio is home.",
+   "story_lines": [
+    "Late night session",
+    "Atlanta nights",
+    "New beat",
+    "Thank you for the love",
+    "Rehearsal",
+    "Wave"
+   ],
+   "photo": "Zeitpyramide 2023 B.jpg",
+   "wikipedia_title": "Future (rapper)",
+   "w": "Future (rapper)"
+  },
+  {
+   "name": "Tyler, the Creator",
+   "bio": "Rapper · producer · designer",
+   "g": "hiphop",
+   "f": 15000000,
+   "post": "Made a new song and a new pair of shoes today.",
+   "lines": [
+    "Sketching designs",
+    "Studio session",
+    "Tour visuals",
+    "Thank you for coming",
+    "Bike ride",
+    "Flower boy mood"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Made a new song and a new pair of shoes today.",
+   "story_lines": [
+    "Sketching designs",
+    "Studio session",
+    "Tour visuals",
+    "Thank you for coming",
+    "Bike ride",
+    "Flower boy mood"
+   ],
+   "photo": "Tyler The Creator Toronto 2025 (cropped).jpg"
+  },
+  {
+   "name": "Lil Baby",
+   "bio": "Rapper · Atlanta",
+   "g": "hiphop",
+   "f": 20000000,
+   "post": "Back in the studio.",
+   "lines": [
+    "Late night session",
+    "Hometown love",
+    "New track",
+    "Thank you fans",
+    "Tour prep",
+    "Studio vibes"
+   ],
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "Back in the studio.",
+   "story_lines": [
+    "Late night session",
+    "Hometown love",
+    "New track",
+    "Thank you fans",
+    "Tour prep",
+    "Studio vibes"
+   ],
+   "photo": "Lil Baby 2023.png"
+  },
+  {
+   "name": "21 Savage",
+   "bio": "Rapper · Atlanta",
+   "g": "hiphop",
+   "f": 15000000,
+   "post": "Quiet and working.",
+   "lines": [
+    "Studio session",
+    "Hometown event",
+    "New beat",
+    "Thank you for the love",
+    "Rehearsal",
+    "Atlanta"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Quiet and working.",
+   "story_lines": [
+    "Studio session",
+    "Hometown event",
+    "New beat",
+    "Thank you for the love",
+    "Rehearsal",
+    "Atlanta"
+   ],
+   "photo": "21 Savage 2018.jpg"
+  },
+  {
+   "name": "Childish Gambino",
+   "bio": "Musician · actor",
+   "g": "hiphop",
+   "f": 5000000,
+   "post": "Something new is coming.",
+   "lines": [
+    "Studio",
+    "Rehearsal",
+    "Writing",
+    "Thank you",
+    "Tour prep",
+    "Sunrise"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Something new is coming.",
+   "story_lines": [
+    "Studio",
+    "Rehearsal",
+    "Writing",
+    "Thank you",
+    "Tour prep",
+    "Sunrise"
+   ],
+   "photo": "Donald Glover TIFF 2015.jpg"
+  },
+  {
+   "name": "Missy Elliott",
+   "bio": "Rapper · producer · icon",
+   "g": "hiphop",
+   "f": 9000000,
+   "post": "Supa dupa grateful 🙏",
+   "lines": [
+    "Studio session",
+    "Dance rehearsal",
+    "Throwback video",
+    "Thank you to the fans",
+    "Producing for friends",
+    "Hall of fame vibes"
+   ],
+   "language": "en",
+   "followers": 9000000,
+   "first_post": "Supa dupa grateful 🙏",
+   "story_lines": [
+    "Studio session",
+    "Dance rehearsal",
+    "Throwback video",
+    "Thank you to the fans",
+    "Producing for friends",
+    "Hall of fame vibes"
+   ],
+   "photo": "Missy Elliot.jpg"
+  },
+  {
+   "name": "GloRilla",
+   "bio": "Rapper · Memphis",
+   "g": "hiphop",
+   "f": 6000000,
+   "post": "Memphis we outside!",
+   "lines": [
+    "Studio session",
+    "Tour bus",
+    "New fit",
+    "Thank you for the love",
+    "Rehearsal",
+    "Hometown show"
+   ],
+   "language": "en",
+   "followers": 6000000,
+   "first_post": "Memphis we outside!",
+   "story_lines": [
+    "Studio session",
+    "Tour bus",
+    "New fit",
+    "Thank you for the love",
+    "Rehearsal",
+    "Hometown show"
+   ],
+   "photo": "Mariah the Scientist and GloRilla Birthday Bash performance 2025. 02 (cropped).png"
+  }
+ ]
+}

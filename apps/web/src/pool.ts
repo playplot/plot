@@ -194,10 +194,4 @@ export const storyLines: Record<string, string[]> = {
   sneakers: ['New pair, no regrets.', 'Wore them once and they are already famous.'],
   back: ['Not ready for my close-up.', 'Mood today.'],
   hair: ['Hair day. Rare.', 'Do not ask how long this took.'],
-  star: [
-    'Behind the scenes today.',
-    'Nobody saw this part.',
-    'Quiet day for once. Feels strange.',
-    'You only see the highlights.',
-  ],
 };

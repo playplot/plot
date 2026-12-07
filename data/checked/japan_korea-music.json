@@ -1,0 +1,596 @@
+{
+ "region": "japan_korea",
+ "category": "music",
+ "stars": [
+  {
+   "name": "SUGA",
+   "w": "Suga (rapper)",
+   "bio": "BTS · rapper · producer",
+   "f": 45000000,
+   "post": "Producing all night.",
+   "lines": [
+    "Studio",
+    "Producing",
+    "Basketball",
+    "Thank you ARMY",
+    "Tour",
+    "Writing"
+   ],
+   "wikipedia_title": "Suga (rapper)",
+   "language": "en",
+   "followers": 45000000,
+   "first_post": "Producing all night.",
+   "story_lines": [
+    "Studio",
+    "Producing",
+    "Basketball",
+    "Thank you ARMY",
+    "Tour",
+    "Writing"
+   ],
+   "photo": "Suga for Valentino and Marie Claire Korea 06.jpg"
+  },
+  {
+   "name": "j-hope",
+   "w": "J-Hope",
+   "bio": "BTS · rapper · dancer",
+   "f": 45000000,
+   "post": "I'm your hope! 😊",
+   "lines": [
+    "Studio",
+    "Rehearsal",
+    "Dance practice",
+    "Thank you",
+    "Tour",
+    "Fit check"
+   ],
+   "wikipedia_title": "J-Hope",
+   "language": "en",
+   "followers": 45000000,
+   "first_post": "I'm your hope! 😊",
+   "story_lines": [
+    "Studio",
+    "Rehearsal",
+    "Dance practice",
+    "Thank you",
+    "Tour",
+    "Fit check"
+   ],
+   "photo": "J-Hope at W Korea Breast Cancer Campaign, 15 October 2025.png"
+  },
+  {
+   "name": "Jin",
+   "w": "Jin (singer)",
+   "bio": "BTS · singer",
+   "f": 45000000,
+   "post": "Worldwide handsome says hi.",
+   "lines": [
+    "Studio",
+    "Fishing",
+    "Gaming",
+    "Thank you ARMY",
+    "Cooking",
+    "Rehearsal"
+   ],
+   "wikipedia_title": "Jin (singer)",
+   "language": "en",
+   "followers": 45000000,
+   "first_post": "Worldwide handsome says hi.",
+   "story_lines": [
+    "Studio",
+    "Fishing",
+    "Gaming",
+    "Thank you ARMY",
+    "Cooking",
+    "Rehearsal"
+   ],
+   "photo": "BTS Jin at Maison Fred, 13 March 2025 04.png"
+  },
+  {
+   "name": "IU",
+   "w": "IU (singer)",
+   "bio": "Singer · actress · Korea",
+   "f": 35000000,
+   "post": "New song, new chapter 💜",
+   "lines": [
+    "Studio",
+    "Set day",
+    "Writing",
+    "Thank you",
+    "Concert",
+    "Rehearsal"
+   ],
+   "wikipedia_title": "IU (singer)",
+   "language": "en",
+   "followers": 35000000,
+   "first_post": "New song, new chapter 💜",
+   "story_lines": [
+    "Studio",
+    "Set day",
+    "Writing",
+    "Thank you",
+    "Concert",
+    "Rehearsal"
+   ],
+   "photo": "IU at the Estée Lauder launch event, 26 February 2026 (10).png"
+  },
+  {
+   "name": "G-Dragon",
+   "bio": "Rapper · BIGBANG",
+   "f": 25000000,
+   "post": "PEACEMINUSONE.",
+   "lines": [
+    "Studio",
+    "Fashion week",
+    "Art",
+    "Thank you",
+    "Tour",
+    "Fit check"
+   ],
+   "language": "en",
+   "followers": 25000000,
+   "first_post": "PEACEMINUSONE.",
+   "story_lines": [
+    "Studio",
+    "Fashion week",
+    "Art",
+    "Thank you",
+    "Tour",
+    "Fit check"
+   ],
+   "photo": "G-Dragon in October 2025.jpg"
+  },
+  {
+   "name": "Psy",
+   "w": "Psy (singer)",
+   "bio": "Singer · Korea",
+   "f": 5000000,
+   "post": "Summer concert time!",
+   "lines": [
+    "Rehearsal",
+    "Studio",
+    "Concert",
+    "Thank you",
+    "Family",
+    "Dance"
+   ],
+   "wikipedia_title": "Psy (singer)",
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Summer concert time!",
+   "story_lines": [
+    "Rehearsal",
+    "Studio",
+    "Concert",
+    "Thank you",
+    "Family",
+    "Dance"
+   ],
+   "photo": "PSY EMTV logo 27 (8198008711).jpg"
+  },
+  {
+   "name": "Taeyeon",
+   "bio": "Singer · Girls' Generation",
+   "f": 15000000,
+   "post": "Studio tonight.",
+   "lines": [
+    "Studio",
+    "Rehearsal",
+    "Dogs",
+    "Thank you",
+    "Concert",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Studio tonight.",
+   "story_lines": [
+    "Studio",
+    "Rehearsal",
+    "Dogs",
+    "Thank you",
+    "Concert",
+    "Coffee"
+   ],
+   "photo": "250307 Taeyeon @ -The Tense- in Seoul Day 1 (54371295597) (cropped).jpg"
+  },
+  {
+   "name": "Karina",
+   "w": "Karina (Venezuelan singer)",
+   "bio": "aespa · singer",
+   "f": 15000000,
+   "post": "MY, see you soon!",
+   "lines": [
+    "Studio",
+    "Rehearsal",
+    "Dance practice",
+    "Thank you",
+    "Tour",
+    "Fit check"
+   ],
+   "wikipedia_title": "Karina (Venezuelan singer)",
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "MY, see you soon!",
+   "story_lines": [
+    "Studio",
+    "Rehearsal",
+    "Dance practice",
+    "Thank you",
+    "Tour",
+    "Fit check"
+   ],
+   "photo": "Karina (Venezuelan singer).jpg"
+  },
+  {
+   "name": "Winter",
+   "w": "Winter (singer)",
+   "bio": "aespa · singer",
+   "f": 10000000,
+   "post": "Practice done ❄️",
+   "lines": [
+    "Studio",
+    "Rehearsal",
+    "Dance practice",
+    "Thank you",
+    "Tour",
+    "Fit check"
+   ],
+   "wikipedia_title": "Winter (singer)",
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Practice done ❄️",
+   "story_lines": [
+    "Studio",
+    "Rehearsal",
+    "Dance practice",
+    "Thank you",
+    "Tour",
+    "Fit check"
+   ],
+   "photo": "Winter at Incheon Airport on July 10, 2026.png"
+  },
+  {
+   "name": "Jang Won-young",
+   "bio": "IVE · singer",
+   "f": 10000000,
+   "post": "Lucky Vicky ✨",
+   "lines": [
+    "Studio",
+    "Rehearsal",
+    "Dance practice",
+    "Thank you",
+    "Tour",
+    "Fit check"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Lucky Vicky ✨",
+   "story_lines": [
+    "Studio",
+    "Rehearsal",
+    "Dance practice",
+    "Thank you",
+    "Tour",
+    "Fit check"
+   ],
+   "photo": "Jang Won-young at the Bulgari Eclettica event in Seoul, May 12, 2026 (1).png"
+  },
+  {
+   "name": "Cha Eun-woo",
+   "bio": "ASTRO · singer · actor",
+   "f": 40000000,
+   "post": "Set day.",
+   "lines": [
+    "Set day",
+    "Studio",
+    "Gym",
+    "Thank you",
+    "Fan meeting",
+    "Rehearsal"
+   ],
+   "language": "en",
+   "followers": 40000000,
+   "first_post": "Set day.",
+   "story_lines": [
+    "Set day",
+    "Studio",
+    "Gym",
+    "Thank you",
+    "Fan meeting",
+    "Rehearsal"
+   ],
+   "photo": "Cha Eun-woo, March 31, 2025.png"
+  },
+  {
+   "name": "Bang Chan",
+   "bio": "Stray Kids · leader",
+   "f": 10000000,
+   "post": "Chan's Room tonight!",
+   "lines": [
+    "Studio",
+    "Producing",
+    "Dance practice",
+    "Thank you STAY",
+    "Tour",
+    "Live"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Chan's Room tonight!",
+   "story_lines": [
+    "Studio",
+    "Producing",
+    "Dance practice",
+    "Thank you STAY",
+    "Tour",
+    "Live"
+   ],
+   "photo": "Bang Chan of Stray Kids, February 23, 2026 (1).png"
+  },
+  {
+   "name": "Felix",
+   "w": "Felix (rapper)",
+   "bio": "Stray Kids · rapper",
+   "f": 15000000,
+   "post": "Brownies baked 🍫",
+   "lines": [
+    "Dance practice",
+    "Baking",
+    "Studio",
+    "Thank you STAY",
+    "Tour",
+    "Fit check"
+   ],
+   "wikipedia_title": "Felix (rapper)",
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Brownies baked 🍫",
+   "story_lines": [
+    "Dance practice",
+    "Baking",
+    "Studio",
+    "Thank you STAY",
+    "Tour",
+    "Fit check"
+   ],
+   "photo": "Stray Kids' Felix at the Happiz brand launch, 13 April 2026 (1).png"
+  },
+  {
+   "name": "Hwasa",
+   "bio": "Singer · Mamamoo",
+   "f": 5000000,
+   "post": "Maria.",
+   "lines": [
+    "Studio",
+    "Rehearsal",
+    "Dance practice",
+    "Thank you",
+    "Tour",
+    "Fit check"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Maria.",
+   "story_lines": [
+    "Studio",
+    "Rehearsal",
+    "Dance practice",
+    "Thank you",
+    "Tour",
+    "Fit check"
+   ],
+   "photo": "Hwasa in January 2026.png"
+  },
+  {
+   "name": "Jackson Wang",
+   "bio": "Singer · GOT7 · Hong Kong",
+   "f": 35000000,
+   "post": "MAGIC MAN on tour.",
+   "lines": [
+    "Studio",
+    "Fashion week",
+    "Tour",
+    "Thank you",
+    "Fencing",
+    "Rehearsal"
+   ],
+   "language": "en",
+   "followers": 35000000,
+   "first_post": "MAGIC MAN on tour.",
+   "story_lines": [
+    "Studio",
+    "Fashion week",
+    "Tour",
+    "Thank you",
+    "Fencing",
+    "Rehearsal"
+   ],
+   "photo": "Jackson Wang interviewed for POVJOV 02.png"
+  },
+  {
+   "name": "Hikaru Utada",
+   "bio": "Singer-songwriter · Japan",
+   "f": 3000000,
+   "post": "Writing at home.",
+   "lines": [
+    "Writing",
+    "Studio",
+    "Piano",
+    "Thank you",
+    "Tour",
+    "Tea"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Writing at home.",
+   "story_lines": [
+    "Writing",
+    "Studio",
+    "Piano",
+    "Thank you",
+    "Tour",
+    "Tea"
+   ],
+   "photo": "Hikaru Utada at Spotify Tokyo.png"
+  },
+  {
+   "name": "Kenshi Yonezu",
+   "bio": "Singer · producer · Japan",
+   "f": 3000000,
+   "post": "New song out.",
+   "lines": [
+    "Studio",
+    "Drawing",
+    "Writing",
+    "Thank you",
+    "Tour",
+    "Producing"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "New song out.",
+   "story_lines": [
+    "Studio",
+    "Drawing",
+    "Writing",
+    "Thank you",
+    "Tour",
+    "Producing"
+   ]
+  },
+  {
+   "name": "Ado",
+   "w": "Ado (singer)",
+   "bio": "Singer · Japan",
+   "f": 5000000,
+   "post": "Live tour tonight!",
+   "lines": [
+    "Studio",
+    "Rehearsal",
+    "Tour",
+    "Thank you",
+    "Recording",
+    "Writing"
+   ],
+   "wikipedia_title": "Ado (singer)",
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Live tour tonight!",
+   "story_lines": [
+    "Studio",
+    "Rehearsal",
+    "Tour",
+    "Thank you",
+    "Recording",
+    "Writing"
+   ]
+  },
+  {
+   "name": "Fujii Kaze",
+   "bio": "Singer · Japan",
+   "f": 3000000,
+   "post": "Shinunoga E-Wa.",
+   "lines": [
+    "Piano",
+    "Studio",
+    "Tour",
+    "Thank you",
+    "Writing",
+    "Rehearsal"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Shinunoga E-Wa.",
+   "story_lines": [
+    "Piano",
+    "Studio",
+    "Tour",
+    "Thank you",
+    "Writing",
+    "Rehearsal"
+   ],
+   "photo": "Fujii Kaze performing during Best Of Fujii Kaze 2020-2024 Asia Tour in Axiata Arena Kuala Lumpur (cropped) (2).jpg"
+  },
+  {
+   "name": "Kyary Pamyu Pamyu",
+   "bio": "Singer · Japan",
+   "f": 5000000,
+   "post": "Kawaii is power 🎀",
+   "lines": [
+    "Studio",
+    "Rehearsal",
+    "Harajuku",
+    "Thank you",
+    "Tour",
+    "Fit check"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Kawaii is power 🎀",
+   "story_lines": [
+    "Studio",
+    "Rehearsal",
+    "Harajuku",
+    "Thank you",
+    "Tour",
+    "Fit check"
+   ],
+   "photo": "Kyary Pamyu Pamyu 20120707 Japan Expo 01.jpg"
+  },
+  {
+   "name": "Ayumi Hamasaki",
+   "bio": "Singer · Japan",
+   "f": 3000000,
+   "post": "Thank you for always.",
+   "lines": [
+    "Studio",
+    "Rehearsal",
+    "Family",
+    "Thank you",
+    "Tour",
+    "Glam"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Thank you for always.",
+   "story_lines": [
+    "Studio",
+    "Rehearsal",
+    "Family",
+    "Thank you",
+    "Tour",
+    "Glam"
+   ],
+   "photo": "Ayumi Hamasaki 浜崎あゆみ (2024).png"
+  },
+  {
+   "name": "Yoshiki",
+   "w": "Yoshiki (musician)",
+   "bio": "Musician · X Japan",
+   "f": 2000000,
+   "post": "Piano and drums today.",
+   "lines": [
+    "Piano",
+    "Drums",
+    "Studio",
+    "Thank you",
+    "Tour",
+    "Composing"
+   ],
+   "wikipedia_title": "Yoshiki (musician)",
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Piano and drums today.",
+   "story_lines": [
+    "Piano",
+    "Drums",
+    "Studio",
+    "Thank you",
+    "Tour",
+    "Composing"
+   ],
+   "photo": "Yoshiki at Hollywood TCL Theatre on January 9, 2024.png"
+  }
+ ]
+}

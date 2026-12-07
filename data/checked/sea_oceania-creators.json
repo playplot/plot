@@ -1,0 +1,110 @@
+{
+ "region": "sea_oceania",
+ "category": "creators",
+ "stars": [
+  {
+   "name": "Atta Halilintar",
+   "bio": "YouTuber · Indonesia",
+   "f": 30000000,
+   "post": "Ashiaaap!",
+   "lines": [
+    "Vlog",
+    "Family",
+    "Edit",
+    "Thank you",
+    "Studio",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 30000000,
+   "first_post": "Ashiaaap!",
+   "story_lines": [
+    "Vlog",
+    "Family",
+    "Edit",
+    "Thank you",
+    "Studio",
+    "Travel"
+   ],
+   "photo": "Atta Halilintar.png"
+  },
+  {
+   "name": "Ria Ricis",
+   "bio": "YouTuber · Indonesia",
+   "f": 35000000,
+   "post": "Vlog baru!",
+   "lines": [
+    "Vlog",
+    "Family",
+    "Edit",
+    "Thank you",
+    "Studio",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 35000000,
+   "first_post": "Vlog baru!",
+   "story_lines": [
+    "Vlog",
+    "Family",
+    "Edit",
+    "Thank you",
+    "Studio",
+    "Travel"
+   ],
+   "photo": "Ria Ricis (2020).png"
+  },
+  {
+   "name": "Jianhao Tan",
+   "bio": "YouTuber · Singapore",
+   "f": 5000000,
+   "post": "New video!",
+   "lines": [
+    "Shoot",
+    "Edit",
+    "Writing",
+    "Thank you",
+    "Office",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "New video!",
+   "story_lines": [
+    "Shoot",
+    "Edit",
+    "Writing",
+    "Thank you",
+    "Office",
+    "Family"
+   ],
+   "skip": "no Wikipedia page"
+  },
+  {
+   "name": "Bretman Rock",
+   "bio": "Creator · Philippines",
+   "f": 20000000,
+   "post": "Good morning, ya'll!",
+   "lines": [
+    "Vlog",
+    "Makeup",
+    "Garden",
+    "Thank you",
+    "Shoot",
+    "Hawaii"
+   ],
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "Good morning, ya'll!",
+   "story_lines": [
+    "Vlog",
+    "Makeup",
+    "Garden",
+    "Thank you",
+    "Shoot",
+    "Hawaii"
+   ],
+   "photo": "Bretman Rock 2019.jpg"
+  }
+ ]
+}

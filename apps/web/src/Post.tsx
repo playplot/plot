@@ -1,13 +1,13 @@
 // One post laid out like X (avatar left, everything else beside it), and the feed with day dividers.
 import { Fragment } from 'react';
 import { useNavigate } from 'react-router';
-import { motion } from 'motion/react';
-import { bond, today, who, type Post } from '@alter/core';
-import { Badge, Icon, MentionText, Person, handleOf, nameOf, num, pathOf } from './ui';
+import { m } from 'motion/react';
+import { bond, dayAt, today, verifiedPlayer, who, type Post } from '@alter/core';
+import { Badge, Icon, MentionText, Person, easeOut, handleOf, motionTime, nameOf, num, pathOf } from './ui';
 import { safePhoto, starOf } from './photos';
 import { OutcomeBody, ago, postMenu } from './sheets';
 import { commit, say, useWorldVersion, world } from './store';
-import { t } from './i18n';
+import { t, tv } from './i18n';
 
 const keys = { like: 'liked', repost: 'shared', save: 'saved' } as const;
 type Action = keyof typeof keys;
@@ -32,15 +32,15 @@ function Control({ p, action }: { p: Post; action: Action }) {
         if (action !== 'like') say(!on ? (action === 'save' ? 'Bookmarked' : 'Reposted to profile') : 'Removed');
       }}
     >
-      <motion.span
+      <m.span
         key={String(on)}
         style={{ display: 'inline-flex' }}
-        initial={on ? { scale: 0.6 } : false}
+        initial={on ? { scale: 0.84 } : false}
         animate={{ scale: 1 }}
-        transition={{ type: 'spring', stiffness: 600, damping: 12 }}
+        transition={{ duration: motionTime.base, ease: easeOut }}
       >
         <Icon n={action} w={18} />
-      </motion.span>
+      </m.span>
       {action === 'save' ? '' : num((action === 'like' ? p.likes : p.shares) + Number(on))}
     </button>
   );
@@ -49,11 +49,11 @@ function Control({ p, action }: { p: Post; action: Action }) {
 export function PostCard({ p, open = false }: { p?: Post; open?: boolean }) {
   useWorldVersion();
   const go = useNavigate();
-  if (!p) return <p className="empty">This post is unavailable.</p>;
+  if (!p) return <p className="empty">{t('This post is unavailable.')}</p>;
   const s = world(),
     a = p.a,
     c = starOf(a);
-  const big = a >= 0 && (c || /^News/.test(who(s, a)?.[1] || ''));
+  const verified = c || (a >= 0 && /^News/.test(who(s, a)?.[1] || '')) || (a === -1 && verifiedPlayer(s));
   const aboutMe = a !== -1 && (p.text.includes('@' + s.me.handle) || p.text.includes(s.me.name));
   const img = safePhoto(p.img);
   return (
@@ -62,13 +62,13 @@ export function PostCard({ p, open = false }: { p?: Post; open?: boolean }) {
       <div className="body">
         {p.shared && (
           <small className="re">
-            <Icon n="repost" w={14} /> You reposted
+            <Icon n="repost" w={14} /> {t('You reposted')}
           </small>
         )}
         <div className="by">
           <button type="button" className="who" onClick={() => go(pathOf(a))}>
             <b>{nameOf(a)}</b>
-            {big && <Badge gold={!c} />}
+            {verified && <Badge />}
             <small>
               @{handleOf(a)} · {ago(s, p.time)}
             </small>
@@ -77,8 +77,8 @@ export function PostCard({ p, open = false }: { p?: Post; open?: boolean }) {
             <button
               type="button"
               className="more"
-              aria-label="More options"
-              title="More options"
+              aria-label={t('More options')}
+              title={t('More options')}
               onClick={() => postMenu(p.id)}
             >
               <span aria-hidden="true">···</span>
@@ -96,17 +96,17 @@ export function PostCard({ p, open = false }: { p?: Post; open?: boolean }) {
         >
           <MentionText text={p.text} />
         </div>
-        {img && <img className="photo" src={img} alt="Photo in the post" loading="lazy" />}
+        {img && <img className="photo" src={img} alt={t('Photo in the post')} loading="lazy" />}
         <div className="actions">
           <button
             type="button"
             className="reply"
-            aria-label="Replies"
-            title="Replies"
+            aria-label={t('Replies')}
+            title={t('Replies')}
             onClick={() => go('/post/' + p.id)}
           >
             <Icon n="messages" w={18} />
-            {num(Math.max(p.replies.length, p.talk || 0))}
+            {p.replies.length.toLocaleString()}
           </button>
           <Control p={p} action="repost" />
           <Control p={p} action="like" />
@@ -118,7 +118,7 @@ export function PostCard({ p, open = false }: { p?: Post; open?: boolean }) {
       </div>
       {open && p.out && (
         <details className="wide-out">
-          <summary>Post outcome</summary>
+          <summary>{t('Post outcome')}</summary>
           <OutcomeBody o={p.out} />
         </details>
       )}
@@ -130,7 +130,7 @@ export function PostCard({ p, open = false }: { p?: Post; open?: boolean }) {
               <div>
                 <button type="button" onClick={() => go(pathOf(i))}>
                   <b>{nameOf(i)}</b>
-                  {i >= 0 && i < 1000 && starOf(i) && <Badge />}
+                  {i >= 0 && starOf(i) && <Badge />}
                 </button>{' '}
                 <small>@{handleOf(i)}</small>
                 <div dir="auto">
@@ -140,8 +140,8 @@ export function PostCard({ p, open = false }: { p?: Post; open?: boolean }) {
                   <button
                     type="button"
                     className="replyto"
-                    aria-label={'Reply to ' + nameOf(i)}
-                    title={'Reply to ' + nameOf(i)}
+                    aria-label={tv('Reply to {name}', { name: nameOf(i) })}
+                    title={tv('Reply to {name}', { name: nameOf(i) })}
                     onClick={() => replyTo(i)}
                   >
                     <Icon n="messages" w={14} /> {t('Reply')}
@@ -165,19 +165,22 @@ const replyTo = (a: number) => replyHook?.(a);
 
 export function Feed({ posts }: { posts: Post[] }) {
   const s = world();
-  if (!posts.length) return <p className="empty">Nothing here yet.</p>;
+  if (!posts.length) return <p className="empty">{t('Nothing here yet.')}</p>;
   // A divider whenever the feed crosses into an earlier day.
   const rows = [];
-  let last = today(s);
+  let last: number | undefined;
+  const current = today(s);
   for (const p of posts) {
-    const d = 1 + Math.floor((p.time + 1080) / 1440);
+    const d = dayAt(p.time);
     rows.push(
       <Fragment key={p.id}>
-        {d < last && <p className="day">{today(s) - d === 1 ? t('Yesterday') : 'Day ' + d}</p>}
+        {d !== last && (
+          <p className="day">{d === current ? t('Today') : d === current - 1 ? t('Yesterday') : t('Day') + ' ' + d}</p>
+        )}
         <PostCard p={p} />
       </Fragment>,
     );
-    last = Math.min(last, d);
+    last = d;
   }
   return <>{rows}</>;
 }

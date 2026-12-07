@@ -1,0 +1,125 @@
+{
+ "region": "mena",
+ "category": "gaming",
+ "stars": [
+  {
+   "name": "AboFlah",
+   "w": "AboFlah",
+   "ar": "أبو فلة",
+   "bio": "Gaming YouTuber · Kuwait",
+   "f": 30000000,
+   "post": "بث جديد الليلة، لا تفوتونه 🎮",
+   "lines": [
+    "بث مباشر الليلة",
+    "لعبة جديدة نجربها",
+    "تحدي مع المتابعين",
+    "سيت أب جديد",
+    "شكراً على الدعم",
+    "مين يلعب معاي؟"
+   ],
+   "wikipedia_title": "AboFlah",
+   "arabic_name": "أبو فلة",
+   "language": "ar",
+   "followers": 30000000,
+   "first_post": "بث جديد الليلة، لا تفوتونه 🎮",
+   "story_lines": [
+    "بث مباشر الليلة",
+    "لعبة جديدة نجربها",
+    "تحدي مع المتابعين",
+    "سيت أب جديد",
+    "شكراً على الدعم",
+    "مين يلعب معاي؟"
+   ],
+   "photo": "أبو فلة.jpg"
+  },
+  {
+   "name": "BanderitaX",
+   "w": "BanderitaX",
+   "ar": "بندريتا",
+   "bio": "Gaming YouTuber · Saudi Arabia",
+   "f": 8000000,
+   "post": "فيديو جديد نزل، وش رايكم؟ 🎮",
+   "lines": [
+    "لعبة رعب الليلة 😱",
+    "تسجيل حلقة جديدة",
+    "تحدي جديد",
+    "البث بعد شوي",
+    "شكراً للمشتركين",
+    "وش اللعبة الجاية؟"
+   ],
+   "wikipedia_title": "BanderitaX",
+   "arabic_name": "بندريتا",
+   "language": "ar",
+   "followers": 8000000,
+   "first_post": "فيديو جديد نزل، وش رايكم؟ 🎮",
+   "story_lines": [
+    "لعبة رعب الليلة 😱",
+    "تسجيل حلقة جديدة",
+    "تحدي جديد",
+    "البث بعد شوي",
+    "شكراً للمشتركين",
+    "وش اللعبة الجاية؟"
+   ],
+   "skip": "no Wikipedia page"
+  },
+  {
+   "name": "Ossy Marwah",
+   "w": "Ossy Marwah",
+   "bio": "Gaming YouTuber · Lebanon",
+   "f": 6000000,
+   "post": "Late night gaming session 🎮",
+   "lines": [
+    "New game, new chaos",
+    "Streaming later",
+    "Setup upgrade",
+    "Recording a challenge",
+    "Thanks for watching",
+    "What should I play next?"
+   ],
+   "wikipedia_title": "Ossy Marwah",
+   "language": "en",
+   "followers": 6000000,
+   "first_post": "Late night gaming session 🎮",
+   "story_lines": [
+    "New game, new chaos",
+    "Streaming later",
+    "Setup upgrade",
+    "Recording a challenge",
+    "Thanks for watching",
+    "What should I play next?"
+   ],
+   "skip": "no Wikipedia page"
+  },
+  {
+   "name": "Mosaad Aldossary",
+   "w": "Mosaad Aldossary",
+   "ar": "مساعد الدوسري",
+   "bio": "EA FC pro · Saudi Arabia",
+   "f": 2000000,
+   "post": "تمرين على اللعبة قبل البطولة 🎮⚽",
+   "lines": [
+    "تمرين اليوم",
+    "التشكيلة الجديدة",
+    "البطولة قربت",
+    "بث مباشر",
+    "شكراً للدعم",
+    "مين يتحداني؟"
+   ],
+   "wikipedia_title": "Mosaad Aldossary",
+   "arabic_name": "مساعد الدوسري",
+   "language": "ar",
+   "followers": 2000000,
+   "first_post": "تمرين على اللعبة قبل البطولة 🎮⚽",
+   "story_lines": [
+    "تمرين اليوم",
+    "التشكيلة الجديدة",
+    "البطولة قربت",
+    "بث مباشر",
+    "شكراً للدعم",
+    "مين يتحداني؟"
+   ],
+   "skip": "not in Living people",
+   "photo": "مساعد الدوسري - Musaed AlDawsari (MSDossary).png"
+  }
+ ]
+}

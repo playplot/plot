@@ -1,0 +1,412 @@
+{
+ "region": "usa",
+ "category": "leaders",
+ "stars": [
+  {
+   "name": "Donald Trump",
+   "leader_type": "head_of_state",
+   "bio": "President · United States",
+   "f": 100000000,
+   "post": "Happy Independence Day to all Americans 🇺🇸",
+   "lines": [
+    "Congratulations to the champions",
+    "Visiting a factory today",
+    "Thank you to our troops",
+    "Ceremony at the White House",
+    "Golf morning",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 100000000,
+   "first_post": "Happy Independence Day to all Americans 🇺🇸",
+   "story_lines": [
+    "Congratulations to the champions",
+    "Visiting a factory today",
+    "Thank you to our troops",
+    "Ceremony at the White House",
+    "Golf morning",
+    "Thank you to the staff"
+   ],
+   "photo": "Official Presidential Portrait of President Donald J. Trump (2025).jpg"
+  },
+  {
+   "name": "Warren Buffett",
+   "leader_type": "business",
+   "bio": "Investor · Berkshire Hathaway",
+   "f": 2000000,
+   "post": "Reading annual reports with a Cherry Coke.",
+   "lines": [
+    "Reading",
+    "Bridge game",
+    "Shareholder letter",
+    "Thank you",
+    "Ice cream",
+    "Office morning"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Reading annual reports with a Cherry Coke.",
+   "story_lines": [
+    "Reading",
+    "Bridge game",
+    "Shareholder letter",
+    "Thank you",
+    "Ice cream",
+    "Office morning"
+   ],
+   "photo": "Warren Buffett at the 2015 SelectUSA Investment Summit (cropped).jpg",
+   "skip": "not in Living people"
+  },
+  {
+   "name": "Satya Nadella",
+   "leader_type": "business",
+   "bio": "CEO · Microsoft",
+   "f": 4000000,
+   "post": "Empathy makes better products.",
+   "lines": [
+    "Team meeting",
+    "Cricket on TV",
+    "Reading",
+    "Thank you team",
+    "Conference keynote",
+    "Campus walk"
+   ],
+   "language": "en",
+   "followers": 4000000,
+   "first_post": "Empathy makes better products.",
+   "story_lines": [
+    "Team meeting",
+    "Cricket on TV",
+    "Reading",
+    "Thank you team",
+    "Conference keynote",
+    "Campus walk"
+   ],
+   "photo": "MS-Exec-Nadella-Satya-2017-08-31-22 (cropped).jpg"
+  },
+  {
+   "name": "Sundar Pichai",
+   "leader_type": "business",
+   "bio": "CEO · Google",
+   "f": 5000000,
+   "post": "Excited about what the team built.",
+   "lines": [
+    "Keynote prep",
+    "Team meeting",
+    "Cricket match",
+    "Thank you team",
+    "Campus walk",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Excited about what the team built.",
+   "story_lines": [
+    "Keynote prep",
+    "Team meeting",
+    "Cricket match",
+    "Thank you team",
+    "Campus walk",
+    "Coffee"
+   ],
+   "photo": "Sundar Pichai - 2023 (cropped).jpg"
+  },
+  {
+   "name": "Jamie Dimon",
+   "leader_type": "business",
+   "bio": "CEO · JPMorgan Chase",
+   "f": 500000,
+   "post": "Annual letter is out.",
+   "lines": [
+    "Meeting",
+    "Branch visit",
+    "Reading",
+    "Thank you team",
+    "Conference",
+    "Morning walk"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "Annual letter is out.",
+   "story_lines": [
+    "Meeting",
+    "Branch visit",
+    "Reading",
+    "Thank you team",
+    "Conference",
+    "Morning walk"
+   ],
+   "photo": null
+  },
+  {
+   "name": "Mary Barra",
+   "leader_type": "business",
+   "bio": "CEO · General Motors",
+   "f": 500000,
+   "post": "Visiting the plant today.",
+   "lines": [
+    "Plant visit",
+    "Team meeting",
+    "New model reveal",
+    "Thank you team",
+    "Conference",
+    "Test drive"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "Visiting the plant today.",
+   "story_lines": [
+    "Plant visit",
+    "Team meeting",
+    "New model reveal",
+    "Thank you team",
+    "Conference",
+    "Test drive"
+   ],
+   "photo": "Mary Barra, official portrait, Homeland Security Council.jpg"
+  },
+  {
+   "name": "Lisa Su",
+   "leader_type": "business",
+   "bio": "CEO · AMD",
+   "f": 500000,
+   "post": "New chips, great team.",
+   "lines": [
+    "Lab visit",
+    "Keynote",
+    "Team meeting",
+    "Thank you team",
+    "Conference",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "New chips, great team.",
+   "story_lines": [
+    "Lab visit",
+    "Keynote",
+    "Team meeting",
+    "Thank you team",
+    "Conference",
+    "Coffee"
+   ],
+   "photo": "SXSW-2024-alih-OB7A0861-Lisa Su (cropped 2).jpg"
+  },
+  {
+   "name": "Marc Benioff",
+   "leader_type": "business",
+   "bio": "CEO · Salesforce",
+   "f": 1000000,
+   "post": "Big week at the conference.",
+   "lines": [
+    "Keynote",
+    "Team meeting",
+    "Hawaii morning",
+    "Thank you team",
+    "Conference",
+    "Volunteering"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Big week at the conference.",
+   "story_lines": [
+    "Keynote",
+    "Team meeting",
+    "Hawaii morning",
+    "Thank you team",
+    "Conference",
+    "Volunteering"
+   ],
+   "photo": "Marc Benioff.jpg"
+  },
+  {
+   "name": "Michael Dell",
+   "leader_type": "business",
+   "bio": "Founder · Dell",
+   "f": 1000000,
+   "post": "Building the future, one server at a time.",
+   "lines": [
+    "Run",
+    "Team meeting",
+    "Conference",
+    "Thank you team",
+    "Factory visit",
+    "Reading"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Building the future, one server at a time.",
+   "story_lines": [
+    "Run",
+    "Team meeting",
+    "Conference",
+    "Thank you team",
+    "Factory visit",
+    "Reading"
+   ],
+   "photo": "Michael Dell (52548152888) (cropped).jpg"
+  },
+  {
+   "name": "Bob Iger",
+   "leader_type": "business",
+   "bio": "CEO · Disney",
+   "f": 1000000,
+   "post": "Visiting the parks today.",
+   "lines": [
+    "Park visit",
+    "Studio screening",
+    "Team meeting",
+    "Thank you cast members",
+    "Premiere",
+    "Morning workout"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Visiting the parks today.",
+   "story_lines": [
+    "Park visit",
+    "Studio screening",
+    "Team meeting",
+    "Thank you cast members",
+    "Premiere",
+    "Morning workout"
+   ],
+   "photo": "Bob Iger 2019 Disney Legends Awards Ceremony D23 EXPO 2019 (51441457900) (cropped).jpg"
+  },
+  {
+   "name": "Mark Cuban",
+   "leader_type": "business",
+   "bio": "Entrepreneur · investor",
+   "f": 10000000,
+   "post": "Working on something useful.",
+   "lines": [
+    "Meeting",
+    "Basketball game",
+    "Reading pitches",
+    "Thank you",
+    "Workout",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Working on something useful.",
+   "story_lines": [
+    "Meeting",
+    "Basketball game",
+    "Reading pitches",
+    "Thank you",
+    "Workout",
+    "Coffee"
+   ],
+   "photo": "P20260518JB-0644 (3x4 cropped on Cuban).jpg"
+  },
+  {
+   "name": "Steve Ballmer",
+   "leader_type": "business",
+   "bio": "Clippers owner",
+   "f": 500000,
+   "post": "Clippers! Let's go! 🏀",
+   "lines": [
+    "Courtside",
+    "Team meeting",
+    "Arena visit",
+    "Thank you fans",
+    "Reading",
+    "Game night"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "Clippers! Let's go! 🏀",
+   "story_lines": [
+    "Courtside",
+    "Team meeting",
+    "Arena visit",
+    "Thank you fans",
+    "Reading",
+    "Game night"
+   ],
+   "photo": "Steve ballmer 2007 outdoors2-2.jpg"
+  },
+  {
+   "name": "Dario Amodei",
+   "leader_type": "business",
+   "bio": "CEO · Anthropic",
+   "f": 300000,
+   "post": "Writing about what AI could do for science.",
+   "lines": [
+    "Team meeting",
+    "Reading research",
+    "Essay draft",
+    "Thank you team",
+    "Conference",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 300000,
+   "first_post": "Writing about what AI could do for science.",
+   "story_lines": [
+    "Team meeting",
+    "Reading research",
+    "Essay draft",
+    "Thank you team",
+    "Conference",
+    "Coffee"
+   ],
+   "photo": "Dario Amodei at TechCrunch Disrupt 2023 01 (cropped).jpg"
+  },
+  {
+   "name": "Michelle Obama",
+   "leader_type": "royal_public",
+   "bio": "Author · former First Lady",
+   "f": 50000000,
+   "post": "New podcast episode is up 🎙️",
+   "lines": [
+    "Podcast recording",
+    "Book club",
+    "Gardening",
+    "Thank you",
+    "Workout",
+    "Family time"
+   ],
+   "language": "en",
+   "followers": 50000000,
+   "first_post": "New podcast episode is up 🎙️",
+   "story_lines": [
+    "Podcast recording",
+    "Book club",
+    "Gardening",
+    "Thank you",
+    "Workout",
+    "Family time"
+   ],
+   "photo": "Michelle Obama 2013 official portrait.jpg"
+  },
+  {
+   "name": "Melinda French Gates",
+   "leader_type": "royal_public",
+   "bio": "Philanthropist",
+   "f": 3000000,
+   "post": "Meeting inspiring women today.",
+   "lines": [
+    "Visit",
+    "Reading",
+    "Meeting",
+    "Thank you",
+    "Book",
+    "Walk"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Meeting inspiring women today.",
+   "story_lines": [
+    "Visit",
+    "Reading",
+    "Meeting",
+    "Thank you",
+    "Book",
+    "Walk"
+   ],
+   "photo": null
+  }
+ ]
+}

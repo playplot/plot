@@ -1,0 +1,214 @@
+{
+ "region": "greater_china",
+ "category": "sports",
+ "stars": [
+  {
+   "name": "Yao Ming",
+   "bio": "Basketball legend · China",
+   "f": 5000000,
+   "post": "Foundation visit today.",
+   "lines": [
+    "Foundation",
+    "Meeting",
+    "Family",
+    "Thank you",
+    "Game",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Foundation visit today.",
+   "story_lines": [
+    "Foundation",
+    "Meeting",
+    "Family",
+    "Thank you",
+    "Game",
+    "Travel"
+   ],
+   "photo": "Yao Ming in 2014 (cropped).jpg"
+  },
+  {
+   "name": "Eileen Gu",
+   "bio": "Freestyle skier · China",
+   "f": 5000000,
+   "post": "Snow day ❄️",
+   "lines": [
+    "Training",
+    "Shoot",
+    "Study",
+    "Thank you",
+    "Competition",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Snow day ❄️",
+   "story_lines": [
+    "Training",
+    "Shoot",
+    "Study",
+    "Thank you",
+    "Competition",
+    "Travel"
+   ],
+   "photo": "谷爱凌于2023-24赛季国际雪联U型场地世界杯云顶站比赛夺冠.png"
+  },
+  {
+   "name": "Zheng Qinwen",
+   "bio": "Tennis · China",
+   "f": 2000000,
+   "post": "Back on court.",
+   "lines": [
+    "Practice",
+    "Gym",
+    "Recovery",
+    "Thank you",
+    "Match day",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Back on court.",
+   "story_lines": [
+    "Practice",
+    "Gym",
+    "Recovery",
+    "Thank you",
+    "Match day",
+    "Travel"
+   ],
+   "photo": "Zheng Qinwen (2024 US Open) 01 (cropped).jpg"
+  },
+  {
+   "name": "Pan Zhanle",
+   "bio": "Swimmer · China",
+   "f": 1000000,
+   "post": "Pool session done.",
+   "lines": [
+    "Training",
+    "Recovery",
+    "Competition",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Pool session done.",
+   "story_lines": [
+    "Training",
+    "Recovery",
+    "Competition",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "photo": "Pan Zhanle-20261201.png"
+  },
+  {
+   "name": "Ma Long",
+   "bio": "Table tennis legend · China",
+   "f": 5000000,
+   "post": "Practice every day.",
+   "lines": [
+    "Training",
+    "Recovery",
+    "Competition",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Practice every day.",
+   "story_lines": [
+    "Training",
+    "Recovery",
+    "Competition",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "photo": "Ma Long ATTC2017 29.jpeg"
+  },
+  {
+   "name": "Sun Yingsha",
+   "bio": "Table tennis · China",
+   "f": 3000000,
+   "post": "Training.",
+   "lines": [
+    "Training",
+    "Recovery",
+    "Competition",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Training.",
+   "story_lines": [
+    "Training",
+    "Recovery",
+    "Competition",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "photo": "Sun Yingsha.png"
+  },
+  {
+   "name": "Su Bingtian",
+   "bio": "Sprinter · China",
+   "f": 1000000,
+   "post": "Speed work.",
+   "lines": [
+    "Training",
+    "Recovery",
+    "Competition",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Speed work.",
+   "story_lines": [
+    "Training",
+    "Recovery",
+    "Competition",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "photo": "2013 World Championships in Athletics (August, 10) by Dmitry Rozhkov 63.jpg"
+  },
+  {
+   "name": "Quan Hongchan",
+   "bio": "Diver · China",
+   "f": 2000000,
+   "post": "Diving practice.",
+   "lines": [
+    "Training",
+    "Recovery",
+    "Competition",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Diving practice.",
+   "story_lines": [
+    "Training",
+    "Recovery",
+    "Competition",
+    "Thank you",
+    "Family",
+    "Travel"
+   ],
+   "photo": "Quan Hongchan (2023-09-30) 2.png"
+  }
+ ]
+}

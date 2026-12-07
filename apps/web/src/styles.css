@@ -2,34 +2,59 @@
   box-sizing: border-box;
 }
 html {
-  --bg: #101118;
-  --panel: #1a1c27;
-  --hover: #ffffff0a;
-  --line: #303243;
-  --fg: #f3f2fa;
-  --dim: #a9acc0;
-  --accent: #bcb1ff;
-  --on-accent: #211844;
-  --avatar: #40465b;
-  --like: #ff72ae;
-  --repost: #6bd5ae;
-  --danger: #ff8293;
+  /* X-style monochrome. Black canvas, hairline borders, off-white text (no halation on true black), and buttons,
+     tabs, focus and progress in luminance steps of the text colour. Colour is functional only: badge and mentions
+     blue, like pink, repost/trust-up green, danger/trust-down red. Every text pair is 4.5:1 or better (TESTING.md). */
+  --bg: #000000;
+  --panel: #080808;
+  --raised: #121212;
+  --hover: rgba(255, 255, 255, 0.03);
+  --line: #2f3336;
+  --fg: #e7e9ea;
+  --dim: #7a7f84;
+  --accent: #eff3f4;
+  --accent-hover: #d7dbdc;
+  --on-accent: #0f1419;
+  --mention: #1d9bf0;
+  --verified: #1d9bf0;
+  --avatar: #333639;
+  --like: #f91880;
+  --repost: #00ba7c;
+  --danger: #f4212e;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Motion: three durations. fast = press, hover, toggles; base = sheets, drawer, tabs, entering posts;
+     slow = intro, celebrations, the day card. Loops (typing dots, skeleton shimmer) keep their own rhythm. */
+  --motion-fast: 140ms;
+  --motion-base: 240ms;
+  --motion-slow: 420ms;
+  /* Type scale: every font-size uses one of these eight steps. */
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-md: 15px;
+  --text-lg: 17px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: 32px;
+  --text-4xl: 44px;
   color-scheme: dark;
 }
 html[data-theme='light'] {
-  --bg: #fcfbff;
-  --panel: #efedf8;
-  --hover: #23213a0a;
-  --line: #deddeb;
-  --fg: #1e2031;
-  --dim: #585d73;
-  --accent: #5942b2;
-  --on-accent: #fff;
-  --avatar: #545b73;
-  --like: #b81861;
-  --repost: #067252;
-  --danger: #b72142;
+  --bg: #ffffff;
+  --panel: #f7f9f9;
+  --raised: #eff3f4;
+  --hover: rgba(15, 20, 25, 0.03);
+  --line: #eff3f4;
+  --fg: #0f1419;
+  --dim: #536471;
+  --accent: #0f1419;
+  --accent-hover: #272c30;
+  --on-accent: #ffffff;
+  /* Deeper tones of the same hues so their text stays readable on white. */
+  --mention: #0f6fc6;
+  --avatar: #cfd9de;
+  --like: #d4146c;
+  --repost: #007a55;
+  --danger: #d0182a;
   color-scheme: light;
 }
 body {
@@ -64,8 +89,8 @@ button {
   gap: 8px;
   position: relative;
   transition:
-    color 0.15s,
-    background-color 0.15s;
+    color var(--motion-fast),
+    background-color var(--motion-fast);
 }
 button:focus-visible,
 a:focus-visible,
@@ -93,12 +118,12 @@ p {
   margin: 0;
 }
 h2 {
-  font-size: 23px;
+  font-size: var(--text-2xl);
   font-weight: 800;
   line-height: 1.2;
 }
 h3 {
-  font-size: 20px;
+  font-size: var(--text-xl);
   font-weight: 800;
 }
 p {
@@ -106,7 +131,7 @@ p {
   margin: 8px 0 14px;
 }
 small {
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--dim);
   display: block;
 }
@@ -119,8 +144,14 @@ select {
   background: transparent;
   width: 100%;
   min-width: 0;
-  font-size: 16px;
+  font-size: var(--text-md);
   outline: none;
+}
+input[type='checkbox'],
+input[type='radio'] {
+  width: auto;
+  padding: 0;
+  margin: 0;
 }
 input:focus,
 textarea:focus,
@@ -136,21 +167,21 @@ textarea {
   resize: vertical;
 }
 label {
-  font-size: 14px;
+  font-size: var(--text-sm);
   display: block;
   margin: 16px 0 6px;
   font-weight: 700;
 }
 .primary {
-  background: var(--fg);
-  color: var(--bg);
+  background: var(--accent);
+  color: var(--on-accent);
   border-radius: 999px;
   padding: 0 18px;
   min-height: 40px;
   font-weight: 700;
 }
 .primary:hover {
-  opacity: 0.9;
+  background: var(--accent-hover);
 }
 .secondary,
 .follow {
@@ -171,7 +202,7 @@ label {
   background: var(--fg);
   color: var(--bg);
   border-color: var(--fg);
-  font-size: 14px;
+  font-size: var(--text-sm);
 }
 .follow.on {
   background: transparent;
@@ -185,14 +216,14 @@ label {
   padding: 0 14px;
   min-height: 36px;
   font-weight: 700;
-  font-size: 13px;
+  font-size: var(--text-sm);
   white-space: nowrap;
 }
 .full {
   width: 100%;
   margin: 22px 0 12px;
   min-height: 52px;
-  font-size: 17px;
+  font-size: var(--text-lg);
 }
 .center {
   text-align: center;
@@ -212,18 +243,19 @@ img.face {
   overflow: hidden;
   display: inline-grid;
   place-items: center;
-  background: var(--accent);
-  color: #fff;
+  background: var(--avatar);
+  color: var(--fg);
   font-weight: 800;
   border-radius: 50%;
 }
 .logo {
+  direction: ltr; /* the brand mark never flips in Arabic */
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 22px;
+  font-size: var(--text-2xl);
   letter-spacing: 3px;
-  font-weight: 900;
+  font-weight: 800;
 }
 /* Welcome and world picker */
 .welcome {
@@ -250,7 +282,7 @@ img.face {
   z-index: -2;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  background: #16181c;
+  background: var(--raised);
 }
 .mosaic img {
   width: 100%;
@@ -273,7 +305,7 @@ img.face {
   z-index: -1;
 }
 .tag {
-  font-size: 12px;
+  font-size: var(--text-xs);
   letter-spacing: 2px;
   font-weight: 700;
   color: var(--accent);
@@ -283,12 +315,12 @@ img.face {
   line-height: 0.95;
   letter-spacing: -0.04em;
   margin: 14px 0;
-  font-weight: 900;
+  font-weight: 800;
 }
 .cover p {
   color: #d9d9d9;
   max-width: 420px;
-  font-size: 17px;
+  font-size: var(--text-lg);
 }
 .entry {
   display: grid;
@@ -299,9 +331,9 @@ img.face {
   width: min(100%, 400px);
 }
 .entry h2 {
-  font-size: 31px;
+  font-size: var(--text-3xl);
 }
-.eyebrow {
+.entry .eyebrow {
   display: none;
 }
 .picked {
@@ -312,6 +344,14 @@ img.face {
   max-width: 960px;
   margin: auto;
   padding: 28px 18px 60px;
+}
+.logo-mark {
+  flex: none;
+  width: 24px;
+  height: 31px;
+  background: currentColor;
+  mask: center / contain no-repeat;
+  -webkit-mask: center / contain no-repeat;
 }
 .pick-world > .logo {
   margin-bottom: 28px;
@@ -337,7 +377,7 @@ img.face {
   border-color: var(--accent);
 }
 .worldcard b {
-  font-size: 18px;
+  font-size: var(--text-lg);
 }
 .worldcard .goal {
   color: var(--accent);
@@ -381,7 +421,7 @@ nav button {
   justify-content: start;
   gap: 18px;
   padding: 12px;
-  font-size: 20px;
+  font-size: var(--text-xl);
   border-radius: 999px;
   width: fit-content;
 }
@@ -393,14 +433,14 @@ nav .selected {
 }
 nav .create {
   order: 5;
-  background: var(--fg);
-  color: var(--bg);
+  background: var(--accent);
+  color: var(--on-accent);
   width: 100%;
   justify-content: center;
   margin-top: 14px;
   min-height: 52px;
   font-weight: 800;
-  font-size: 17px;
+  font-size: var(--text-lg);
 }
 nav .create span {
   display: inline;
@@ -411,7 +451,7 @@ nav .create span {
 }
 .bottom > button:first-child {
   color: var(--dim);
-  font-size: 15px;
+  font-size: var(--text-md);
   padding: 12px;
   border-radius: 999px;
 }
@@ -453,10 +493,10 @@ nav .create span {
   color: #ddd;
   letter-spacing: 1px;
   font-weight: 700;
-  font-size: 11px;
+  font-size: var(--text-xs);
 }
 .world h2 {
-  font-size: 21px;
+  font-size: var(--text-xl);
 }
 .row,
 .by,
@@ -477,6 +517,10 @@ header,
   padding: 12px 16px;
   min-height: 44px;
 }
+label.option {
+  font-size: 15px;
+  cursor: pointer;
+}
 .row:hover,
 .option:hover {
   background: var(--hover);
@@ -484,7 +528,7 @@ header,
 .grow {
   flex: 1;
   min-width: 0;
-  text-align: left;
+  text-align: start;
 }
 .grow b,
 .grow small {
@@ -512,7 +556,7 @@ header {
 }
 header h3 {
   margin-right: auto;
-  font-size: 20px;
+  font-size: var(--text-xl);
 }
 header button {
   min-height: 40px;
@@ -526,7 +570,7 @@ header button:hover {
   border: 1px solid var(--line);
   padding: 0 12px;
   color: var(--fg);
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 600;
   min-height: 34px !important;
 }
@@ -556,9 +600,20 @@ header i {
 .stories button {
   flex-direction: column;
   gap: 6px;
-  font-size: 12px;
+  font-size: var(--text-xs);
   color: var(--dim);
-  max-width: 64px;
+  width: 68px;
+  flex: none;
+}
+/* The whole name, cut with … only when it does not fit (was the first word: "The Velvet Rope" read "The"). */
+.story-name {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: center;
+  font-size: inherit;
 }
 .stories span {
   display: flex;
@@ -579,7 +634,7 @@ header i {
 }
 .quick .grow {
   justify-content: start;
-  font-size: 20px;
+  font-size: var(--text-xl);
   color: var(--dim);
   min-height: 44px;
 }
@@ -672,18 +727,18 @@ article .portrait {
   height: 17px;
   border-radius: 50%;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   flex: none;
 }
 .copy {
-  font-size: 15px;
+  font-size: var(--text-md);
   line-height: 1.35;
   margin: 2px 0 10px;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
 }
 .art {
-  background-color: #333639;
+  background-color: var(--avatar);
   display: block;
   width: 100%;
   height: clamp(180px, 30vw, 285px);
@@ -707,7 +762,7 @@ img.photo {
   justify-content: space-between;
   max-width: 430px;
   color: var(--dim);
-  font-size: 13px;
+  font-size: var(--text-sm);
 }
 .actions button,
 .views {
@@ -753,7 +808,7 @@ img.photo {
   margin: 0;
   padding: 10px 16px;
   border-bottom: 1px solid var(--line);
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 800;
   color: var(--dim);
   text-transform: uppercase;
@@ -781,10 +836,13 @@ img.photo {
   height: 90px;
 }
 .profile h2 {
-  font-size: 20px;
+  font-size: var(--text-xl);
 }
 .profile b {
   color: var(--fg);
+}
+.explore-trending > h3 {
+  padding: 16px 16px 4px;
 }
 .group {
   color: var(--fg);
@@ -823,7 +881,7 @@ img.photo {
 .mine {
   align-self: end;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   border-radius: 22px 22px 4px 22px;
 }
 .send {
@@ -872,7 +930,7 @@ dialog::backdrop {
   justify-content: end;
   gap: 10px;
   padding: 18px;
-  font-size: 22px;
+  font-size: var(--text-2xl);
   overflow: hidden;
   border-radius: 14px;
   background-size: cover;
@@ -904,7 +962,7 @@ dialog::backdrop {
   transform: translateX(-50%);
   padding: 12px 18px;
   border-radius: 6px;
-  color: #fff;
+  color: var(--on-accent);
   background: var(--accent);
   z-index: 50;
   width: max-content;
@@ -964,10 +1022,11 @@ dialog::backdrop {
   border: 2px solid var(--bg);
 }
 .skills {
-  font-size: 14px;
+  font-size: var(--text-sm);
   color: var(--fg);
 }
-.stat {
+.stat,
+.meter {
   display: flex;
   justify-content: space-between;
   margin: 12px 0 6px;
@@ -975,6 +1034,26 @@ dialog::backdrop {
 }
 .progress h3 {
   margin-top: 24px;
+}
+/* Goal and level each get their own labelled bar; the title is not glued to a bar any more. */
+.goal-card {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+}
+.goal-card h2 {
+  margin: 4px 0 8px;
+  font-size: var(--text-xl);
+  font-weight: 700;
+  line-height: 1.3;
+}
+.eyebrow {
+  color: var(--dim);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 .chips {
   display: flex;
@@ -987,7 +1066,7 @@ dialog::backdrop {
   color: var(--accent);
   border-radius: 999px;
   padding: 6px 12px;
-  font-size: 13px;
+  font-size: var(--text-sm);
   text-align: left;
   min-height: 32px;
 }
@@ -1037,6 +1116,9 @@ details {
 summary {
   cursor: pointer;
   color: var(--accent);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
 }
 @media (max-width: 1100px) {
   .rail {
@@ -1076,10 +1158,10 @@ summary {
     padding: 22px;
   }
   .cover h1 {
-    font-size: 44px;
+    font-size: var(--text-4xl);
   }
   .cover p {
-    font-size: 14px;
+    font-size: var(--text-sm);
   }
   .entry {
     padding: 22px 20px 34px;
@@ -1144,7 +1226,7 @@ summary {
     flex-wrap: wrap;
   }
 }
-/* ALTER navigation and account surfaces */
+/* PLOT navigation and account surfaces */
 .shell {
   grid-template-columns: 244px minmax(0, 640px) minmax(250px, 326px);
   max-width: 1240px;
@@ -1165,7 +1247,7 @@ nav button {
   min-height: 46px;
   padding: 10px 12px;
   border-radius: 10px;
-  font-size: 16px;
+  font-size: var(--text-md);
   color: var(--dim);
 }
 nav .selected {
@@ -1191,10 +1273,10 @@ nav .create {
   padding: 18px 0 18px 22px;
 }
 .rail h3 {
-  font-size: 16px;
+  font-size: var(--text-md);
 }
 .rail .option {
-  font-size: 14px;
+  font-size: var(--text-sm);
 }
 .rail-search {
   width: 100%;
@@ -1208,14 +1290,14 @@ nav .create {
 }
 .world {
   min-height: 144px;
-  background: #22233b;
+  background: var(--raised);
   border-radius: 12px;
 }
 .world::before {
-  background: linear-gradient(165deg, #28234855, #151524e8 90%);
+  background: linear-gradient(165deg, #0000, #000d 90%);
 }
 .world h2 {
-  font-size: 24px;
+  font-size: var(--text-2xl);
   max-width: 100%;
   overflow-wrap: anywhere;
 }
@@ -1233,7 +1315,7 @@ nav .create {
   min-height: 44px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  font-size: 13px;
+  font-size: var(--text-sm);
 }
 .rail-actions button:hover,
 .filters button:hover {
@@ -1267,7 +1349,7 @@ header h3 {
   background: var(--line);
 }
 .quick .grow {
-  font-size: 16px;
+  font-size: var(--text-md);
 }
 .tabs button {
   height: 46px;
@@ -1327,7 +1409,7 @@ button.copy:hover {
 .account-bio {
   display: block;
   color: var(--fg);
-  font-size: 13px;
+  font-size: var(--text-sm);
   overflow-wrap: anywhere;
   margin-top: 3px;
 }
@@ -1357,6 +1439,9 @@ button.copy:hover {
   border-radius: 8px;
   color: var(--dim);
 }
+.filters.regions {
+  margin-top: 2px;
+}
 .filters .chosen {
   color: var(--accent);
   background: var(--panel);
@@ -1371,7 +1456,7 @@ button.copy:hover {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  background: #303152;
+  background: var(--raised);
   color: #fff;
   display: flex;
   align-items: start;
@@ -1391,11 +1476,11 @@ button.copy:hover {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(120deg, #20213b40, #181629d9);
+  background: linear-gradient(155deg, #0002, #000d);
   z-index: -1;
 }
 .profile-cover span {
-  font-size: 14px;
+  font-size: var(--text-sm);
   font-weight: 700;
 }
 .profile-top {
@@ -1426,7 +1511,12 @@ button.copy:hover {
   margin-bottom: 10px;
 }
 .profile h2 {
-  font-size: 24px;
+  font-size: var(--text-2xl);
+}
+.profile .native-name {
+  margin: 0;
+  color: var(--muted);
+  text-align: start;
 }
 .simulation-note {
   margin-top: 4px;
@@ -1455,7 +1545,7 @@ body:has(dialog[open]) {
   overflow: hidden;
 }
 dialog[open] {
-  animation: appear 0.2s var(--ease) both;
+  animation: appear var(--motion-base) var(--ease) both;
 }
 @keyframes appear {
   from {
@@ -1587,7 +1677,7 @@ dialog[open] {
   justify-content: space-between;
 }
 .compose-actions > span {
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--dim);
 }
 .attach {
@@ -1737,7 +1827,7 @@ dialog[open] {
 }
 .chat .typing {
   color: var(--dim);
-  font-size: 13px;
+  font-size: var(--text-sm);
   padding-inline: 16px;
 }
 .latest {
@@ -1747,7 +1837,7 @@ dialog[open] {
   color: var(--accent);
 }
 .bubble.received {
-  animation: appear 0.18s var(--ease) both;
+  animation: appear var(--motion-base) var(--ease) both;
 }
 .conversation-search {
   padding: 8px;
@@ -1763,7 +1853,7 @@ dialog[open] {
 }
 .mention {
   display: inline;
-  color: var(--accent);
+  color: var(--mention);
   font: inherit;
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -1880,56 +1970,144 @@ html {
     1.001 56.6%,
     1
   );
-  --fast: 160ms;
-  --med: 260ms;
+  --fast: var(--motion-fast);
+  --med: var(--motion-base);
 }
-.intro {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
+/* PLOT intro: the logo image on its own near-black (#08080a, sampled from the artwork). */
+dialog.intro[open] {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
   display: grid;
   place-items: center;
-  background: var(--bg);
-  animation: introOut 0.35s ease 0.8s both;
-  pointer-events: none;
+  align-content: center;
+  gap: 28px;
+  background: #08080a;
+  color: #fff;
+  cursor: pointer;
+  overflow: hidden;
 }
-.intro .logo {
-  transform-origin: center;
-  animation: introPop 0.7s var(--spring) both;
-  font-size: 28px;
+dialog.intro::backdrop {
+  background: #08080a;
 }
-@keyframes introPop {
+.intro-logo {
+  position: relative;
+  width: min(78vw, 640px);
+  overflow: hidden;
+}
+.intro-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.intro.tap .intro-logo {
+  opacity: 0.55;
+  animation: introBreathe 2.4s ease-in-out infinite;
+}
+.intro-tap {
+  border: 1px solid rgb(255 255 255 / 0.28);
+  border-radius: 999px;
+  padding: 12px 26px;
+  min-height: 44px;
+  background: rgb(255 255 255 / 0.06);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  animation: introPulse 1.6s ease-in-out infinite;
+}
+.intro-tap:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+/* 0-0.5 s pop in on the drop, then a slow push and one light sweep; fade out from 2.4 s. */
+dialog.intro.play[open] {
+  animation: introOut 0.6s var(--ease) 2.4s both;
+}
+/* Pressed while the song was already playing: zoom gently and fade into the game. */
+dialog.intro.leave[open] {
+  animation: introOut 0.6s var(--ease) both;
+}
+.intro.leave .intro-logo {
+  animation: introPush 0.6s var(--ease) both;
+}
+.intro.play .intro-logo {
+  animation:
+    introIn 0.5s var(--ease) both,
+    introPush 2.5s linear 0.5s both;
+}
+.intro.play .intro-logo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.45) 50%, transparent 65%);
+  mix-blend-mode: overlay;
+  transform: translateX(-120%);
+  animation: introSweep 1.1s var(--ease) 0.7s both;
+}
+@keyframes introIn {
   from {
     opacity: 0;
-    transform: scale(0.6);
+    transform: scale(0.92);
+    filter: blur(6px);
   }
   to {
     opacity: 1;
     transform: scale(1);
+    filter: none;
+  }
+}
+@keyframes introPush {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.04);
+  }
+}
+@keyframes introSweep {
+  to {
+    transform: translateX(120%);
+  }
+}
+@keyframes introBreathe {
+  50% {
+    opacity: 0.75;
+  }
+}
+@keyframes introPulse {
+  50% {
+    opacity: 0.6;
   }
 }
 @keyframes introOut {
   to {
     opacity: 0;
-    visibility: hidden;
   }
 }
 .main.enter > :not(header) {
-  animation: enter var(--med) var(--spring) both;
+  animation: enter var(--med) var(--ease) both;
 }
 .main.enter #feed > article:nth-of-type(2) {
-  animation: enter var(--med) var(--spring) 40ms both;
+  animation: enter var(--med) var(--ease) 25ms both;
 }
 .main.enter #feed > article:nth-of-type(3) {
-  animation: enter var(--med) var(--spring) 80ms both;
+  animation: enter var(--med) var(--ease) 50ms both;
 }
 .main.enter #feed > article:nth-of-type(4) {
-  animation: enter var(--med) var(--spring) 120ms both;
+  animation: enter var(--med) var(--ease) 75ms both;
 }
 @keyframes enter {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(5px);
   }
   to {
     opacity: 1;
@@ -1937,7 +2115,7 @@ html {
   }
 }
 .burst svg {
-  animation: burst 0.45s var(--spring);
+  animation: burst var(--motion-slow) var(--spring);
 }
 @keyframes burst {
   0% {
@@ -1952,12 +2130,17 @@ html {
 }
 button {
   transition:
-    transform var(--fast) ease,
-    background-color var(--fast) ease,
-    color var(--fast) ease;
+    transform var(--motion-fast) var(--ease),
+    background-color var(--motion-fast) var(--ease),
+    color var(--motion-fast) var(--ease);
 }
 button:not(:disabled):active {
-  transform: scale(0.96);
+  transform: scale(0.97);
+}
+@media (prefers-reduced-motion: reduce) {
+  button:not(:disabled):active {
+    transform: none;
+  }
 }
 .navmini {
   display: none;
@@ -2008,15 +2191,11 @@ button:not(:disabled):active {
   height: 18px;
   background: none;
   border-radius: 0;
-  fill: #1d9bf0;
-  stroke: #1d9bf0;
+  fill: var(--verified);
+  stroke: var(--verified);
   vertical-align: -3.5px;
   margin-inline-start: 3px;
   flex: none;
-}
-.verified.gold {
-  fill: #e2b719;
-  stroke: #e2b719;
 }
 .profile h2 .verified {
   width: 22px;
@@ -2034,17 +2213,17 @@ button.more {
   letter-spacing: 1px;
 }
 button.more:hover {
-  background: color-mix(in srgb, #1d9bf0 12%, transparent);
-  color: #1d9bf0;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
 }
 .danger,
 .option.danger {
-  color: #f4212e;
+  color: var(--danger);
 }
 .primary.danger {
-  background: #f4212e;
+  background: var(--danger);
   color: #fff;
-  border-color: #f4212e;
+  border-color: var(--danger);
 }
 .full {
   width: 100%;
@@ -2055,7 +2234,7 @@ dialog.sheet {
 }
 #toast .undo {
   margin-inline-start: 12px;
-  color: #1d9bf0;
+  color: var(--accent);
   font-weight: 700;
   background: none;
   border: 0;
@@ -2145,7 +2324,7 @@ dialog.drawer::backdrop {
 }
 .empty-hint {
   color: var(--dim);
-  font-size: 14px;
+  font-size: var(--text-sm);
   padding: 4px 16px 12px;
 }
 .replyto {
@@ -2159,11 +2338,11 @@ dialog.drawer::backdrop {
   border: 0;
   background: none;
   color: var(--dim);
-  font-size: 13px;
+  font-size: var(--text-sm);
 }
 .replyto:hover {
-  color: #1d9bf0;
-  background: color-mix(in srgb, #1d9bf0 12%, transparent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
 }
 
 /* the next-day reveal */
@@ -2178,12 +2357,12 @@ dialog.drawer::backdrop {
   color: var(--dim);
   letter-spacing: 2px;
   text-transform: uppercase;
-  font-size: 12px;
+  font-size: var(--text-xs);
 }
 .daycard h2 {
-  font-size: 44px;
+  font-size: var(--text-4xl);
   margin: 6px 0;
-  animation: dayFlip 0.6s var(--spring) both;
+  animation: dayFlip var(--motion-slow) var(--spring) both;
 }
 .daycard p {
   color: var(--dim);
@@ -2209,8 +2388,8 @@ dialog.drawer::backdrop {
   padding: 8px 16px;
   border-radius: 999px;
   border: 0;
-  background: #1d9bf0;
-  color: #fff;
+  background: var(--accent);
+  color: var(--on-accent);
   font-weight: 700;
   box-shadow: 0 6px 20px #0006;
   animation: enter var(--med) var(--spring) both;
@@ -2219,5 +2398,408 @@ dialog.drawer::backdrop {
   transform: rotate(-90deg);
 }
 article.about-me {
-  box-shadow: inset 3px 0 0 #1d9bf0;
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.main > header .home-brand {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  /* Hidden on screen, still the heading's name for screen readers (it read "HomePLOT"). */
+  .main > header .home-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .main > header .home-brand {
+    display: inline-flex;
+    color: var(--accent);
+  }
+  .home-brand .logo {
+    font-size: var(--text-md);
+    letter-spacing: 0.16em;
+    gap: 7px;
+  }
+  .home-brand .logo-mark {
+    width: 16px;
+    height: 21px;
+  }
+}
+
+.profile-counts,
+.actions,
+.daycard {
+  font-variant-numeric: tabular-nums;
+}
+
+.verification-hint {
+  margin-block-end: 10px;
+  color: var(--dim);
+}
+
+.event-sheet {
+  --event-selected: color-mix(in srgb, var(--accent) 14%, var(--bg));
+}
+.event-heading,
+.event-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.event-heading {
+  justify-content: space-between;
+  padding-block: 2px 4px;
+  color: var(--dim);
+  font-size: var(--text-sm);
+  flex-wrap: wrap;
+}
+.event-tools {
+  flex-wrap: wrap;
+}
+.event-tools button {
+  min-height: 44px;
+  padding-inline: 8px;
+  color: var(--accent);
+  border-radius: 8px;
+}
+.event-tools button:hover {
+  background: var(--hover);
+}
+.event-story {
+  color: var(--fg);
+  font-size: var(--text-lg);
+  line-height: 1.45;
+  margin-block: 4px 14px;
+}
+.event-choices {
+  display: grid;
+  gap: 8px;
+}
+.event-choices .option {
+  margin: 0;
+  text-align: start;
+}
+.event-choices [aria-pressed='true'] {
+  background: var(--event-selected);
+  border-color: var(--accent);
+}
+.event-choices [aria-pressed='true'] svg {
+  color: var(--accent);
+}
+.event-sheet textarea {
+  height: auto;
+  min-height: 88px;
+  max-height: 26dvh;
+  field-sizing: content;
+}
+.event-sheet #pick .full {
+  margin-block: 14px 0;
+}
+.event-sheet button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+
+.first-follow {
+  width: 100%;
+  min-height: 46px;
+  justify-content: start;
+  padding-inline: 16px;
+  border-bottom: 1px solid var(--line);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 6%, var(--bg));
+  font-weight: 650;
+}
+.first-follow span {
+  flex: 1;
+  text-align: start;
+}
+.first-follow:hover {
+  background: color-mix(in srgb, var(--accent) 11%, var(--bg));
+}
+.mine {
+  --mention: var(--on-accent);
+}
+
+.bubble.mine,
+#toast {
+  color: var(--on-accent);
+}
+
+#toast .undo {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.progress .stat b,
+.progress .quest small {
+  font-variant-numeric: tabular-nums;
+}
+
+.progress .quest b {
+  white-space: nowrap;
+}
+
+[data-edition='online'] .by .who {
+  row-gap: 1px;
+}
+
+[data-edition='online'] .profile-cover[data-celebrity] img {
+  object-position: center 13%;
+}
+
+[data-edition='online'] .typing {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  color: var(--dim);
+  font-size: var(--text-sm);
+}
+
+.typing-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.typing-dots i {
+  height: 4px;
+  width: 4px;
+  color: var(--accent);
+  background: currentColor;
+  animation: typing-beat 1.05s var(--ease) infinite;
+}
+
+.typing-dots i:nth-child(2) {
+  animation-delay: 100ms;
+}
+
+.typing-dots i:nth-child(3) {
+  animation-delay: 200ms;
+}
+
+@keyframes typing-beat {
+  0%, 60%, 100% { opacity: .55; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-3px); }
+}
+
+.reply-pending {
+  display: grid;
+  gap: 6px;
+  padding: 8px 16px;
+}
+
+.reply-pending .bubble {
+  justify-self: end;
+}
+
+.event-editor,
+.event-sheet #pick {
+  position: relative;
+}
+
+.event-editor .mention-options,
+.event-sheet #pick .mention-options {
+  bottom: 68px;
+}
+
+[data-edition='online'] #sreply {
+  flex-wrap: wrap;
+}
+
+[data-edition='online'] #sreply input {
+  flex: 1;
+  width: auto;
+}
+
+.story-share {
+  flex-basis: 100%;
+  margin-block-start: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typing-dots i {
+    animation: none;
+  }
+}
+
+/* Placeholder while Claude writes an event. */
+.event-loading {
+  display: grid;
+  gap: 12px;
+}
+.event-loading p {
+  margin: 0;
+  color: var(--dim);
+}
+.skeleton {
+  display: block;
+  height: 14px;
+  border-radius: 7px;
+  background: linear-gradient(90deg, var(--panel) 30%, var(--line) 50%, var(--panel) 70%) 0 0 / 300% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+.skeleton.short {
+  width: 60%;
+}
+.skeleton.option {
+  height: 48px;
+  border-radius: 12px;
+}
+@keyframes shimmer {
+  to {
+    background-position: -150% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
+
+/* The phone menu button: your picture plus a small menu mark, so it reads as a menu. */
+.drawer-open {
+  position: relative;
+}
+.menu-badge {
+  position: absolute;
+  inset-inline-end: -3px;
+  inset-block-end: -3px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--bg);
+  background: var(--panel);
+  color: var(--fg);
+}
+
+/* Audit fixes (phase 2a) */
+/* Reading text: 1.48 for Latin, 1.6 for Arabic so marks above and below never clip. */
+.copy,
+.comment > div,
+.bubble,
+.story p {
+  line-height: 1.48;
+}
+[dir='rtl'] .copy,
+[dir='rtl'] .comment > div,
+[dir='rtl'] .bubble,
+[dir='rtl'] .story p {
+  line-height: 1.6;
+}
+/* Phone drawer: labels sit beside their icons; numbers inside the stats line stay inline. */
+.drawer .option {
+  justify-content: flex-start;
+  gap: 16px;
+}
+.grow small b {
+  display: inline;
+}
+.drawer-me small {
+  white-space: normal;
+}
+@media (max-width: 767px) {
+  /* Every control gets at least a 44x44 tap area; ::before grows small icons without changing how they look. */
+  button::before {
+    content: '';
+    position: absolute;
+    inset: min(0px, calc((100% - 44px) / 2));
+  }
+  /* The name line above a post is text: a 44px area would steal taps from the post's first line, so it gets the
+     WCAG 2.5.8 minimum of 24px instead, without moving the layout. */
+  .by .who::before {
+    inset: -2px 0;
+  }
+  /* 16px stops iPhone Safari zooming into a field on focus. */
+  input,
+  textarea,
+  select {
+    font-size: max(16px, 1em);
+  }
+}
+@media (max-width: 700px) {
+  /* The desktop sidebar's collapse control has no job on phones. */
+  .logo-toggle {
+    display: none;
+  }
+}
+
+/* Notifications: New and Earlier. */
+.notes-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  padding-block: 12px 6px;
+}
+.notice.unread {
+  background: var(--hover);
+}
+.mark-read {
+  color: var(--mention);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+/* Tab underline that slides between tabs (transform only). --i is the chosen tab, --n the count. */
+.tabs.slide {
+  position: relative;
+}
+.tabs.slide .active:after {
+  display: none;
+}
+.tabs.slide::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  inset-inline-start: 0;
+  width: calc(100% / var(--n));
+  height: 4px;
+  background: linear-gradient(var(--accent), var(--accent)) center / 56px 100% no-repeat;
+  transform: translateX(calc(100% * var(--i)));
+  transition: transform var(--motion-base) var(--ease);
+}
+[dir='rtl'] .tabs.slide::after {
+  transform: translateX(calc(-100% * var(--i)));
+}
+/* Every post shares one entry animation, so a post moving into slot 2-4 never restarts it. */
+.main.enter #feed > article {
+  animation: enter var(--med) var(--ease) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tabs.slide::after {
+    transition: none;
+  }
+}
+.story-comments-toggle {
+  display: block;
+  margin: 8px auto 0;
+  color: var(--dim);
+  min-height: 44px;
+}
+.story-comments {
+  max-height: 32vh;
+  overflow: auto;
+  padding: 4px 16px 8px;
+  border-top: 1px solid var(--line);
+}
+.story-comments p {
+  margin: 8px 0;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.story-mode {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--dim);
+  min-height: 44px;
 }

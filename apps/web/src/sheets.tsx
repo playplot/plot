@@ -1,8 +1,19 @@
 // Everything that opens over the page, in one native <dialog> (focus trap and Escape come free).
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
-import { motion } from 'motion/react';
-import { chemistry, close as closest, plan, today, who, type Id, type Outcome, type State } from '@alter/core';
-import { closeSheet, commit, open, prefs, say, setPrefs, useStore, world } from './store';
+import { m } from 'motion/react';
+import {
+  addressed,
+  chemistry,
+  close as closest,
+  plan,
+  storyThread,
+  today,
+  who,
+  type Id,
+  type Outcome,
+  type State,
+} from '@alter/core';
+import { closeSheet, commit, open, prefs, say, setPrefs, useStore, world, type Pending } from './store';
 import {
   advanceBy,
   answerEvent,
@@ -12,16 +23,33 @@ import {
   importSave,
   nextDay,
   publishPost,
+  rewriteEvent,
   startEvent,
   suggest,
   undo,
   sendDm,
+  commentStory,
 } from './actions';
-import { Icon, Pic, Row, Signed, SheetButton, nameOf, num, handleOf, Person } from './ui';
+import {
+  Icon,
+  Pic,
+  easeOut,
+  motionTime,
+  Row,
+  Signed,
+  SheetButton,
+  nameOf,
+  num,
+  handleOf,
+  Person,
+  MentionText,
+  PhotoImage,
+} from './ui';
 import { MentionField } from './mentions';
 import { storyOf, storyPeople } from './photos';
+import { onlineEdition } from './api';
 import { nav } from './nav';
-import { t } from './i18n';
+import { t, tv } from './i18n';
 
 export function SheetHost() {
   const sheet = useStore((x) => x.sheet);
@@ -37,7 +65,7 @@ export function SheetHost() {
       ours.current = true;
       d.close();
     }
-    d.querySelector<HTMLElement>('textarea, #sreply input')?.focus();
+    if (sheet?.kind !== 'event-sheet') d.querySelector<HTMLElement>('textarea, #sreply input')?.focus();
   }, [sheet]);
   const drawer = sheet?.kind === 'drawer';
   const x0 = useRef(0);
@@ -74,7 +102,7 @@ export function SheetHost() {
 }
 
 /** What a post, event or plan did: followers, XP, who changed their mind and why, quests done. */
-export function OutcomeBody({ o }: { o: Outcome }) {
+export function OutcomeBody({ o, heat }: { o: Outcome; heat?: number }) {
   return (
     <div className="outcome">
       <p>
@@ -82,6 +110,15 @@ export function OutcomeBody({ o }: { o: Outcome }) {
           <Signed v={o.f} /> {t('followers')}
         </b>{' '}
         · <b>+{o.xp} XP</b>
+        {heat != null && (
+          <>
+            {' '}
+            ·{' '}
+            <b>
+              {t('Heat')} {heat}/10
+            </b>
+          </>
+        )}
       </p>
       <p>{o.story}</p>
       {o.stats && Object.keys(o.stats).length > 0 && (
@@ -89,7 +126,7 @@ export function OutcomeBody({ o }: { o: Outcome }) {
           {Object.entries(o.stats).map(([k, v], i) => (
             <span key={k}>
               {i ? ' · ' : ''}
-              {k} <Signed v={v} />
+              {t(k)} <Signed v={v} unit=" pp" />
             </span>
           ))}
         </p>
@@ -99,32 +136,33 @@ export function OutcomeBody({ o }: { o: Outcome }) {
       ))}
       {o.done.map(([q, x]) => (
         <p className="quest" key={q}>
-          ✓ {q} <b>+{x} XP</b>
+          ✓ {t(q)} <b>+{x} XP</b>
         </p>
       ))}
     </div>
   );
 }
 
-export function showOutcome(o: Outcome, what: 'post' | 'event' | 'plan' = 'post') {
-  const s = world(),
-    mine = s.posts.find((p) => p.a === -1);
-  const r = o as Outcome & { title?: string };
-  useStore.setState({
-    lastMoment: {
-      kind: what,
-      text: what === 'post' ? mine?.text || '' : (r.title ? r.title + '. ' : '') + (o.story || ''),
-      heat: what === 'post' ? mine?.heat : 7,
-    },
-  });
+export function showOutcome(o: Outcome, what: 'post' | 'event' | 'plan' | 'reply' = 'post', heat?: number, back?: () => void) {
   open(
     'Outcome',
     <>
-      <OutcomeBody o={o} />
-      <SheetButton className="primary full nextday" onClick={nextDay}>
-        See tomorrow’s reactions <Icon n="arrow" w={18} />
-      </SheetButton>
-      {useStore.getState().slot.undo && (
+      <OutcomeBody o={o} heat={heat} />
+      {world().quests?.[0] && (
+        <p className="meter">
+          {t('Next quest')}: {t(world().quests[0][0])}
+        </p>
+      )}
+      {what === 'reply' ? (
+        <SheetButton className="primary full" onClick={back}>
+          {t('Back to the thread')}
+        </SheetButton>
+      ) : (
+        <SheetButton className="primary full nextday" onClick={nextDay}>
+          {t('See tomorrow’s reactions')} <Icon n="arrow" w={18} />
+        </SheetButton>
+      )}
+      {what !== 'reply' && useStore.getState().slot.undo && (
         <SheetButton onClick={undo}>
           <Icon n="rewind" /> {t('Undo this ' + what)}
         </SheetButton>
@@ -139,57 +177,130 @@ export function revealDay(n: number) {
   open(
     '',
     <>
-      <motion.div
+      <m.div
         className="daycard"
-        initial={{ rotateX: -90, opacity: 0 }}
-        animate={{ rotateX: 0, opacity: 1 }}
-        transition={{ type: 'spring', stiffness: 220, damping: 18 }}
+        initial={{ y: 12, scale: 0.98, opacity: 0 }}
+        animate={{ y: 0, scale: 1, opacity: 1 }}
+        transition={{ duration: motionTime.base, ease: easeOut }}
       >
-        <small>A new day</small>
-        <h2>Day {today(world())}</h2>
+        <small>{t('A new day')}</small>
+        <h2>
+          {t('Day')} {today(world())}
+        </h2>
         <p>
-          {clock().split(' · ')[1]} · {n} new posts
+          {clock().split(' · ')[1]} · {n} {t('new posts')}
         </p>
-      </motion.div>
-      <SheetButton className="primary full">See what people said</SheetButton>
+      </m.div>
+      <SheetButton className="primary full">{t('See what people said')}</SheetButton>
     </>,
     'sheet daycard-sheet',
   );
 }
 
-/** The event the player must answer: its choices, a free answer, or something else entirely. */
-export function showEvent() {
-  const e = useStore.getState().pending;
-  if (!e) return;
-  open(e.title, <EventBody story={e.story} choices={e.choices} />);
+/** Choose a suggested response, revise it, or write one from scratch. */
+/** Opens straight away while Claude writes the event, so the wait has a place to happen. */
+export function showEventLoading() {
+  open(
+    t('Something is happening…'),
+    <div className="event-loading" role="status" aria-live="polite">
+      <p>{t('Writing what happens next…')}</p>
+      <span className="skeleton" />
+      <span className="skeleton" />
+      <span className="skeleton short" />
+      <span className="skeleton option" />
+      <span className="skeleton option" />
+      <span className="skeleton option" />
+    </div>,
+    'event-sheet',
+  );
 }
-function EventBody({ story, choices }: { story: string; choices: string[] }) {
-  const [own, setOwn] = useState('');
+
+export function showEvent() {
+  const event = useStore.getState().pending;
+  if (event) open(event.title, <EventBody key={JSON.stringify(event)} event={event} />, 'event-sheet');
+}
+function EventBody({ event }: { event: Pending }) {
+  const [choice, setChoice] = useState<number | null>(null);
+  const [answer, setAnswer] = useState('');
+  const [editing, setEditing] = useState(false);
+  const [title, setTitle] = useState(event.title);
+  const [story, setStory] = useState(event.story);
+  const busy = useStore((s) => s.busy);
   return (
     <>
-      <p>{story}</p>
-      {choices.map((c, k) => (
-        <SheetButton key={k} onClick={() => answerEvent(c, k)}>
-          {c}
-          <Icon n="arrow" w={17} />
-        </SheetButton>
-      ))}
-      <form
-        id="pick"
-        onSubmit={(e) => {
-          e.preventDefault();
-          if (!own.trim()) return;
-          closeSheet();
-          void answerEvent(own.trim(), 3);
-        }}
-      >
-        <label htmlFor="own">{t('Write my own response')}</label>
-        <textarea id="own" required maxLength={300} dir="auto" value={own} onChange={(e) => setOwn(e.target.value)} />
-        <button className="primary full">{t('Respond')}</button>
-      </form>
-      <SheetButton onClick={startEvent}>
-        <Icon n="rewind" /> {t('Something else')}
-      </SheetButton>
+      <div className="event-heading">
+        <span>{t('Situation')}</span>
+        <div className="event-tools">
+          <button type="button" disabled={busy} onClick={() => void startEvent(event)}>
+            <Icon n="rewind" w={16} /> {t('Reroll')}
+          </button>
+          <button type="button" disabled={busy} aria-expanded={editing} onClick={() => setEditing(!editing)}>
+            <Icon n="edit" w={16} /> {t('Rewrite event')}
+          </button>
+        </div>
+      </div>
+      {editing ? (
+        <form
+          className="event-editor"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (title.trim() && story.trim()) void rewriteEvent(title.trim(), story.trim());
+          }}
+        >
+          <label htmlFor="event-title">{t('Event title')}</label>
+          <input id="event-title" value={title} maxLength={90} required onChange={(e) => setTitle(e.target.value)} />
+          <label htmlFor="event-story">{t('What happens?')}</label>
+          <MentionField multiline id="event-story" value={story} maxLength={500} required onChange={setStory} />
+          <button type="submit" className="primary full" disabled={busy}>
+            {t('Update event')}
+          </button>
+        </form>
+      ) : (
+        <>
+          <p className="event-story" dir="auto">
+            <MentionText text={event.story} />
+          </p>
+          <div className="event-choices" role="group" aria-label={t('Suggested answers')}>
+            {event.choices.map((text, i) => (
+              <button
+                type="button"
+                className="option"
+                key={i}
+                aria-pressed={choice === i}
+                disabled={busy}
+                onClick={() => {
+                  setChoice(i);
+                  setAnswer(text);
+                }}
+              >
+                <span>{text}</span>
+                <Icon n={choice === i ? 'check' : 'arrow'} w={17} />
+              </button>
+            ))}
+          </div>
+          <form
+            id="pick"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (answer.trim()) void answerEvent(answer.trim());
+            }}
+          >
+            <label htmlFor="own">{t(choice === null ? 'Write my own response' : 'Your response')}</label>
+            <MentionField
+              multiline
+              id="own"
+              required
+              maxLength={300}
+              value={answer}
+              placeholder={t('Choose an answer above or write your own')}
+              onChange={setAnswer}
+            />
+            <button type="submit" className="primary full" disabled={busy || !answer.trim()}>
+              {t('Send response')}
+            </button>
+          </form>
+        </>
+      )}
     </>
   );
 }
@@ -221,7 +332,6 @@ function Compose() {
   const [shot, setShot] = useState<string | null>(null);
   const [writing, setWriting] = useState(false);
   const file = useRef<HTMLInputElement>(null);
-  const form = useRef<HTMLFormElement>(null);
   const submit = (e: FormEvent) => {
     e.preventDefault();
     if (!text.trim()) return say('Enter some text first');
@@ -244,11 +354,11 @@ function Compose() {
             }}
           >
             <Icon n="edit" w={14} />
-            {q}
+            {t(q)}
           </button>
         ))}
       </div>
-      <form id="publish" ref={form} onSubmit={submit}>
+      <form id="publish" onSubmit={submit}>
         <div className="compose-entry">
           <Pic a={-1} w={40} />
           <MentionField
@@ -258,11 +368,10 @@ function Compose() {
             required
             maxLength={500}
             placeholder={writing ? 'Writing…' : t('What’s happening?')}
-            aria-label="Post text"
-            onKeyDown={(e) => e.key === 'Enter' && (e.ctrlKey || e.metaKey) && form.current?.requestSubmit()}
+            aria-label={t('Post text')}
           />
         </div>
-        {shot && <img id="preview" src={shot} alt="Attachment preview" />}
+        {shot && <img id="preview" src={shot} alt={t('Attachment preview')} />}
         {shot && (
           <button
             type="button"
@@ -274,7 +383,7 @@ function Compose() {
         )}
         <div className="compose-actions">
           <label className="attach">
-            <Icon n="image" w={20} /> Photo
+            <Icon n="image" w={20} /> {t('Photo')}
             <input
               type="file"
               accept="image/*"
@@ -313,28 +422,28 @@ export function timeView() {
       </SheetButton>
       {[1, 3, 24].map((h) => (
         <SheetButton key={h} onClick={() => advanceBy(h)}>
-          Advance {h === 24 ? 'one day' : h + ' hour' + (h > 1 ? 's' : '')}
+          {t('Advance')} {h === 24 ? 'one day' : h + ' hour' + (h > 1 ? 's' : '')}
           <Icon n="arrow" w={17} />
         </SheetButton>
       ))}
       <SheetButton onClick={() => nav('/worlds')}>
-        Worlds · {s.name || 'Dubai After Hours'}
+        {t('Worlds')} · {s.name || 'Dubai After Hours'}
         <Icon n="arrow" w={17} />
       </SheetButton>
       <SheetButton onClick={() => setPrefs({ theme: theme === 'dark' ? 'light' : 'dark' })}>
-        <Icon n="theme" /> Use {theme === 'dark' ? 'light' : 'dark'} mode
+        <Icon n="theme" /> {t(theme === 'dark' ? 'Use light mode' : 'Use dark mode')}
       </SheetButton>
       <SheetButton onClick={() => setPrefs({ photos: photos === 'on' ? 'off' : 'on' })}>
-        Real photos · {photos === 'on' ? 'On (Wikimedia Commons)' : 'Off'}
+        {t('Real photos')} · {photos === 'on' ? t('On') + ' (Wikimedia Commons)' : t('Off')}
       </SheetButton>
       <SheetButton onClick={() => setPrefs({ lang: lang === 'ar' ? 'en' : 'ar' })}>
-        Language · {lang === 'ar' ? 'العربية' : 'English'}
+        {t('Language')} · {lang === 'ar' ? 'العربية' : 'English'}
       </SheetButton>
       <SheetButton onClick={exportSave}>{t('Download save')}</SheetButton>
       <ImportSave />
       <small>
-        {volatile ? 'Storage unavailable' : 'Autosaved in this browser'} ·{' '}
-        {aiOn ? 'Claude replies' : 'Local simulation'}
+        {t(volatile ? 'Storage unavailable' : 'Autosaved in this browser')} ·{' '}
+        {t(aiOn ? 'Claude replies' : 'Local simulation')}
       </small>
     </>,
   );
@@ -362,27 +471,31 @@ export function settings() {
   open(
     'Settings',
     <>
-      <h4>Account</h4>
+      <h4>{t('Account')}</h4>
       <SheetButton onClick={() => nav('/profile')}>{t('Profile')}</SheetButton>
-      <h4>Appearance & accessibility</h4>
-      <SheetButton onClick={() => setPrefs({ theme: theme === 'dark' ? 'light' : 'dark' })}>Switch theme</SheetButton>
-      <small>Uses your device’s reduced motion preference.</small>
-      <h4>Language & photos</h4>
+      <h4>{t('Appearance & accessibility')}</h4>
+      <SheetButton onClick={() => setPrefs({ theme: theme === 'dark' ? 'light' : 'dark' })}>
+        {t('Switch theme')}
+      </SheetButton>
+      <small>{t('Uses your device’s reduced motion preference.')}</small>
+      <h4>{t('Language & photos')}</h4>
       <SheetButton onClick={() => (setPrefs({ lang: lang === 'ar' ? 'en' : 'ar' }), settings())}>
-        Language · {lang === 'ar' ? 'العربية' : 'English'}
+        {t('Language')} · {lang === 'ar' ? 'العربية' : 'English'}
       </SheetButton>
-      <SheetButton onClick={() => (setPrefs({ photos: photos === 'on' ? 'off' : 'on' }), settings())}>
-        Real photos · {photos === 'on' ? 'On' : 'Off'}
-      </SheetButton>
-      <h4>Gameplay</h4>
+      {!onlineEdition && (
+        <SheetButton onClick={() => (setPrefs({ photos: photos === 'on' ? 'off' : 'on' }), settings())}>
+          {t('Real photos')} · {t(photos === 'on' ? 'On' : 'Off')}
+        </SheetButton>
+      )}
+      <h4>{t('Gameplay')}</h4>
       <SheetButton onClick={() => nav('/worlds')}>{t('Worlds')}</SheetButton>
       <SheetButton onClick={timeView}>{t('Your timeline')}</SheetButton>
-      <small>{aiOn ? 'Claude replies' : 'Local simulation'}</small>
-      <h4>Save management</h4>
+      <small>{t(aiOn ? 'Claude replies' : 'Local simulation')}</small>
+      <h4>{t('Save management')}</h4>
       <SheetButton onClick={exportSave}>{t('Download save')}</SheetButton>
       <ImportSave />
-      <h4>About ALTER</h4>
-      <small>Live another life. Posts and conversations are fictional simulations.</small>
+      <h4>{t('About PLOT')}</h4>
+      <small>{t('Live another life. PLOT is a free, open-source fan simulation: what real people say here is written by the game or by AI, not by them, and they are not part of PLOT. Photos: Wikimedia Commons (see CREDITS.md). Intro music generated with Google Gemini.')}</small>
     </>,
     'settings',
   );
@@ -418,7 +531,7 @@ function PlanForm() {
           required
           maxLength={300}
           dir="auto"
-          placeholder="e.g. Studio session, then dinner at the marina"
+          placeholder={t('e.g. Studio session, then dinner at the marina')}
           value={what}
           onChange={(e) => setWhat(e.target.value)}
         />
@@ -426,7 +539,7 @@ function PlanForm() {
         <select id="day" value={day} onChange={(e) => setDay(Number(e.target.value))}>
           {[1, 2, 3, 7].map((k) => (
             <option key={k} value={d + k}>
-              {(k === 1 ? 'Tomorrow' : 'In ' + k + ' days') + ' · Day ' + (d + k)}
+              {(k === 1 ? t('Tomorrow') : tv('In {n} days', { n: k })) + ' · ' + t('Day') + ' ' + (d + k)}
             </option>
           ))}
         </select>
@@ -447,10 +560,10 @@ function PlanForm() {
       </form>
       {s.plans.length > 0 && (
         <>
-          <h3>Coming up</h3>
+          <h3>{t('Coming up')}</h3>
           {s.plans.map(([day_, w, p], i) => (
             <p className="quest" key={i}>
-              Day {day_} · {w}
+              {t('Day')} {day_} · {w}
               {p.length ? ' · with ' + p.map(nameOf).join(', ') : ''}
             </p>
           ))}
@@ -499,7 +612,7 @@ function EditProfile() {
         value={v.bio}
         onChange={(e) => setV({ ...v, bio: e.target.value })}
       />
-      <button className="primary full">Save profile</button>
+      <button className="primary full">{t('Save profile')}</button>
     </form>
   );
 }
@@ -541,7 +654,7 @@ export const linkLabel: Record<Link, string> = {
   create: 'New post',
 };
 export const linkIcon = (n: Link) =>
-  (({ worlds: 'explore', bookmarks: 'save', settings: 'time' }) as const)[n as 'worlds'] || (n as 'home');
+  (({ worlds: 'worlds', bookmarks: 'save', settings: 'settings' }) as const)[n as 'worlds'] || (n as 'home');
 export const follow = (n: Link) => (n === 'settings' ? settings() : n === 'create' ? compose() : nav(linkPath[n]));
 
 /** Phone drawer: your profile on top, slides in from the side, swipe or tap outside to close. */
@@ -584,13 +697,14 @@ const confirmDelete = (id: number) =>
     'Delete post?',
     <>
       <p>
-        This can’t be undone and it will be removed from your profile, the timeline of any accounts that follow you, and
-        from search results.
+        {t(
+          'This can’t be undone and it will be removed from your profile, the timeline of any accounts that follow you, and from search results.',
+        )}
       </p>
       <SheetButton className="primary danger full" onClick={() => deletePost(id)}>
         {t('Delete')}
       </SheetButton>
-      <SheetButton className="secondary full">Cancel</SheetButton>
+      <SheetButton className="secondary full">{t('Cancel')}</SheetButton>
     </>,
     'sheet',
   );
@@ -601,11 +715,15 @@ function Story({ first }: { first: Id }) {
   const [a, setA] = useState(first);
   const [paused, setPaused] = useState(false);
   const [reply, setReply] = useState('');
+  const [open_, setOpen] = useState(false);
+  const [pub, setPub] = useState(false);
   const bar = useRef<HTMLProgressElement>(null);
   const typing = useRef(false);
   const s = world();
+  // The order is fixed while the viewer is open; opening a story adds its comment thread, which would reshuffle it.
+  const [order] = useState(storyPeople);
   const step = (n: number) => {
-    const list = storyPeople(),
+    const list = order,
       next = list[list.indexOf(a) + n];
     if (next === undefined) return n > 0 && closeSheet();
     setA(next);
@@ -621,7 +739,7 @@ function Story({ first }: { first: Id }) {
       value = 0;
     const tick = (time: number) => {
       if (!last) last = time;
-      if (!paused && !typing.current) value += time - last;
+      if (!paused && !typing.current && !openRef.current) value += time - last;
       last = time;
       if (bar.current) bar.current.value = value;
       if (value >= 8000) return step(1);
@@ -639,14 +757,26 @@ function Story({ first }: { first: Id }) {
   }, [a, paused]);
   const st = storyOf(a);
   const x0 = useRef(0);
+  const openRef = useRef(false);
+  useEffect(() => {
+    openRef.current = open_;
+  }, [open_]);
+  useStore((x) => x.v); // redraw once the thread below is seeded and committed
+  useEffect(() => {
+    const n = s.stories.length;
+    const e = storyThread(s, a, st.text);
+    if (s.stories.length !== n || e[3]) commit();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- one thread per person and caption
+  }, [a, st.text]);
+  const thread = s.stories.findLast((x) => x[0] === a && x[1] === st.text)?.[3] || [];
   return (
     <>
       <div className="story-tools">
         <button
           type="button"
           data-a="storyStep:-1"
-          aria-label="Previous story"
-          title="Previous story"
+          aria-label={t('Previous story')}
+          title={t('Previous story')}
           onClick={() => step(-1)}
         >
           <Icon n="back" w={18} />
@@ -654,11 +784,17 @@ function Story({ first }: { first: Id }) {
         <button type="button" onClick={() => setPaused(!paused)}>
           {t(paused ? 'Resume' : 'Pause')}
         </button>
-        <button type="button" data-a="storyStep:1" aria-label="Next story" title="Next story" onClick={() => step(1)}>
+        <button
+          type="button"
+          data-a="storyStep:1"
+          aria-label={t('Next story')}
+          title={t('Next story')}
+          onClick={() => step(1)}
+        >
           <Icon n="arrow" w={18} />
         </button>
       </div>
-      <progress className="story-progress" max={8000} defaultValue={0} ref={bar} aria-label="Story progress" />
+      <progress className="story-progress" max={8000} defaultValue={0} ref={bar} aria-label={t('Story progress')} />
       <div
         className="story"
         onTouchStart={(e) => (x0.current = e.changedTouches[0].clientX)}
@@ -668,37 +804,64 @@ function Story({ first }: { first: Id }) {
         }}
       >
         <Person a={a} w={64} />
-        {st.img && <img className="storyimg" src={st.img} alt="Story attachment" />}
-        <strong dir="auto">{st.text}</strong>
+        {st.img && <PhotoImage className="storyimg" src={st.img} kind={st.kind} alt={t('Story attachment')} />}
+        <strong dir="auto">
+          <MentionText text={st.text} />
+        </strong>
         <small>{st.time != null ? ago(s, st.time) : 'Story'}</small>
       </div>
+      <button type="button" className="story-comments-toggle" aria-expanded={open_} onClick={() => setOpen(!open_)}>
+        {t('Comments')} ({thread.length})
+      </button>
+      {open_ && (
+        <div className="story-comments" aria-label={t('Story comments')}>
+          {thread.map(([x, line], i) => (
+            <p key={i} dir="auto">
+              <b>{x === -1 ? s.me.name : nameOf(x)}</b> <MentionText text={line} />
+            </p>
+          ))}
+        </div>
+      )}
+      {!s.blocked.includes(a) && (
+        <label className="story-mode">
+          <input type="checkbox" checked={pub} onChange={(e) => setPub(e.target.checked)} /> {t('Public comment')}
+        </label>
+      )}
       {!s.blocked.includes(a) && (
         <form
           className="send"
           id="sreply"
           onSubmit={(e) => {
             e.preventDefault();
-            if (!reply.trim()) return;
+            const { busy, pendingChat } = useStore.getState();
+            if (!reply.trim() || (onlineEdition && (busy || pendingChat?.world === s))) return;
+            if (pub) {
+              setReply('');
+              setOpen(true);
+              void commentStory(a, st.text, reply.trim());
+              return;
+            }
             closeSheet();
             nav('/messages/' + a);
-            void sendDm(a, reply.trim());
+            void sendDm(a, reply.trim(), st.text);
           }}
         >
-          <input
+          <MentionField
             required
             maxLength={300}
-            dir="auto"
-            autoComplete="off"
-            placeholder={t('Write a reply')}
-            aria-label="Reply to story"
+            placeholder={t(pub ? 'Comment publicly' : 'Send privately')}
+            aria-label={t(pub ? 'Comment on story' : 'Reply to story')}
             value={reply}
-            onChange={(e) => setReply(e.target.value)}
+            onChange={setReply}
             onFocus={() => (typing.current = true)}
             onBlur={() => (typing.current = false)}
           />
           <button className="primary" aria-label={t('Send')}>
             <Icon n="send" />
           </button>
+          {onlineEdition && addressed(s, reply).some((id) => id !== a) && (
+            <small className="story-share">{t('Shared with the author and anyone you tag.')}</small>
+          )}
         </form>
       )}
     </>
@@ -707,7 +870,13 @@ function Story({ first }: { first: Id }) {
 
 export const ago = (s: State, time: number) => {
   const m = s.time - time;
-  return m < 1 ? 'now' : m < 60 ? m + 'm' : m < 1440 ? Math.floor(m / 60) + 'h' : Math.floor(m / 1440) + 'd';
+  return m < 1
+    ? t('now')
+    : m < 60
+      ? m + t('m')
+      : m < 1440
+        ? Math.floor(m / 60) + t('h')
+        : Math.floor(m / 1440) + t('d');
 };
 
 /** Position a new profile or cover photo; the old one stays until the player saves. */
@@ -766,12 +935,12 @@ function Crop({ img, a, cover }: { img: HTMLImageElement; a: Id; cover: boolean 
         ref={canvas}
         width={cover ? 600 : 160}
         height={cover ? 200 : 160}
-        aria-label="Photo crop preview"
+        aria-label={t('Photo crop preview')}
       />
       {range('x', 'Horizontal position')}
       {range('y', 'Vertical position')}
       {range('zoom', 'Zoom', 100, 220)}
-      <button className="primary full">Save photo</button>
+      <button className="primary full">{t('Save photo')}</button>
     </form>
   );
 }

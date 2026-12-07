@@ -1,0 +1,759 @@
+{
+ "region": "europe",
+ "category": "leaders",
+ "stars": [
+  {
+   "name": "Vladimir Putin",
+   "leader_type": "head_of_state",
+   "bio": "President · Russia",
+   "f": 3000000,
+   "post": "Warm greetings to everyone in Russia.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Volodymyr Zelenskyy",
+   "leader_type": "head_of_state",
+   "bio": "President · Ukraine",
+   "f": 20000000,
+   "post": "Warm greetings to everyone in Ukraine.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Recep Tayyip Erdoğan",
+   "leader_type": "head_of_state",
+   "bio": "President · Turkey",
+   "f": 22000000,
+   "post": "Warm greetings to everyone in Turkey.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Frank-Walter Steinmeier",
+   "leader_type": "head_of_state",
+   "bio": "President · Germany",
+   "f": 500000,
+   "post": "Warm greetings to everyone in Germany.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Sergio Mattarella",
+   "leader_type": "head_of_state",
+   "bio": "President · Italy",
+   "f": 1000000,
+   "post": "Warm greetings to everyone in Italy.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Karol Nawrocki",
+   "leader_type": "head_of_state",
+   "bio": "President · Poland",
+   "f": 1000000,
+   "post": "Warm greetings to everyone in Poland.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Donald Tusk",
+   "leader_type": "head_of_state",
+   "bio": "Prime Minister · Poland",
+   "f": 2000000,
+   "post": "Warm greetings to everyone in Poland.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Alexander Van der Bellen",
+   "leader_type": "head_of_state",
+   "bio": "President · Austria",
+   "f": 500000,
+   "post": "Warm greetings to everyone in Austria.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Christian Stocker",
+   "leader_type": "head_of_state",
+   "bio": "Chancellor · Austria",
+   "f": 100000,
+   "post": "Warm greetings to everyone in Austria.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Philippe of Belgium",
+   "leader_type": "head_of_state",
+   "bio": "King · Belgium",
+   "f": 500000,
+   "post": "Warm greetings to everyone in Belgium.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Meeting young people today",
+    "Thank you to the staff"
+   ],
+   "w": "Philippe of Belgium"
+  },
+  {
+   "name": "Bart De Wever",
+   "leader_type": "head_of_state",
+   "bio": "Prime Minister · Belgium",
+   "f": 300000,
+   "post": "Warm greetings to everyone in Belgium.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Mette Frederiksen",
+   "leader_type": "head_of_state",
+   "bio": "Prime Minister · Denmark",
+   "f": 500000,
+   "post": "Warm greetings to everyone in Denmark.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Carl XVI Gustaf",
+   "leader_type": "head_of_state",
+   "bio": "King · Sweden",
+   "f": 500000,
+   "post": "Warm greetings to everyone in Sweden.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Meeting young people today",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Harald V",
+   "leader_type": "head_of_state",
+   "bio": "King · Norway",
+   "f": 500000,
+   "post": "Warm greetings to everyone in Norway.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Meeting young people today",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Jonas Gahr Støre",
+   "leader_type": "head_of_state",
+   "bio": "Prime Minister · Norway",
+   "f": 300000,
+   "post": "Warm greetings to everyone in Norway.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Alexander Stubb",
+   "leader_type": "head_of_state",
+   "bio": "President · Finland",
+   "f": 500000,
+   "post": "Warm greetings to everyone in Finland.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Petteri Orpo",
+   "leader_type": "head_of_state",
+   "bio": "Prime Minister · Finland",
+   "f": 200000,
+   "post": "Warm greetings to everyone in Finland.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Halla Tómasdóttir",
+   "leader_type": "head_of_state",
+   "bio": "President · Iceland",
+   "f": 100000,
+   "post": "Warm greetings to everyone in Iceland.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Kristrún Frostadóttir",
+   "leader_type": "head_of_state",
+   "bio": "Prime Minister · Iceland",
+   "f": 100000,
+   "post": "Warm greetings to everyone in Iceland.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Catherine Connolly",
+   "leader_type": "head_of_state",
+   "bio": "President · Ireland",
+   "f": 200000,
+   "post": "Warm greetings to everyone in Ireland.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Micheál Martin",
+   "leader_type": "head_of_state",
+   "bio": "Taoiseach · Ireland",
+   "f": 300000,
+   "post": "Warm greetings to everyone in Ireland.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Luís Montenegro",
+   "leader_type": "head_of_state",
+   "bio": "Prime Minister · Portugal",
+   "f": 300000,
+   "post": "Warm greetings to everyone in Portugal.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Kyriakos Mitsotakis",
+   "leader_type": "head_of_state",
+   "bio": "Prime Minister · Greece",
+   "f": 1000000,
+   "post": "Warm greetings to everyone in Greece.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Konstantinos Tasoulas",
+   "leader_type": "head_of_state",
+   "bio": "President · Greece",
+   "f": 100000,
+   "post": "Warm greetings to everyone in Greece.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Nikos Christodoulides",
+   "leader_type": "head_of_state",
+   "bio": "President · Cyprus",
+   "f": 200000,
+   "post": "Warm greetings to everyone in Cyprus.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Robert Abela",
+   "leader_type": "head_of_state",
+   "bio": "Prime Minister · Malta",
+   "f": 200000,
+   "post": "Warm greetings to everyone in Malta.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Petr Pavel",
+   "leader_type": "head_of_state",
+   "bio": "President · Czech Republic",
+   "f": 500000,
+   "post": "Warm greetings to everyone in Czech Republic.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Andrej Babiš",
+   "leader_type": "head_of_state",
+   "bio": "Prime Minister · Czech Republic",
+   "f": 500000,
+   "post": "Warm greetings to everyone in Czech Republic.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Robert Fico",
+   "leader_type": "head_of_state",
+   "bio": "Prime Minister · Slovakia",
+   "f": 500000,
+   "post": "Warm greetings to everyone in Slovakia.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Peter Pellegrini",
+   "leader_type": "head_of_state",
+   "bio": "President · Slovakia",
+   "f": 200000,
+   "post": "Warm greetings to everyone in Slovakia.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Nicușor Dan",
+   "leader_type": "head_of_state",
+   "bio": "President · Romania",
+   "f": 500000,
+   "post": "Warm greetings to everyone in Romania.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Zoran Milanović",
+   "leader_type": "head_of_state",
+   "bio": "President · Croatia",
+   "f": 200000,
+   "post": "Warm greetings to everyone in Croatia.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Andrej Plenković",
+   "leader_type": "head_of_state",
+   "bio": "Prime Minister · Croatia",
+   "f": 200000,
+   "post": "Warm greetings to everyone in Croatia.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Aleksandar Vučić",
+   "leader_type": "head_of_state",
+   "bio": "President · Serbia",
+   "f": 1000000,
+   "post": "Warm greetings to everyone in Serbia.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Edi Rama",
+   "leader_type": "head_of_state",
+   "bio": "Prime Minister · Albania",
+   "f": 1000000,
+   "post": "Warm greetings to everyone in Albania.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Alar Karis",
+   "leader_type": "head_of_state",
+   "bio": "President · Estonia",
+   "f": 100000,
+   "post": "Warm greetings to everyone in Estonia.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Kristen Michal",
+   "leader_type": "head_of_state",
+   "bio": "Prime Minister · Estonia",
+   "f": 100000,
+   "post": "Warm greetings to everyone in Estonia.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Edgars Rinkēvičs",
+   "leader_type": "head_of_state",
+   "bio": "President · Latvia",
+   "f": 300000,
+   "post": "Warm greetings to everyone in Latvia.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Gitanas Nausėda",
+   "leader_type": "head_of_state",
+   "bio": "President · Lithuania",
+   "f": 300000,
+   "post": "Warm greetings to everyone in Lithuania.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Maia Sandu",
+   "leader_type": "head_of_state",
+   "bio": "President · Moldova",
+   "f": 500000,
+   "post": "Warm greetings to everyone in Moldova.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Alexander Lukashenko",
+   "leader_type": "head_of_state",
+   "bio": "President · Belarus",
+   "f": 200000,
+   "post": "Warm greetings to everyone in Belarus.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Ilham Aliyev",
+   "leader_type": "head_of_state",
+   "bio": "President · Azerbaijan",
+   "f": 1000000,
+   "post": "Warm greetings to everyone in Azerbaijan.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Nikol Pashinyan",
+   "leader_type": "head_of_state",
+   "bio": "Prime Minister · Armenia",
+   "f": 1000000,
+   "post": "Warm greetings to everyone in Armenia.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Pope Leo XIV",
+   "leader_type": "head_of_state",
+   "bio": "Pope · Vatican City",
+   "f": 20000000,
+   "post": "Warm greetings to everyone in Vatican City.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Meeting young people today",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Hans-Adam II",
+   "leader_type": "head_of_state",
+   "bio": "Prince · Liechtenstein",
+   "f": 50000,
+   "post": "Warm greetings to everyone in Liechtenstein.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Meeting young people today",
+    "Thank you to the staff"
+   ],
+   "w": "Hans-Adam II, Prince of Liechtenstein"
+  },
+  {
+   "name": "Guillaume V",
+   "leader_type": "head_of_state",
+   "bio": "Grand Duke · Luxembourg",
+   "f": 100000,
+   "post": "Warm greetings to everyone in Luxembourg.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Meeting young people today",
+    "Thank you to the staff"
+   ],
+   "w": "Guillaume V, Grand Duke of Luxembourg"
+  },
+  {
+   "name": "Luc Frieden",
+   "leader_type": "head_of_state",
+   "bio": "Prime Minister · Luxembourg",
+   "f": 50000,
+   "post": "Warm greetings to everyone in Luxembourg.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Vjosa Osmani",
+   "leader_type": "head_of_state",
+   "bio": "President · Kosovo",
+   "f": 300000,
+   "post": "Warm greetings to everyone in Kosovo.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Jakov Milatović",
+   "leader_type": "head_of_state",
+   "bio": "President · Montenegro",
+   "f": 200000,
+   "post": "Warm greetings to everyone in Montenegro.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Gordana Siljanovska-Davkova",
+   "leader_type": "head_of_state",
+   "bio": "President · North Macedonia",
+   "f": 100000,
+   "post": "Warm greetings to everyone in North Macedonia.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  }
+ ]
+}

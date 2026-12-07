@@ -1,0 +1,666 @@
+{
+ "region": "africa",
+ "category": "music",
+ "stars": [
+  {
+   "name": "Burna Boy",
+   "bio": "Singer · Nigeria",
+   "f": 20000000,
+   "post": "African Giant on tour 🌍",
+   "lines": [
+    "Studio",
+    "Rehearsal",
+    "Lagos",
+    "Thank you",
+    "Tour",
+    "Fit check"
+   ],
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "African Giant on tour 🌍",
+   "story_lines": [
+    "Studio",
+    "Rehearsal",
+    "Lagos",
+    "Thank you",
+    "Tour",
+    "Fit check"
+   ],
+   "photo": "Untold 2024 -Burna Boy (53926047977) (cropped).jpg"
+  },
+  {
+   "name": "Wizkid",
+   "bio": "Singer · Nigeria",
+   "f": 20000000,
+   "post": "Starboy forever ⭐",
+   "lines": [
+    "Studio",
+    "Lagos",
+    "Tour",
+    "Thank you",
+    "Rehearsal",
+    "Fit check"
+   ],
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "Starboy forever ⭐",
+   "story_lines": [
+    "Studio",
+    "Lagos",
+    "Tour",
+    "Thank you",
+    "Rehearsal",
+    "Fit check"
+   ],
+   "photo": "Artworks-UWHjOik17qMFy0Sb-64tibA-t500x500.jpg"
+  },
+  {
+   "name": "Davido",
+   "bio": "Singer · Nigeria",
+   "f": 30000000,
+   "post": "OBO! New music loading.",
+   "lines": [
+    "Studio",
+    "Lagos",
+    "Tour",
+    "Thank you",
+    "Family",
+    "Rehearsal"
+   ],
+   "language": "en",
+   "followers": 30000000,
+   "first_post": "OBO! New music loading.",
+   "story_lines": [
+    "Studio",
+    "Lagos",
+    "Tour",
+    "Thank you",
+    "Family",
+    "Rehearsal"
+   ],
+   "photo": "Davido 2024 (cropped).jpg"
+  },
+  {
+   "name": "Tems",
+   "bio": "Singer · Nigeria",
+   "f": 8000000,
+   "post": "Born in the wild.",
+   "lines": [
+    "Studio",
+    "Writing",
+    "Tour",
+    "Thank you",
+    "Rehearsal",
+    "Lagos"
+   ],
+   "language": "en",
+   "followers": 8000000,
+   "first_post": "Born in the wild.",
+   "story_lines": [
+    "Studio",
+    "Writing",
+    "Tour",
+    "Thank you",
+    "Rehearsal",
+    "Lagos"
+   ],
+   "photo": "Tems Afro Plus Fest (55514652102).jpg"
+  },
+  {
+   "name": "Rema",
+   "w": "Rema (singer)",
+   "bio": "Singer · Nigeria",
+   "f": 10000000,
+   "post": "Calm down, new song coming.",
+   "lines": [
+    "Studio",
+    "Rehearsal",
+    "Tour",
+    "Thank you",
+    "Fit check",
+    "Writing"
+   ],
+   "wikipedia_title": "Rema (singer)",
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Calm down, new song coming.",
+   "story_lines": [
+    "Studio",
+    "Rehearsal",
+    "Tour",
+    "Thank you",
+    "Fit check",
+    "Writing"
+   ],
+   "photo": "Rema Namakula 4.jpg"
+  },
+  {
+   "name": "Ayra Starr",
+   "bio": "Singer · Nigeria",
+   "f": 8000000,
+   "post": "Sabi girl 💫",
+   "lines": [
+    "Studio",
+    "Rehearsal",
+    "Tour",
+    "Thank you",
+    "Glam",
+    "Writing"
+   ],
+   "language": "en",
+   "followers": 8000000,
+   "first_post": "Sabi girl 💫",
+   "story_lines": [
+    "Studio",
+    "Rehearsal",
+    "Tour",
+    "Thank you",
+    "Glam",
+    "Writing"
+   ],
+   "photo": "Ayra Starr performing in 2023 at Shoke Shoke Festival.jpg"
+  },
+  {
+   "name": "Asake",
+   "bio": "Singer · Nigeria",
+   "f": 5000000,
+   "post": "Mr Money with the vibe.",
+   "lines": [
+    "Studio",
+    "Rehearsal",
+    "Tour",
+    "Thank you",
+    "Lagos",
+    "Fit check"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Mr Money with the vibe.",
+   "story_lines": [
+    "Studio",
+    "Rehearsal",
+    "Tour",
+    "Thank you",
+    "Lagos",
+    "Fit check"
+   ],
+   "photo": "Asake in 2024 performing at a Toronto concert.png"
+  },
+  {
+   "name": "Tiwa Savage",
+   "bio": "Singer · Nigeria",
+   "f": 15000000,
+   "post": "Queen of Afrobeats ✨",
+   "lines": [
+    "Studio",
+    "Rehearsal",
+    "Family",
+    "Thank you",
+    "Glam",
+    "Tour"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Queen of Afrobeats ✨",
+   "story_lines": [
+    "Studio",
+    "Rehearsal",
+    "Family",
+    "Thank you",
+    "Glam",
+    "Tour"
+   ],
+   "photo": "Tiwa Savage's studio portrait.jpg"
+  },
+  {
+   "name": "Yemi Alade",
+   "bio": "Singer · Nigeria",
+   "f": 15000000,
+   "post": "Mama Africa is here!",
+   "lines": [
+    "Studio",
+    "Rehearsal",
+    "Tour",
+    "Thank you",
+    "Glam",
+    "Dance"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Mama Africa is here!",
+   "story_lines": [
+    "Studio",
+    "Rehearsal",
+    "Tour",
+    "Thank you",
+    "Glam",
+    "Dance"
+   ],
+   "photo": "Yemi Alladé à la célébration du Vodoun Days 2024 a Ouidah au Bénin12 (cropped).png"
+  },
+  {
+   "name": "Fireboy DML",
+   "bio": "Singer · Nigeria",
+   "f": 5000000,
+   "post": "Peru on repeat.",
+   "lines": [
+    "Studio",
+    "Writing",
+    "Tour",
+    "Thank you",
+    "Rehearsal",
+    "Gym"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Peru on repeat.",
+   "story_lines": [
+    "Studio",
+    "Writing",
+    "Tour",
+    "Thank you",
+    "Rehearsal",
+    "Gym"
+   ],
+   "photo": "Fireboy DML.png"
+  },
+  {
+   "name": "Omah Lay",
+   "bio": "Singer · Nigeria",
+   "f": 4000000,
+   "post": "Soft life, deep songs.",
+   "lines": [
+    "Studio",
+    "Writing",
+    "Tour",
+    "Thank you",
+    "Rehearsal",
+    "Port Harcourt"
+   ],
+   "language": "en",
+   "followers": 4000000,
+   "first_post": "Soft life, deep songs.",
+   "story_lines": [
+    "Studio",
+    "Writing",
+    "Tour",
+    "Thank you",
+    "Rehearsal",
+    "Port Harcourt"
+   ],
+   "photo": "Omah Lay in 2023.jpg"
+  },
+  {
+   "name": "CKay",
+   "bio": "Singer · Nigeria",
+   "f": 3000000,
+   "post": "Love nwantiti forever.",
+   "lines": [
+    "Studio",
+    "Producing",
+    "Tour",
+    "Thank you",
+    "Writing",
+    "Rehearsal"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Love nwantiti forever.",
+   "story_lines": [
+    "Studio",
+    "Producing",
+    "Tour",
+    "Thank you",
+    "Writing",
+    "Rehearsal"
+   ],
+   "photo": "CKay during an interview in March 2022.png"
+  },
+  {
+   "name": "Black Coffee",
+   "w": "Black Coffee (DJ)",
+   "bio": "DJ · South Africa",
+   "f": 5000000,
+   "post": "Deep house tonight.",
+   "lines": [
+    "DJ set",
+    "Studio",
+    "Travel",
+    "Thank you",
+    "Producing",
+    "Family"
+   ],
+   "wikipedia_title": "Black Coffee (DJ)",
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Deep house tonight.",
+   "story_lines": [
+    "DJ set",
+    "Studio",
+    "Travel",
+    "Thank you",
+    "Producing",
+    "Family"
+   ],
+   "photo": "Dj Shimza with Black Coffee Dj.jpg"
+  },
+  {
+   "name": "Tyla",
+   "w": "Tyla (singer)",
+   "bio": "Singer · South Africa",
+   "f": 10000000,
+   "post": "Water 💧",
+   "lines": [
+    "Studio",
+    "Rehearsal",
+    "Tour",
+    "Thank you",
+    "Glam",
+    "Dance"
+   ],
+   "wikipedia_title": "Tyla (singer)",
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Water 💧",
+   "story_lines": [
+    "Studio",
+    "Rehearsal",
+    "Tour",
+    "Thank you",
+    "Glam",
+    "Dance"
+   ],
+   "photo": "Tyla at 2026 Montreux Jazz Festival 2 (cropped).jpg"
+  },
+  {
+   "name": "Master KG",
+   "bio": "Producer · South Africa",
+   "f": 5000000,
+   "post": "Jerusalema still dancing.",
+   "lines": [
+    "Studio",
+    "DJ set",
+    "Tour",
+    "Thank you",
+    "Producing",
+    "Dance"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Jerusalema still dancing.",
+   "story_lines": [
+    "Studio",
+    "DJ set",
+    "Tour",
+    "Thank you",
+    "Producing",
+    "Dance"
+   ]
+  },
+  {
+   "name": "Diamond Platnumz",
+   "bio": "Singer · Tanzania",
+   "f": 15000000,
+   "post": "Simba is back 🦁",
+   "lines": [
+    "Studio",
+    "Dar es Salaam",
+    "Tour",
+    "Asante",
+    "Rehearsal",
+    "Fit check"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Simba is back 🦁",
+   "story_lines": [
+    "Studio",
+    "Dar es Salaam",
+    "Tour",
+    "Asante",
+    "Rehearsal",
+    "Fit check"
+   ],
+   "photo": "Diamond Platnumz.jpg"
+  },
+  {
+   "name": "Sauti Sol",
+   "bio": "Band · Kenya",
+   "f": 3000000,
+   "post": "Harmonies from Nairobi.",
+   "lines": [
+    "Rehearsal",
+    "Studio",
+    "Nairobi",
+    "Asante",
+    "Tour",
+    "Writing"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Harmonies from Nairobi.",
+   "story_lines": [
+    "Rehearsal",
+    "Studio",
+    "Nairobi",
+    "Asante",
+    "Tour",
+    "Writing"
+   ],
+   "photo": "Sauti-Sol.jpg",
+   "skip": "not in Living people"
+  },
+  {
+   "name": "Fally Ipupa",
+   "bio": "Singer · DR Congo",
+   "f": 10000000,
+   "post": "Rumba forever.",
+   "lines": [
+    "Studio",
+    "Rehearsal",
+    "Kinshasa",
+    "Merci",
+    "Tour",
+    "Dance"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Rumba forever.",
+   "story_lines": [
+    "Studio",
+    "Rehearsal",
+    "Kinshasa",
+    "Merci",
+    "Tour",
+    "Dance"
+   ],
+   "photo": "Fally Ipupa a Paris, en France.jpg"
+  },
+  {
+   "name": "Angélique Kidjo",
+   "bio": "Singer · Benin",
+   "f": 1000000,
+   "post": "Music has no borders.",
+   "lines": [
+    "Rehearsal",
+    "Studio",
+    "Tour",
+    "Merci",
+    "Writing",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Music has no borders.",
+   "story_lines": [
+    "Rehearsal",
+    "Studio",
+    "Tour",
+    "Merci",
+    "Writing",
+    "Travel"
+   ],
+   "photo": "Angélique Kidjo Gershwin 2023.jpg"
+  },
+  {
+   "name": "Youssou N'Dour",
+   "bio": "Singer · Senegal",
+   "f": 1000000,
+   "post": "Dakar, toujours.",
+   "lines": [
+    "Rehearsal",
+    "Studio",
+    "Dakar",
+    "Merci",
+    "Tour",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Dakar, toujours.",
+   "story_lines": [
+    "Rehearsal",
+    "Studio",
+    "Dakar",
+    "Merci",
+    "Tour",
+    "Family"
+   ],
+   "photo": "YoussouNdour20090913.jpg"
+  },
+  {
+   "name": "Sarkodie",
+   "bio": "Rapper · Ghana",
+   "g": "hiphop",
+   "f": 5000000,
+   "post": "Highest from Tema.",
+   "lines": [
+    "Studio",
+    "Tour",
+    "Accra",
+    "Thank you",
+    "Writing",
+    "Family"
+   ],
+   "wikipedia_title": "Sarkodie (rapper)",
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Highest from Tema.",
+   "story_lines": [
+    "Studio",
+    "Tour",
+    "Accra",
+    "Thank you",
+    "Writing",
+    "Family"
+   ],
+   "w": "Sarkodie (rapper)",
+   "photo": "Sarkodie-1.jpg"
+  },
+  {
+   "name": "Stonebwoy",
+   "bio": "Singer · Ghana",
+   "f": 3000000,
+   "post": "Bhim nation!",
+   "lines": [
+    "Studio",
+    "Rehearsal",
+    "Tour",
+    "Thank you",
+    "Accra",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Bhim nation!",
+   "story_lines": [
+    "Studio",
+    "Rehearsal",
+    "Tour",
+    "Thank you",
+    "Accra",
+    "Family"
+   ],
+   "photo": "Stonebwoy Burniton.JPG"
+  },
+  {
+   "name": "Black Sherif",
+   "bio": "Rapper · Ghana",
+   "g": "hiphop",
+   "f": 3000000,
+   "post": "Second sermon.",
+   "lines": [
+    "Studio",
+    "Writing",
+    "Tour",
+    "Thank you",
+    "Konongo",
+    "Rehearsal"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Second sermon.",
+   "story_lines": [
+    "Studio",
+    "Writing",
+    "Tour",
+    "Thank you",
+    "Konongo",
+    "Rehearsal"
+   ],
+   "photo": "Black Sherif in Virginia.jpg"
+  },
+  {
+   "name": "Nasty C",
+   "bio": "Rapper · South Africa",
+   "g": "hiphop",
+   "f": 5000000,
+   "post": "Zulu man with some power.",
+   "lines": [
+    "Studio",
+    "Writing",
+    "Tour",
+    "Thank you",
+    "Gym",
+    "Durban"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Zulu man with some power.",
+   "story_lines": [
+    "Studio",
+    "Writing",
+    "Tour",
+    "Thank you",
+    "Gym",
+    "Durban"
+   ]
+  },
+  {
+   "name": "Shatta Wale",
+   "bio": "Singer · Ghana",
+   "f": 5000000,
+   "post": "Shatta Movement!",
+   "lines": [
+    "Studio",
+    "Rehearsal",
+    "Tour",
+    "Thank you",
+    "Accra",
+    "Fit check"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Shatta Movement!",
+   "story_lines": [
+    "Studio",
+    "Rehearsal",
+    "Tour",
+    "Thank you",
+    "Accra",
+    "Fit check"
+   ],
+   "photo": "ShataWale (cropped).svg"
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "region": "canada",
+ "category": "creators",
+ "stars": [
+  {
+   "name": "Lilly Singh",
+   "bio": "Creator · actress",
+   "f": 12000000,
+   "post": "New sketch is up 😂",
+   "lines": [
+    "Writing sketches",
+    "Set day",
+    "Workout",
+    "Thank you",
+    "Studio",
+    "Behind the scenes"
+   ],
+   "language": "en",
+   "followers": 12000000,
+   "first_post": "New sketch is up 😂",
+   "story_lines": [
+    "Writing sketches",
+    "Set day",
+    "Workout",
+    "Thank you",
+    "Studio",
+    "Behind the scenes"
+   ],
+   "photo": "2024-03-08 SXSW-2024 Variety-comedy-awards 04707 (cropped).jpg"
+  },
+  {
+   "name": "xQc",
+   "bio": "Streamer",
+   "g": "gaming",
+   "f": 10000000,
+   "post": "Live now. Juicers, assemble.",
+   "lines": [
+    "Stream",
+    "Ranked",
+    "Reacting",
+    "Thank you chat",
+    "Setup",
+    "Late night"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Live now. Juicers, assemble.",
+   "story_lines": [
+    "Stream",
+    "Ranked",
+    "Reacting",
+    "Thank you chat",
+    "Setup",
+    "Late night"
+   ],
+   "photo": "XQc July 4 2023.jpg"
+  },
+  {
+   "name": "Pokimane",
+   "bio": "Streamer · creator",
+   "g": "gaming",
+   "f": 10000000,
+   "post": "Cozy stream tonight 🎮",
+   "lines": [
+    "Stream later",
+    "Snack company",
+    "Collab",
+    "Thank you chat",
+    "Coffee",
+    "New game"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Cozy stream tonight 🎮",
+   "story_lines": [
+    "Stream later",
+    "Snack company",
+    "Collab",
+    "Thank you chat",
+    "Coffee",
+    "New game"
+   ],
+   "photo": "Pokimane at the Creator Economy Caucus launch, 2025 (cropped) 3.jpg"
+  },
+  {
+   "name": "Shroud",
+   "w": "Shroud (gamer)",
+   "bio": "Streamer · FPS",
+   "g": "gaming",
+   "f": 10000000,
+   "post": "Aim training, then live.",
+   "lines": [
+    "Warm-up",
+    "Stream",
+    "New game",
+    "Thank you chat",
+    "Setup",
+    "Ranked"
+   ],
+   "wikipedia_title": "Shroud (gamer)",
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Aim training, then live.",
+   "story_lines": [
+    "Warm-up",
+    "Stream",
+    "New game",
+    "Thank you chat",
+    "Setup",
+    "Ranked"
+   ],
+   "photo": "Shroud cropped.jpg"
+  }
+ ]
+}

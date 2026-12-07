@@ -1,0 +1,220 @@
+{
+ "region": "usa",
+ "category": "gaming",
+ "stars": [
+  {
+   "name": "Ninja",
+   "w": "Ninja (gamer)",
+   "bio": "Streamer · Fortnite",
+   "f": 25000000,
+   "post": "Stream starts in 10 🎮",
+   "lines": [
+    "Warm-up games",
+    "Stream tonight",
+    "New setup",
+    "Thank you chat",
+    "Tournament practice",
+    "Gym break"
+   ],
+   "wikipedia_title": "Ninja (gamer)",
+   "language": "en",
+   "followers": 25000000,
+   "first_post": "Stream starts in 10 🎮",
+   "story_lines": [
+    "Warm-up games",
+    "Stream tonight",
+    "New setup",
+    "Thank you chat",
+    "Tournament practice",
+    "Gym break"
+   ],
+   "photo": "Krystalogy, Jess, Ninja, and Typical Gamer relaxing in the State Farm Gamerhood (52899874282) (3x4 cropped on Ninja and rotated).jpg"
+  },
+  {
+   "name": "Valkyrae",
+   "bio": "Streamer · creator",
+   "f": 5000000,
+   "post": "Cozy stream tonight 🎮",
+   "lines": [
+    "Stream later",
+    "New game",
+    "Setup tour",
+    "Thank you chat",
+    "Coffee",
+    "Collab stream"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Cozy stream tonight 🎮",
+   "story_lines": [
+    "Stream later",
+    "New game",
+    "Setup tour",
+    "Thank you chat",
+    "Coffee",
+    "Collab stream"
+   ],
+   "photo": "Valkyrae in 2023 (cropped).png"
+  },
+  {
+   "name": "TimTheTatman",
+   "bio": "Streamer",
+   "f": 8000000,
+   "post": "Let's get some dubs today.",
+   "lines": [
+    "Stream starting",
+    "Warm-ups",
+    "Family time",
+    "Thank you chat",
+    "New game",
+    "Gym"
+   ],
+   "language": "en",
+   "followers": 8000000,
+   "first_post": "Let's get some dubs today.",
+   "story_lines": [
+    "Stream starting",
+    "Warm-ups",
+    "Family time",
+    "Thank you chat",
+    "New game",
+    "Gym"
+   ],
+   "photo": "TimTheTatMan at Complexity Launch Event 2021.jpg"
+  },
+  {
+   "name": "Markiplier",
+   "bio": "YouTuber · gamer",
+   "f": 35000000,
+   "post": "New video, and yes I screamed.",
+   "lines": [
+    "Recording",
+    "Edit",
+    "Horror game night",
+    "Thank you",
+    "Studio",
+    "Behind the scenes"
+   ],
+   "language": "en",
+   "followers": 35000000,
+   "first_post": "New video, and yes I screamed.",
+   "story_lines": [
+    "Recording",
+    "Edit",
+    "Horror game night",
+    "Thank you",
+    "Studio",
+    "Behind the scenes"
+   ],
+   "photo": "Markiplier in Markiplier Covered Me In His Glue at 01 15.png"
+  },
+  {
+   "name": "Dream",
+   "w": "Dream (YouTuber)",
+   "bio": "YouTuber · Minecraft",
+   "f": 30000000,
+   "post": "New video soon.",
+   "lines": [
+    "Recording",
+    "Editing",
+    "Speedrun practice",
+    "Thank you",
+    "Planning",
+    "Server build"
+   ],
+   "wikipedia_title": "Dream (YouTuber)",
+   "language": "en",
+   "followers": 30000000,
+   "first_post": "New video soon.",
+   "story_lines": [
+    "Recording",
+    "Editing",
+    "Speedrun practice",
+    "Thank you",
+    "Planning",
+    "Server build"
+   ],
+   "photo": "Dream YouTube icon.webp"
+  },
+  {
+   "name": "Ludwig Ahgren",
+   "w": "Ludwig Ahgren",
+   "bio": "Streamer",
+   "f": 5000000,
+   "post": "Something stupid on stream tonight.",
+   "lines": [
+    "Stream later",
+    "Event planning",
+    "Chess",
+    "Thank you",
+    "Edit",
+    "Coffee"
+   ],
+   "wikipedia_title": "Ludwig Ahgren",
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Something stupid on stream tonight.",
+   "story_lines": [
+    "Stream later",
+    "Event planning",
+    "Chess",
+    "Thank you",
+    "Edit",
+    "Coffee"
+   ],
+   "photo": "Ludwig and Typical Gamer (52900893088) (Ludwig crop).jpg"
+  },
+  {
+   "name": "CoryxKenshin",
+   "bio": "YouTuber · gamer",
+   "f": 20000000,
+   "post": "New video is up. Stay spooky.",
+   "lines": [
+    "Recording",
+    "Edit",
+    "Horror game",
+    "Thank you",
+    "Studio",
+    "Planning"
+   ],
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "New video is up. Stay spooky.",
+   "story_lines": [
+    "Recording",
+    "Edit",
+    "Horror game",
+    "Thank you",
+    "Studio",
+    "Planning"
+   ],
+   "photo": "CoryxKenshin (cropped).jpg"
+  },
+  {
+   "name": "Jynxzi",
+   "bio": "Streamer · Rainbow Six",
+   "f": 7000000,
+   "post": "Going live 🎮",
+   "lines": [
+    "Stream later",
+    "Ranked",
+    "Thank you",
+    "Setup",
+    "Collab",
+    "Warm-up"
+   ],
+   "language": "en",
+   "followers": 7000000,
+   "first_post": "Going live 🎮",
+   "story_lines": [
+    "Stream later",
+    "Ranked",
+    "Thank you",
+    "Setup",
+    "Collab",
+    "Warm-up"
+   ],
+   "photo": "Jynxzi 2026.png"
+  }
+ ]
+}

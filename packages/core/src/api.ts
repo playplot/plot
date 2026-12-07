@@ -1,7 +1,8 @@
 // The contract between the page and the Claude server: what each /api route takes and returns.
 // Requests are checked with these schemas on the server; the server code still trims and clamps every field.
 import { z } from 'zod';
-import { addressed, castOf } from './engine';
+import { addressed, castOf, minded } from './engine';
+import { voiceDirection } from './voices';
 import type { Change, Id, Quest, RawReply, Reply, State } from './types';
 
 const id = z.number().int();
@@ -20,8 +21,8 @@ const world = worldSchema.optional();
 const posts = z.array(said).max(60).optional();
 
 export const requests = {
-  chat: z.object({ a: id, me, trust: z.number(), history: z.array(said).max(200), posts, facts: z.array(text).max(50).optional(), world }),
-  react: z.object({ text, me, trust, followers: z.number(), quests: z.array(text).max(10), world }),
+  chat: z.object({ a: id, me, trust: z.number(), history: z.array(said).max(200), posts, facts: z.array(text).max(50).optional(), story: z.object({ author: text, caption: text }).optional(), away: z.number().int().min(0).max(999).optional(), world }),
+  react: z.object({ text, me, trust, followers: z.number(), quests: z.array(text).max(10), posts, world }),
   life: z.object({
     hours: z.number(),
     count: z.number(),
@@ -30,12 +31,13 @@ export const requests = {
     trust,
     posts,
     world,
-    about: z.object({ kind: z.string().max(40), text, heat: z.number().optional() }).optional(),
+    about: z.object({ kind: z.string().max(40), text, heat: z.number().optional(), response: text.optional() }).optional(),
   }),
-  event: z.object({ me, trust, followers: z.number(), posts, world }),
+  event: z.object({ me, trust, followers: z.number(), posts, world, exclude: text.optional(), draft: z.object({ title: text, story: text }).optional() }),
   resolve: z.object({
     event: z.object({ title: text, story: text }),
     choice: text,
+    targets: z.array(id).max(12).optional(),
     me,
     trust,
     followers: z.number(),
@@ -44,7 +46,7 @@ export const requests = {
   }),
   suggest: z.object({ quest: text, me, posts, world }),
   character: z.object({ name: z.string().max(200), about: text.optional(), chemistry: z.string().max(100).optional(), me, world }),
-  reply: z.object({ post: said, thread: z.array(said).max(200), text, me, trust, world }),
+  reply: z.object({ post: said, thread: z.array(said).max(200), text, targets: z.array(id).max(12).optional(), me, trust, world }),
   world: z.object({ setting: text, goal: text.optional(), me, stars: z.array(z.string().max(100)).max(40).optional() }),
 };
 export type Route = keyof typeof requests;
@@ -100,9 +102,10 @@ export function worldPayload(w: State, keep?: Id[]): z.infer<typeof worldSchema>
       .map((i): [number, string, string] => [
         i,
         c[i][0],
-        c[i][1] +
+        c[i][1] + ' · Voice: ' + voiceDirection(c[i][0], c[i][1]) +
           (w.chem?.[i] ? " · the player's " + w.chem[i].toLowerCase() : '') +
-          (w.blocked?.includes(i) ? ' · has blocked the player' : ''),
+          (w.blocked?.includes(i) ? ' · has blocked the player' : '') +
+          minded(w, i),
       ]),
   };
 }

@@ -1,0 +1,172 @@
+{
+ "region": "latam",
+ "category": "leaders",
+ "stars": [
+  {
+   "name": "José Antonio Kast",
+   "leader_type": "head_of_state",
+   "bio": "President · Chile",
+   "f": 2000000,
+   "post": "Warm greetings to everyone in Chile.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "José Raúl Mulino",
+   "leader_type": "head_of_state",
+   "bio": "President · Panama",
+   "f": 500000,
+   "post": "Warm greetings to everyone in Panama.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Rodrigo Paz",
+   "leader_type": "head_of_state",
+   "bio": "President · Bolivia",
+   "f": 500000,
+   "post": "Warm greetings to everyone in Bolivia.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "w": "Rodrigo Paz Pereira"
+  },
+  {
+   "name": "Santiago Peña",
+   "leader_type": "head_of_state",
+   "bio": "President · Paraguay",
+   "f": 500000,
+   "post": "Warm greetings to everyone in Paraguay.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Yamandú Orsi",
+   "leader_type": "head_of_state",
+   "bio": "President · Uruguay",
+   "f": 300000,
+   "post": "Warm greetings to everyone in Uruguay.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Bernardo Arévalo",
+   "leader_type": "head_of_state",
+   "bio": "President · Guatemala",
+   "f": 500000,
+   "post": "Warm greetings to everyone in Guatemala.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Luis Abinader",
+   "leader_type": "head_of_state",
+   "bio": "President · Dominican Republic",
+   "f": 1000000,
+   "post": "Warm greetings to everyone in Dominican Republic.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Miguel Díaz-Canel",
+   "leader_type": "head_of_state",
+   "bio": "President · Cuba",
+   "f": 500000,
+   "post": "Warm greetings to everyone in Cuba.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Andrew Holness",
+   "leader_type": "head_of_state",
+   "bio": "Prime Minister · Jamaica",
+   "f": 500000,
+   "post": "Warm greetings to everyone in Jamaica.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Kamla Persad-Bissessar",
+   "leader_type": "head_of_state",
+   "bio": "Prime Minister · Trinidad and Tobago",
+   "f": 300000,
+   "post": "Warm greetings to everyone in Trinidad and Tobago.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Mia Mottley",
+   "leader_type": "head_of_state",
+   "bio": "Prime Minister · Barbados",
+   "f": 500000,
+   "post": "Warm greetings to everyone in Barbados.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  }
+ ]
+}

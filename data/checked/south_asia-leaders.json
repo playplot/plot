@@ -1,0 +1,195 @@
+{
+ "region": "south_asia",
+ "category": "leaders",
+ "stars": [
+  {
+   "name": "Narendra Modi",
+   "leader_type": "head_of_state",
+   "bio": "Prime Minister · India",
+   "f": 95000000,
+   "post": "Happy Independence Day 🇮🇳",
+   "lines": [
+    "Congratulations to Team India",
+    "Visiting a factory",
+    "Thank you to the volunteers",
+    "Independence Day",
+    "Yoga",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 95000000,
+   "first_post": "Happy Independence Day 🇮🇳",
+   "story_lines": [
+    "Congratulations to Team India",
+    "Visiting a factory",
+    "Thank you to the volunteers",
+    "Independence Day",
+    "Yoga",
+    "Thank you to the staff"
+   ],
+   "photo": null
+  },
+  {
+   "name": "Shehbaz Sharif",
+   "leader_type": "head_of_state",
+   "bio": "Prime Minister · Pakistan",
+   "f": 5000000,
+   "post": "Happy Independence Day 🇵🇰",
+   "lines": [
+    "Congratulations to our team",
+    "Visiting a school",
+    "Thank you to the volunteers",
+    "Independence Day",
+    "Morning walk",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Happy Independence Day 🇵🇰",
+   "story_lines": [
+    "Congratulations to our team",
+    "Visiting a school",
+    "Thank you to the volunteers",
+    "Independence Day",
+    "Morning walk",
+    "Thank you to the staff"
+   ],
+   "photo": "Economic Cooperation Organization July 2025 - 1751655083 (cropped).jpg"
+  },
+  {
+   "name": "Mukesh Ambani",
+   "leader_type": "business",
+   "bio": "Chairman · Reliance",
+   "f": 1000000,
+   "post": "Building for India.",
+   "lines": [
+    "Meeting",
+    "Site visit",
+    "Thank you team",
+    "Cricket match",
+    "Family",
+    "Temple visit"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Building for India.",
+   "story_lines": [
+    "Meeting",
+    "Site visit",
+    "Thank you team",
+    "Cricket match",
+    "Family",
+    "Temple visit"
+   ],
+   "photo": "Mukesh Ambani.jpg"
+  },
+  {
+   "name": "Anand Mahindra",
+   "leader_type": "business",
+   "bio": "Chairman · Mahindra Group",
+   "f": 11000000,
+   "post": "Monday motivation.",
+   "lines": [
+    "Meeting",
+    "Plant visit",
+    "Thank you team",
+    "Reading",
+    "Test drive",
+    "Music"
+   ],
+   "language": "en",
+   "followers": 11000000,
+   "first_post": "Monday motivation.",
+   "story_lines": [
+    "Meeting",
+    "Plant visit",
+    "Thank you team",
+    "Reading",
+    "Test drive",
+    "Music"
+   ],
+   "photo": "Anand Mahindra (1).jpg"
+  },
+  {
+   "name": "N. R. Narayana Murthy",
+   "leader_type": "business",
+   "bio": "Founder · Infosys",
+   "f": 500000,
+   "post": "Hard work and honesty.",
+   "lines": [
+    "Campus visit",
+    "Reading",
+    "Thank you",
+    "Talk",
+    "Walk",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "Hard work and honesty.",
+   "story_lines": [
+    "Campus visit",
+    "Reading",
+    "Thank you",
+    "Talk",
+    "Walk",
+    "Family"
+   ],
+   "photo": "Narayana Murthy CIF (cropped).JPG"
+  },
+  {
+   "name": "Nandan Nilekani",
+   "leader_type": "business",
+   "bio": "Co-founder · Infosys",
+   "f": 1000000,
+   "post": "Technology for everyone.",
+   "lines": [
+    "Meeting",
+    "Talk",
+    "Thank you team",
+    "Reading",
+    "Walk",
+    "Conference"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Technology for everyone.",
+   "story_lines": [
+    "Meeting",
+    "Talk",
+    "Thank you team",
+    "Reading",
+    "Walk",
+    "Conference"
+   ],
+   "photo": "Nandan M. Nilekani.jpg"
+  },
+  {
+   "name": "Sudha Murty",
+   "leader_type": "royal_public",
+   "bio": "Author · philanthropist",
+   "f": 3000000,
+   "post": "Kindness is a habit.",
+   "lines": [
+    "Writing",
+    "Foundation visit",
+    "Thank you",
+    "Reading",
+    "Temple",
+    "Talk"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Kindness is a habit.",
+   "story_lines": [
+    "Writing",
+    "Foundation visit",
+    "Thank you",
+    "Reading",
+    "Temple",
+    "Talk"
+   ],
+   "photo": "Sudha Murty at Jaipur Literature Festival 2026 01.jpg"
+  }
+ ]
+}

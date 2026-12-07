@@ -3,7 +3,8 @@
 import type { RequestOf, Responses, Route, State, Reply, Status } from '@alter/core';
 import { useStore, say } from './store';
 
-const served = !import.meta.env.OFFLINE && typeof location !== 'undefined' && location.protocol.startsWith('http');
+export const onlineEdition = !import.meta.env.OFFLINE;
+const served = onlineEdition && typeof location !== 'undefined' && location.protocol.startsWith('http');
 
 export function checkStatus() {
   if (!served) return;
@@ -29,7 +30,7 @@ export async function claude<R extends Route>(
     return undefined;
   }
   useStore.setState({ busy: true });
-  if (wait) say(wait);
+  if (wait) say(wait, undefined, 120_000); // stays up until Claude answers (often 10-25 s)
   try {
     const r = await fetch('/api/' + route, {
       method: 'POST',

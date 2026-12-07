@@ -1,0 +1,356 @@
+{
+ "region": "south_asia",
+ "category": "leaders",
+ "stars": [
+  {
+   "name": "Droupadi Murmu",
+   "leader_type": "head_of_state",
+   "bio": "President · India",
+   "f": 5000000,
+   "post": "Warm greetings to everyone in India.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Warm greetings to everyone in India.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": null
+  },
+  {
+   "name": "Asif Ali Zardari",
+   "leader_type": "head_of_state",
+   "bio": "President · Pakistan",
+   "f": 2000000,
+   "post": "Warm greetings to everyone in Pakistan.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Warm greetings to everyone in Pakistan.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "Asif Ali Zardari - 2024 (3x4 cropped).jpg"
+  },
+  {
+   "name": "Anura Kumara Dissanayake",
+   "leader_type": "head_of_state",
+   "bio": "President · Sri Lanka",
+   "f": 1000000,
+   "post": "Warm greetings to everyone in Sri Lanka.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Warm greetings to everyone in Sri Lanka.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": null
+  },
+  {
+   "name": "Harini Amarasuriya",
+   "leader_type": "head_of_state",
+   "bio": "Prime Minister · Sri Lanka",
+   "f": 300000,
+   "post": "Warm greetings to everyone in Sri Lanka.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 300000,
+   "first_post": "Warm greetings to everyone in Sri Lanka.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": null
+  },
+  {
+   "name": "Mohamed Muizzu",
+   "leader_type": "head_of_state",
+   "bio": "President · Maldives",
+   "f": 300000,
+   "post": "Warm greetings to everyone in Maldives.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 300000,
+   "first_post": "Warm greetings to everyone in Maldives.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "Dr Muizzu in December 2023.jpg"
+  },
+  {
+   "name": "Tshering Tobgay",
+   "leader_type": "head_of_state",
+   "bio": "Prime Minister · Bhutan",
+   "f": 300000,
+   "post": "Warm greetings to everyone in Bhutan.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 300000,
+   "first_post": "Warm greetings to everyone in Bhutan.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "Tshering Tobgay 2026.jpg"
+  },
+  {
+   "name": "Jigme Khesar Namgyel Wangchuck",
+   "leader_type": "head_of_state",
+   "bio": "King · Bhutan",
+   "f": 1000000,
+   "post": "Warm greetings to everyone in Bhutan.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Meeting young people today",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Warm greetings to everyone in Bhutan.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Meeting young people today",
+    "Thank you to the staff"
+   ],
+   "photo": null
+  },
+  {
+   "name": "Hibatullah Akhundzada",
+   "leader_type": "head_of_state",
+   "bio": "Supreme Leader · Afghanistan",
+   "f": 100000,
+   "post": "Warm greetings to everyone in Afghanistan.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 100000,
+   "first_post": "Warm greetings to everyone in Afghanistan.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ]
+  },
+  {
+   "name": "Kassym-Jomart Tokayev",
+   "leader_type": "head_of_state",
+   "bio": "President · Kazakhstan",
+   "f": 1000000,
+   "post": "Warm greetings to everyone in Kazakhstan.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Warm greetings to everyone in Kazakhstan.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "President Masato Kanda meets with Kazakhstan President Kassym-Jomart Tokayev (cropped).jpg"
+  },
+  {
+   "name": "Shavkat Mirziyoyev",
+   "leader_type": "head_of_state",
+   "bio": "President · Uzbekistan",
+   "f": 1000000,
+   "post": "Warm greetings to everyone in Uzbekistan.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Warm greetings to everyone in Uzbekistan.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "Vladimir Putin and Shavkat Mirziyoyev (2025-05-09) (Shavkat Mirziyoyev 1).jpg"
+  },
+  {
+   "name": "Sadyr Japarov",
+   "leader_type": "head_of_state",
+   "bio": "President · Kyrgyzstan",
+   "f": 500000,
+   "post": "Warm greetings to everyone in Kyrgyzstan.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "Warm greetings to everyone in Kyrgyzstan.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "Sadyr Japarov (2024 Victory Day, cropped).jpg"
+  },
+  {
+   "name": "Emomali Rahmon",
+   "leader_type": "head_of_state",
+   "bio": "President · Tajikistan",
+   "f": 200000,
+   "post": "Warm greetings to everyone in Tajikistan.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 200000,
+   "first_post": "Warm greetings to everyone in Tajikistan.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "Emomali Rahmon in 2026.jpg"
+  },
+  {
+   "name": "Serdar Berdimuhamedow",
+   "leader_type": "head_of_state",
+   "bio": "President · Turkmenistan",
+   "f": 100000,
+   "post": "Warm greetings to everyone in Turkmenistan.",
+   "lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 100000,
+   "first_post": "Warm greetings to everyone in Turkmenistan.",
+   "story_lines": [
+    "Visiting a school today",
+    "Thank you to the volunteers",
+    "National Day celebrations",
+    "Congratulations to our athletes",
+    "Opening a new hospital wing",
+    "Thank you to the staff"
+   ],
+   "photo": "Serdar Berdimuhamedov on December 20, 2025 (cropped).jpg"
+  }
+ ]
+}

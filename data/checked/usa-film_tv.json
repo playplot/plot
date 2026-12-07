@@ -1,0 +1,658 @@
+{
+ "region": "usa",
+ "category": "film_tv",
+ "stars": [
+  {
+   "name": "Will Smith",
+   "bio": "Actor",
+   "f": 70000000,
+   "post": "New project, same energy. Let's go!",
+   "lines": [
+    "Script read today",
+    "Morning workout",
+    "Family dinner",
+    "Thank you for the love",
+    "Set life",
+    "Laughing on the call sheet"
+   ],
+   "language": "en",
+   "followers": 70000000,
+   "first_post": "New project, same energy. Let's go!",
+   "story_lines": [
+    "Script read today",
+    "Morning workout",
+    "Family dinner",
+    "Thank you for the love",
+    "Set life",
+    "Laughing on the call sheet"
+   ],
+   "photo": "TechCrunch Disrupt San Francisco 2019 - Day 1 (48834070763) (cropped).jpg"
+  },
+  {
+   "name": "Denzel Washington",
+   "bio": "Actor · director",
+   "f": 2000000,
+   "post": "Rehearsal is where the work happens.",
+   "lines": [
+    "Table read",
+    "Stage rehearsal",
+    "Quiet morning",
+    "Thank you",
+    "Directing notes",
+    "Coffee and a script"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Rehearsal is where the work happens.",
+   "story_lines": [
+    "Table read",
+    "Stage rehearsal",
+    "Quiet morning",
+    "Thank you",
+    "Directing notes",
+    "Coffee and a script"
+   ],
+   "photo": "Denzel Washington at the 2025 Cannes Film Festival.jpg"
+  },
+  {
+   "name": "Tom Cruise",
+   "bio": "Actor · producer",
+   "f": 20000000,
+   "post": "Training for the next stunt.",
+   "lines": [
+    "Flight practice",
+    "Stunt rehearsal",
+    "Premiere tonight",
+    "Thank you for going to the movies",
+    "Running drills",
+    "Set day"
+   ],
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "Training for the next stunt.",
+   "story_lines": [
+    "Flight practice",
+    "Stunt rehearsal",
+    "Premiere tonight",
+    "Thank you for going to the movies",
+    "Running drills",
+    "Set day"
+   ],
+   "photo": "Tom Cruise at 53rd Saturn Awards 2026-01.jpg"
+  },
+  {
+   "name": "Brad Pitt",
+   "bio": "Actor · producer",
+   "f": 1000000,
+   "post": "Back on set. Good crew, good day.",
+   "lines": [
+    "Racing scene today",
+    "Script notes",
+    "Studio meeting",
+    "Thank you",
+    "Long set day",
+    "Coffee break"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Back on set. Good crew, good day.",
+   "story_lines": [
+    "Racing scene today",
+    "Script notes",
+    "Studio meeting",
+    "Thank you",
+    "Long set day",
+    "Coffee break"
+   ],
+   "photo": "Brad Pitt-69858.jpg"
+  },
+  {
+   "name": "Jennifer Aniston",
+   "bio": "Actress · producer",
+   "f": 45000000,
+   "post": "Morning coffee, new script ☕",
+   "lines": [
+    "Table read",
+    "Hair and makeup",
+    "Set day",
+    "Thank you for watching",
+    "Pilates morning",
+    "Behind the scenes"
+   ],
+   "language": "en",
+   "followers": 45000000,
+   "first_post": "Morning coffee, new script ☕",
+   "story_lines": [
+    "Table read",
+    "Hair and makeup",
+    "Set day",
+    "Thank you for watching",
+    "Pilates morning",
+    "Behind the scenes"
+   ],
+   "photo": "JenniferAnistonHWoFFeb2012.jpg"
+  },
+  {
+   "name": "Meryl Streep",
+   "bio": "Actress",
+   "f": 1000000,
+   "post": "Every character starts with listening.",
+   "lines": [
+    "Rehearsal",
+    "Accent practice",
+    "Quiet morning",
+    "Thank you",
+    "Reading",
+    "Set day"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Every character starts with listening.",
+   "story_lines": [
+    "Rehearsal",
+    "Accent practice",
+    "Quiet morning",
+    "Thank you",
+    "Reading",
+    "Set day"
+   ],
+   "photo": "Meryl Streep- Press conference for the film \"The Devil Wears Prada 2\" - 55194765350 (cropped1).jpg"
+  },
+  {
+   "name": "Robert Downey Jr.",
+   "bio": "Actor",
+   "f": 55000000,
+   "post": "Suit up, metaphorically.",
+   "lines": [
+    "Script read",
+    "Set day",
+    "Garden morning",
+    "Thank you fans",
+    "Car project",
+    "Behind the scenes"
+   ],
+   "language": "en",
+   "followers": 55000000,
+   "first_post": "Suit up, metaphorically.",
+   "story_lines": [
+    "Script read",
+    "Set day",
+    "Garden morning",
+    "Thank you fans",
+    "Car project",
+    "Behind the scenes"
+   ],
+   "photo": "RobertDowneyJr-byPhilipRomano7 (cropped).jpg"
+  },
+  {
+   "name": "Chris Evans",
+   "bio": "Actor",
+   "f": 20000000,
+   "post": "Dog walk, then set.",
+   "lines": [
+    "Morning walk",
+    "Table read",
+    "Set day",
+    "Thank you",
+    "Board game night",
+    "Coffee"
+   ],
+   "wikipedia_title": "Chris Evans (presenter)",
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "Dog walk, then set.",
+   "story_lines": [
+    "Morning walk",
+    "Table read",
+    "Set day",
+    "Thank you",
+    "Board game night",
+    "Coffee"
+   ],
+   "w": "Chris Evans (presenter)",
+   "photo": "Chris Evans 2010.jpg"
+  },
+  {
+   "name": "Chris Pratt",
+   "bio": "Actor",
+   "f": 45000000,
+   "post": "Farm morning, set afternoon.",
+   "lines": [
+    "Farm chores",
+    "Set day",
+    "Workout",
+    "Thank you",
+    "Family time",
+    "Behind the scenes"
+   ],
+   "language": "en",
+   "followers": 45000000,
+   "first_post": "Farm morning, set afternoon.",
+   "story_lines": [
+    "Farm chores",
+    "Set day",
+    "Workout",
+    "Thank you",
+    "Family time",
+    "Behind the scenes"
+   ],
+   "photo": "Chris Pratt Jurassic World Fallen Kingdom Japan Premiere Red Carpet (3x4 cropped).jpg"
+  },
+  {
+   "name": "Kevin Hart",
+   "bio": "Comedian · actor",
+   "f": 180000000,
+   "post": "Tour dates are up. Let's laugh! 😂",
+   "lines": [
+    "Workout at 5am",
+    "Stand-up tonight",
+    "Set day",
+    "Thank you for laughing",
+    "Writing jokes",
+    "Family time"
+   ],
+   "language": "en",
+   "followers": 180000000,
+   "first_post": "Tour dates are up. Let's laugh! 😂",
+   "story_lines": [
+    "Workout at 5am",
+    "Stand-up tonight",
+    "Set day",
+    "Thank you for laughing",
+    "Writing jokes",
+    "Family time"
+   ],
+   "photo": "Kevin Hart 2014 (cropped 2).jpg"
+  },
+  {
+   "name": "Jimmy Fallon",
+   "bio": "Late-night host",
+   "f": 20000000,
+   "post": "Tonight's show is a good one!",
+   "lines": [
+    "Rehearsal",
+    "Writers' room",
+    "Game segment",
+    "Thank you for watching",
+    "Band soundcheck",
+    "Monologue prep"
+   ],
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "Tonight's show is a good one!",
+   "story_lines": [
+    "Rehearsal",
+    "Writers' room",
+    "Game segment",
+    "Thank you for watching",
+    "Band soundcheck",
+    "Monologue prep"
+   ],
+   "photo": "Jimmy Fallon-TTL 4575 (11046141004) (5x7 cropped and rotated).jpg"
+  },
+  {
+   "name": "Jimmy Kimmel",
+   "bio": "Late-night host",
+   "f": 5000000,
+   "post": "Writing tonight's monologue.",
+   "lines": [
+    "Writers' room",
+    "Rehearsal",
+    "Guest prep",
+    "Thank you",
+    "Show taping",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Writing tonight's monologue.",
+   "story_lines": [
+    "Writers' room",
+    "Rehearsal",
+    "Guest prep",
+    "Thank you",
+    "Show taping",
+    "Coffee"
+   ],
+   "photo": "Jimmy Kimmel June 2022.jpg"
+  },
+  {
+   "name": "Zac Efron",
+   "bio": "Actor",
+   "f": 55000000,
+   "post": "Training day before filming.",
+   "lines": [
+    "Workout",
+    "Set day",
+    "Travel",
+    "Thank you",
+    "Script read",
+    "Beach morning"
+   ],
+   "language": "en",
+   "followers": 55000000,
+   "first_post": "Training day before filming.",
+   "story_lines": [
+    "Workout",
+    "Set day",
+    "Travel",
+    "Thank you",
+    "Script read",
+    "Beach morning"
+   ],
+   "photo": "Zac Efron at the Baywatch Red Carpet Premiere Sydney Australia.jpg"
+  },
+  {
+   "name": "Jennifer Lawrence",
+   "bio": "Actress",
+   "f": 5000000,
+   "post": "Back on set and very excited.",
+   "lines": [
+    "Table read",
+    "Set day",
+    "Coffee",
+    "Thank you",
+    "Premiere",
+    "Behind the scenes"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Back on set and very excited.",
+   "story_lines": [
+    "Table read",
+    "Set day",
+    "Coffee",
+    "Thank you",
+    "Premiere",
+    "Behind the scenes"
+   ],
+   "photo": "Jennifer Lawrence, Cannes Film Festival 2025.jpg"
+  },
+  {
+   "name": "Anne Hathaway",
+   "bio": "Actress",
+   "f": 30000000,
+   "post": "New role, new adventure.",
+   "lines": [
+    "Script read",
+    "Set day",
+    "Costume fitting",
+    "Thank you",
+    "Premiere night",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 30000000,
+   "first_post": "New role, new adventure.",
+   "story_lines": [
+    "Script read",
+    "Set day",
+    "Costume fitting",
+    "Thank you",
+    "Premiere night",
+    "Coffee"
+   ],
+   "photo": "AnneHathaway-byPhilipRomano-Crop.jpg"
+  },
+  {
+   "name": "Natalie Portman",
+   "bio": "Actress · director",
+   "f": 10000000,
+   "post": "Reading something wonderful today.",
+   "lines": [
+    "Book club pick",
+    "Set day",
+    "Rehearsal",
+    "Thank you",
+    "Dance practice",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Reading something wonderful today.",
+   "story_lines": [
+    "Book club pick",
+    "Set day",
+    "Rehearsal",
+    "Thank you",
+    "Dance practice",
+    "Coffee"
+   ],
+   "photo": "NataliePortman.jpg"
+  },
+  {
+   "name": "Viola Davis",
+   "bio": "Actress · producer",
+   "f": 10000000,
+   "post": "Grateful for every story I get to tell.",
+   "lines": [
+    "Table read",
+    "Set day",
+    "Producing meeting",
+    "Thank you",
+    "Quiet morning",
+    "Premiere"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Grateful for every story I get to tell.",
+   "story_lines": [
+    "Table read",
+    "Set day",
+    "Producing meeting",
+    "Thank you",
+    "Quiet morning",
+    "Premiere"
+   ],
+   "photo": "Viola Davis 2026 (cropped).jpg"
+  },
+  {
+   "name": "Sandra Bullock",
+   "bio": "Actress",
+   "f": 2000000,
+   "post": "Script in hand, coffee in the other.",
+   "lines": [
+    "Table read",
+    "Set day",
+    "Family time",
+    "Thank you",
+    "Rehearsal",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Script in hand, coffee in the other.",
+   "story_lines": [
+    "Table read",
+    "Set day",
+    "Family time",
+    "Thank you",
+    "Rehearsal",
+    "Coffee"
+   ],
+   "photo": "Sandra Bullock at The Egyptian Theatre 2024.jpg"
+  },
+  {
+   "name": "Julia Roberts",
+   "bio": "Actress",
+   "f": 15000000,
+   "post": "Smile, it's a good day on set.",
+   "lines": [
+    "Set day",
+    "Coffee",
+    "Script read",
+    "Thank you",
+    "Premiere",
+    "Family time"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Smile, it's a good day on set.",
+   "story_lines": [
+    "Set day",
+    "Coffee",
+    "Script read",
+    "Thank you",
+    "Premiere",
+    "Family time"
+   ],
+   "photo": "Julia Roberts 2025.jpg"
+  },
+  {
+   "name": "Adam Sandler",
+   "bio": "Comedian · actor",
+   "f": 5000000,
+   "post": "Comedy with friends is the best job.",
+   "lines": [
+    "Writing jokes",
+    "Set day",
+    "Basketball break",
+    "Thank you",
+    "Stand-up",
+    "Family time"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Comedy with friends is the best job.",
+   "story_lines": [
+    "Writing jokes",
+    "Set day",
+    "Basketball break",
+    "Thank you",
+    "Stand-up",
+    "Family time"
+   ],
+   "photo": "Jackie Sandler Adam Sandler Jay Kelly-36 (3x4).jpg"
+  },
+  {
+   "name": "Tom Hanks",
+   "bio": "Actor",
+   "f": 10000000,
+   "post": "Typewriter clicking, script reading.",
+   "lines": [
+    "Typewriter morning",
+    "Set day",
+    "Rehearsal",
+    "Thank you",
+    "Reading",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Typewriter clicking, script reading.",
+   "story_lines": [
+    "Typewriter morning",
+    "Set day",
+    "Rehearsal",
+    "Thank you",
+    "Reading",
+    "Coffee"
+   ],
+   "photo": "TomHanksPrincEdw031223 (11 of 41) (cropped).jpg"
+  },
+  {
+   "name": "Morgan Freeman",
+   "bio": "Actor · narrator",
+   "f": 3000000,
+   "post": "Every voice tells a story.",
+   "lines": [
+    "Narration session",
+    "Set day",
+    "Quiet morning",
+    "Thank you",
+    "Bees in the garden",
+    "Reading"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Every voice tells a story.",
+   "story_lines": [
+    "Narration session",
+    "Set day",
+    "Quiet morning",
+    "Thank you",
+    "Bees in the garden",
+    "Reading"
+   ],
+   "photo": "Morgan Freeman at The Pentagon on 2 August 2023 - 230802-D-PM193-3363 (cropped).jpg"
+  },
+  {
+   "name": "Jason Momoa",
+   "bio": "Actor",
+   "f": 17000000,
+   "post": "Aloha from set 🤙",
+   "lines": [
+    "Set day",
+    "Motorcycle ride",
+    "Workout",
+    "Thank you",
+    "Guitar time",
+    "Family"
+   ],
+   "language": "en",
+   "followers": 17000000,
+   "first_post": "Aloha from set 🤙",
+   "story_lines": [
+    "Set day",
+    "Motorcycle ride",
+    "Workout",
+    "Thank you",
+    "Guitar time",
+    "Family"
+   ],
+   "photo": "Jason Momoa (43055621224) (cropped).jpg"
+  },
+  {
+   "name": "Jamie Lee Curtis",
+   "bio": "Actress",
+   "f": 5000000,
+   "post": "Grateful, always.",
+   "lines": [
+    "Set day",
+    "Writing",
+    "Coffee",
+    "Thank you",
+    "Premiere",
+    "Rehearsal"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Grateful, always.",
+   "story_lines": [
+    "Set day",
+    "Writing",
+    "Coffee",
+    "Thank you",
+    "Premiere",
+    "Rehearsal"
+   ],
+   "photo": "2025 Jamie Lee Curtis (cropped).jpg"
+  },
+  {
+   "name": "Kerry Washington",
+   "bio": "Actress · producer",
+   "f": 7000000,
+   "post": "Producing and acting this week.",
+   "lines": [
+    "Table read",
+    "Producing meeting",
+    "Set day",
+    "Thank you",
+    "Coffee",
+    "Rehearsal"
+   ],
+   "language": "en",
+   "followers": 7000000,
+   "first_post": "Producing and acting this week.",
+   "story_lines": [
+    "Table read",
+    "Producing meeting",
+    "Set day",
+    "Thank you",
+    "Coffee",
+    "Rehearsal"
+   ],
+   "photo": "KerryWashington-byPhilipRomano.jpg"
+  }
+ ]
+}

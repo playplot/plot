@@ -1,0 +1,663 @@
+{
+ "region": "europe",
+ "category": "music",
+ "stars": [
+  {
+   "name": "Adele",
+   "bio": "Singer · London",
+   "f": 50000000,
+   "post": "Hello from the studio.",
+   "lines": [
+    "Vocal warmups",
+    "Rehearsal",
+    "Family time",
+    "Thank you",
+    "Studio",
+    "Cup of tea"
+   ],
+   "language": "en",
+   "followers": 50000000,
+   "first_post": "Hello from the studio.",
+   "story_lines": [
+    "Vocal warmups",
+    "Rehearsal",
+    "Family time",
+    "Thank you",
+    "Studio",
+    "Cup of tea"
+   ],
+   "photo": "Adele 2016.jpg"
+  },
+  {
+   "name": "Rosalía",
+   "bio": "Singer · Spain",
+   "f": 25000000,
+   "post": "Motomami mode 🏍️",
+   "lines": [
+    "Studio",
+    "Rehearsal",
+    "Barcelona",
+    "Gracias",
+    "Tour",
+    "Nails done"
+   ],
+   "language": "en",
+   "followers": 25000000,
+   "first_post": "Motomami mode 🏍️",
+   "story_lines": [
+    "Studio",
+    "Rehearsal",
+    "Barcelona",
+    "Gracias",
+    "Tour",
+    "Nails done"
+   ],
+   "photo": "27th Latin GRAMMY Awards - Red Carpet 0275 - Rosalía Vila Tobella (cropped 2).jpg"
+  },
+  {
+   "name": "Sam Smith",
+   "bio": "Singer · UK",
+   "f": 15000000,
+   "post": "New song coming.",
+   "lines": [
+    "Studio",
+    "Rehearsal",
+    "Tour",
+    "Thank you",
+    "Glam",
+    "Writing"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "New song coming.",
+   "story_lines": [
+    "Studio",
+    "Rehearsal",
+    "Tour",
+    "Thank you",
+    "Glam",
+    "Writing"
+   ],
+   "photo": "SamSmith-byPhilipRomano.jpg"
+  },
+  {
+   "name": "Lewis Capaldi",
+   "bio": "Singer-songwriter · Scotland",
+   "f": 10000000,
+   "post": "Sad songs, funny captions.",
+   "lines": [
+    "Writing",
+    "Soundcheck",
+    "Tour",
+    "Cheers",
+    "Studio",
+    "Glasgow"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Sad songs, funny captions.",
+   "story_lines": [
+    "Writing",
+    "Soundcheck",
+    "Tour",
+    "Cheers",
+    "Studio",
+    "Glasgow"
+   ],
+   "photo": "Glasto2025-41 (cropped).jpg"
+  },
+  {
+   "name": "Chris Martin",
+   "bio": "Singer · Coldplay",
+   "f": 2000000,
+   "post": "Yellow lights tonight.",
+   "lines": [
+    "Rehearsal",
+    "Piano",
+    "Tour",
+    "Thank you",
+    "Studio",
+    "Yoga"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Yellow lights tonight.",
+   "story_lines": [
+    "Rehearsal",
+    "Piano",
+    "Tour",
+    "Thank you",
+    "Studio",
+    "Yoga"
+   ],
+   "photo": "ChrisMartinManch030623 (cropped).jpg"
+  },
+  {
+   "name": "Stormzy",
+   "bio": "Rapper · London",
+   "g": "hiphop",
+   "f": 5000000,
+   "post": "South London, always.",
+   "lines": [
+    "Studio",
+    "Tour",
+    "Football",
+    "Thank you",
+    "Writing",
+    "Church choir"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "South London, always.",
+   "story_lines": [
+    "Studio",
+    "Tour",
+    "Football",
+    "Thank you",
+    "Writing",
+    "Church choir"
+   ],
+   "photo": "StormzyO2270322 (34 of 77) (cropped).jpg"
+  },
+  {
+   "name": "Central Cee",
+   "bio": "Rapper · London",
+   "g": "hiphop",
+   "f": 10000000,
+   "post": "London on the map.",
+   "lines": [
+    "Studio",
+    "Tour",
+    "Fit",
+    "Thank you",
+    "Shoot",
+    "Night drive"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "London on the map.",
+   "story_lines": [
+    "Studio",
+    "Tour",
+    "Fit",
+    "Thank you",
+    "Shoot",
+    "Night drive"
+   ],
+   "photo": "Central cee-5.jpg"
+  },
+  {
+   "name": "Raye",
+   "w": "Raye (singer)",
+   "bio": "Singer-songwriter · London",
+   "f": 3000000,
+   "post": "Writing my own story.",
+   "lines": [
+    "Studio",
+    "Piano",
+    "Tour",
+    "Thank you",
+    "Rehearsal",
+    "Writing"
+   ],
+   "wikipedia_title": "Raye (singer)",
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Writing my own story.",
+   "story_lines": [
+    "Studio",
+    "Piano",
+    "Tour",
+    "Thank you",
+    "Rehearsal",
+    "Writing"
+   ],
+   "photo": "Raye8888.jpg"
+  },
+  {
+   "name": "Calvin Harris",
+   "bio": "DJ · producer · Scotland",
+   "f": 20000000,
+   "post": "New track on the decks tonight.",
+   "lines": [
+    "Studio",
+    "DJ set",
+    "Ibiza",
+    "Thank you",
+    "Producing",
+    "Gym"
+   ],
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "New track on the decks tonight.",
+   "story_lines": [
+    "Studio",
+    "DJ set",
+    "Ibiza",
+    "Thank you",
+    "Producing",
+    "Gym"
+   ],
+   "photo": "Calvin Harris - Press Image 1.tif"
+  },
+  {
+   "name": "David Guetta",
+   "bio": "DJ · producer · France",
+   "f": 40000000,
+   "post": "One more track for the dancefloor.",
+   "lines": [
+    "Studio",
+    "DJ set",
+    "Ibiza",
+    "Merci",
+    "Producing",
+    "Flight"
+   ],
+   "language": "en",
+   "followers": 40000000,
+   "first_post": "One more track for the dancefloor.",
+   "story_lines": [
+    "Studio",
+    "DJ set",
+    "Ibiza",
+    "Merci",
+    "Producing",
+    "Flight"
+   ],
+   "photo": "2023-11-16 Gala de los Latin Grammy, 22 (David Guetta).jpg"
+  },
+  {
+   "name": "Martin Garrix",
+   "bio": "DJ · producer · Netherlands",
+   "f": 20000000,
+   "post": "Studio till sunrise.",
+   "lines": [
+    "Studio",
+    "Festival",
+    "Travel",
+    "Thank you",
+    "Producing",
+    "Gym"
+   ],
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "Studio till sunrise.",
+   "story_lines": [
+    "Studio",
+    "Festival",
+    "Travel",
+    "Thank you",
+    "Producing",
+    "Gym"
+   ],
+   "photo": "Martin Garrix (Dutch electronic music producer and DJ).jpg"
+  },
+  {
+   "name": "Tiësto",
+   "bio": "DJ · Netherlands",
+   "f": 10000000,
+   "post": "Ready for tonight's set.",
+   "lines": [
+    "DJ set",
+    "Studio",
+    "Travel",
+    "Thank you",
+    "Producing",
+    "Gym"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Ready for tonight's set.",
+   "story_lines": [
+    "DJ set",
+    "Studio",
+    "Travel",
+    "Thank you",
+    "Producing",
+    "Gym"
+   ],
+   "photo": "DJ Tiësto 2011.jpg"
+  },
+  {
+   "name": "Damiano David",
+   "bio": "Singer · Italy",
+   "f": 10000000,
+   "post": "Rock and roll never dies 🤘",
+   "lines": [
+    "Rehearsal",
+    "Studio",
+    "Tour",
+    "Grazie",
+    "Fit",
+    "Writing"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Rock and roll never dies 🤘",
+   "story_lines": [
+    "Rehearsal",
+    "Studio",
+    "Tour",
+    "Grazie",
+    "Fit",
+    "Writing"
+   ],
+   "photo": "Damiano David interview with Musica e TV 2.0 in 2025.png"
+  },
+  {
+   "name": "Aya Nakamura",
+   "bio": "Singer · France",
+   "f": 10000000,
+   "post": "Djadja vibes.",
+   "lines": [
+    "Studio",
+    "Rehearsal",
+    "Paris",
+    "Merci",
+    "Tour",
+    "Glam"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Djadja vibes.",
+   "story_lines": [
+    "Studio",
+    "Rehearsal",
+    "Paris",
+    "Merci",
+    "Tour",
+    "Glam"
+   ],
+   "photo": "Aya Nakamura IMG 4756 (cropped).jpg"
+  },
+  {
+   "name": "Stromae",
+   "bio": "Singer · Belgium",
+   "f": 5000000,
+   "post": "Writing slowly.",
+   "lines": [
+    "Studio",
+    "Writing",
+    "Brussels",
+    "Merci",
+    "Design",
+    "Rehearsal"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Writing slowly.",
+   "story_lines": [
+    "Studio",
+    "Writing",
+    "Brussels",
+    "Merci",
+    "Design",
+    "Rehearsal"
+   ],
+   "photo": "Stromae 2011 cropped.jpg"
+  },
+  {
+   "name": "Robbie Williams",
+   "bio": "Singer · UK",
+   "f": 5000000,
+   "post": "Let me entertain you!",
+   "lines": [
+    "Rehearsal",
+    "Family",
+    "Tour",
+    "Thank you",
+    "Studio",
+    "Painting"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Let me entertain you!",
+   "story_lines": [
+    "Rehearsal",
+    "Family",
+    "Tour",
+    "Thank you",
+    "Studio",
+    "Painting"
+   ],
+   "photo": "Robbie Williams at the 2024 Toronto International Film Festival (cropped).jpg"
+  },
+  {
+   "name": "Elton John",
+   "bio": "Singer · legend",
+   "f": 10000000,
+   "post": "Grateful for the music.",
+   "lines": [
+    "Piano",
+    "Studio",
+    "Family",
+    "Thank you",
+    "Glasses",
+    "Garden"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Grateful for the music.",
+   "story_lines": [
+    "Piano",
+    "Studio",
+    "Family",
+    "Thank you",
+    "Glasses",
+    "Garden"
+   ],
+   "photo": "EltonDocBFILFF101024 (4 of 17) (cropped).jpg"
+  },
+  {
+   "name": "Paul McCartney",
+   "bio": "Musician · legend",
+   "f": 5000000,
+   "post": "Bass in hand, still writing.",
+   "lines": [
+    "Rehearsal",
+    "Studio",
+    "Farm",
+    "Thank you",
+    "Writing",
+    "Tour"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Bass in hand, still writing.",
+   "story_lines": [
+    "Rehearsal",
+    "Studio",
+    "Farm",
+    "Thank you",
+    "Writing",
+    "Tour"
+   ],
+   "photo": "MaccaLyricsRFH051121 (15 of 18) (updated) (cropped).jpg"
+  },
+  {
+   "name": "Rita Ora",
+   "bio": "Singer · UK",
+   "f": 15000000,
+   "post": "Studio night ✨",
+   "lines": [
+    "Studio",
+    "Glam",
+    "Rehearsal",
+    "Thank you",
+    "Tour",
+    "Shoot"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Studio night ✨",
+   "story_lines": [
+    "Studio",
+    "Glam",
+    "Rehearsal",
+    "Thank you",
+    "Tour",
+    "Shoot"
+   ],
+   "photo": "Oliver Mark - Rita Ora, Berlin 2018.jpg"
+  },
+  {
+   "name": "Zara Larsson",
+   "bio": "Singer · Sweden",
+   "f": 10000000,
+   "post": "Pop girl summer.",
+   "lines": [
+    "Studio",
+    "Rehearsal",
+    "Stockholm",
+    "Thank you",
+    "Tour",
+    "Glam"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Pop girl summer.",
+   "story_lines": [
+    "Studio",
+    "Rehearsal",
+    "Stockholm",
+    "Thank you",
+    "Tour",
+    "Glam"
+   ],
+   "photo": "Zara Larsson Midnight Sun European Tour (cropped) (cropped).jpg"
+  },
+  {
+   "name": "Ellie Goulding",
+   "bio": "Singer · UK",
+   "f": 10000000,
+   "post": "Running, then singing.",
+   "lines": [
+    "Run",
+    "Studio",
+    "Rehearsal",
+    "Thank you",
+    "Tour",
+    "Writing"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Running, then singing.",
+   "story_lines": [
+    "Run",
+    "Studio",
+    "Rehearsal",
+    "Thank you",
+    "Tour",
+    "Writing"
+   ],
+   "photo": "Участь Президента України у другому Саміті перших леді та джентльменів 95 (cropped) (cropped).jpg"
+  },
+  {
+   "name": "Zayn Malik",
+   "bio": "Singer · UK",
+   "f": 40000000,
+   "post": "New music soon.",
+   "lines": [
+    "Studio",
+    "Sketching",
+    "Farm",
+    "Thank you",
+    "Writing",
+    "Rehearsal"
+   ],
+   "language": "en",
+   "followers": 40000000,
+   "first_post": "New music soon.",
+   "story_lines": [
+    "Studio",
+    "Sketching",
+    "Farm",
+    "Thank you",
+    "Writing",
+    "Rehearsal"
+   ],
+   "photo": "Zayn Wiki (cropped).jpg"
+  },
+  {
+   "name": "Niall Horan",
+   "bio": "Singer · Ireland",
+   "f": 15000000,
+   "post": "Guitar and golf.",
+   "lines": [
+    "Studio",
+    "Golf",
+    "Tour",
+    "Thank you",
+    "Writing",
+    "Rehearsal"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Guitar and golf.",
+   "story_lines": [
+    "Studio",
+    "Golf",
+    "Tour",
+    "Thank you",
+    "Writing",
+    "Rehearsal"
+   ],
+   "photo": "Niall Horan on iHeartRadio Canada in 2023 (1) (cropped).png"
+  },
+  {
+   "name": "Louis Tomlinson",
+   "bio": "Singer · UK",
+   "f": 20000000,
+   "post": "Tour dates out.",
+   "lines": [
+    "Studio",
+    "Football",
+    "Tour",
+    "Thank you",
+    "Writing",
+    "Rehearsal"
+   ],
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "Tour dates out.",
+   "story_lines": [
+    "Studio",
+    "Football",
+    "Tour",
+    "Thank you",
+    "Writing",
+    "Rehearsal"
+   ],
+   "photo": "Louis Tomlinson 2019 MTV.png"
+  },
+  {
+   "name": "Dave",
+   "w": "Dave (rapper)",
+   "bio": "Rapper · London",
+   "g": "hiphop",
+   "f": 3000000,
+   "post": "Piano and bars.",
+   "lines": [
+    "Studio",
+    "Piano",
+    "Tour",
+    "Thank you",
+    "Writing",
+    "Football"
+   ],
+   "wikipedia_title": "Dave (rapper)",
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Piano and bars.",
+   "story_lines": [
+    "Studio",
+    "Piano",
+    "Tour",
+    "Thank you",
+    "Writing",
+    "Football"
+   ],
+   "photo": "Dave Brussels - ING arena 06022026.jpg"
+  }
+ ]
+}

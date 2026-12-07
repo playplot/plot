@@ -1,0 +1,214 @@
+{
+ "region": "japan_korea",
+ "category": "culture",
+ "stars": [
+  {
+   "name": "Haruki Murakami",
+   "bio": "Author · Japan",
+   "f": 500000,
+   "post": "Running, then writing.",
+   "lines": [
+    "Run",
+    "Writing",
+    "Records",
+    "Thank you readers",
+    "Reading",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "Running, then writing.",
+   "story_lines": [
+    "Run",
+    "Writing",
+    "Records",
+    "Thank you readers",
+    "Reading",
+    "Coffee"
+   ],
+   "photo": "Conversatorio Haruki Murakami (12 de 12) (45747009452) (cropped).jpg"
+  },
+  {
+   "name": "Hayao Miyazaki",
+   "bio": "Animator · Studio Ghibli",
+   "f": 500000,
+   "post": "Drawing at the studio.",
+   "lines": [
+    "Drawing",
+    "Studio",
+    "Walk",
+    "Thank you",
+    "Storyboards",
+    "Tea"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "Drawing at the studio.",
+   "story_lines": [
+    "Drawing",
+    "Studio",
+    "Walk",
+    "Thank you",
+    "Storyboards",
+    "Tea"
+   ],
+   "photo": "HayaoMiyazakiCCJuly09.jpg"
+  },
+  {
+   "name": "Yayoi Kusama",
+   "bio": "Artist · Japan",
+   "f": 2000000,
+   "post": "Polka dots forever.",
+   "lines": [
+    "Painting",
+    "Studio",
+    "Exhibition",
+    "Thank you",
+    "Poetry",
+    "Sketches"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Polka dots forever.",
+   "story_lines": [
+    "Painting",
+    "Studio",
+    "Exhibition",
+    "Thank you",
+    "Poetry",
+    "Sketches"
+   ],
+   "photo": "Yayoi Kusama in 2005.jpg",
+   "skip": "not in Living people"
+  },
+  {
+   "name": "Takashi Murakami",
+   "bio": "Artist · Japan",
+   "f": 2000000,
+   "post": "Flowers in the studio.",
+   "lines": [
+    "Studio",
+    "Exhibition",
+    "Sketches",
+    "Thank you",
+    "Collab",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Flowers in the studio.",
+   "story_lines": [
+    "Studio",
+    "Exhibition",
+    "Sketches",
+    "Thank you",
+    "Collab",
+    "Travel"
+   ],
+   "photo": "Takashi Murakami at Versailles Sept. 2010 (crop).jpg"
+  },
+  {
+   "name": "Tadao Ando",
+   "bio": "Architect · Japan",
+   "f": 200000,
+   "post": "Concrete and light.",
+   "lines": [
+    "Site visit",
+    "Sketches",
+    "Lecture",
+    "Thank you",
+    "Studio",
+    "Travel"
+   ],
+   "language": "en",
+   "followers": 200000,
+   "first_post": "Concrete and light.",
+   "story_lines": [
+    "Site visit",
+    "Sketches",
+    "Lecture",
+    "Thank you",
+    "Studio",
+    "Travel"
+   ],
+   "photo": "Tadao Ando 2004 (4x5 cropped).jpg"
+  },
+  {
+   "name": "Han Kang",
+   "bio": "Author · Nobel laureate · Korea",
+   "f": 200000,
+   "post": "Writing quietly.",
+   "lines": [
+    "Writing",
+    "Reading",
+    "Walk",
+    "Thank you readers",
+    "Tea",
+    "Bookshop"
+   ],
+   "language": "en",
+   "followers": 200000,
+   "first_post": "Writing quietly.",
+   "story_lines": [
+    "Writing",
+    "Reading",
+    "Walk",
+    "Thank you readers",
+    "Tea",
+    "Bookshop"
+   ],
+   "photo": "Han Kang, 2024 Nobel Prize Laureate in Literature 5 (cropped).jpg"
+  },
+  {
+   "name": "Rei Kawakubo",
+   "bio": "Designer · Comme des Garçons",
+   "f": 500000,
+   "post": "Show day.",
+   "lines": [
+    "Studio",
+    "Fittings",
+    "Show",
+    "Thank you",
+    "Sketches",
+    "Paris"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "Show day.",
+   "story_lines": [
+    "Studio",
+    "Fittings",
+    "Show",
+    "Thank you",
+    "Sketches",
+    "Paris"
+   ]
+  },
+  {
+   "name": "Yohji Yamamoto",
+   "bio": "Fashion designer · Japan",
+   "f": 500000,
+   "post": "Black is modest.",
+   "lines": [
+    "Studio",
+    "Fittings",
+    "Show",
+    "Thank you",
+    "Guitar",
+    "Sketches"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "Black is modest.",
+   "story_lines": [
+    "Studio",
+    "Fittings",
+    "Show",
+    "Thank you",
+    "Guitar",
+    "Sketches"
+   ],
+   "photo": "Yohji Yamamoto, New York Fashion Week, February 2010.jpg"
+  }
+ ]
+}
