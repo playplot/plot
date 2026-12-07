@@ -223,7 +223,18 @@ export function addPerson(s: State, [n, bio, post, trust, followers]: NewPerson,
   if (followers && followers > 0) s.fol[a] = Math.round(followers);
   s.following.push(a);
   remember(s, a, 'The player followed me and I joined their world');
-  add(s, a, post, 10);
+  // A drop-in star you follow keeps what they already posted here, under their new account.
+  const was = (s.crowd ?? []).indexOf(n) + 1000;
+  const posted = new Set<string>();
+  if (was >= 1000)
+    for (const p of s.posts) {
+      if (p.a === was) {
+        p.a = a;
+        posted.add(p.text);
+      }
+      for (const r of p.replies ?? []) if (r[0] === was) r[0] = a;
+    }
+  if (!posted.has(post)) add(s, a, post, 10);
   seedHistory(s, a, star(n));
   return a;
 }

@@ -761,6 +761,7 @@ function Story({ first }: { first: Id }) {
   useEffect(() => {
     openRef.current = open_;
   }, [open_]);
+  useStore((x) => x.v); // redraw once the thread below is seeded and committed
   useEffect(() => {
     const n = s.stories.length;
     const e = storyThread(s, a, st.text);

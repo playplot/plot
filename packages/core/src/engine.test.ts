@@ -555,6 +555,14 @@ test('Freeform starts with nobody followed and stars dropping in from outside, w
   expect(s.posts.length).toBeGreaterThan(before);
   const id = addPerson(s, ['Taylor Swift', 'Singer', 'hi', 0, 1], '');
   expect(s.trust[id]).toBe(0);
+  // Following a drop-in star moves their posts to their new account without posting them twice.
+  const drop = s.posts.find((p) => p.a >= 1000)!;
+  const name = s.crowd[drop.a - 1000];
+  const was = drop.a;
+  const them = addPerson(s, [name, 'Star', drop.text, 0, 1], '');
+  expect(drop.a).toBe(them);
+  expect(s.posts.some((p) => p.a === was)).toBe(false);
+  expect(s.posts.filter((p) => p.a === them && p.text === drop.text).length).toBe(1);
 });
 
 test('trust moves faster with close people and slower with rivals', () => {
