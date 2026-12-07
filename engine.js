@@ -58,7 +58,7 @@ const star=n=>lib().celebs.find(c=>c[0].toLowerCase()===String(n).toLowerCase())
 // A ready-made world k from the catalog (see presets in celebs.js).
 function preset(me,k){let [name,setting,goal,followers,gs,own]=lib().presets[k],stars=lib().celebs.filter(c=>gs.includes(c[2])).slice(0,30);
  let cast=[...own,...stars.map(([n,b,,,,p],i)=>[n,b,p,28+(i*7)%17])];
- let s=create(me,{name,setting,goal,followers,cast,dms:[[0,own[0][2]]],quests:[]});s.following=cast.map((_,i)=>i).slice(0,12);stars.forEach((c,i)=>seedHistory(s,own.length+i,c));return s}
+ let s=create(me,{name,setting,goal,followers,cast,dms:[],quests:[]});stars.forEach((c,i)=>seedHistory(s,own.length+i,c));return s}
 // Characters the player added (s.extra) come after the world's own cast.
 const castOf=s=>(s?.cast||cast).concat(s?.extra||[]);
 // Outside accounts (fans, haters, news and gossip pages) get ids from 1000 up, so cast indices never move.
@@ -108,7 +108,7 @@ const plain=['Long day. Worth it.','Who else is still up?','Small win today.','P
 function create(me,w){
 let n=w.cast.length,posts=w.cast.map(([,,t],i)=>({id:i,a:i,text:t,time:-5-i*23,likes:12+(i*137)%602,shares:i%31,art:null,replies:[]})),chat={};
 for(let [a,t] of w.dms)chat[a]=[[a,t]];
-return {me,name:w.name,setting:w.setting,goal:w.goal,cast:w.cast.map(c=>c.slice(0,3)),time:0,seq:n,posts,followers:w.followers,trust:w.cast.map(c=>c[3]),following:w.cast.map((_,i)=>i).slice(0,6),chat,unread:w.dms.map(([a])=>a),notes:w.dms.map(([a])=>[a,'sent you a message','chat',a]),seen:w.dms.length,memory:{},choice:null,done:false,viewed:[],log:[],xp:0,quests:w.quests.length?w.quests:quests.slice(0,3).map(([t,x])=>[t,x]),qn:3,why:{}}
+return {me,name:w.name,setting:w.setting,goal:w.goal,cast:w.cast.map(c=>c.slice(0,3)),time:0,seq:n,posts,followers:w.followers,trust:w.cast.map(()=>0),following:[],chat:{},unread:[],notes:[],seen:0,memory:{},choice:null,done:false,viewed:[],log:[],xp:0,quests:w.quests.length?w.quests:quests.slice(0,3).map(([t,x])=>[t,x]),qn:3,why:{}}
 }
 function start(me){
 let posts=[1,2,3,4,0,11,...Array.from({length:24},(_,i)=>i).filter(i=>![1,2,3,4,0,11].includes(i)),...Array.from({length:26},(_,i)=>i%24)].map((a,i)=>({id:i,a,text:i<24?cast[a][2]:i<48?second[a]:['The neighbourhood has changed so much since school.','Printing a little photo book this month.'][a],time:-5-i*16,likes:12+(i*137+206)%602,shares:3+i%31,art:i%9===0?i%4:null,replies:[[(a+7)%24,['Save me a print.','I’d like to see the numbers.','Talk to the people who stayed late.','I’ll bring the hard questions.','Count me in.','Interesting timing.'][i%6]],[(a+3)%24,['That light!','You’ve been waiting to say this.','There’s more to this story.','See you there.','Sending you a message.'][i%5]]]}));
@@ -118,14 +118,14 @@ function note(s,a,t,d,id){s.notes.unshift([a,t,d,id]);s.seen++}
 function dm(s,a,t){(s.chat[a]??=[]).push([a,t]);if(!s.unread.includes(a))s.unread.push(a);note(s,a,'sent you a message','chat',a)}
 // Trust 5 or less: they block you. It lifts once trust climbs back to 20.
 function bond(s,i,v,why){if(!(i>=0&&i<1000))return;s.trust[i]=Math.max(0,Math.min(100,s.trust[i]+v));if(why)(s.why??={})[i]=[v,why];
-let b=s.blocked??=[];if(s.trust[i]<=5&&!b.includes(i)){b.push(i);note(s,i,'blocked you','person',i)}else if(s.trust[i]>=20&&b.includes(i)){s.blocked=b.filter(x=>x!==i);note(s,i,'unblocked you','person',i)}}
+let b=s.blocked??=[];const before=s.trust[i]-v;if(v<0&&s.trust[i]<=5&&(before>5||v<=-5)&&!b.includes(i)){b.push(i);note(s,i,'blocked you','person',i)}else if(s.trust[i]>=20&&b.includes(i)){s.blocked=b.filter(x=>x!==i);note(s,i,'unblocked you','person',i)}}
 // Skills and scores the player builds by posting, each 0-100.
 const stats=['Clout','Networking','Sass','Humor','Aura'];
 function grow(s,d){let out={};for(let k of stats){let v=Math.round(Number(d?.[k])||0);if(v){s.stats[k]=Math.max(0,Math.min(100,s.stats[k]+v));out[k]=v}}return out}
 // Offline: what the post shows about you.
 function judge(t,hot,kind,work){let d={Clout:1+(work?2:0)};if(hot){d.Sass=3;d.Aura=1}if(kind){d.Networking=2;d.Aura=(d.Aura||0)+1}if(t.includes('?'))d.Networking=(d.Networking||0)+1;if(/😂|🤣|lol|haha|lmao|joke|funny|ههه/i.test(t))d.Humor=3;return d}
 // Milestones: [task, done when, XP]. Checked after every action; each pays once.
-const milestones=[['Make your first post',s=>s.posts.some(p=>p.a===-1),20],['Talk to 5 people',s=>Object.values(s.chat).filter(h=>h.some(m=>m[0]===-1)).length>=5,40],['Add someone to your world',s=>s.extra?.length>0,30],['Survive 3 events',s=>s.events>=3,50],['Double your followers',s=>s.followers>=2*s.f0,50],['Reach level 3',s=>1+Math.floor(s.xp/100)>=3,50],['Get a skill to 30',s=>Object.values(s.stats).some(v=>v>=30),60],['Have a best friend (trust 95)',s=>s.trust.some(t=>t>=95),60],['Reach 10x your followers',s=>s.followers>=10*s.f0,100],['Reach level 10',s=>1+Math.floor(s.xp/100)>=10,200]];
+const milestones=[['Follow 3 people',s=>s.following.length>=3,15],['Make your first post',s=>s.posts.some(p=>p.a===-1),20],['Get your first reply',s=>s.posts.some(p=>p.a===-1&&p.replies.some(([a])=>a!==-1)),20],['Talk to 5 people',s=>Object.values(s.chat).filter(h=>h.some(m=>m[0]===-1)).length>=5,40],['Add someone to your world',s=>s.extra?.length>0,30],['Survive 3 events',s=>s.events>=3,50],['Double your followers',s=>s.followers>=2*s.f0,50],['Reach level 3',s=>1+Math.floor(s.xp/100)>=3,50],['Get a skill to 30',s=>Object.values(s.stats).some(v=>v>=30),60],['Have a best friend (trust 95)',s=>s.trust.some(t=>t>=95),60],['Reach 10x your followers',s=>s.followers>=10*s.f0,100],['Reach level 10',s=>1+Math.floor(s.xp/100)>=10,200]];
 function milestone(s){upgrade(s);let got=[];for(let [t,ok,x] of milestones)if(!s.miles.includes(t)&&ok(s)){s.miles.push(t);s.xp+=x;got.push([t,x])}return got}
 // Plans for a later day: [day, what, people]. They happen when that day arrives.
 const today=s=>1+Math.floor((s.time+1080)/1440);

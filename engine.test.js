@@ -43,7 +43,7 @@ test('a custom world uses its own cast offline and with Claude, and never Dubai 
  const {create,castOf}=require('./engine'),{clean}=require('./ai');
  const w={name:'London Lights',setting:'Music scene in London',goal:'Headline Wembley',followers:900,cast:Array.from({length:10},(_,i)=>['Star '+i,'Singer · London','First post '+i,i*10]),dms:[[3,'Studio tonight?']],quests:[['Drop a teaser',40]]};
  let s=create({name:'Mo',handle:'mo',avatar:0,bio:'Artist'},w);
- assert.equal(castOf(s).length,10);assert.deepEqual(s.trust,[0,10,20,30,40,50,60,70,80,90]);assert.deepEqual(s.chat,{3:[[3,'Studio tonight?']]});assert.equal(s.goal,'Headline Wembley');assert.deepEqual(s.quests,[['Drop a teaser',40]]);
+ assert.equal(castOf(s).length,10);assert.deepEqual(s.trust,Array(10).fill(0));assert.deepEqual(s.chat,{});assert.deepEqual(s.following,[]);assert.equal(s.goal,'Headline Wembley');assert.deepEqual(s.quests,[['Drop a teaser',40]]);
  let p=publish(s,'Fake friends only love success');message(s,3,'dinner at meridian?');for(let i=0;i<5;i++)advance(s,24);
  const all=JSON.stringify(s);assert.doesNotMatch(all,/Sentinel|Meridian rooftop|Omar|Zaid|#Dubai/);assert.ok(s.posts.every(p=>p.a<10&&p.replies.every(([a])=>a<10)));assert.deepEqual(p.out.changes,[]);
  const ai=clean({tone:'kind',reactions:[{character:9,text:'Love it'},{character:12,text:'ghost'}],dm:{character:2,text:'Proud of you'},changes:[{character:11,delta:3,reason:'x'}],done:[],quests:[]},1,castOf(s));
@@ -70,7 +70,7 @@ test('added characters, chemistry and outside accounts',()=>{
 test('skills, milestones, blocking, plans and follower counts',()=>{
  const {milestone,plan,due,hangout,happen,fans,example,addPerson}=require('./engine');let s=world();
  let p=publish(s,'Thank you all, haha, what a week?');assert.ok(p.out.stats.Humor>0&&p.out.stats.Networking>0);assert.equal(s.stats.Humor,13);
- let m=milestone(s);assert.deepEqual(m.map(x=>x[0]),['Make your first post']);assert.equal(milestone(s).length,0);
+ let m=milestone(s);assert.deepEqual(m.map(x=>x[0]),['Follow 3 people','Make your first post','Get your first reply']);assert.equal(milestone(s).length,0);
  let a=2;while(s.trust[a]>5)publish(s,'Some people are fake and jealous of my success');
  assert.ok(s.blocked.includes(a));assert.equal(s.notes.find(n=>n[1]==='blocked you')[0],a);
  for(let k=0;k<5&&s.blocked.includes(a);k++)advance(s,24,[],[]);assert.ok(!s.blocked.includes(a));assert.equal(s.notes[0][1],'unblocked you');
@@ -92,7 +92,7 @@ test('celebrity catalog, preset worlds and no dinner',()=>{
   assert.ok(s.posts.filter(p=>p.id>=c.length).every(p=>p.time<=-2880&&star(c[p.a][0])));
   const ronaldo=c.findIndex(([name])=>name==='Cristiano Ronaldo');
   if(ronaldo>=0)assert.equal(s.posts.filter(p=>p.a===ronaldo).length,3);
-  assert.equal(s.chat[0].length,1);
+  assert.deepEqual(s.chat,{});assert.ok(s.trust.every(x=>x===0)&&!s.following.length&&!s.blocked?.length);
   assert.ok(fans(s,3)>=1e6);
  });
  assert.equal(star('taylor swift')[0],'Taylor Swift');
