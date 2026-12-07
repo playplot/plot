@@ -75,3 +75,27 @@ On 2026-12-07 Milestone 10 was checked. 18 engine tests and the DOM flow pass (n
 - `npm test`: core 24, server 9. `npm run typecheck`, `npm run lint`, both builds: clean. `npm run e2e`: 17 passed (run with `E2E_PORT` because leftover Codex previews held 4330; the test preview now passes `--bypass-lock`).
 - Live on 127.0.0.1:4317 with the real save (nothing written by the checks): feed avatars went from 3 shared photos to one per person; the intro shows once per session for about 1.4 s; the event placeholder sheet, one blue accent in dark and light mode, full names in the stories bar, the Progress goal and level bars, the phone menu mark and the globe and gear icons were checked by eye at 375 and 1024 px. No sideways scroll.
 - Not checked live: a real Claude event (the placeholder was opened directly) and post times after a real time skip (covered by the engine test; posts already in a save keep their old times).
+
+## Monochrome redesign and polish (2026-12-07, PR #3, commits 022ffbf to b8e0087)
+
+- `npm test`: core 24, server 9. `npm run typecheck`, `npm run lint`, both builds: clean. `E2E_PORT=4364 npm run e2e`: 20 passed. New tests cover the New/Earlier notifications split with Mark all read, the `N` and Ctrl+Enter shortcuts, and 44 px tap areas on every visible control at 375 px. The tap test found the Profile "Edit photo" toggle at 20 px tall; it is now 44 px.
+- Hosted first-load script (`index-*.js`): 677.15 KB / 224.64 KB gzip before, 585.97 KB / 193.47 KB gzip after. Secondary screens are an 18 KB chunk; Motion's animation features are a 53 KB chunk fetched after first paint. `ALTER.html` is still one file with no outside scripts.
+- Live on 127.0.0.1:4317 with the real save (still 53 posts, 66,680 followers afterwards): dark at 1280 px, light and Arabic right-to-left at 375 px, no sideways scroll, the tab underline slides and mirrors in right-to-left, Progress loads as a lazy screen and shows its Main goal label.
+- Not checked live: the error boundary's Reload card (no screen throws on purpose), and Notifications on the real save (opening it marks the notes read; e2e covers it).
+
+Contrast (text on bg / panel / raised; WCAG AA needs 4.5):
+
+| Theme | Text | Ratio |
+| --- | --- | --- |
+| Dark | fg #e7e9ea | 17.24 / 16.44 / 15.38 |
+| Dark | dim #7a7f84 | 5.20 / 4.96 / 4.64 |
+| Dark | mention #1d9bf0 | 7.00 / 6.67 / 6.24 |
+| Dark | danger #f4212e | 5.10 / 4.87 / 4.55 |
+| Dark | repost #00ba7c | 8.31 / 7.93 / 7.42 |
+| Dark | #0f1419 on the #eff3f4 button | 16.57 |
+| Light | fg #0f1419 | 18.51 / 17.52 / 16.57 |
+| Light | dim #536471 | 6.12 / 5.80 / 5.48 |
+| Light | mention #0f6fc6 | 5.11 / 4.84 / 4.57 |
+| Light | danger #d0182a | 5.46 / 5.17 / 4.89 |
+| Light | repost #007a55 | 5.36 / 5.08 / 4.80 |
+| Light | #fff on the #0f1419 button | 18.51 |

@@ -73,3 +73,11 @@ NPC defaults now use local real images chosen from the character bio or a stable
 - Made-up people have their own photo again (duplicates stored in saves get a fresh one); the intro is short and once per session; Start an event opens a placeholder sheet at once.
 - One theme for the website and the offline file: off-black and off-white surfaces, one blue accent for buttons, links, mentions and focus, all text at 4.5:1 or better. One type scale of eight sizes (`--text-xs` to `--text-4xl`).
 - Posts from a time skip are spread over its last hours instead of all reading "now"; full names in the stories bar; Progress shows separate goal and level bars; the phone menu button has a menu mark; Worlds and Settings have their own icons; the Home heading reads "Home" to screen readers.
+
+## Monochrome redesign and polish (2026-12-07)
+
+- X-style black and white: pure black or white surfaces, the main button is white on dark and black on light. Blue is kept only for mentions and the verified badge; pink likes, green reposts and trust gains, red losses.
+- Phones: 44 px tap areas, 16 px inputs (no iPhone zoom), a tidier menu drawer, no collapse strip. Easier reading: 1.48 line height (1.6 in Arabic).
+- Motion: three speeds (140, 240, 420 ms), a press effect on buttons, a sliding tab underline, and posts no longer re-animate when new ones arrive.
+- Faster first load: secondary screens and animation code load when needed (first-load script 225 KB to 193 KB gzip).
+- Notifications show New and Earlier with Mark all read. `N` writes a post; Ctrl/Cmd+Enter sends. The post outcome shows its heat and the next quest. A broken screen shows a Reload card instead of a blank page.
