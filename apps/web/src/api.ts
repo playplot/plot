@@ -30,7 +30,7 @@ export async function claude<R extends Route>(
     return undefined;
   }
   useStore.setState({ busy: true });
-  if (wait) say(wait);
+  if (wait) say(wait, undefined, 120_000); // stays up until Claude answers (often 10-25 s)
   try {
     const r = await fetch('/api/' + route, {
       method: 'POST',

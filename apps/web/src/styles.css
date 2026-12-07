@@ -147,6 +147,12 @@ select {
   font-size: var(--text-md);
   outline: none;
 }
+input[type='checkbox'],
+input[type='radio'] {
+  width: auto;
+  padding: 0;
+  margin: 0;
+}
 input:focus,
 textarea:focus,
 select:focus {
@@ -243,6 +249,7 @@ img.face {
   border-radius: 50%;
 }
 .logo {
+  direction: ltr; /* the brand mark never flips in Arabic */
   display: flex;
   align-items: center;
   gap: 10px;
@@ -509,6 +516,10 @@ header,
   justify-content: start;
   padding: 12px 16px;
   min-height: 44px;
+}
+label.option {
+  font-size: 15px;
+  cursor: pointer;
 }
 .row:hover,
 .option:hover {
@@ -829,6 +840,9 @@ img.photo {
 }
 .profile b {
   color: var(--fg);
+}
+.explore-trending > h3 {
+  padding: 16px 16px 4px;
 }
 .group {
   color: var(--fg);

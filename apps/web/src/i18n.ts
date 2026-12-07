@@ -231,7 +231,7 @@ Object.assign(ar, {
   'Where and when it happens, who is in it, what is going on, and who you are there':
     'أين ومتى يحدث، ومن فيه، وماذا يجري، ومن أنت هناك',
   'e.g. Become the biggest artist in London': 'مثلًا: كن أكبر فنان في لندن',
-  'Search 900+ stars': 'ابحث بين أكثر من 900 نجم',
+  'Search 1,000+ stars': 'ابحث بين أكثر من 1000 نجم',
   Regions: 'المناطق',
   Freeform: 'عالم حر',
   Comments: 'التعليقات',
@@ -260,8 +260,8 @@ Object.assign(ar, {
   'Pick a ready-made world or make your own.': 'اختر عالمًا جاهزًا أو اصنع عالمك.',
   'Live another': 'عِش حياة',
   'life.': 'أخرى.',
-  'Post, DM and make choices while 100+ stars, rivals and news pages react, remember and change their minds about you.':
-    'انشر وراسل واتخذ قراراتك بينما يتفاعل أكثر من 100 نجم ومنافس وصفحة أخبار معك، ويتذكرونك ويغيّرون رأيهم فيك.',
+  'Post, DM and make choices while 1,000+ stars, rivals and news pages react, remember and change their minds about you.':
+    'انشر وراسل واتخذ قراراتك بينما يتفاعل أكثر من 1000 نجم ومنافس وصفحة أخبار معك، ويتذكرونك ويغيّرون رأيهم فيك.',
   'Then choose the world you enter.': 'ثم اختر العالم الذي تدخله.',
   'Your name': 'اسمك',
   'Who you are, in a line': 'من أنت، في سطر واحد',

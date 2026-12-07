@@ -188,7 +188,7 @@ export function Trending() {
             className="option"
             onClick={() => trend(tag, <Feed posts={s.posts.filter((p) => p.text.includes(tag))} />)}
           >
-            {tag}
+            <bdi>{tag}</bdi>
           </button>
         ))}
     </>
@@ -217,11 +217,15 @@ export function Chooser({ me }: { me: Me }) {
   const [picked, setPicked] = useState<Set<number>>(new Set());
   const [setting, setSetting] = useState('');
   const [goal, setGoal] = useState('');
-  const face4 = (gs: Group[]) =>
-    celebs
-      .filter((c) => gs.includes(c[2]))
+  // Round-robin over the groups, so a mixed world (Freeform) shows one face from each.
+  const face4 = (gs: Group[]) => {
+    const lists = gs.map((g) => celebs.filter((c) => c[2] === g));
+    return [0, 1, 2, 3]
+      .flatMap((i) => lists.map((l) => l[i]))
+      .filter(Boolean)
       .slice(0, 4)
       .map((c) => <Ava key={c[0]} n={c[0]} src={catalogPhoto(c)} w={34} />);
+  };
   const shown = celebs
     .map((c, k) => [c, k] as const)
     .filter(
@@ -290,7 +294,7 @@ export function Chooser({ me }: { me: Me }) {
         <label htmlFor="starq">{t('Who is in your world')}</label>
         <input
           id="starq"
-          placeholder={t('Search 900+ stars')}
+          placeholder={t('Search 1,000+ stars')}
           autoComplete="off"
           value={q}
           onChange={(e) => setQ(e.target.value)}
@@ -377,7 +381,7 @@ export function Welcome() {
           </h1>
           <p>
             {t(
-              'Post, DM and make choices while 100+ stars, rivals and news pages react, remember and change their minds about you.',
+              'Post, DM and make choices while 1,000+ stars, rivals and news pages react, remember and change their minds about you.',
             )}
           </p>
         </div>

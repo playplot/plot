@@ -158,7 +158,11 @@ export function Explore() {
             </div>
           </div>
         )}
-        {!q && !category && !region && <Trending />}
+        {!q && !category && !region && (
+          <div className="explore-trending">
+            <Trending />
+          </div>
+        )}
         {!region && (!category || category === 'People' || category === 'News') && (
           <>
             <h3 className="pad group">{t('People in your world')}</h3>
@@ -909,8 +913,8 @@ export function Worlds() {
           ) : null,
         )}
         <h3>{t('New world')}</h3>
+        <Chooser me={s.me} />
       </div>
-      <Chooser me={s.me} />
     </>
   );
 }
