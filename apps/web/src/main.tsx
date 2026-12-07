@@ -328,13 +328,12 @@ function Root() {
   );
 }
 
-/** Play on full hosted page loads. The standalone file keeps its short, once-per-session intro. */
+/** A 3-second intro on every page load (Esc skips it on the website); off for reduced motion. */
 function Intro() {
-  const key = 'alter.intro';
   const dialog = useRef<HTMLDialogElement>(null);
   const [show, setShow] = useState(() => {
     try {
-      return !matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem(key);
+      return !matchMedia('(prefers-reduced-motion: reduce)').matches;
     } catch {
       return false;
     }
@@ -342,9 +341,8 @@ function Intro() {
 
   useEffect(() => {
     if (!show) return;
-    sessionStorage.setItem(key, '1');
     if (dialog.current && !dialog.current.open) dialog.current.showModal();
-    const timer = setTimeout(() => setShow(false), onlineEdition ? 1450 : 620);
+    const timer = setTimeout(() => setShow(false), 3000);
     return () => clearTimeout(timer);
   }, [show]);
 

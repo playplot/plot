@@ -85,3 +85,4 @@ NPC defaults now use local real images chosen from the character bio or a stable
 ## English-only interface (2026-12-07)
 
 - Removed the Arabic interface and its Language setting (it was only partly translated). Arabic stars and Arabic replies from Claude are unchanged. The old `alter.lang` browser setting is ignored.
+- The intro plays for 3 seconds on every load, at the player's request (2026-12-07).

@@ -1934,7 +1934,7 @@ html {
   display: grid;
   place-items: center;
   background: radial-gradient(ellipse at 50% 58%, color-mix(in srgb, var(--accent) 16%, var(--bg)), var(--bg) 64%);
-  animation: introOut var(--motion-base) var(--ease) 370ms both;
+  animation: introOut var(--motion-base) var(--ease) 2.76s both;
   pointer-events: none;
 }
 .intro .logo {
@@ -2492,7 +2492,7 @@ dialog.online-intro[open] {
   place-items: center;
   color: var(--fg);
   background: var(--bg);
-  animation: introOut var(--motion-base) var(--ease) 1.2s both;
+  animation: introOut var(--motion-base) var(--ease) 2.76s both;
 }
 
 dialog.online-intro::backdrop {
@@ -2500,7 +2500,7 @@ dialog.online-intro::backdrop {
 }
 
 .online-intro .intro-mark {
-  animation: online-mark 1.45s var(--ease) both;
+  animation: online-mark 3s var(--ease) both;
 }
 
 .online-intro .logo {
@@ -2511,11 +2511,11 @@ dialog.online-intro::backdrop {
 .online-intro .logo svg {
   width: 1em;
   height: .95em;
-  animation: online-symbol 0.6s var(--ease) both;
+  animation: online-symbol 0.8s var(--ease) both;
 }
 
 .online-intro .logo span {
-  animation: online-wordmark 0.6s var(--ease) 0.25s both;
+  animation: online-wordmark 0.8s var(--ease) 0.35s both;
 }
 
 @keyframes online-mark {

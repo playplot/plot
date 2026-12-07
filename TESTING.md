@@ -104,3 +104,7 @@ Contrast (text on bg / panel / raised; WCAG AA needs 4.5):
 
 - `npm test`: core 24, server 9. `npm run typecheck`, `npm run lint`, both builds: clean. `E2E_PORT=4364 npm run e2e`: 20 passed. The whole-day test now checks that Settings has no Language option and that the light theme survives a reload.
 - Live on 127.0.0.1:4317 with the real save (53 posts afterwards): Settings and the phone drawer have no Language option; Home, Explore and Profile fit at 375 and 1024 px with no error card. The error boundary was checked by making Progress throw on purpose (change not kept): the Reload card showed, the sidebar kept working and the save was untouched.
+
+## 3-second intro (2026-12-07)
+
+- The intro now plays for 3 s on every load (Esc skips it on the website; still off for reduced motion). `npm test` 33, typecheck, lint, both builds clean; `E2E_PORT=4364 npm run e2e`: 20 passed. Live on 127.0.0.1:4317 the intro dialog stayed open about 3 s after each reload.
