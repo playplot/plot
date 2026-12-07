@@ -44,4 +44,4 @@ New worlds start from zero: 0% trust with everyone, nobody followed, no opening 
 - Builds: `npm run build -w @alter/web` makes `apps/web/dist` (hosted, installable PWA) and `apps/web/dist/ALTER.html` (offline, 999 KB, no network).
 - Fixed on the way: the Claude next-day wave always crashed in `ai.js` (`life()` shadowed `about()`), so it fell back to scripted posts.
 - Dev: `npm run dev` runs Vite on 127.0.0.1:4317 (same origin as before, so saves load) and the API on 4318.
-- Left: Playwright e2e to replace browser.js, then delete the legacy files (app.js, engine.js, ai.js, celebs.js, build.js, browser.js, style.css, old tests) and rewrite ARCHITECTURE/README.
+- Done: Playwright e2e replaced browser.js and flow.test.js; the legacy files are deleted; README, ARCHITECTURE, DECISIONS and the agent instructions describe the new layout.

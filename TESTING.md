@@ -27,3 +27,10 @@ On 2026-12-07 Milestone 10 was checked. 18 engine tests and the DOM flow pass (n
 - Offline `ALTER.html`: persona → world → post → scripted outcome → next day (10 posts); hash URLs; bundled star photos; zero outside requests.
 - Real save on 127.0.0.1:4317 in the new page: "Viral in LA" loads with 53 posts, 2 stories, 6 unread DMs, the second world listed, no errors. Backup kept at `alter.backup.2026-12-07` in the same storage.
 - Not yet: Playwright e2e at 12 widths; story viewer, events, plans, crop and DMs were ported but not clicked through in the new page.
+
+## Cut-over (2026-12-07)
+
+- `npm run e2e` (Playwright, Edge, offline build, fresh storage per test): 13 passed. 12 widths (320–1920 px) × 8 screens with no sideways scroll, plus a full day: post → outcome → next day → reply → follow Taylor Swift → DM → event → plan that happens → progress → delete + Undo → Arabic survives reload, no page errors.
+- It caught a real bug: offline, the outcome sheet closed itself right after posting (the dialog's late close event); fixed in `SheetHost`.
+- `npm test`: core 19, server 7. `npm run typecheck`, `npm run lint`, `npm run build`: clean.
+- The legacy files (app.js, engine.js, ai.js, celebs.js, build.js, browser.js, style.css, index.html, engine.test.js, flow.test.js) and the parity test are deleted. browser.js and flow.test.js are replaced by `apps/web/e2e`.

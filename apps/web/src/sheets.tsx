@@ -27,11 +27,16 @@ export function SheetHost() {
   const sheet = useStore((x) => x.sheet);
   useStore((x) => x.v);
   const ref = useRef<HTMLDialogElement>(null);
+  // Closes we cause ourselves fire their event later; only a close by the player (Escape) should clear the sheet.
+  const ours = useRef(false);
   useLayoutEffect(() => {
     const d = ref.current;
     if (!d) return;
     if (sheet && !d.open) d.showModal();
-    if (!sheet && d.open) d.close();
+    if (!sheet && d.open) {
+      ours.current = true;
+      d.close();
+    }
     d.querySelector<HTMLElement>('textarea, #sreply input')?.focus();
   }, [sheet]);
   const drawer = sheet?.kind === 'drawer';
@@ -42,7 +47,10 @@ export function SheetHost() {
       ref={ref}
       className={sheet?.kind || ''}
       aria-labelledby="dialog-title"
-      onClose={closeSheet}
+      onClose={() => {
+        if (ours.current) ours.current = false;
+        else closeSheet();
+      }}
       onClick={(e) => drawer && e.target === e.currentTarget && closeSheet()}
       onTouchStart={(e) => (x0.current = e.changedTouches[0].clientX)}
       onTouchEnd={(e) => {

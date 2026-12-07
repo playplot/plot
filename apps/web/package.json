@@ -8,9 +8,9 @@
     "dev": "concurrently -k -n api,web -c magenta,cyan \"npm run dev -w @alter/server\" \"vite\"",
     "build": "vite build && vite build --mode offline",
     "preview": "vite preview",
-    "test": "vitest run --passWithNoTests",
+    "test": "vitest run --passWithNoTests --dir src",
     "typecheck": "tsc -p tsconfig.json",
-    "e2e": "playwright test"
+    "e2e": "vite build --mode offline && playwright test"
   },
   "dependencies": {
     "@alter/core": "*",
@@ -21,6 +21,7 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",

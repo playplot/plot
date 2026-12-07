@@ -3,11 +3,11 @@
 import { celebs, starCovers, starStory, star, who, type Celeb, type Id, type State } from '@alter/core';
 import { npcPool, storyLines } from './pool';
 import { prefs, world } from './store';
-import ronaldo from '../../../assets/ronaldo.jpg';
-import ronaldoCover from '../../../assets/ronaldo-cover.jpg';
-import messi from '../../../assets/avatar-messi.jpg';
-import taylor from '../../../assets/avatar-taylor.jpg';
-import zendaya from '../../../assets/avatar-zendaya.jpg';
+import ronaldo from './assets/ronaldo.jpg';
+import ronaldoCover from './assets/ronaldo-cover.jpg';
+import messi from './assets/avatar-messi.jpg';
+import taylor from './assets/avatar-taylor.jpg';
+import zendaya from './assets/avatar-zendaya.jpg';
 
 const bundled: Record<string, string> = {
   'Cristiano Ronaldo': ronaldo,

@@ -1,4 +1,11 @@
 # Decisions
-The package registry could not be reached. This release uses vanilla JavaScript, a Node build script and browser localStorage instead of the proposed React, TypeScript, Vite and SQLite stack. The standalone file runs without installation. The limited simulation is deterministic for testing. Use the same browser profile and file path for continued play.
 
-Claude replies use the official @anthropic-ai/sdk from the local Node server only, so the API key never reaches the browser. The default model is claude-sonnet-5-5 at low effort, chosen by the owner for smart and fast replies at about a cent per call, with server-side refusal fallback (not sent for Haiku models, which lack it). ALTER_MODEL can pick another model. Model output is checked before use: only known characters, at most three reactions, trimmed text.
+**Stack (2026-12-07).** The first release was vanilla JavaScript because the package registry was unreachable. It is now TypeScript in npm workspaces: React 19 + Vite + Motion for the page, Hono on Node for the API, the game in a DOM-free `packages/core` shared by both (and by a native app later). Chosen so the project grows without another rebuild: accounts and cloud saves plug into `SaveStore` and Hono middleware; store apps wrap the same web build with Capacitor (Android builds on Windows; iOS builds on a rented macOS runner such as GitHub Actions or Codemagic).
+
+**Same game, same saves.** The rebuild was a port, not a redesign: same look, same save keys, same Claude prompts word for word. The engine was checked against the old one on every preset before the old files were deleted.
+
+**Mutable world, versioned redraw.** The engine changes the world in place (simple, and identical to the tested original), so the store bumps a version on `commit()` instead of copying state. React Compiler's immutability lint rules are off for that reason.
+
+**Claude.** The official @anthropic-ai/sdk runs only on the server, so the key never reaches the page. Default model claude-sonnet-5-5 at low effort with server-side refusal fallback (not sent for Haiku). Every answer is validated and cleaned before use.
+
+**Tests.** Vitest for the engine (including scripted outcomes) and the server (fake Claude, no paid calls); Playwright on the offline build for layout at 12 widths and a full day of play. Local runs use the Edge that ships with Windows.
