@@ -2015,10 +2015,6 @@ button:not(:disabled):active {
   margin-inline-start: 3px;
   flex: none;
 }
-.verified.gold {
-  fill: #e2b719;
-  stroke: #e2b719;
-}
 .profile h2 .verified {
   width: 22px;
   height: 22px;
@@ -2346,4 +2342,221 @@ html[data-theme='light'] {
 }
 html[data-theme='light'] .mine {
   --mention: #d9edff;
+}
+
+/* Hosted surfaces and controls use neutral tones. */
+html[data-edition='online'] {
+  --bg: #101010;
+  --panel: #1c1c1c;
+  --line: #383838;
+  --fg: #f5f5f5;
+  --dim: #b3b3b3;
+  --accent: #f5f5f5;
+  --on-accent: #101010;
+  --avatar: #454545;
+  --mention: #79b9ff;
+  --fast: 140ms;
+  --med: 220ms;
+}
+
+html[data-edition='online'][data-theme='light'] {
+  --bg: #fafafa;
+  --panel: #efefef;
+  --line: #d4d4d4;
+  --fg: #151515;
+  --dim: #565656;
+  --accent: #202020;
+  --on-accent: #fff;
+  --avatar: #5b5b5b;
+  --mention: #1859a4;
+}
+
+[data-edition='online'] .world,
+[data-edition='online'] .profile-cover {
+  background: #262626;
+}
+
+[data-edition='online'] .world::before,
+[data-edition='online'] .profile-cover::after {
+  background: linear-gradient(155deg, #0002, #000d);
+}
+
+[data-edition='online'] #newpill {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+[data-edition='online'] .bubble.mine,
+[data-edition='online'] #toast {
+  color: var(--on-accent);
+}
+
+[data-edition='online'] #toast .undo {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.progress .stat b,
+.progress .quest small {
+  font-variant-numeric: tabular-nums;
+}
+
+.progress .quest b {
+  white-space: nowrap;
+}
+
+[data-edition='online'] .copy {
+  line-height: 1.53;
+}
+
+[data-edition='online'] .by .who {
+  row-gap: 1px;
+}
+
+[data-edition='online'] .profile-cover[data-celebrity] img {
+  object-position: center 13%;
+}
+
+[data-edition='online'] .typing {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  color: var(--dim);
+  font-size: 13px;
+}
+
+.typing-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.typing-dots i {
+  height: 4px;
+  width: 4px;
+  color: var(--accent);
+  background: currentColor;
+  animation: typing-beat 1.05s var(--ease) infinite;
+}
+
+.typing-dots i:nth-child(2) {
+  animation-delay: 100ms;
+}
+
+.typing-dots i:nth-child(3) {
+  animation-delay: 200ms;
+}
+
+@keyframes typing-beat {
+  0%, 60%, 100% { opacity: .55; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-3px); }
+}
+
+.reply-pending {
+  display: grid;
+  gap: 6px;
+  padding: 8px 16px;
+}
+
+.reply-pending .bubble {
+  justify-self: end;
+}
+
+.event-editor,
+.event-sheet #pick {
+  position: relative;
+}
+
+.event-editor .mention-options,
+.event-sheet #pick .mention-options {
+  bottom: 68px;
+}
+
+[data-edition='online'] #sreply {
+  flex-wrap: wrap;
+}
+
+[data-edition='online'] #sreply input {
+  flex: 1;
+  width: auto;
+}
+
+.story-share {
+  flex-basis: 100%;
+  margin-block-start: 2px;
+}
+
+dialog.online-intro[open] {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+  color: #f5f5f5;
+  background: #101010;
+  animation: introOut 320ms var(--ease) 4.68s both;
+}
+
+dialog.online-intro::backdrop {
+  background: transparent;
+}
+
+.online-intro .intro-mark {
+  animation: online-mark 4.68s var(--ease) both;
+}
+
+.online-intro .logo {
+  animation: none;
+  font-size: clamp(38px, 9vw, 66px);
+}
+
+.online-intro .logo svg {
+  width: 1em;
+  height: .95em;
+  animation: online-symbol 1.25s var(--ease) both;
+}
+
+.online-intro .logo span {
+  animation: online-wordmark 1.2s var(--ease) .55s both;
+}
+
+@keyframes online-mark {
+  from { transform: scale(.93); }
+  to { transform: scale(1.04); }
+}
+
+@keyframes online-symbol {
+  from { opacity: 0; transform: translateX(12px) scale(.75); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes online-wordmark {
+  from { opacity: 0; transform: translateX(-12px); clip-path: inset(0 100% 0 0); }
+  to { opacity: 1; transform: none; clip-path: inset(0); }
+}
+
+.online-intro .intro-skip {
+  position: absolute;
+  inset-inline-end: max(16px, env(safe-area-inset-right));
+  inset-block-end: calc(18px + env(safe-area-inset-bottom));
+  min-height: 44px;
+  padding-inline: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--fg);
+  background: var(--panel);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.online-intro[open], .typing-dots i {
+    animation: none;
+  }
 }

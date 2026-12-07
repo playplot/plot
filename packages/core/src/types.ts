@@ -134,6 +134,7 @@ export interface EventResult {
   story: string;
   k?: number;
   choice?: string;
+  targets?: Id[];
   followers?: number;
   posts?: RawPost[];
   dm?: Reply | null;

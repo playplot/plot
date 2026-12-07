@@ -19,6 +19,7 @@ import {
   who,
   verifiedPlayer,
   verificationFollowers,
+  verificationMilestone,
   accountSlug,
   type Celeb,
   type Group,
@@ -35,6 +36,9 @@ import {
   Icon,
   Identity,
   Pic,
+  PhotoImage,
+  Typing,
+  MentionText,
   Row,
   Signed,
   handleOf,
@@ -48,6 +52,7 @@ import { MentionField } from './mentions';
 import {
   catalogCover,
   catalogPhoto,
+  photoOf,
   commons,
   credit,
   npcFile,
@@ -581,7 +586,7 @@ export function Chat() {
     e.preventDefault();
     const x = text.trim();
     if (!x) return say('Enter some text first');
-    if (busy) return say('Waiting for a reply…');
+    if (busy || waiting) return say('Waiting for a reply…');
     setText('');
     drafts.delete(idx);
     setAtEnd(true);
@@ -612,9 +617,7 @@ export function Chat() {
         <button type="button" className="latest" hidden={atEnd} onClick={() => setAtEnd(true)}>
           {t('Latest messages')}
         </button>
-        <span className="typing" role="status">
-          {waiting ? nameOf(idx) + ' is typing…' : ''}
-        </span>
+        {waiting && <Typing name={nameOf(idx)} />}
         <form className="send" id="dm" onSubmit={send}>
           <MentionField
             required
@@ -624,7 +627,7 @@ export function Chat() {
             placeholder={t('Write a message')}
             aria-label={t('Write a message')}
           />
-          <button className="primary" aria-label={t('Send')}>
+          <button className="primary" aria-label={t('Send')} disabled={busy || waiting}>
             <Icon n="send" />
           </button>
         </form>
@@ -634,7 +637,7 @@ export function Chat() {
 }
 const Bubble = ({ a, text }: { a: Id; text: string }) => (
   <div dir="auto" className={'bubble ' + (a === -1 ? 'mine' : '')}>
-    {text}
+    <MentionText text={text} />
   </div>
 );
 
@@ -643,6 +646,9 @@ export function PostPage() {
   const id = Number(useParams().id),
     s = world();
   const p = s.posts.find((x) => x.id === id);
+  const pending = useStore((state) => state.pendingReply);
+  const busy = useStore((state) => state.busy);
+  const waiting = pending?.world === s && pending.id === id;
   const [text, setText] = useState('');
   const field = useRef<HTMLFormElement>(null);
   useEffect(() => {
@@ -657,6 +663,7 @@ export function PostPage() {
   return (
     <>
       <PostCard p={p} open />
+      {waiting && <div className="reply-pending"><Bubble a={-1} text={pending.text} /><Typing name={pending.typing} /></div>}
       {p && (
         <form
           className="send"
@@ -666,6 +673,7 @@ export function PostPage() {
             e.preventDefault();
             const x = text.trim();
             if (!x) return say('Enter some text first');
+            if (busy || waiting) return say('Waiting for a reply…');
             setText('');
             void replyToPost(id, x);
           }}
@@ -678,7 +686,7 @@ export function PostPage() {
             placeholder={t('Write a reply')}
             aria-label={t('Write a reply')}
           />
-          <button className="primary" aria-label={t('Send')}>
+          <button className="primary" aria-label={t('Send')} disabled={busy || waiting}>
             <Icon n="send" />
           </button>
         </form>
@@ -718,7 +726,7 @@ export function Profile({ mode }: { mode: 'me' | 'person' | 'star' }) {
   const replies = active ? s.posts.filter((p) => p.replies.some(([id]) => id === a)) : [];
   const category = c ? groups[c[2]] : player ? '' : bio.split(' · ')[0];
   const file = c && commonsOn() ? c[4] : active && !player && a < 1000 ? npcFile(a) : '';
-  const cover = (active && safePhoto(s.covers[a])) || catalogCover(c);
+  const cover = c && commonsOn() ? (active ? photoOf(a).src : catalogPhoto(c)) : (active && safePhoto(s.covers[a])) || catalogCover(c);
   const upload = (cover_: boolean) => (
     <label className="option upload">
       {cover_ ? 'Change cover' : t('Upload a photo')}
@@ -733,8 +741,8 @@ export function Profile({ mode }: { mode: 'me' | 'person' | 'star' }) {
   return (
     <>
       <div className="profile">
-        <div className="profile-cover">
-          {cover && <img src={cover} alt="" onError={(e) => e.currentTarget.remove()} />}
+        <div className="profile-cover" data-celebrity={c ? true : undefined}>
+          {cover && <PhotoImage src={cover} />}
           <span>{category}</span>
         </div>
         <div className="profile-top">
@@ -790,8 +798,8 @@ export function Profile({ mode }: { mode: 'me' | 'person' | 'star' }) {
             <b>{originalPosts.toLocaleString()}</b> {t(originalPosts === 1 ? 'post' : 'posts')}
           </span>
         </div>
-        {player && !isVerified && <small className="verification-hint">{t('Earn blue verification by gaining')} {verificationFollowers.toLocaleString()} {t('followers')}</small>}
-        {c?.[0] === 'Cristiano Ronaldo' && prefs().photos === 'on' ? (
+        {player && !isVerified && <small className="verification-hint">{t('Earn blue verification at')} {verificationFollowers.toLocaleString()} {t('followers')}</small>}
+        {c?.[0] === 'Cristiano Ronaldo' && (commonsOn() || prefs().photos === 'on') ? (
           <small>
             Photos by Anna Nessi ·{' '}
             <a href={credit('Cristiano Ronaldo 2018.jpg')} target="_blank" rel="noopener">
@@ -931,19 +939,25 @@ export function Progress() {
         {stats.map((k) => (
           <div key={k}>
             <p className="stat">
-              <span>{k}</span>
-              <b>{s.stats[k]}</b>
+              <span>{t(k)}</span>
+              <b>{s.stats[k]}%</b>
             </p>
-            <Bar n={s.stats[k]} />
+            <Bar n={s.stats[k]} label={t(k)} />
           </div>
         ))}
         <h3>
-          Milestones ({s.miles.length}/{milestones.length})
+          {t('Milestones')} ({milestones.filter(([m]) => s.miles.includes(m)).length}/{milestones.length})
         </h3>
         {milestones.map(([m, , x]) => (
           <p className={'quest' + (s.miles.includes(m) ? ' got' : '')} key={m}>
-            {s.miles.includes(m) ? '✓ ' : ''}
-            {m} <b>+{x} XP</b>
+            <span>
+              {s.miles.includes(m) ? '✓ ' : ''}
+              {m}
+              {m === verificationMilestone && !verifiedPlayer(s) && (
+                <small>{s.followers.toLocaleString()} / {verificationFollowers.toLocaleString()} {t('followers')}</small>
+              )}
+            </span>
+            <b>+{x} XP</b>
           </p>
         ))}
         <h3>

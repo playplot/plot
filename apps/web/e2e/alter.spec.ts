@@ -208,6 +208,10 @@ test('reroll and rewrite an event, edit an answer, publish reactions tomorrow', 
 
 test('profile totals and blue mentions match the actual actions', async ({ page }) => {
   await join(page);
+  await go(page, '/progress');
+  await expect(page.locator('.progress .stat b')).toHaveText(['0%', '0%', '0%', '0%', '0%']);
+  await expect(page.getByRole('meter', { name: 'Clout' })).toHaveAttribute('aria-valuenow', '0');
+  await expect(page.locator('.pad.progress')).toContainText('Reach 100,000 followers for verification');
   await go(page, '/explore');
   await page.fill('#search', 'Cristiano Ronaldo');
   await page.locator('#stars .account', { hasText: 'Cristiano Ronaldo' }).locator('.follow').click();
@@ -234,9 +238,9 @@ test('profile totals and blue mentions match the actual actions', async ({ page 
   await expect(page.locator('.profile h2 .verified')).toHaveCount(0);
   await page.evaluate(() => {
     const slot = JSON.parse(localStorage.getItem('alter.afterhours.1')!);
-    slot.s.followers = slot.s.f0 + 10000;
+    slot.s.followers = 100_000;
     localStorage.setItem('alter.afterhours.1', JSON.stringify(slot));
   });
   await page.reload();
-  await expect(page.locator('.profile h2 .verified')).toBeVisible();
+  await expect(page.locator('.profile h2 .verified')).toHaveCSS('fill', 'rgb(29, 155, 240)');
 });

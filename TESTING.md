@@ -47,3 +47,25 @@ On 2026-12-07 Milestone 10 was checked. 18 engine tests and the DOM flow pass (n
 - Chrome and Playwright passed all 17 checks on a fresh save, including 12 widths, the post and story loops, event reroll and rewrite, editing a suggested answer, the next-day feed, exact reply and profile totals, blue mentions, and the player verification threshold.
 - The core and server suites passed 29 tests. These cover save and reload of scheduled follow-ups, meaningful offline event results, a next-day 9 AM transition, verification earned by gaining 10,000 followers, and a mocked Claude rewrite.
 - The hosted and standalone builds passed. The standalone bundle passed a credential-pattern scan. The review used an isolated test origin and made zero paid Claude calls. The Chrome suite used a temporary preview with Vite's command lock bypassed to keep the review preview online.
+
+## Hosted experience pass (2026-12-07)
+
+- `npm test`: 31 passed (22 core, 9 server). Added coverage for mention routing, distinct model output and story context. Provider calls were mocked.
+- `npm run typecheck` and `npm run lint`: passed. `npm run build`: both editions passed. The hosted initial JavaScript chunk is approximately 675 kB minified (224 kB gzip), and Vite reported its chunk-size warning.
+- `npm run e2e`: 17 browser tests passed in Chrome using an isolated preview configuration to bypass an existing Vite preview lock. The suite exercises the standalone build, including 12 viewport widths and save and reload.
+- Hosted theme contrast on panels, calculated with the WCAG sRGB formula. Dark primary text 13.17:1, secondary text 7.38:1, mentions 7.70:1. Light primary text 12.68:1, secondary text 6.12:1, mentions 6.03:1.
+- Hosted Chrome smoke test passed at 390 px and 1280 px with a fresh save, a stubbed AI status, and Wikimedia requests blocked. It covered a bundled themed NPC image, Messi's shared cover and avatar, a Story mention copied into a second recipient's inbox after visible typing, clickable post mentions, exact thread counts and a paced comment, event reroll and rewrite, three editable answers, and a tagged event response the next day.
+- The hosted intro timed out around 5 seconds, could be skipped, stayed dismissed after reload, and was bypassed with reduced motion. The production-style local preview reported Claude ready. No live inference calls were made during checks.
+
+## Blue verification (2026-12-07)
+
+- Hosted Chrome checked the badge fill (`#1d9bf0`) on news, celebrity, and player accounts. A player save with the legacy milestone stayed unverified at 999,999 followers and earned the badge at 1,000,000 total followers.
+- `npm test` passed 31 tests, including the exact cutoff and retaining an earned badge after a follower drop. Typecheck and lint passed. The isolated Chrome end-to-end run passed all 17 tests.
+- `npm run build` passed for the hosted and standalone editions.
+
+## Monochrome and progress update (2026-12-07)
+
+- `npm test` passed 33 tests (24 core and 9 server). Core coverage includes zero starting skills, migration of untouched saves, preserved earned progress, and the 99,999 versus 100,000 verification boundary.
+- `npm run build` passed for the hosted and standalone editions. The isolated Chrome `npm run e2e` run passed all 17 tests, including initial skill percentages, the new milestone, and the blue badge at 100,000.
+- The hosted Chrome smoke check covered intro animation and replay, Skip, reduced motion, both monochrome themes, Pop Pulse's blue badge, and the Progress screen at 390 px. The running preview also showed all five skills at 0% after migrating the existing unplayed save and played the intro on reload.
+- `npm run typecheck` and `npm run lint` passed.

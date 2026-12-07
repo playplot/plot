@@ -1,5 +1,4 @@
-// Real photos only: the player's uploads, four bundled star photos, and free-licence Wikimedia Commons
-// files when photos are on and the page is served. Everyone else gets a plain letter, like X. Never AI art.
+// Online photos use Commons and local fallbacks. The standalone build keeps its existing photo preference.
 import { celebs, starCovers, starStory, star, who, type Celeb, type Id, type State } from '@alter/core';
 import { npcPool, storyLines } from './pool';
 import { prefs, world } from './store';
@@ -8,6 +7,16 @@ import ronaldoCover from './assets/ronaldo-cover.jpg';
 import messi from './assets/avatar-messi.jpg';
 import taylor from './assets/avatar-taylor.jpg';
 import zendaya from './assets/avatar-zendaya.jpg';
+import anime from './assets/npc-anime.jpg';
+import back from './assets/npc-back.jpg';
+import hair from './assets/npc-hair.jpg';
+import lips from './assets/npc-lips.jpg';
+import gym from './assets/npc-gym.jpg';
+import nature from './assets/npc-nature.jpg';
+import { onlineEdition } from './api';
+
+const npcFallbacks: Record<string, string> = { anime, back, hair, lips, gym, nature, beach: nature };
+export const npcFallback = (kind: string) => onlineEdition && kind ? (npcFallbacks[kind] || back) : '';
 
 const bundled: Record<string, string> = {
   'Cristiano Ronaldo': ronaldo,
@@ -26,14 +35,14 @@ export const credit = (f: string) =>
 export const safePhoto = (src: unknown) =>
   typeof src === 'string' && /^data:image\/(?:jpeg|png|webp|gif);base64,[a-z\d+/=]+$/i.test(src) ? src : '';
 export const commonsOn = () =>
-  prefs().photos === 'on' && !import.meta.env.OFFLINE && /^https?:$/.test(location.protocol);
+  onlineEdition && /^https?:$/.test(location.protocol);
 export const hashOf = (label: string) => [...label].reduce((total, char) => total + (char.codePointAt(0) || 0), 0);
 
 /** The star behind a cast member, if they are one. */
 export const starOf = (a: Id): Celeb | undefined => (a >= 0 && a < 1000 ? star(who(world(), a)?.[0]) : undefined);
 
 export function catalogPhoto(c?: Celeb) {
-  if (!c || prefs().photos !== 'on') return '';
+  if (!c || (!commonsOn() && prefs().photos !== 'on')) return '';
   return bundled[c[0]] || (commonsOn() ? commons(c[4]) : '');
 }
 const starField = (c: Celeb) =>
@@ -41,10 +50,8 @@ const starField = (c: Celeb) =>
     c[2] as string
   ] || 'city';
 export function catalogCover(c?: Celeb) {
-  if (!c || prefs().photos !== 'on') return '';
-  if (c[0] === 'Cristiano Ronaldo') return ronaldoCover;
-  const l = starCovers[starField(c) as keyof typeof starCovers];
-  return commonsOn() && l?.length ? commons(l[celebs.indexOf(c) % l.length], 900) : '';
+  if (commonsOn()) return catalogPhoto(c);
+  return c?.[0] === 'Cristiano Ronaldo' && prefs().photos === 'on' ? ronaldoCover : '';
 }
 function starStoryPhoto(c: Celeb) {
   if (!commonsOn()) return '';
@@ -74,16 +81,22 @@ export function npcAvatar(bio: string, label: string) {
   return hashOf(label) % 2 ? 'hair' : 'back';
 }
 
-/** Each made-up person keeps one Commons file of their own (s.avatarFile), so nobody shares a photo. */
+function npcProfileTheme(bio: string, name: string) {
+  const theme = npcAvatar(bio, name);
+  if (/^(anime|gym|nature|beach|hair|back|lips)$/.test(theme)) return theme;
+  return hashOf(name) % 2 ? 'hair' : 'back';
+}
+
+/** Keep a stable Commons photo from the NPC's theme, preferring an unused file. */
 export function npcFile(a: Id, s: State = world()) {
   if (a < 0 || starOf(a) || safePhoto(s.pics?.[a]) || !commonsOn()) return '';
+  const [n, bio] = who(s, a);
+  const list = npcPool[npcProfileTheme(bio, n)];
+  if (!list?.length) return '';
   const files = (s.avatarFile ??= {});
-  if (files[a]) return files[a];
-  const [n, bio] = who(s, a),
-    used = new Set(Object.values(files)),
-    list = npcPool[npcAvatar(bio, n)] || [],
-    all = [...new Set(Object.values(npcPool).flat())];
-  return (files[a] = list.find((f) => !used.has(f)) || all.find((f) => !used.has(f)) || all[hashOf(n) % all.length]);
+  if (files[a] && list.includes(files[a])) return files[a];
+  const used = new Set(Object.values(files).filter((f) => f !== files[a]));
+  return (files[a] = list.find((f) => !used.has(f)) || list[hashOf(n) % list.length]);
 }
 
 /** The picture for anyone in the world: upload, then star photo, then their Commons file. */
@@ -92,10 +105,10 @@ export function photoOf(a: Id): { label: string; src: string; kind: string } {
   const label = a === -1 ? s.me.name : who(s, a)[0];
   const upload = safePhoto(s.pics?.[a]),
     personStar = starOf(a);
-  const kind = a >= 0 && !upload && !personStar ? npcAvatar(who(s, a)[1], label) : '';
+  const kind = a >= 0 && !upload && !personStar ? npcProfileTheme(who(s, a)[1], label) : '';
   const file = kind ? npcFile(a) : '',
     art = file ? commons(file) : '';
-  return { label, src: upload || catalogPhoto(personStar) || art, kind: art ? kind : '' };
+  return { label, src: upload || catalogPhoto(personStar) || art || npcFallback(kind), kind };
 }
 
 /** A story for person a: their own words if Claude wrote one, else a line that fits who they are. */
@@ -113,16 +126,16 @@ export function storyOf(a: Id) {
     img = commons(list[(k + 1) % list.length], 640);
   }
   const lines = storyLines[kind] || storyLines.back;
-  return { img, text: own ? own[1] : lines[k % lines.length], time: own ? own[2] : null };
+  return { img, kind: c ? undefined : npcProfileTheme(who(s, a)[1], n), text: own ? own[1] : lines[k % lines.length], time: own ? own[2] : null };
 }
 
-/** Only followed stars post stories. */
+/** Followed characters can post stories online. */
 export function storyPeople() {
   const s = world();
   return [
     ...new Set(
       [...(s.stories || []).map((x) => x[0]), ...s.posts.map((p) => p.a)].filter(
-        (a) => a >= 0 && a < 1000 && s.following.includes(a) && starOf(a),
+        (a) => a >= 0 && a < 1000 && s.following.includes(a) && (starOf(a) || commonsOn()),
       ),
     ),
   ].slice(0, 12);

@@ -18,6 +18,7 @@ import {
   message,
   postsFor,
   publish,
+  replyToStoryMentions,
   relevant,
   short,
   scheduledBy,
@@ -32,7 +33,7 @@ import {
   type State,
   type WorldSpec,
 } from '@alter/core';
-import { claude, recent, thread } from './api';
+import { claude, onlineEdition, recent, thread } from './api';
 import { begin, checkpoint, commit, importSlots, say, useStore, world, type Pending } from './store';
 import { nav } from './nav';
 import { showOutcome, revealDay, showEvent } from './sheets';
@@ -51,6 +52,11 @@ export const clock = (s: Pick<State, 'time'> = world()) => {
 };
 const set = useStore.setState;
 
+function typingTime(started: number, text: string) {
+  const duration = Math.min(2200, 800 + text.length * 9);
+  return new Promise<void>((resolve) => setTimeout(resolve, Math.max(0, duration - (performance.now() - started))));
+}
+
 export async function publishPost(text: string, img: string | null) {
   const w = world();
   const ai = await claude(
@@ -61,29 +67,33 @@ export async function publishPost(text: string, img: string | null) {
       trust: w.trust,
       followers: w.followers,
       quests: w.quests.map((q) => q[0]),
+      posts: recent(w, 16),
       world: wd(w, relevant(w, text)),
     }),
     'Posting…',
   );
   if (ai === undefined || useStore.getState().slot.s !== w) return;
   checkpoint();
-  const p = publish(w, text, ai || undefined);
+  const p = publish(w, text, ai || undefined, onlineEdition);
   if (img) p.img = img;
   commit();
   nav('/');
   showOutcome(p.out as Outcome, 'post');
 }
 
-export async function sendDm(a: Id, text: string) {
+export async function sendDm(a: Id, text: string, story?: string) {
   const w = world();
   if (w.blocked.includes(a)) return say('They have blocked you');
-  if (!useStore.getState().aiOn) {
+  if (!onlineEdition) {
     message(w, a, text);
     return commit();
   }
-  if (useStore.getState().busy) return say('Waiting for a reply…');
-  set({ pendingChat: { world: w, id: a, text } });
-  const r = await claude(
+  const { busy, pendingChat } = useStore.getState();
+  if (busy || pendingChat?.world === w) return say('Waiting for a reply…');
+  const started = performance.now();
+  const pending = { world: w, id: a, text };
+  set({ pendingChat: pending });
+  const r = a >= 1000 ? null : await claude(
     'chat',
     () => ({
       a,
@@ -92,41 +102,42 @@ export async function sendDm(a: Id, text: string) {
       history: [...(w.chat[a] || []), [-1, text]],
       posts: recent(w, 12),
       facts: w.facts[a] || [],
+      story: story === undefined ? undefined : { author: who(w, a)[0], caption: story },
       world: wd(w, [a, ...relevant(w, text, 5)]),
     }),
     '',
   );
-  set({ pendingChat: null });
-  message(w, a, text, r?.reply);
+  await typingTime(started, r?.reply || text);
+  if (useStore.getState().pendingChat === pending) set({ pendingChat: null });
+  if (useStore.getState().slot.s !== w || r === undefined) return;
+  message(w, a, text, r?.reply, true);
   if (r?.remember) w.facts[a] = [...(w.facts[a] || []), r.remember].slice(-12);
+  const tagged = story === undefined ? [] : replyToStoryMentions(w, a, text, story);
   commit();
+  if (tagged.length) say(tagged.map((id) => who(w, id)[0]).join(', ') + ' replied in Messages');
 }
 
 export async function replyToPost(id: number, text: string) {
-  const w = world(),
-    p = w.posts.find((x) => x.id === id);
+  const w = world(), p = w.posts.find((x) => x.id === id);
   if (!p) return;
   if (w.blocked.includes(p.a)) return say('They have blocked you');
-  if (p.a === -1 || (p.a >= 0 && p.a < 1000)) {
-    const keep =
-      p.a >= 0
-        ? [p.a, ...relevant(w, text, 6)]
-        : [
-            ...addressed(w, text),
-            ...p.replies
-              .map(([x]) => x)
-              .filter((x) => x >= 0 && x < 1000)
-              .slice(-2),
-            ...relevant(w, text, 5),
-          ];
-    const r = await claude(
-      'reply',
-      () => ({ post: [p.a, p.text], thread: thread(w, p.replies), text, me: w.me, trust: w.trust, world: wd(w, keep) }),
-      useStore.getState().aiOn ? (p.a === -1 ? 'People are replying…' : who(w, p.a)[0] + ' is typing…') : '',
-    );
-    if (r === undefined) return;
-    comment(w, id, text, r?.replies);
-  } else comment(w, id, text);
+  const { busy, pendingReply } = useStore.getState();
+  if (busy || pendingReply?.world === w) return say('Waiting for a reply…');
+  const tagged = addressed(w, text);
+  const targets = [...new Set([...(p.a < 0 ? [] : [p.a]), ...tagged])];
+  const lastSpeaker = p.replies.findLast(([a]) => a >= 0 && a < 1000)?.[0];
+  const keep = [...targets, ...(lastSpeaker === undefined ? [] : [lastSpeaker]), ...relevant(w, text, 6)];
+  const pending = { world: w, id, text, typing: targets.length ? who(w, targets[0])[0] : lastSpeaker === undefined ? '' : who(w, lastSpeaker)[0] };
+  const started = performance.now();
+  if (onlineEdition) set({ pendingReply: pending });
+  const r = p.a >= 1000 ? null : await claude('reply', () => ({
+    post: [p.a, p.text], thread: thread(w, p.replies).slice(-30), text, targets: targets.slice(0, 12),
+    me: w.me, trust: w.trust, world: wd(w, keep),
+  }), '');
+  if (onlineEdition) await typingTime(started, r?.replies[0]?.[1] || text);
+  if (useStore.getState().pendingReply === pending) set({ pendingReply: null });
+  if (useStore.getState().slot.s !== w || r === undefined || !w.posts.includes(p)) return;
+  comment(w, id, text, r?.replies, onlineEdition);
   commit();
 }
 
@@ -183,11 +194,13 @@ export async function answerEvent(choice: string) {
   const e = useStore.getState().pending;
   const w = world();
   if (!e || !choice) return;
+  const targets = onlineEdition ? addressed(w, e.title + ' ' + e.story + ' ' + choice) : [];
   const r = await claude(
     'resolve',
     () => ({
       event: { title: e.title, story: e.story },
       choice,
+      targets: targets.slice(0, 12),
       me: w.me,
       trust: w.trust,
       followers: w.followers,
@@ -199,7 +212,7 @@ export async function answerEvent(choice: string) {
   if (r === undefined || useStore.getState().slot.s !== w) return;
   set({ pending: null });
   checkpoint();
-  const o = happen(w, { ...(r || { title: e.title, story: e.story }), choice });
+  const o = happen(w, { ...(r || { title: e.title, story: e.story }), choice, targets }, false, onlineEdition);
   commit();
   nav('/');
   showOutcome(o, 'event');
@@ -266,7 +279,7 @@ export async function advanceBy(hours: number, reveal = false) {
     w.stories.length = Math.min(w.stories.length, 30);
   }
   const before = w.posts.length;
-  advance(w, hours, r?.posts, r?.dms);
+  advance(w, hours, r?.posts, r?.dms, onlineEdition);
   commit();
   nav('/');
   const planned = await runPlans(w);

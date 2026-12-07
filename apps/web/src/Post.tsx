@@ -53,8 +53,7 @@ export function PostCard({ p, open = false }: { p?: Post; open?: boolean }) {
   const s = world(),
     a = p.a,
     c = starOf(a);
-  const gold = a >= 0 && !c && /^News/.test(who(s, a)?.[1] || '');
-  const big = c || gold || (a === -1 && verifiedPlayer(s));
+  const verified = c || (a >= 0 && /^News/.test(who(s, a)?.[1] || '')) || (a === -1 && verifiedPlayer(s));
   const aboutMe = a !== -1 && (p.text.includes('@' + s.me.handle) || p.text.includes(s.me.name));
   const img = safePhoto(p.img);
   return (
@@ -69,7 +68,7 @@ export function PostCard({ p, open = false }: { p?: Post; open?: boolean }) {
         <div className="by">
           <button type="button" className="who" onClick={() => go(pathOf(a))}>
             <b>{nameOf(a)}</b>
-            {big && <Badge gold={gold} />}
+            {verified && <Badge />}
             <small>
               @{handleOf(a)} · {ago(s, p.time)}
             </small>

@@ -1,7 +1,7 @@
 // Everything that opens over the page, in one native <dialog> (focus trap and Escape come free).
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { motion } from 'motion/react';
-import { chemistry, close as closest, plan, today, who, type Id, type Outcome, type State } from '@alter/core';
+import { addressed, chemistry, close as closest, plan, today, who, type Id, type Outcome, type State } from '@alter/core';
 import { closeSheet, commit, open, prefs, say, setPrefs, useStore, world, type Pending } from './store';
 import {
   advanceBy,
@@ -18,9 +18,10 @@ import {
   undo,
   sendDm,
 } from './actions';
-import { Icon, Pic, Row, Signed, SheetButton, nameOf, num, handleOf, Person } from './ui';
+import { Icon, Pic, Row, Signed, SheetButton, nameOf, num, handleOf, Person, MentionText, PhotoImage } from './ui';
 import { MentionField } from './mentions';
 import { storyOf, storyPeople } from './photos';
+import { onlineEdition } from './api';
 import { nav } from './nav';
 import { t } from './i18n';
 
@@ -90,7 +91,7 @@ export function OutcomeBody({ o }: { o: Outcome }) {
           {Object.entries(o.stats).map(([k, v], i) => (
             <span key={k}>
               {i ? ' · ' : ''}
-              {k} <Signed v={v} />
+              {t(k)} <Signed v={v} unit=" pp" />
             </span>
           ))}
         </p>
@@ -181,12 +182,12 @@ function EventBody({ event }: { event: Pending }) {
           <label htmlFor="event-title">{t('Event title')}</label>
           <input id="event-title" value={title} maxLength={90} required onChange={(e) => setTitle(e.target.value)} />
           <label htmlFor="event-story">{t('What happens?')}</label>
-          <textarea id="event-story" dir="auto" value={story} maxLength={500} required onChange={(e) => setStory(e.target.value)} />
+          <MentionField multiline id="event-story" value={story} maxLength={500} required onChange={setStory} />
           <button type="submit" className="primary full" disabled={busy}>{t('Update event')}</button>
         </form>
       ) : (
         <>
-          <p className="event-story" dir="auto">{event.story}</p>
+          <p className="event-story" dir="auto"><MentionText text={event.story} /></p>
           <div className="event-choices" role="group" aria-label={t('Suggested answers')}>
             {event.choices.map((text, i) => (
               <button type="button" className="option" key={i} aria-pressed={choice === i} disabled={busy} onClick={() => {
@@ -203,7 +204,7 @@ function EventBody({ event }: { event: Pending }) {
             if (answer.trim()) void answerEvent(answer.trim());
           }}>
             <label htmlFor="own">{t(choice === null ? 'Write my own response' : 'Your response')}</label>
-            <textarea id="own" required maxLength={300} dir="auto" value={answer} placeholder={t('Choose an answer above or write your own')} onChange={(e) => setAnswer(e.target.value)} />
+            <MentionField multiline id="own" required maxLength={300} value={answer} placeholder={t('Choose an answer above or write your own')} onChange={setAnswer} />
             <button type="submit" className="primary full" disabled={busy || !answer.trim()}>{t('Send response')}</button>
           </form>
         </>
@@ -389,9 +390,9 @@ export function settings() {
       <SheetButton onClick={() => (setPrefs({ lang: lang === 'ar' ? 'en' : 'ar' }), settings())}>
         Language · {lang === 'ar' ? 'العربية' : 'English'}
       </SheetButton>
-      <SheetButton onClick={() => (setPrefs({ photos: photos === 'on' ? 'off' : 'on' }), settings())}>
+      {!onlineEdition && <SheetButton onClick={() => (setPrefs({ photos: photos === 'on' ? 'off' : 'on' }), settings())}>
         Real photos · {photos === 'on' ? 'On' : 'Off'}
-      </SheetButton>
+      </SheetButton>}
       <h4>Gameplay</h4>
       <SheetButton onClick={() => nav('/worlds')}>{t('Worlds')}</SheetButton>
       <SheetButton onClick={timeView}>{t('Your timeline')}</SheetButton>
@@ -686,8 +687,8 @@ function Story({ first }: { first: Id }) {
         }}
       >
         <Person a={a} w={64} />
-        {st.img && <img className="storyimg" src={st.img} alt="Story attachment" />}
-        <strong dir="auto">{st.text}</strong>
+        {st.img && <PhotoImage className="storyimg" src={st.img} kind={st.kind} alt="Story attachment" />}
+        <strong dir="auto"><MentionText text={st.text} /></strong>
         <small>{st.time != null ? ago(s, st.time) : 'Story'}</small>
       </div>
       {!s.blocked.includes(a) && (
@@ -696,27 +697,29 @@ function Story({ first }: { first: Id }) {
           id="sreply"
           onSubmit={(e) => {
             e.preventDefault();
-            if (!reply.trim()) return;
+            const { busy, pendingChat } = useStore.getState();
+            if (!reply.trim() || (onlineEdition && (busy || pendingChat?.world === s))) return;
             closeSheet();
             nav('/messages/' + a);
-            void sendDm(a, reply.trim());
+            void sendDm(a, reply.trim(), st.text);
           }}
         >
-          <input
+          <MentionField
             required
             maxLength={300}
-            dir="auto"
-            autoComplete="off"
             placeholder={t('Write a reply')}
             aria-label="Reply to story"
             value={reply}
-            onChange={(e) => setReply(e.target.value)}
+            onChange={setReply}
             onFocus={() => (typing.current = true)}
             onBlur={() => (typing.current = false)}
           />
           <button className="primary" aria-label={t('Send')}>
             <Icon n="send" />
           </button>
+          {onlineEdition && addressed(s, reply).some((id) => id !== a) && (
+            <small className="story-share">{t('Shared with the author and anyone you tag.')}</small>
+          )}
         </form>
       )}
     </>

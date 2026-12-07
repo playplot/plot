@@ -3,7 +3,8 @@
 import type { RequestOf, Responses, Route, State, Reply, Status } from '@alter/core';
 import { useStore, say } from './store';
 
-const served = !import.meta.env.OFFLINE && typeof location !== 'undefined' && location.protocol.startsWith('http');
+export const onlineEdition = !import.meta.env.OFFLINE;
+const served = onlineEdition && typeof location !== 'undefined' && location.protocol.startsWith('http');
 
 export function checkStatus() {
   if (!served) return;

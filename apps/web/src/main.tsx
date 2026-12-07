@@ -1,5 +1,5 @@
 // The page: sidebar, the current screen, the right rail, the sheet and the toast.
-import { StrictMode, useEffect, useState } from 'react';
+import { StrictMode, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
   createBrowserRouter,
@@ -15,7 +15,7 @@ import { MotionConfig } from 'motion/react';
 import { castOf, celebs, close as closest, star } from '@alter/core';
 import './styles.css';
 import { useStore, world, prefs } from './store';
-import { checkStatus } from './api';
+import { checkStatus, onlineEdition } from './api';
 import { bindNav } from './nav';
 import { clock, startEvent } from './actions';
 import { SheetHost, timeView, openDrawer, follow, mainLinks, linkIcon, linkLabel, linkPath, type Link } from './sheets';
@@ -170,8 +170,7 @@ function Shell() {
           <Icon n="explore" w={18} /> Search ALTER
         </button>
         <div className="world">
-          {prefs().photos === 'on' &&
-            mosaic.length > 0 &&
+          {mosaic.length > 0 &&
             location.protocol.startsWith('http') &&
             !import.meta.env.OFFLINE && (
               <div className="mosaic" aria-hidden="true">
@@ -259,27 +258,33 @@ function Root() {
   );
 }
 
-/** The logo flash on the first visit of a session. */
+/** Play on full hosted page loads. The standalone file keeps its short, once-per-session intro. */
 function Intro() {
+  const offlineKey = 'alter.intro';
+  const dialog = useRef<HTMLDialogElement>(null);
   const [show, setShow] = useState(() => {
     try {
-      if (sessionStorage.getItem('alter.intro') || matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-      sessionStorage.setItem('alter.intro', '1');
-      return true;
+      return !matchMedia('(prefers-reduced-motion: reduce)').matches && (onlineEdition || !sessionStorage.getItem(offlineKey));
     } catch {
       return false;
     }
   });
+
   useEffect(() => {
     if (!show) return;
-    const timer = setTimeout(() => setShow(false), 620);
+    if (!onlineEdition) sessionStorage.setItem(offlineKey, '1');
+    if (dialog.current && !dialog.current.open) dialog.current.showModal();
+    const timer = setTimeout(() => setShow(false), onlineEdition ? 5000 : 620);
     return () => clearTimeout(timer);
   }, [show]);
-  return show ? (
-    <div className="intro" aria-hidden="true">
-      <Logo />
-    </div>
-  ) : null;
+
+  if (!show) return null;
+  return onlineEdition ? (
+    <dialog ref={dialog} className="intro online-intro" aria-label="ALTER" onClose={() => setShow(false)}>
+      <div className="intro-mark"><Logo /></div>
+      <button type="button" className="intro-skip" onClick={() => setShow(false)}>{t('Skip intro')}</button>
+    </dialog>
+  ) : <div className="intro" aria-hidden="true"><Logo /></div>;
 }
 
 const routes = [
@@ -306,6 +311,7 @@ const routes = [
 const router =
   import.meta.env.OFFLINE || location.protocol === 'file:' ? createHashRouter(routes) : createBrowserRouter(routes);
 
+document.documentElement.dataset.edition = onlineEdition ? 'online' : 'offline';
 checkStatus();
 createRoot(document.getElementById('app')!).render(
   <StrictMode>

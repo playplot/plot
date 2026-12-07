@@ -46,3 +46,24 @@ New worlds start from zero: 0% trust with everyone, nobody followed, no opening 
 - Dev: `npm run dev` runs Vite on 127.0.0.1:4317 (same origin as before, so saves load) and the API on 4318.
 - Done: Playwright e2e replaced browser.js and flow.test.js; the legacy files are deleted; README, ARCHITECTURE, DECISIONS and the agent instructions describe the new layout.
 - Small things: the API auto-restarts in dev again (`.env` loads from `env.ts` before anything else), `npm audit` is clean, and e2e now also covers stories, the photo crop and the written event answer.
+
+NPC defaults now use local real images chosen from the character bio or a stable hair/back-view choice, with anime artwork reserved for characters whose bios mention it. Existing uploads continue to take priority. The custom-world picker shows celebrity photos and keeps checked stars selected when the search changes. A world can be created from selected stars alone.
+
+## Hosted experience pass (2026-12-07)
+
+- Celebrity profiles use the same image for the avatar and cover. The hosted edition enables photos and adds six bundled NPC fallbacks chosen by bio or a stable portrait style. Four celebrity portraits are bundled. Other celebrity portraits still rely on Wikimedia.
+- Server prompts use per-character voice directions and reject repeated wording in the same batch. Hosted gameplay checks recent dialogue, routes mentions from posts, comments, stories and event text, and keeps event follow-up posts scheduled for the next simulated day.
+- Hosted comments and DMs show paced typing. The ALTER intro plays for up to five seconds once per session, with Skip and reduced-motion support. Hosted dark and light themes have distinct text, mention and action colors.
+- Unit tests, lint, typecheck and both builds passed. The browser checks and source asset credits are recorded in TESTING.md and the web assets README.
+
+## Blue verification (2026-12-07)
+
+- All verification badges use the same blue, including news and celebrity accounts. Players earn verification at 1,000,000 total followers and keep it once the new milestone is recorded. Existing saves keep their followers and XP. The previous 10,000-follower milestone no longer grants verification.
+- The hosted Chrome check verified the player at exactly 1,000,000, confirmed that 999,999 did not qualify even with the legacy milestone, and checked the computed color for celebrity, news and player badges.
+
+## Monochrome and progress update (2026-12-07)
+
+- The hosted edition uses black, white and neutral grays in both dark and light modes. Mentions and verification badges retain blue.
+- The hosted ALTER intro animates on each full load with a separate symbol and wordmark reveal. It closes after five seconds, offers Skip and respects reduced motion.
+- Clout, Networking, Sass, Humor and Aura display 0–100% and start at 0% in new worlds. Untouched legacy saves with the old default start at 0%. Earned scores stay in the save, and outcomes report the actual percentage-point change at the bounds.
+- Milestones include gaining 1,000 and 10,000 followers, reaching 30% in any skill, and the blue badge at 100,000 total followers. Prior earned verification and skill milestone rewards are carried forward without paying XP twice.

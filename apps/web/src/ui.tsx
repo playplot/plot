@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router';
 import { animate, useReducedMotion } from 'motion/react';
 import { accountHandle, mentionTokens, resolvedMentions, who, type Id } from '@alter/core';
-import { photoOf, starOf } from './photos';
+import { npcFallback, photoOf, starOf } from './photos';
 import { closeSheet, commit, open, world } from './store';
 import { t } from './i18n';
 
@@ -53,17 +53,17 @@ export const Logo = () => (
     <svg aria-hidden="true" width="31" height="29" viewBox="0 0 32 30">
       <path fill="currentColor" d="M0 28L14 2H20L7 28ZM17 13L21 6L32 28H14L17 22H22Z" />
     </svg>
-    ALTER
+    <span>ALTER</span>
   </span>
 );
 
 export const num = (n: number) => Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(n);
-export const Bar = ({ n }: { n: number }) => (
-  <div className="bar">
+export const Bar = ({ n, label }: { n: number; label?: string }) => (
+  <div className="bar" role={label ? 'meter' : undefined} aria-label={label} aria-valuemin={label ? 0 : undefined} aria-valuemax={label ? 100 : undefined} aria-valuenow={label ? n : undefined}>
     <i style={{ width: n + '%' }} />
   </div>
 );
-export const Signed = ({ v }: { v: number }) => <span className={v < 0 ? 'down' : 'up'}>{(v > 0 ? '+' : '') + v}</span>;
+export const Signed = ({ v, unit = '' }: { v: number; unit?: string }) => <span className={v < 0 ? 'down' : 'up'}>{(v > 0 ? '+' : '') + v + unit}</span>;
 
 /** A number that counts to its new value (followers after a post). Instant for reduced motion via MotionConfig. */
 export function Count({ n }: { n: number }) {
@@ -85,17 +85,30 @@ export function Count({ n }: { n: number }) {
   return <>{num(reduce ? n : shown)}</>;
 }
 
-/** A plain letter avatar with the photo on top when there is one; a broken photo just disappears. */
+export function PhotoImage({ src, alt = '', className, kind }: {src?: string; alt?: string; className?: string; kind?: string}) {
+  const [failed, setFailed] = useState<string[]>([]);
+  const fallback = kind ? npcFallback(kind)
+    : src?.startsWith('https://commons.wikimedia.org/wiki/Special:FilePath/') ? src.replace(/width=\d+$/, 'width=500') : '';
+  const image = [src, fallback].find((x) => x && !failed.includes(x));
+  if (!image) return null;
+  return <img className={className} src={image} alt={alt} loading="lazy" decoding="async" onError={() => setFailed((previous) => [...previous, image])} />;
+}
+
 export function Ava({ n, src, w, kind }: { n: string; src?: string; w: number; kind?: string }) {
-  const [broken, setBroken] = useState('');
   return (
-    <span
-      className="face mono"
-      data-avatar={kind || undefined}
-      style={{ width: w, height: w, fontSize: Math.round(w * 0.42), background: 'var(--avatar)' }}
-    >
+    <span className="face mono" data-avatar={kind || undefined} style={{ width: w, height: w, fontSize: Math.round(w * 0.42), background: 'var(--avatar)' }}>
       {([...(n || '?')][0] || '?').toUpperCase()}
-      {src && broken !== src && <img src={src} alt="" loading="lazy" onError={() => setBroken(src)} />}
+      <PhotoImage src={src} kind={kind} />
+    </span>
+  );
+}
+
+/** The timer adds no motion when the player prefers reduced motion. */
+export function Typing({ name }: { name: string }) {
+  return (
+    <span className="typing" role="status">
+      <span className="typing-dots" aria-hidden="true"><i /><i /><i /></span>
+      {name ? name + ' ' + t('is typing…') : t('People are replying…')}
     </span>
   );
 }
@@ -147,14 +160,14 @@ const badgePath = (() => {
   }
   return d + 'Z';
 })();
-export const Badge = ({ gold = false }: { gold?: boolean }) => (
+export const Badge = () => (
   <svg
-    className={'verified' + (gold ? ' gold' : '')}
+    className="verified"
     viewBox="0 0 24 24"
     width="18"
     height="18"
     role="img"
-    aria-label={gold ? 'Verified organisation' : 'Verified account'}
+    aria-label="Verified account"
   >
     <path d={badgePath} strokeWidth="2.4" strokeLinejoin="round" />
     <path

@@ -36,6 +36,7 @@ interface Store {
   pending: Pending | null;
   /** A player message on its way to Claude, drawn in the chat until the reply lands. */
   pendingChat: { world: State; id: number; text: string } | null;
+  pendingReply: { world: State; id: number; text: string; typing: string } | null;
 }
 
 // Private mode and some embedded browsers throw on storage: play on in memory and say so.
@@ -73,6 +74,7 @@ export const useStore = create<Store>(() => ({
   newPosts: 0,
   pending: null,
   pendingChat: null,
+  pendingReply: null,
 }));
 
 const get = useStore.getState,

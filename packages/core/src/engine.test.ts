@@ -27,11 +27,13 @@ import {
   presets,
   publish,
   reach,
+  replyToStoryMentions,
   resolvedMentions,
   star,
   starCovers,
   starStory,
   start,
+  speechKey,
   upgrade,
   verifiedPlayer,
   who,
@@ -58,6 +60,22 @@ const cleaned = (x: Partial<PostAI>): PostAI => ({
   ...x,
 });
 const last = <T>(a: T[]) => a[a.length - 1];
+
+test('online mentions route to each character without repeating a model reply', () => {
+  const s = world();
+  const rami = '@' + accountHandle(s, 0), nadia = '@' + accountHandle(s, 3);
+  const post = publish(s, `${rami} ${nadia} What did you hear at Meridian?`, cleaned({
+    reactions: [[0, 'Meet me on the roof.'], [3, 'Meet me on the roof!']],
+  }), true);
+  expect(post.replies.map(([a]) => a)).toEqual([0, 3]);
+  expect(new Set(post.replies.map(([, text]) => speechKey(text))).size).toBe(2);
+  expect(post.replies[1][1]).toContain('Meridian');
+  comment(s, post.id, `${nadia} Who was there?`, null, true);
+  expect(last(post.replies)[0]).toBe(3);
+  const recipients = replyToStoryMentions(s, 0, `${nadia} What do you think of the rooftop?`, 'View from Meridian');
+  expect(recipients).toEqual([3]);
+  expect(last(s.chat[3])[1]).toContain('rooftop');
+});
 
 test('population and conversation seeds', () => {
   const s = world();
@@ -287,10 +305,11 @@ test('added characters, chemistry and outside accounts', () => {
 });
 
 test('skills, milestones, blocking, plans and follower counts', () => {
-  const s = world();
+  const s = upgrade(world());
+  expect(Object.values(s.stats)).toEqual([0, 0, 0, 0, 0]);
   const p = publish(s, 'Thank you all, haha, what a week?');
   expect(p.out!.stats!.Humor! > 0 && p.out!.stats!.Networking! > 0).toBe(true);
-  expect(s.stats.Humor).toBe(13);
+  expect(s.stats.Humor).toBe(3);
   const m = milestone(s);
   expect(m.map((x) => x[0])).toEqual(['Follow 3 people', 'Make your first post', 'Get your first reply']);
   expect(milestone(s).length).toBe(0);
@@ -422,14 +441,32 @@ test('rewritten event respects a custom answer and releases its posts once, even
   expect(s.posts.filter((p) => p.text.includes('A live interview')).length).toBe(1);
 });
 
-test('player earns and keeps blue verification after gaining 10,000 followers', () => {
+test('player earns and keeps blue verification at 100,000 total followers', () => {
   const s = upgrade({ ...world(), followers: 30_000, f0: 30_000 });
   expect(verifiedPlayer(s)).toBe(false);
-  s.followers = 39_999;
+  s.miles.push('Gain 10,000 followers for verification');
+  s.followers = 99_999;
   expect(verifiedPlayer(s)).toBe(false);
-  s.followers = 40_000;
+  s.followers = 100_000;
   expect(verifiedPlayer(s)).toBe(true);
   milestone(s);
-  s.followers = 39_999;
+  s.followers = 99_999;
   expect(verifiedPlayer(s)).toBe(true);
+});
+
+test('upgrading an earned milestone preserves its reward and skill scores', () => {
+  const s = upgrade(world());
+  s.stats.Clout = 42;
+  s.miles.push('Reach 1,000,000 followers for verification', 'Get a skill to 30');
+  const xp = s.xp;
+  upgrade(s);
+  expect(s.miles).toEqual(['Reach 100,000 followers for verification', 'Reach 30% in any skill']);
+  expect(s.xp).toBe(xp);
+  expect(s.stats.Clout).toBe(42);
+  expect(verifiedPlayer(s)).toBe(true);
+});
+
+test('an untouched save gets the zero skill baseline', () => {
+  const s = upgrade({ ...world(), stats: { Clout: 10, Networking: 10, Sass: 10, Humor: 10, Aura: 10 } });
+  expect(Object.values(s.stats)).toEqual([0, 0, 0, 0, 0]);
 });

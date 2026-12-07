@@ -1,6 +1,6 @@
 import { test, expect } from 'vitest';
 import { castOf, start, worldPayload, relevant } from '@alter/core';
-import { clean, pick } from './ai';
+import { clean, pick, voices } from './ai';
 import { createApp } from './app';
 import type { Ask } from './ai';
 
@@ -19,6 +19,22 @@ const post = (app: ReturnType<typeof createApp>, route: string, body: unknown) =
   app.request('/api/' + route, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
 const appWith = (ask: Ask) => createApp({ ask, ready: () => true, model: 'test-model' });
 const json = async (res: Response) => (await res.json()) as Record<string, unknown>;
+
+test('dialogue rejects repeated wording from different people and gets story context', async () => {
+  expect(voices([
+    { character: 0, text: 'Meet me outside!', name: '' },
+    { character: 1, text: 'meet me outside.', name: '' },
+    { character: 2, text: 'I left already.', name: '' },
+  ])).toEqual([[0, 'Meet me outside!'], [2, 'I left already.']]);
+  const s = start(me);
+  const f = fake({ reply: 'Come up and see.', remember: '' });
+  const res = await post(appWith(f.ask), 'chat', {
+    a: 0, me, trust: 40, history: [[-1, 'Where is that?']],
+    story: { author: 'Rami', caption: 'View from Meridian' }, world: worldPayload(s, [0]),
+  });
+  expect(res.status).toBe(200);
+  expect(f.seen[0]).toContain('<player>View from Meridian</player>');
+});
 
 test('model output is sanitised (from the legacy suite)', () => {
   const ai = clean({
