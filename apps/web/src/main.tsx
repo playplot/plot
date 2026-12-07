@@ -1,5 +1,5 @@
 // The page: sidebar, the current screen, the right rail, the sheet and the toast.
-import { StrictMode, useEffect, useRef, useState } from 'react';
+import { StrictMode, Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
   createBrowserRouter,
@@ -11,7 +11,7 @@ import {
   useMatch,
   useNavigate,
 } from 'react-router';
-import { MotionConfig } from 'motion/react';
+import { LazyMotion, MotionConfig } from 'motion/react';
 import { castOf, celebs, close as closest, star } from '@alter/core';
 import './styles.css';
 import { useStore, world, prefs } from './store';
@@ -19,20 +19,7 @@ import { checkStatus, onlineEdition } from './api';
 import { bindNav } from './nav';
 import { clock, startEvent } from './actions';
 import { SheetHost, timeView, openDrawer, follow, mainLinks, linkIcon, linkLabel, linkPath, type Link } from './sheets';
-import {
-  Bookmarks,
-  Chat,
-  Explore,
-  Home,
-  Messages,
-  Notifications,
-  PostPage,
-  Profile,
-  Progress,
-  Trending,
-  Welcome,
-  Worlds,
-} from './pages';
+import { Bookmarks, Home, Trending, Welcome } from './pages';
 import { Icon, Logo, Pic, Row, nameOf } from './ui';
 import { commons } from './photos';
 import { t } from './i18n';
@@ -177,7 +164,16 @@ function Shell() {
             {clock()}
           </button>
         </header>
-        <Outlet />
+        <Suspense
+          fallback={
+            <div className="pad" aria-busy="true">
+              <span className="skeleton" />
+              <span className="skeleton short" />
+            </div>
+          }
+        >
+          <Outlet />
+        </Suspense>
       </section>
       <section className="rail" aria-label="Current world">
         <button type="button" className="rail-search" onClick={() => go('/explore')}>
@@ -265,11 +261,13 @@ function Root() {
   }, [theme, lang]);
   return (
     <MotionConfig reducedMotion="user">
-      {playing ? <Shell /> : <Welcome />}
-      <SheetHost />
-      <Toast />
-      <Intro />
-      <ScrollRestoration />
+      <LazyMotion features={() => import('./motion-features').then((r) => r.default)} strict>
+        {playing ? <Shell /> : <Welcome />}
+        <SheetHost />
+        <Toast />
+        <Intro />
+        <ScrollRestoration />
+      </LazyMotion>
     </MotionConfig>
   );
 }
@@ -307,6 +305,17 @@ function Intro() {
     </div>
   );
 }
+
+// Secondary screens load on first visit; the offline build inlines this import, so it stays one file.
+const screens = () => import('./screens');
+const Explore = lazy(() => screens().then((m) => ({ default: m.Explore }))),
+  Notifications = lazy(() => screens().then((m) => ({ default: m.Notifications }))),
+  Messages = lazy(() => screens().then((m) => ({ default: m.Messages }))),
+  Chat = lazy(() => screens().then((m) => ({ default: m.Chat }))),
+  PostPage = lazy(() => screens().then((m) => ({ default: m.PostPage }))),
+  Profile = lazy(() => screens().then((m) => ({ default: m.Profile }))),
+  Progress = lazy(() => screens().then((m) => ({ default: m.Progress }))),
+  Worlds = lazy(() => screens().then((m) => ({ default: m.Worlds })));
 
 const routes = [
   {

@@ -1,7 +1,7 @@
 // Small building blocks shared by every screen, ported from the old string helpers (icon, ava, pic, row, …).
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router';
-import { animate, useReducedMotion } from 'motion/react';
+import { useReducedMotion } from 'motion/react';
 import { accountHandle, mentionTokens, resolvedMentions, who, type Id } from '@alter/core';
 import { npcFallback, photoOf, starOf } from './photos';
 import { closeSheet, commit, open, world } from './store';
@@ -93,15 +93,18 @@ export function Count({ n }: { n: number }) {
       return;
     }
     if (from.current === n) return;
-    const c = animate(from.current, n, {
-      duration: motionTime.base,
-      ease: easeOut,
-      onUpdate: (x) => {
-        from.current = Math.round(x);
-        setShown(from.current);
-      },
-    });
-    return () => c.stop();
+    const a = from.current,
+      start = performance.now();
+    let id = 0;
+    // Ease-out cubic over --motion-base; plain rAF so the number needs none of Motion's engine.
+    const tick = (now: number) => {
+      const p = Math.min((now - start) / (motionTime.base * 1000), 1);
+      from.current = Math.round(a + (n - a) * (1 - (1 - p) ** 3));
+      setShown(from.current);
+      if (p < 1) id = requestAnimationFrame(tick);
+    };
+    id = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(id);
   }, [n, reduce]);
   return <>{num(reduce ? n : shown)}</>;
 }

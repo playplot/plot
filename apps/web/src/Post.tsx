@@ -1,7 +1,7 @@
 // One post laid out like X (avatar left, everything else beside it), and the feed with day dividers.
 import { Fragment } from 'react';
 import { useNavigate } from 'react-router';
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import { bond, dayAt, today, verifiedPlayer, who, type Post } from '@alter/core';
 import { Badge, Icon, MentionText, Person, easeOut, handleOf, motionTime, nameOf, num, pathOf } from './ui';
 import { safePhoto, starOf } from './photos';
@@ -32,7 +32,7 @@ function Control({ p, action }: { p: Post; action: Action }) {
         if (action !== 'like') say(!on ? (action === 'save' ? 'Bookmarked' : 'Reposted to profile') : 'Removed');
       }}
     >
-      <motion.span
+      <m.span
         key={String(on)}
         style={{ display: 'inline-flex' }}
         initial={on ? { scale: 0.84 } : false}
@@ -40,7 +40,7 @@ function Control({ p, action }: { p: Post; action: Action }) {
         transition={{ duration: motionTime.base, ease: easeOut }}
       >
         <Icon n={action} w={18} />
-      </motion.span>
+      </m.span>
       {action === 'save' ? '' : num((action === 'like' ? p.likes : p.shares) + Number(on))}
     </button>
   );

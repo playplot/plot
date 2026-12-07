@@ -1,6 +1,6 @@
 // Everything that opens over the page, in one native <dialog> (focus trap and Escape come free).
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import {
   addressed,
   chemistry,
@@ -141,7 +141,7 @@ export function revealDay(n: number) {
   open(
     '',
     <>
-      <motion.div
+      <m.div
         className="daycard"
         initial={{ y: 12, scale: 0.98, opacity: 0 }}
         animate={{ y: 0, scale: 1, opacity: 1 }}
@@ -152,7 +152,7 @@ export function revealDay(n: number) {
         <p>
           {clock().split(' · ')[1]} · {n} new posts
         </p>
-      </motion.div>
+      </m.div>
       <SheetButton className="primary full">See what people said</SheetButton>
     </>,
     'sheet daycard-sheet',
