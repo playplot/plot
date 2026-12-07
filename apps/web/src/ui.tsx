@@ -30,6 +30,10 @@ const paths = {
   check: 'M5 12L10 17L19 7',
   image: 'M3 5H21V19H3Z M3 16L9 11L14 15L17 12L21 16 M15 8.5A1.5 1.5 0 1 1 18 8.5A1.5 1.5 0 0 1 15 8.5',
   views: 'M4 20V12M10 20V6M16 20V10M22 20V3',
+  menu: 'M4 7H20M4 12H20M4 17H20',
+  worlds: 'M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M3 12H21M12 3C15 6 15 18 12 21C9 18 9 6 12 3',
+  settings:
+    'M15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12M12 2V5M12 19V22M2 12H5M19 12H22M4.9 4.9L7 7M17 17L19.1 19.1M4.9 19.1L7 17M17 7L19.1 4.9',
 };
 export type IconName = keyof typeof paths;
 export const Icon = ({ n, w = 21 }: { n: IconName; w?: number }) => (
@@ -59,11 +63,20 @@ export const Logo = () => (
 
 export const num = (n: number) => Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(n);
 export const Bar = ({ n, label }: { n: number; label?: string }) => (
-  <div className="bar" role={label ? 'meter' : undefined} aria-label={label} aria-valuemin={label ? 0 : undefined} aria-valuemax={label ? 100 : undefined} aria-valuenow={label ? n : undefined}>
+  <div
+    className="bar"
+    role={label ? 'meter' : undefined}
+    aria-label={label}
+    aria-valuemin={label ? 0 : undefined}
+    aria-valuemax={label ? 100 : undefined}
+    aria-valuenow={label ? n : undefined}
+  >
     <i style={{ width: n + '%' }} />
   </div>
 );
-export const Signed = ({ v, unit = '' }: { v: number; unit?: string }) => <span className={v < 0 ? 'down' : 'up'}>{(v > 0 ? '+' : '') + v + unit}</span>;
+export const Signed = ({ v, unit = '' }: { v: number; unit?: string }) => (
+  <span className={v < 0 ? 'down' : 'up'}>{(v > 0 ? '+' : '') + v + unit}</span>
+);
 
 /** A number that counts to its new value (followers after a post). Instant for reduced motion via MotionConfig. */
 export function Count({ n }: { n: number }) {
@@ -76,27 +89,57 @@ export function Count({ n }: { n: number }) {
       return;
     }
     if (from.current === n) return;
-    const c = animate(from.current, n, { duration: 0.26, ease: 'easeOut', onUpdate: (x) => {
-      from.current = Math.round(x);
-      setShown(from.current);
-    } });
+    const c = animate(from.current, n, {
+      duration: 0.26,
+      ease: 'easeOut',
+      onUpdate: (x) => {
+        from.current = Math.round(x);
+        setShown(from.current);
+      },
+    });
     return () => c.stop();
   }, [n, reduce]);
   return <>{num(reduce ? n : shown)}</>;
 }
 
-export function PhotoImage({ src, alt = '', className, kind }: {src?: string; alt?: string; className?: string; kind?: string}) {
+export function PhotoImage({
+  src,
+  alt = '',
+  className,
+  kind,
+}: {
+  src?: string;
+  alt?: string;
+  className?: string;
+  kind?: string;
+}) {
   const [failed, setFailed] = useState<string[]>([]);
-  const fallback = kind ? npcFallback(kind)
-    : src?.startsWith('https://commons.wikimedia.org/wiki/Special:FilePath/') ? src.replace(/width=\d+$/, 'width=500') : '';
+  const fallback = kind
+    ? npcFallback(kind)
+    : src?.startsWith('https://commons.wikimedia.org/wiki/Special:FilePath/')
+      ? src.replace(/width=\d+$/, 'width=500')
+      : '';
   const image = [src, fallback].find((x) => x && !failed.includes(x));
   if (!image) return null;
-  return <img className={className} src={image} alt={alt} loading="lazy" decoding="async" onError={() => setFailed((previous) => [...previous, image])} />;
+  return (
+    <img
+      className={className}
+      src={image}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      onError={() => setFailed((previous) => [...previous, image])}
+    />
+  );
 }
 
 export function Ava({ n, src, w, kind }: { n: string; src?: string; w: number; kind?: string }) {
   return (
-    <span className="face mono" data-avatar={kind || undefined} style={{ width: w, height: w, fontSize: Math.round(w * 0.42), background: 'var(--avatar)' }}>
+    <span
+      className="face mono"
+      data-avatar={kind || undefined}
+      style={{ width: w, height: w, fontSize: Math.round(w * 0.42), background: 'var(--avatar)' }}
+    >
       {([...(n || '?')][0] || '?').toUpperCase()}
       <PhotoImage src={src} kind={kind} />
     </span>
@@ -107,7 +150,11 @@ export function Ava({ n, src, w, kind }: { n: string; src?: string; w: number; k
 export function Typing({ name }: { name: string }) {
   return (
     <span className="typing" role="status">
-      <span className="typing-dots" aria-hidden="true"><i /><i /><i /></span>
+      <span className="typing-dots" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+      </span>
       {name ? name + ' ' + t('is typing…') : t('People are replying…')}
     </span>
   );
@@ -161,14 +208,7 @@ const badgePath = (() => {
   return d + 'Z';
 })();
 export const Badge = () => (
-  <svg
-    className="verified"
-    viewBox="0 0 24 24"
-    width="18"
-    height="18"
-    role="img"
-    aria-label="Verified account"
-  >
+  <svg className="verified" viewBox="0 0 24 24" width="18" height="18" role="img" aria-label="Verified account">
     <path d={badgePath} strokeWidth="2.4" strokeLinejoin="round" />
     <path
       d="M7.6 12.4l3 3 5.8-6.2"

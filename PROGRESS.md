@@ -67,3 +67,9 @@ NPC defaults now use local real images chosen from the character bio or a stable
 - The hosted ALTER intro animates on each full load with a separate symbol and wordmark reveal. It closes after five seconds, offers Skip and respects reduced motion.
 - Clout, Networking, Sass, Humor and Aura display 0–100% and start at 0% in new worlds. Untouched legacy saves with the old default start at 0%. Earned scores stay in the save, and outcomes report the actual percentage-point change at the bounds.
 - Milestones include gaining 1,000 and 10,000 followers, reaching 30% in any skill, and the blue badge at 100,000 total followers. Prior earned verification and skill milestone rewards are carried forward without paying XP twice.
+
+## Audit fixes (2026-12-07)
+
+- Made-up people have their own photo again (duplicates stored in saves get a fresh one); the intro is short and once per session; Start an event opens a placeholder sheet at once.
+- One theme for the website and the offline file: off-black and off-white surfaces, one blue accent for buttons, links, mentions and focus, all text at 4.5:1 or better. One type scale of eight sizes (`--text-xs` to `--text-4xl`).
+- Posts from a time skip are spread over its last hours instead of all reading "now"; full names in the stories bar; Progress shows separate goal and level bars; the phone menu button has a menu mark; Worlds and Settings have their own icons; the Home heading reads "Home" to screen readers.

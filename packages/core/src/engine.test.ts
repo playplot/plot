@@ -63,10 +63,19 @@ const last = <T>(a: T[]) => a[a.length - 1];
 
 test('online mentions route to each character without repeating a model reply', () => {
   const s = world();
-  const rami = '@' + accountHandle(s, 0), nadia = '@' + accountHandle(s, 3);
-  const post = publish(s, `${rami} ${nadia} What did you hear at Meridian?`, cleaned({
-    reactions: [[0, 'Meet me on the roof.'], [3, 'Meet me on the roof!']],
-  }), true);
+  const rami = '@' + accountHandle(s, 0),
+    nadia = '@' + accountHandle(s, 3);
+  const post = publish(
+    s,
+    `${rami} ${nadia} What did you hear at Meridian?`,
+    cleaned({
+      reactions: [
+        [0, 'Meet me on the roof.'],
+        [3, 'Meet me on the roof!'],
+      ],
+    }),
+    true,
+  );
   expect(post.replies.map(([a]) => a)).toEqual([0, 3]);
   expect(new Set(post.replies.map(([, text]) => speechKey(text))).size).toBe(2);
   expect(post.replies[1][1]).toContain('Meridian');
@@ -136,6 +145,11 @@ test('advancing time adds more posts for longer gaps, or Claude posts when given
   expect([1, 3, 24].map(postsFor)).toEqual([1, 1, 6]);
   advance(s, 24);
   expect(s.posts.length).toBe(56);
+  // A day's new posts are spread over the last hours, newest now, not all stamped "now".
+  const fresh = s.posts.slice(0, 6).map((p) => s.time - p.time);
+  expect(fresh[0]).toBe(0);
+  expect(new Set(fresh).size).toBe(6);
+  expect(Math.max(...fresh)).toBeLessThan(240);
   advance(s, 3, [
     [4, 'Tables set for Friday.', [[6, 'Save me a spot.']]],
     [9, 'Courtyard sketches today.', []],
@@ -165,7 +179,11 @@ test('posts give XP, finish side quests and explain relationship changes', () =>
   expect(s.why[2][0]).toBe(-5);
   expect(level(s)).toBe(2);
   expect(goalPct(s)).toBe(11);
-  expect(s.quests.map((q) => q[0])).toEqual(['Tease your next launch', 'Share a win from your team', 'Post about the city at night']);
+  expect(s.quests.map((q) => q[0])).toEqual([
+    'Tease your next launch',
+    'Share a win from your team',
+    'Post about the city at night',
+  ]);
   const ai = cleaned({
     tone: 'hot',
     story: 'It blew up.',
@@ -196,7 +214,12 @@ test('a custom world uses its own cast offline and with Claude, and never Dubai 
     setting: 'Music scene in London',
     goal: 'Headline Wembley',
     followers: 900,
-    cast: Array.from({ length: 10 }, (_, i): [string, string, string, number] => ['Star ' + i, 'Singer · London', 'First post ' + i, i * 10]),
+    cast: Array.from({ length: 10 }, (_, i): [string, string, string, number] => [
+      'Star ' + i,
+      'Singer · London',
+      'First post ' + i,
+      i * 10,
+    ]),
     dms: [[3, 'Studio tonight?']] as [number, string][],
     quests: [['Drop a teaser', 40]] as [string, number][],
   };
@@ -403,7 +426,8 @@ test('you can answer a commenter under your own post and they reply', () => {
 
 test('stars have a story photo that is not their avatar, and covers for every field', () => {
   for (const c of celebs) if (starStory[c[0]]) expect(starStory[c[0]], c[0]).not.toBe(c[4]);
-  for (const k of ['music', 'sport', 'city', 'creators'] as const) expect(starCovers[k].length, k).toBeGreaterThanOrEqual(4);
+  for (const k of ['music', 'sport', 'city', 'creators'] as const)
+    expect(starCovers[k].length, k).toBeGreaterThanOrEqual(4);
   expect(Object.keys(starStory).length).toBeGreaterThanOrEqual(40);
 });
 
@@ -422,7 +446,11 @@ test('rewritten event respects a custom answer and releases its posts once, even
   let s = world();
   const before = s.posts.length;
   const response = 'Cancel the interview and send the prize money to the youth club.';
-  const outcome = happen(s, { title: 'A live interview', story: 'The radio station invites you to their studio.', choice: response });
+  const outcome = happen(s, {
+    title: 'A live interview',
+    story: 'The radio station invites you to their studio.',
+    choice: response,
+  });
   expect(outcome.story).toContain(response);
   expect(outcome.story).toContain('The attention fades');
   expect(s.posts).toHaveLength(before);

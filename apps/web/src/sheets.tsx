@@ -616,7 +616,7 @@ export const linkLabel: Record<Link, string> = {
   create: 'New post',
 };
 export const linkIcon = (n: Link) =>
-  (({ worlds: 'explore', bookmarks: 'save', settings: 'time' }) as const)[n as 'worlds'] || (n as 'home');
+  (({ worlds: 'worlds', bookmarks: 'save', settings: 'settings' }) as const)[n as 'worlds'] || (n as 'home');
 export const follow = (n: Link) => (n === 'settings' ? settings() : n === 'create' ? compose() : nav(linkPath[n]));
 
 /** Phone drawer: your profile on top, slides in from the side, swipe or tap outside to close. */

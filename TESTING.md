@@ -69,3 +69,9 @@ On 2026-12-07 Milestone 10 was checked. 18 engine tests and the DOM flow pass (n
 - `npm run build` passed for the hosted and standalone editions. The isolated Chrome `npm run e2e` run passed all 17 tests, including initial skill percentages, the new milestone, and the blue badge at 100,000.
 - The hosted Chrome smoke check covered intro animation and replay, Skip, reduced motion, both monochrome themes, Pop Pulse's blue badge, and the Progress screen at 390 px. The running preview also showed all five skills at 0% after migrating the existing unplayed save and played the intro on reload.
 - `npm run typecheck` and `npm run lint` passed.
+
+## Audit fixes (2026-12-07, PR #3)
+
+- `npm test`: core 24, server 9. `npm run typecheck`, `npm run lint`, both builds: clean. `npm run e2e`: 17 passed (run with `E2E_PORT` because leftover Codex previews held 4330; the test preview now passes `--bypass-lock`).
+- Live on 127.0.0.1:4317 with the real save (nothing written by the checks): feed avatars went from 3 shared photos to one per person; the intro shows once per session for about 1.4 s; the event placeholder sheet, one blue accent in dark and light mode, full names in the stories bar, the Progress goal and level bars, the phone menu mark and the globe and gear icons were checked by eye at 375 and 1024 px. No sideways scroll.
+- Not checked live: a real Claude event (the placeholder was opened directly) and post times after a real time skip (covered by the engine test; posts already in a save keep their old times).

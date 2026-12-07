@@ -149,19 +149,22 @@ function Shell() {
           ) : (
             <button
               type="button"
-              className="mobile-only"
+              className="mobile-only drawer-open"
               aria-label={t('Open navigation')}
               title={t('Open navigation')}
               onClick={openDrawer}
             >
               <Pic a={-1} w={33} />
+              <span className="menu-badge" aria-hidden="true">
+                <Icon n="menu" w={11} />
+              </span>
             </button>
           )}
           <h3>
             {!back && pathname === '/' ? (
               <>
                 <span className="home-title">{title}</span>
-                <span className="home-brand">
+                <span className="home-brand" aria-hidden="true">
                   <Logo />
                 </span>
               </>

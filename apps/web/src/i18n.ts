@@ -12,6 +12,8 @@ const ar: Record<string, string> = {
   Post: 'منشور',
   Conversation: 'محادثة',
   'For you': 'لك',
+  'Goal': 'الهدف',
+  'Level': 'المستوى',
   'Something is happening…': 'شيء ما يحدث…',
   'Writing what happens next…': 'نكتب ما سيحدث بعد ذلك…',
   Following: 'المتابَعون',

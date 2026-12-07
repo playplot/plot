@@ -114,7 +114,10 @@ export function Home() {
             onClick={() => {
               choose(0);
               useStore.setState({ newPosts: 0 });
-              window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+              window.scrollTo({
+                top: 0,
+                behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+              });
             }}
           >
             <Icon n="arrow" w={14} /> {newPosts} new posts
@@ -144,7 +147,7 @@ export function Home() {
                 <span>
                   <Pic a={a} w={53} />
                 </span>
-                {nameOf(a).split(' ')[0]}
+                <small className="story-name">{nameOf(a)}</small>
               </button>
             ))}
           </div>
@@ -170,7 +173,12 @@ export function Home() {
         <button type="button" className="grow" onClick={compose}>
           {t('What’s happening?')}
         </button>
-        <button type="button" aria-label={t('Start an event')} title={t('Start an event')} onClick={() => void startEvent()}>
+        <button
+          type="button"
+          aria-label={t('Start an event')}
+          title={t('Start an event')}
+          onClick={() => void startEvent()}
+        >
           <Icon n="event" w={19} />
         </button>
         <button type="button" aria-label="Write a post" title="Write a post" onClick={compose}>
@@ -663,7 +671,12 @@ export function PostPage() {
   return (
     <>
       <PostCard p={p} open />
-      {waiting && <div className="reply-pending"><Bubble a={-1} text={pending.text} /><Typing name={pending.typing} /></div>}
+      {waiting && (
+        <div className="reply-pending">
+          <Bubble a={-1} text={pending.text} />
+          <Typing name={pending.typing} />
+        </div>
+      )}
       {p && (
         <form
           className="send"
@@ -726,7 +739,12 @@ export function Profile({ mode }: { mode: 'me' | 'person' | 'star' }) {
   const replies = active ? s.posts.filter((p) => p.replies.some(([id]) => id === a)) : [];
   const category = c ? groups[c[2]] : player ? '' : bio.split(' · ')[0];
   const file = c && commonsOn() ? c[4] : active && !player && a < 1000 ? npcFile(a) : '';
-  const cover = c && commonsOn() ? (active ? photoOf(a).src : catalogPhoto(c)) : (active && safePhoto(s.covers[a])) || catalogCover(c);
+  const cover =
+    c && commonsOn()
+      ? active
+        ? photoOf(a).src
+        : catalogPhoto(c)
+      : (active && safePhoto(s.covers[a])) || catalogCover(c);
   const upload = (cover_: boolean) => (
     <label className="option upload">
       {cover_ ? 'Change cover' : t('Upload a photo')}
@@ -798,7 +816,11 @@ export function Profile({ mode }: { mode: 'me' | 'person' | 'star' }) {
             <b>{originalPosts.toLocaleString()}</b> {t(originalPosts === 1 ? 'post' : 'posts')}
           </span>
         </div>
-        {player && !isVerified && <small className="verification-hint">{t('Earn blue verification at')} {verificationFollowers.toLocaleString()} {t('followers')}</small>}
+        {player && !isVerified && (
+          <small className="verification-hint">
+            {t('Earn blue verification at')} {verificationFollowers.toLocaleString()} {t('followers')}
+          </small>
+        )}
         {c?.[0] === 'Cristiano Ronaldo' && (commonsOn() || prefs().photos === 'on') ? (
           <small>
             Photos by Anna Nessi ·{' '}
@@ -923,12 +945,22 @@ export function Progress() {
   return (
     <>
       <div className="pad progress">
-        <small>MAIN GOAL · LEVEL {level(s)}</small>
-        <h2>{s.goal || dubaiGoal}</h2>
-        <Bar n={goalPct(s)} />
-        <p>
-          {goalPct(s)}% · {s.xp % 100} / 100 XP to level {level(s) + 1}
-        </p>
+        <section className="goal-card">
+          <small className="eyebrow">{t('Main goal')}</small>
+          <h2>{s.goal || dubaiGoal}</h2>
+          <p className="meter">
+            <span>{t('Goal')}</span>
+            <b>{goalPct(s)}%</b>
+          </p>
+          <Bar n={goalPct(s)} label={t('Goal')} />
+          <p className="meter">
+            <span>
+              {t('Level')} {level(s)}
+            </span>
+            <b>{s.xp % 100} / 100 XP</b>
+          </p>
+          <Bar n={s.xp % 100} label={t('Level')} />
+        </section>
         <h3>{t('Side quests')}</h3>
         {s.quests.map(([q, x]) => (
           <p className="quest" key={q}>
@@ -954,7 +986,9 @@ export function Progress() {
               {s.miles.includes(m) ? '✓ ' : ''}
               {m}
               {m === verificationMilestone && !verifiedPlayer(s) && (
-                <small>{s.followers.toLocaleString()} / {verificationFollowers.toLocaleString()} {t('followers')}</small>
+                <small>
+                  {s.followers.toLocaleString()} / {verificationFollowers.toLocaleString()} {t('followers')}
+                </small>
               )}
             </span>
             <b>+{x} XP</b>
