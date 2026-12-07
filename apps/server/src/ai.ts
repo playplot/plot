@@ -1,5 +1,5 @@
 // Claude-backed replies. The key stays on this server, never in the page.
-// Ported from the old ai.js with every prompt word unchanged. Model output is untrusted JSON: it is
+// Model output is untrusted JSON: it is
 // checked field by field below (known characters only, trimmed text, clamped numbers, no duplicates).
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { accountSlug, dubaiCast, type RequestOf, type Responses, type Route } from '@alter/core';
@@ -159,7 +159,7 @@ export function clean(out: any, active = 3, c: Cast = defaultCast(), cap = 5000)
   return {
     heat: Math.max(0, Math.min(10, Math.round(Number(out?.heat) || 0))),
     tone: ['hot', 'kind'].includes(out?.tone) ? out.tone : 'neutral',
-    reactions: voices(out?.reactions, c).slice(0, 6),
+    reactions: voices(out?.reactions, c).slice(0, 10),
     buzz: voices(out?.buzz, c).slice(0, 3),
     dm: dm || null,
     story: String(out?.story ?? '').trim().slice(0, 300),
@@ -250,7 +250,7 @@ export function createAI(ask: Ask): Handlers {
         about(world) +
         '\n' +
         who(me) +
-        "\nYou simulate how the cast reacts to the player's new post. heat: 0-10, how viral this post would go on real X (0 a plain hi, 3 an ordinary opinion, 6 real drama or a callout, 9-10 a shocking leak or scandal); the app sets likes and reach from it, so scale reactions, news coverage and the follower change to match. reactions: 0-6 public replies, scaled to how big the post is: cast members who would plausibly answer (rivals sarcastic, friends supportive, journalists curious; prioritize anyone tagged by handle, and use the player’s exact @handle for genuine mentions) and, for a bigger account or a bold post, fans, haters or meme pages. Each in its own voice, short, social-media style. Not everyone cares or agrees. buzz: 0-3 separate posts about the player by cast members or outside accounts (news or gossip pages only if it is genuinely newsworthy), [] for an ordinary post. " +
+        "\nYou simulate how the cast reacts to the player's new post. heat: 0-10, how viral this post would go on real X (0 a plain hi, 3 an ordinary opinion, 6 real drama or a callout, 9-10 a shocking leak or scandal); the app sets likes and reach from it, so scale reactions, news coverage and the follower change to match. reactions: 0-10 actual public replies, scaled to how big the post is. Every reply you return appears in the thread, so write distinct messages and never invent a count to imply unseen replies. Choose cast members who would plausibly answer (rivals sarcastic, friends supportive, journalists curious; prioritize anyone tagged by handle, and use the player’s exact @handle for genuine mentions) and, for a bigger account or a bold post, fans, haters or meme pages. Each in its own voice, short, social-media style. Not everyone cares or agrees. buzz: 0-3 separate follow-up posts for tomorrow morning by cast members or outside accounts (news or gossip pages only if it is genuinely newsworthy), [] for an ordinary post. " +
         crowd +
         '  dm: at most one character close to the player who would message them privately about it (e.g. a friend checking in after a provocative post), quoting or paraphrasing naturally; use text "" if nobody would. tone: "hot" if the post is provocative or controversial, "kind" if warm or grateful, else "neutral". story: 1-2 sentences in second person on what happened once the post went out. followers: change in the player\'s follower count (now ' +
         f +
@@ -269,7 +269,7 @@ export function createAI(ask: Ask): Handlers {
     // Characters post about their own lives; only public posts are sent, never DMs.
     async life({ hours, count, clock, me, trust, posts, world, about: wave }) {
       const c = castOf(world),
-        n = Math.min(10, Math.max(1, Number(count) || 1)),
+        n = Math.min(10, Math.max(0, Math.round(count))),
         moment = wave && typeof wave.text === 'string' ? wave : null;
       const system =
         about(world) +
@@ -287,9 +287,10 @@ export function createAI(ask: Ask): Handlers {
             (moment.kind === 'event' ? 'drama' : moment.kind === 'milestone' ? 'milestone' : 'post') +
             ': ' +
             tag(moment.text, 300) +
-            '. Scale the reaction to how big it was: if it was big, 3-6 of the posts react to it (friends defend, rivals mock, fans hype, news and gossip accounts cover it, people @mention the player and each other); if it was small, 1-2 mention it and everyone else gets on with their own day, work, beef or random thoughts. The other posts must be about their own lives, never generic.'
-          : '') +
-        ' Every character writes only as their bio and relationship say, in their own voice; keep their established opinions, tone and feuds from their recent posts and never break character. Also write stories: 1-3 Instagram-style story captions (text under 90 characters) from different characters, a private moment right now (gym, studio, coffee, travel, a mood, their pet, anime night), more personal than their posts and never a copy of one. Each character has their own life, work, friends and opinions: most posts are about their own day, plans, wins, frustrations or each other, not the player. If something big happened recently (an event, a bold post by the player), several people post their own opinions about it, and news, gossip or fan pages may cover it. ' +
+            (moment.response ? ' The player actually chose: ' + tag(moment.response, 300) : '') +
+            '. Put reactions to this moment first. Each one must mention the player using their exact @handle and react to a different concrete detail, especially the choice they made. Include 2-5 reactions when the count permits. Use the rest for independent posts about specific, believable plans or opinions.'
+          : ' There is no previous-day player moment to cover. Keep these posts about the characters and their own lives.') +
+        ' Every character writes only as their bio and relationship say, in their own voice; keep their established opinions, tone and feuds from their recent posts and never break character. Also write stories: 1-3 Instagram-style story captions (text under 90 characters) from different characters, a private moment right now (gym, studio, coffee, travel, a mood, their pet, anime night), more personal than their posts and never a copy of one. Each character has their own life, work, friends and opinions: most posts are about their own day, plans, wins, frustrations or each other, not the player. A same-day player post or event must not trigger separate NPC posts. Only react publicly when the previous-day moment is provided. ' +
         crowd +
         ' Keep continuity with the recent posts; never repeat them. Each post may get 0-3 short replies from others who would plausibly answer. Vary voices, length and tone; ordinary moments are fine. dms: 0-2 characters who message the player first during this time, prompted by their own life, a recent post or their relationship (warmer the higher their trust); [] if nobody would. ' +
         guard +
@@ -300,7 +301,7 @@ export function createAI(ask: Ask): Handlers {
     },
 
     // One sudden event that pulls the player in.
-    async event({ me, trust, posts, world }) {
+    async event({ me, trust, posts, world, exclude, draft }) {
       const c = castOf(world);
       const system =
         about(world) +
@@ -310,12 +311,16 @@ export function createAI(ask: Ask): Handlers {
         guard +
         '\n\nCast (index. name - bio):\n' +
         roster(c, trust);
-      const out = await parse(system, 'Recent public posts, newest first:\n' + recent(c, posts, 20), eventSchema, 6000);
-      const choices = (Array.isArray(out?.choices) ? out.choices : [])
+      const direction = draft
+        ? 'The player rewrote the event. Preserve its title and story exactly and return three feasible responses that fit the new situation. Title: ' +
+          tag(draft.title, 90) + ' Story: ' + tag(draft.story, 500)
+        : exclude ? 'This is a reroll. Pick a different premise from the previous event: ' + tag(exclude, 90) : '';
+      const out = await parse(system, direction + '\nRecent public posts, newest first:\n' + recent(c, posts, 20), eventSchema, 6000);
+      const choices: string[] = (Array.isArray(out?.choices) ? out.choices : [])
         .map((x: unknown) => String(x ?? '').trim().slice(0, 80))
         .filter(Boolean)
         .slice(0, 3);
-      if (choices.length < 2) throw new Error('empty event');
+      if (new Set(choices.map((choice) => choice.toLowerCase())).size !== 3) throw new Error('event needs three distinct choices');
       return { title: String(out?.title ?? '').trim().slice(0, 60) || 'Something happened', story: String(out?.story ?? '').trim().slice(0, 300), choices };
     },
 
@@ -323,21 +328,21 @@ export function createAI(ask: Ask): Handlers {
     async resolve({ event: e, choice, me, trust, followers, posts, world }) {
       const c = castOf(world),
         f = Number(followers) || 0,
-        title = String(e?.title ?? '').slice(0, 60);
+        title = String(e?.title ?? '').slice(0, 90);
       const system =
         about(world) +
         '\n' +
         who(me) +
-        "\nAn event just hit the player and they chose how to respond. Decide realistically what happened next; bold choices can win big or backfire. story: 1-2 sentences in second person. followers: change in the player's follower count (now " +
+        "\nAn event just hit the player and they chose how to respond. Execute the player's exact final response, including any edits. Choose consequences that only make sense for that specific action. If they stay quiet, do not put words in their mouth. story: 1-2 sentences in second person that connect what they did to what changed. followers: change in the player's follower count (now " +
         f +
-        '). posts: 2-5 public posts reacting to it by cast members or outside accounts (news or gossip pages if it is big), each with 0-3 replies; people give their own opinions and may disagree. dm: one character close to the player messages them privately about it (text "" if nobody would). changes: 0-4 characters whose feelings toward the player shifted, delta -10 to 10, reason under 12 words. ' +
+        '). posts: 2-5 public follow-up posts from tomorrow about the player’s specific actions by cast members or outside accounts (news or gossip pages if it is big), each with 0-3 replies; people give their own opinions and may disagree. dm: one character close to the player messages them privately about it (text "" if nobody would). changes: 0-4 characters whose feelings toward the player shifted, delta -10 to 10, reason under 12 words. ' +
         crowd +
         ' ' +
         guard +
         '\n\nCast (index. name - bio):\n' +
         roster(c, trust);
       const content =
-        'Event: ' + title + '. ' + String(e?.story ?? '').slice(0, 300) + "\nPlayer's response: " + tag(choice, 300) + '\n\nRecent public posts, newest first:\n' + recent(c, posts, 12);
+        'Event: ' + tag(title, 90) + '. ' + tag(e?.story, 500) + "\nPlayer's response: " + tag(choice, 300) + '\n\nRecent public posts, newest first:\n' + recent(c, posts, 12);
       const out = await parse(system, content, resolveSchema, 8000);
       const [dm] = pick([out?.dm], c),
         ps = postsOf(out?.posts, c).slice(0, 5);

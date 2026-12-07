@@ -140,6 +140,16 @@ test('a Claude failure becomes a 502 so the page uses its scripted reply', async
   expect(res.status).toBe(502);
 });
 
+test('rewritten event asks for three choices grounded in the player’s draft', async () => {
+  const draft = { title: 'A radio interview', story: 'Your manager offers a slot on a morning show.' };
+  const choices = ['Accept the interview', 'Ask for a different time', 'Decline the invitation'];
+  const f = fake({ title: draft.title, story: draft.story, choices });
+  const res = await post(appWith(f.ask), 'event', { me, trust: [], followers: 500, draft });
+  expect(res.status).toBe(200);
+  expect((await json(res)).choices).toEqual(choices);
+  expect(f.seen[0]).toContain('<player>' + draft.story + '</player>');
+});
+
 test('replying under your own post asks the tagged or last commenter to answer', async () => {
   const f = fake({ replies: [{ character: 1, name: '', text: 'Anytime!' }] });
   const res = await post(appWith(f.ask), 'reply', { post: [-1, 'New chapter'], thread: [[1, 'Congrats']], text: '@layla.noor thanks', me, trust: [] });

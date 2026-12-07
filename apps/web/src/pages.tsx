@@ -17,6 +17,8 @@ import {
   stats,
   today,
   who,
+  verifiedPlayer,
+  verificationFollowers,
   accountSlug,
   type Celeb,
   type Group,
@@ -75,6 +77,7 @@ let homeTab = 0,
 export function Home() {
   useWorldVersion();
   const s = world();
+  const go = useNavigate();
   const [tab, setTab] = useState(homeTab);
   const tray = useRef<HTMLDivElement>(null);
   const newPosts = useStore((x) => x.newPosts);
@@ -99,12 +102,14 @@ export function Home() {
             id="newpill"
             className="newpill"
             aria-label="Show new posts"
-            initial={{ y: -40, opacity: 0 }}
+            initial={{ y: -8, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            exit={{ y: -40, opacity: 0 }}
+            exit={{ y: -4, opacity: 0 }}
+            transition={{ duration: 0.18, ease: [0.2, 0.8, 0.2, 1] }}
             onClick={() => {
+              choose(0);
               useStore.setState({ newPosts: 0 });
-              window.scrollTo({ top: 0, behavior: 'smooth' });
+              window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
             }}
           >
             <Icon n="arrow" w={14} /> {newPosts} new posts
@@ -148,12 +153,19 @@ export function Home() {
           </button>
         </div>
       )}
+      {s.following.length === 0 && (
+        <button type="button" className="first-follow" onClick={() => go('/explore')}>
+          <Icon n="explore" w={18} />
+          <span>{t('Choose your first follow')}</span>
+          <Icon n="arrow" w={16} />
+        </button>
+      )}
       <div className="quick">
         <Person a={-1} w={39} />
         <button type="button" className="grow" onClick={compose}>
           {t('What’s happening?')}
         </button>
-        <button type="button" aria-label={t('Start an event')} title={t('Start an event')} onClick={startEvent}>
+        <button type="button" aria-label={t('Start an event')} title={t('Start an event')} onClick={() => void startEvent()}>
           <Icon n="event" w={19} />
         </button>
         <button type="button" aria-label="Write a post" title="Write a post" onClick={compose}>
@@ -701,6 +713,8 @@ export function Profile({ mode }: { mode: 'me' | 'person' | 'star' }) {
     user = entry ? accountSlug(entry[0]) : handleOf(a);
   const bio = entry ? entry[1] : player ? s.me.bio || '' : who(s, a)[1];
   const posts = active ? s.posts.filter((p) => p.a === a || (player && p.shared)) : [];
+  const originalPosts = posts.filter((p) => p.a === a).length;
+  const isVerified = player && verifiedPlayer(s);
   const replies = active ? s.posts.filter((p) => p.replies.some(([id]) => id === a)) : [];
   const category = c ? groups[c[2]] : player ? '' : bio.split(' · ')[0];
   const file = c && commonsOn() ? c[4] : active && !player && a < 1000 ? npcFile(a) : '';
@@ -757,7 +771,7 @@ export function Profile({ mode }: { mode: 'me' | 'person' | 'star' }) {
         </div>
         <h2>
           {n}
-          {c && <Badge />}
+          {(c || isVerified) && <Badge />}
         </h2>
         <small dir="ltr">@{user}</small>
         <p className="profile-bio" dir="auto">
@@ -773,9 +787,10 @@ export function Profile({ mode }: { mode: 'me' | 'person' | 'star' }) {
             </span>
           )}
           <span>
-            <b>{posts.length}</b> posts
+            <b>{originalPosts.toLocaleString()}</b> {t(originalPosts === 1 ? 'post' : 'posts')}
           </span>
         </div>
+        {player && !isVerified && <small className="verification-hint">{t('Earn blue verification by gaining')} {verificationFollowers.toLocaleString()} {t('followers')}</small>}
         {c?.[0] === 'Cristiano Ronaldo' && prefs().photos === 'on' ? (
           <small>
             Photos by Anna Nessi ·{' '}

@@ -15,6 +15,7 @@ import {
   groups,
   hangout,
   happen,
+  hoursUntilTomorrow,
   heat,
   incident,
   level,
@@ -32,6 +33,7 @@ import {
   starStory,
   start,
   upgrade,
+  verifiedPlayer,
   who,
   celebs,
   due,
@@ -217,7 +219,7 @@ test('the world moves on its own: first messages, events and replies on posts', 
   expect(s.followers).toBe(f + 60);
   expect(o.xp).toBe(20);
   expect(o.story.length).toBeGreaterThan(20);
-  expect(s.notes[0][1]).toBe('posted about you');
+  expect(s.notes.some(([, text]) => text === 'posted about you')).toBe(false);
   expect(o.changes[0][1]).toBeLessThan(0);
   o = happen(s, {
     title: 'Leak',
@@ -227,7 +229,10 @@ test('the world moves on its own: first messages, events and replies on posts', 
     dm: [0, 'Call me now.'],
     changes: [[2, -4, 'Suspected of the leak.']],
   });
+  expect(s.posts.some((p) => p.text === 'Who leaked it?')).toBe(false);
+  advance(s, hoursUntilTomorrow(s), null, []);
   expect(s.posts[0].text).toBe('Who leaked it?');
+  expect(s.notes[0][1]).toBe('posted about you');
   expect(last(s.chat[0])[1]).toBe('Call me now.');
   expect(s.why[2]).toEqual([-4, 'Suspected of the leak.']);
   expect(o.story).toBe('Leak. Your deck leaked.');
@@ -274,8 +279,10 @@ test('added characters, chemistry and outside accounts', () => {
   const k = acct(s, 'Fame Drop');
   expect(k).toBe(1000);
   expect(who(s, k)[0]).toBe('Fame Drop');
-  expect(s.posts[0].a).toBe(k);
+  expect(s.posts[0].a).toBe(-1);
   expect(p.replies[0][0]).toBe(k);
+  advance(s, hoursUntilTomorrow(s), null, []);
+  expect(s.posts[0].a).toBe(k);
   expect(s.crowd.length).toBe(1);
 });
 
@@ -382,11 +389,47 @@ test('stars have a story photo that is not their avatar, and covers for every fi
 });
 
 test('the next-day wave writes 10 posts, 3-5 about the player, from different people', () => {
-  const s = preset({ name: 'Me', handle: 'me', bio: 'x' }, 0),
-    before = s.posts.length;
-  advance(s, 15, null, [], { kind: 'post', text: 'I got the Epstein files!!' });
+  const s = preset({ name: 'Me', handle: 'me', bio: 'x' }, 0);
+  publish(s, 'I got the Epstein files!!');
+  const before = s.posts.length;
+  advance(s, hoursUntilTomorrow(s), null, []);
   const fresh = s.posts.slice(0, s.posts.length - before);
   expect(fresh.length).toBe(10);
   expect(fresh.filter((p) => p.text.includes('@me')).length).toBe(5);
   expect(new Set(fresh.map((p) => p.a)).size).toBe(10);
+});
+
+test('rewritten event respects a custom answer and releases its posts once, even after reload', () => {
+  let s = world();
+  const before = s.posts.length;
+  const response = 'Cancel the interview and send the prize money to the youth club.';
+  const outcome = happen(s, { title: 'A live interview', story: 'The radio station invites you to their studio.', choice: response });
+  expect(outcome.story).toContain(response);
+  expect(outcome.story).toContain('The attention fades');
+  expect(s.posts).toHaveLength(before);
+  advance(s, 1, null, []);
+  expect(s.posts.some((p) => p.text.includes('youth club'))).toBe(false);
+  s = JSON.parse(JSON.stringify(s));
+  const hours = hoursUntilTomorrow(s);
+  advance(s, hours, null, []);
+  expect((s.time + 1080) % 1440).toBe(540);
+  expect(s.posts[0].text).toContain('youth club');
+  expect(s.scheduledReactions).toHaveLength(0);
+  expect(hoursUntilTomorrow(s)).toBe(24);
+  const count = s.posts.filter((p) => p.text === s.posts[0].text).length;
+  expect(count).toBe(1);
+  advance(s, 24, null, []);
+  expect(s.posts.filter((p) => p.text.includes('A live interview')).length).toBe(1);
+});
+
+test('player earns and keeps blue verification after gaining 10,000 followers', () => {
+  const s = upgrade({ ...world(), followers: 30_000, f0: 30_000 });
+  expect(verifiedPlayer(s)).toBe(false);
+  s.followers = 39_999;
+  expect(verifiedPlayer(s)).toBe(false);
+  s.followers = 40_000;
+  expect(verifiedPlayer(s)).toBe(true);
+  milestone(s);
+  s.followers = 39_999;
+  expect(verifiedPlayer(s)).toBe(true);
 });

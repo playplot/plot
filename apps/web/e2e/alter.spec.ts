@@ -76,7 +76,8 @@ test('a whole day, offline', async ({ page }) => {
   // A sudden event and a chosen answer.
   await go(page, '/');
   await page.locator('.rail-actions button').nth(1).click();
-  await sheet(page).locator('.option').first().click();
+  await sheet(page).locator('.event-choices .option').first().click();
+  await sheet(page).getByRole('button', { name: 'Send response' }).click();
   await expect(sheet(page).locator('.outcome')).toBeVisible();
   await sheet(page).locator('header button').click();
 
@@ -175,12 +176,67 @@ test('a new profile photo is positioned, saved and restorable', async ({ page })
   await expect(page.locator('.profile-top .face img')).toHaveCount(0);
 });
 
-test('an event answered in your own words', async ({ page }) => {
+test('reroll and rewrite an event, edit an answer, publish reactions tomorrow', async ({ page }) => {
   await join(page);
   await page.locator('.quick [aria-label="Start an event"]').click();
-  await expect(sheet(page).locator('.option').first()).toBeVisible();
-  await sheet(page).locator('#own').fill('I call a press conference and tell the truth');
-  await sheet(page).locator('#pick button.primary').click();
+  const event = sheet(page);
+  const first = await event.locator('#dialog-title').innerText();
+  await event.getByRole('button', { name: 'Reroll' }).click();
+  await expect(event.locator('#dialog-title')).not.toHaveText(first);
+  await event.getByRole('button', { name: 'Rewrite event' }).click();
+  await event.locator('#event-title').fill('A radio interview');
+  await event.locator('#event-story').fill('A producer invites you to explain your announcement live.');
+  await event.getByRole('button', { name: 'Update event' }).click();
+  await expect(event.locator('#dialog-title')).toHaveText('A radio interview');
+  const choices = event.locator('.event-choices button');
+  await expect(choices).toHaveCount(3);
+  const picked = await choices.first().innerText();
+  const before = await page.locator('#feed article').count();
+  await choices.first().click();
+  await expect(event.locator('#own')).toHaveValue(picked);
+  const custom = 'Cancel the interview and donate the appearance fee.';
+  await event.locator('#own').fill(custom);
+  await event.getByRole('button', { name: 'Send response' }).click();
+  await expect(event.locator('.outcome')).toContainText(custom);
+  await expect(page.locator('#feed article')).toHaveCount(before);
+  await event.locator('.nextday').click();
+  await expect(event.locator('.daycard')).toContainText('Day 2');
+  await event.locator('.primary.full').click();
+  await expect(page.locator('#feed article').first()).toContainText(custom);
+  await expect(page.locator('.day').filter({ hasText: 'Yesterday' })).toBeVisible();
+});
+
+test('profile totals and blue mentions match the actual actions', async ({ page }) => {
+  await join(page);
+  await go(page, '/explore');
+  await page.fill('#search', 'Cristiano Ronaldo');
+  await page.locator('#stars .account', { hasText: 'Cristiano Ronaldo' }).locator('.follow').click();
+  await go(page, '/profile');
+  const counts = page.locator('.profile-counts b');
+  await expect(counts.nth(1)).toHaveText('1');
+  await expect(counts.nth(2)).toHaveText('0');
+
+  await go(page, '/');
+  await page.click('.quick .grow');
+  await page.fill('#publish textarea', '@cristiano.ronaldo did you see our training session?');
+  await page.click('#publish button.primary');
   await expect(sheet(page).locator('.outcome')).toBeVisible();
-  await expect(sheet(page).locator('.nextday')).toBeVisible();
+  await sheet(page).getByRole('button', { name: 'Close' }).click();
+  const playerPost = page.locator('#feed article').first();
+  await expect(playerPost.locator('.mention').first()).toHaveCSS('color', 'rgb(102, 186, 255)');
+  const displayedReplies = Number(await playerPost.locator('.reply').innerText());
+  expect(displayedReplies).toBeGreaterThan(0);
+  await playerPost.locator('.reply').click();
+  await expect(page.locator('.thread .comment')).toHaveCount(displayedReplies);
+
+  await go(page, '/profile');
+  await expect(counts.nth(2)).toHaveText('1');
+  await expect(page.locator('.profile h2 .verified')).toHaveCount(0);
+  await page.evaluate(() => {
+    const slot = JSON.parse(localStorage.getItem('alter.afterhours.1')!);
+    slot.s.followers = slot.s.f0 + 10000;
+    localStorage.setItem('alter.afterhours.1', JSON.stringify(slot));
+  });
+  await page.reload();
+  await expect(page.locator('.profile h2 .verified')).toBeVisible();
 });

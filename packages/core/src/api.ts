@@ -30,9 +30,9 @@ export const requests = {
     trust,
     posts,
     world,
-    about: z.object({ kind: z.string().max(40), text, heat: z.number().optional() }).optional(),
+    about: z.object({ kind: z.string().max(40), text, heat: z.number().optional(), response: text.optional() }).optional(),
   }),
-  event: z.object({ me, trust, followers: z.number(), posts, world }),
+  event: z.object({ me, trust, followers: z.number(), posts, world, exclude: text.optional(), draft: z.object({ title: text, story: text }).optional() }),
   resolve: z.object({
     event: z.object({ title: text, story: text }),
     choice: text,

@@ -11,6 +11,7 @@ import {
   example,
   hangout,
   happen,
+  hoursUntilTomorrow,
   incident,
   isState,
   migrateSlot,
@@ -19,24 +20,24 @@ import {
   publish,
   relevant,
   short,
+  scheduledBy,
   today,
   who,
   worldPayload as wd,
   type Celeb,
   type Id,
   type Me,
-  type Moment,
   type Outcome,
   type Slot,
   type State,
   type WorldSpec,
 } from '@alter/core';
 import { claude, recent, thread } from './api';
-import { begin, checkpoint, commit, importSlots, say, useStore, world } from './store';
+import { begin, checkpoint, commit, importSlots, say, useStore, world, type Pending } from './store';
 import { nav } from './nav';
 import { showOutcome, revealDay, showEvent } from './sheets';
 
-export const clock = (s: State = world()) => {
+export const clock = (s: Pick<State, 'time'> = world()) => {
   const m = s.time + 1080;
   return (
     'Day ' +
@@ -64,7 +65,7 @@ export async function publishPost(text: string, img: string | null) {
     }),
     'Posting…',
   );
-  if (ai === undefined) return;
+  if (ai === undefined || useStore.getState().slot.s !== w) return;
   checkpoint();
   const p = publish(w, text, ai || undefined);
   if (img) p.img = img;
@@ -121,7 +122,7 @@ export async function replyToPost(id: number, text: string) {
     const r = await claude(
       'reply',
       () => ({ post: [p.a, p.text], thread: thread(w, p.replies), text, me: w.me, trust: w.trust, world: wd(w, keep) }),
-      useStore.getState().aiOn ? who(w, p.a)[0] + ' is typing…' : '',
+      useStore.getState().aiOn ? (p.a === -1 ? 'People are replying…' : who(w, p.a)[0] + ' is typing…') : '',
     );
     if (r === undefined) return;
     comment(w, id, text, r?.replies);
@@ -142,22 +143,45 @@ export async function suggest(k: number): Promise<string | undefined> {
   return r?.text || example(q);
 }
 
-export async function startEvent() {
+export async function startEvent(previous?: Pending) {
   const w = world();
   const e = await claude(
     'event',
-    () => ({ me: w.me, trust: w.trust, followers: w.followers, posts: recent(w, 20), world: wd(w, relevant(w)) }),
-    'Something is happening…',
+    () => ({
+      me: w.me, trust: w.trust, followers: w.followers, posts: recent(w, 20),
+      world: wd(w, relevant(w)), exclude: previous?.title,
+    }),
+    'Finding a new event…',
   );
-  if (e === undefined) return;
-  set({ pending: e || incident(w) });
+  if (e === undefined || useStore.getState().slot.s !== w) return;
+  let next = e && e.title.toLowerCase() !== previous?.title.toLowerCase() ? e : incident(w);
+  if (next.title === previous?.title) next = incident(w);
+  set({ pending: next });
   commit();
   showEvent();
 }
 
-export async function answerEvent(choice: string, k: number) {
-  const e = useStore.getState().pending,
-    w = world();
+export async function rewriteEvent(title: string, story: string) {
+  const w = world();
+  const e = await claude('event', () => ({
+    me: w.me, trust: w.trust, followers: w.followers, posts: recent(w, 20),
+    world: wd(w, relevant(w, title + ' ' + story)), draft: { title, story },
+  }), 'Updating the response options…');
+  if (e === undefined || useStore.getState().slot.s !== w) return;
+  set({ pending: {
+    title, story,
+    choices: e?.choices || [
+      'Ask what happened before I react',
+      'Explain my side publicly',
+      'Step away and revisit it tomorrow',
+    ],
+  } });
+  showEvent();
+}
+
+export async function answerEvent(choice: string) {
+  const e = useStore.getState().pending;
+  const w = world();
   if (!e || !choice) return;
   const r = await claude(
     'resolve',
@@ -172,10 +196,10 @@ export async function answerEvent(choice: string, k: number) {
     }),
     'People are reacting…',
   );
-  if (r === undefined) return;
+  if (r === undefined || useStore.getState().slot.s !== w) return;
   set({ pending: null });
   checkpoint();
-  const o = happen(w, r || { title: e.title, story: e.story, k: k < 3 ? k : 0 });
+  const o = happen(w, { ...(r || { title: e.title, story: e.story }), choice });
   commit();
   nav('/');
   showOutcome(o, 'event');
@@ -203,22 +227,25 @@ async function runPlans(w: State) {
     'Your plan is happening…',
   ).then((r) => {
     checkpoint();
-    const o = happen(w, r || hangout(w, p));
+    const o = happen(w, r || hangout(w, p), true);
     commit();
     showOutcome(o, 'plan');
   });
   return true;
 }
 
-export async function advanceBy(hours: number, about?: Moment | null) {
+export async function advanceBy(hours: number, reveal = false) {
   const w = world();
+  const dueReactions = scheduledBy(w, hours);
+  const about = dueReactions.at(-1)?.moment;
+  const queued = dueReactions.reduce((n, reaction) => n + reaction.posts.length, 0);
   const r = await claude(
     'life',
     () => ({
       hours,
-      count: about ? 10 : postsFor(hours),
+      count: about ? Math.max(0, 10 - queued) : postsFor(hours),
       about: about || undefined,
-      clock: clock(w),
+      clock: clock({ time: w.time + Math.round(hours * 60) }),
       me: w.me,
       trust: w.trust,
       posts: recent(w, 20),
@@ -231,26 +258,25 @@ export async function advanceBy(hours: number, about?: Moment | null) {
     }),
     'Time passes…',
   );
-  if (r === undefined) return;
+  if (r === undefined || useStore.getState().slot.s !== w) return;
   if (Array.isArray(r?.stories) && r.stories.length) {
     (w.stories ??= []).unshift(
-      ...r.stories.map(([a, x]): [Id, string, number] => [a, String(x).slice(0, 120), w.time]),
+      ...r.stories.map(([a, x]): [Id, string, number] => [a, String(x).slice(0, 120), w.time + hours * 60]),
     );
     w.stories.length = Math.min(w.stories.length, 30);
   }
   const before = w.posts.length;
-  advance(w, hours, r?.posts, r?.dms, about || undefined);
+  advance(w, hours, r?.posts, r?.dms);
   commit();
   nav('/');
-  if (about) revealDay(w.posts.length - before);
-  else if (!(await runPlans(w))) say(clock(w));
+  const planned = await runPlans(w);
+  if (reveal && !planned) revealDay(w.posts.length - before);
+  else if (!planned) say(clock(w));
 }
 
 /** "See tomorrow's reactions": jump to 9 AM next day and let the world react to what just happened. */
 export function nextDay() {
-  const s = world(),
-    m = (s.time + 1080) % 1440;
-  return advanceBy(((540 - m + 1440) % 1440 || 1440) / 60, useStore.getState().lastMoment);
+  return advanceBy(hoursUntilTomorrow(world()), true);
 }
 
 export function undo() {

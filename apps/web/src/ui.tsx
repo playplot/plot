@@ -1,7 +1,7 @@
 // Small building blocks shared by every screen, ported from the old string helpers (icon, ava, pic, row, …).
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router';
-import { animate } from 'motion/react';
+import { animate, useReducedMotion } from 'motion/react';
 import { accountHandle, mentionTokens, resolvedMentions, who, type Id } from '@alter/core';
 import { photoOf, starOf } from './photos';
 import { closeSheet, commit, open, world } from './store';
@@ -49,12 +49,12 @@ export const Icon = ({ n, w = 21 }: { n: IconName; w?: number }) => (
 );
 
 export const Logo = () => (
-  <div className="logo">
+  <span className="logo">
     <svg aria-hidden="true" width="31" height="29" viewBox="0 0 32 30">
       <path fill="currentColor" d="M0 28L14 2H20L7 28ZM17 13L21 6L32 28H14L17 22H22Z" />
     </svg>
     ALTER
-  </div>
+  </span>
 );
 
 export const num = (n: number) => Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(n);
@@ -68,14 +68,21 @@ export const Signed = ({ v }: { v: number }) => <span className={v < 0 ? 'down' 
 /** A number that counts to its new value (followers after a post). Instant for reduced motion via MotionConfig. */
 export function Count({ n }: { n: number }) {
   const [shown, setShown] = useState(n);
+  const reduce = useReducedMotion();
   const from = useRef(n);
   useEffect(() => {
+    if (reduce) {
+      from.current = n;
+      return;
+    }
     if (from.current === n) return;
-    const c = animate(from.current, n, { duration: 0.8, ease: 'easeOut', onUpdate: (x) => setShown(Math.round(x)) });
-    from.current = n;
+    const c = animate(from.current, n, { duration: 0.26, ease: 'easeOut', onUpdate: (x) => {
+      from.current = Math.round(x);
+      setShown(from.current);
+    } });
     return () => c.stop();
-  }, [n]);
-  return <>{num(shown)}</>;
+  }, [n, reduce]);
+  return <>{num(reduce ? n : shown)}</>;
 }
 
 /** A plain letter avatar with the photo on top when there is one; a broken photo just disappears. */

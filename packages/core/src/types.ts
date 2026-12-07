@@ -9,6 +9,7 @@ export type NewPerson = [name: string, bio: string, post: string, trust?: number
 /** Who said what. Claude may name an outside account by string; acct() turns it into an id. */
 export type Reply = [a: Id, text: string];
 export type RawReply = [a: Id | string, text: string];
+export type RawPost = [a: Id | string, text: string, replies: RawReply[]];
 export type NoteKind = 'post' | 'person' | 'chat';
 /** [who, what they did, kind of link, link id] */
 export type Note = [a: Id, text: string, kind: NoteKind, id: number];
@@ -96,6 +97,7 @@ export interface State {
   fol: Record<number, number>;
   events: number;
   rolls?: number;
+  scheduledReactions?: { day: number; moment: Moment; posts: RawPost[] }[];
   /** The Commons photo each made-up person was given, so nobody shares one. */
   avatarFile?: Record<number, string>;
 }
@@ -131,8 +133,9 @@ export interface EventResult {
   title: string;
   story: string;
   k?: number;
+  choice?: string;
   followers?: number;
-  posts?: [Id | string, string, RawReply[]][];
+  posts?: RawPost[];
   dm?: Reply | null;
   changes?: Change[];
 }
@@ -142,4 +145,5 @@ export interface Moment {
   kind: 'post' | 'event' | 'milestone' | string;
   text: string;
   heat?: number;
+  response?: string;
 }

@@ -2,7 +2,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { motion } from 'motion/react';
 import { chemistry, close as closest, plan, today, who, type Id, type Outcome, type State } from '@alter/core';
-import { closeSheet, commit, open, prefs, say, setPrefs, useStore, world } from './store';
+import { closeSheet, commit, open, prefs, say, setPrefs, useStore, world, type Pending } from './store';
 import {
   advanceBy,
   answerEvent,
@@ -12,6 +12,7 @@ import {
   importSave,
   nextDay,
   publishPost,
+  rewriteEvent,
   startEvent,
   suggest,
   undo,
@@ -37,7 +38,7 @@ export function SheetHost() {
       ours.current = true;
       d.close();
     }
-    d.querySelector<HTMLElement>('textarea, #sreply input')?.focus();
+    if (sheet?.kind !== 'event-sheet') d.querySelector<HTMLElement>('textarea, #sreply input')?.focus();
   }, [sheet]);
   const drawer = sheet?.kind === 'drawer';
   const x0 = useRef(0);
@@ -107,22 +108,12 @@ export function OutcomeBody({ o }: { o: Outcome }) {
 }
 
 export function showOutcome(o: Outcome, what: 'post' | 'event' | 'plan' = 'post') {
-  const s = world(),
-    mine = s.posts.find((p) => p.a === -1);
-  const r = o as Outcome & { title?: string };
-  useStore.setState({
-    lastMoment: {
-      kind: what,
-      text: what === 'post' ? mine?.text || '' : (r.title ? r.title + '. ' : '') + (o.story || ''),
-      heat: what === 'post' ? mine?.heat : 7,
-    },
-  });
   open(
     'Outcome',
     <>
       <OutcomeBody o={o} />
       <SheetButton className="primary full nextday" onClick={nextDay}>
-        See tomorrow’s reactions <Icon n="arrow" w={18} />
+        {t('See tomorrow’s reactions')} <Icon n="arrow" w={18} />
       </SheetButton>
       {useStore.getState().slot.undo && (
         <SheetButton onClick={undo}>
@@ -141,9 +132,9 @@ export function revealDay(n: number) {
     <>
       <motion.div
         className="daycard"
-        initial={{ rotateX: -90, opacity: 0 }}
-        animate={{ rotateX: 0, opacity: 1 }}
-        transition={{ type: 'spring', stiffness: 220, damping: 18 }}
+        initial={{ y: 12, scale: 0.98, opacity: 0 }}
+        animate={{ y: 0, scale: 1, opacity: 1 }}
+        transition={{ duration: 0.28, ease: [0.2, 0.8, 0.2, 1] }}
       >
         <small>A new day</small>
         <h2>Day {today(world())}</h2>
@@ -157,39 +148,66 @@ export function revealDay(n: number) {
   );
 }
 
-/** The event the player must answer: its choices, a free answer, or something else entirely. */
+/** Choose a suggested response, revise it, or write one from scratch. */
 export function showEvent() {
-  const e = useStore.getState().pending;
-  if (!e) return;
-  open(e.title, <EventBody story={e.story} choices={e.choices} />);
+  const event = useStore.getState().pending;
+  if (event) open(event.title, <EventBody key={JSON.stringify(event)} event={event} />, 'event-sheet');
 }
-function EventBody({ story, choices }: { story: string; choices: string[] }) {
-  const [own, setOwn] = useState('');
+function EventBody({ event }: { event: Pending }) {
+  const [choice, setChoice] = useState<number | null>(null);
+  const [answer, setAnswer] = useState('');
+  const [editing, setEditing] = useState(false);
+  const [title, setTitle] = useState(event.title);
+  const [story, setStory] = useState(event.story);
+  const busy = useStore((s) => s.busy);
   return (
     <>
-      <p>{story}</p>
-      {choices.map((c, k) => (
-        <SheetButton key={k} onClick={() => answerEvent(c, k)}>
-          {c}
-          <Icon n="arrow" w={17} />
-        </SheetButton>
-      ))}
-      <form
-        id="pick"
-        onSubmit={(e) => {
+      <div className="event-heading">
+        <span>{t('Situation')}</span>
+        <div className="event-tools">
+          <button type="button" disabled={busy} onClick={() => void startEvent(event)}>
+            <Icon n="rewind" w={16} /> {t('Reroll')}
+          </button>
+          <button type="button" disabled={busy} aria-expanded={editing} onClick={() => setEditing(!editing)}>
+            <Icon n="edit" w={16} /> {t('Rewrite event')}
+          </button>
+        </div>
+      </div>
+      {editing ? (
+        <form className="event-editor" onSubmit={(e) => {
           e.preventDefault();
-          if (!own.trim()) return;
-          closeSheet();
-          void answerEvent(own.trim(), 3);
-        }}
-      >
-        <label htmlFor="own">{t('Write my own response')}</label>
-        <textarea id="own" required maxLength={300} dir="auto" value={own} onChange={(e) => setOwn(e.target.value)} />
-        <button className="primary full">{t('Respond')}</button>
-      </form>
-      <SheetButton onClick={startEvent}>
-        <Icon n="rewind" /> {t('Something else')}
-      </SheetButton>
+          if (title.trim() && story.trim()) void rewriteEvent(title.trim(), story.trim());
+        }}>
+          <label htmlFor="event-title">{t('Event title')}</label>
+          <input id="event-title" value={title} maxLength={90} required onChange={(e) => setTitle(e.target.value)} />
+          <label htmlFor="event-story">{t('What happens?')}</label>
+          <textarea id="event-story" dir="auto" value={story} maxLength={500} required onChange={(e) => setStory(e.target.value)} />
+          <button type="submit" className="primary full" disabled={busy}>{t('Update event')}</button>
+        </form>
+      ) : (
+        <>
+          <p className="event-story" dir="auto">{event.story}</p>
+          <div className="event-choices" role="group" aria-label={t('Suggested answers')}>
+            {event.choices.map((text, i) => (
+              <button type="button" className="option" key={i} aria-pressed={choice === i} disabled={busy} onClick={() => {
+                setChoice(i);
+                setAnswer(text);
+              }}>
+                <span>{text}</span>
+                <Icon n={choice === i ? 'check' : 'arrow'} w={17} />
+              </button>
+            ))}
+          </div>
+          <form id="pick" onSubmit={(e) => {
+            e.preventDefault();
+            if (answer.trim()) void answerEvent(answer.trim());
+          }}>
+            <label htmlFor="own">{t(choice === null ? 'Write my own response' : 'Your response')}</label>
+            <textarea id="own" required maxLength={300} dir="auto" value={answer} placeholder={t('Choose an answer above or write your own')} onChange={(e) => setAnswer(e.target.value)} />
+            <button type="submit" className="primary full" disabled={busy || !answer.trim()}>{t('Send response')}</button>
+          </form>
+        </>
+      )}
     </>
   );
 }

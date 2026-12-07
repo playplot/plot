@@ -41,3 +41,9 @@ On 2026-12-07 Milestone 10 was checked. 18 engine tests and the DOM flow pass (n
 - `npm test` core 19, server 7; `npm run typecheck`, `npm run lint`, `npm run build`: clean after regenerating the lockfile.
 - `npm audit`: 0 vulnerabilities (a `glob` override to 15.0.2 for workbox-build; the PWA still precaches 9 files).
 - `npm run dev -w @alter/server` (`tsx watch`) restarts on edits again and answered `/api/status`.
+
+## Gameplay polish review (2026-12-07)
+
+- Chrome and Playwright passed all 17 checks on a fresh save, including 12 widths, the post and story loops, event reroll and rewrite, editing a suggested answer, the next-day feed, exact reply and profile totals, blue mentions, and the player verification threshold.
+- The core and server suites passed 29 tests. These cover save and reload of scheduled follow-ups, meaningful offline event results, a next-day 9 AM transition, verification earned by gaining 10,000 followers, and a mocked Claude rewrite.
+- The hosted and standalone builds passed. The standalone bundle passed a credential-pattern scan. The review used an isolated test origin and made zero paid Claude calls. The Chrome suite used a temporary preview with Vite's command lock bypassed to keep the review preview online.

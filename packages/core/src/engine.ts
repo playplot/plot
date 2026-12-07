@@ -28,6 +28,7 @@ import type {
   Post,
   PostAI,
   Quest,
+  RawPost,
   RawReply,
   Reply,
   State,
@@ -41,6 +42,10 @@ export const example = (q: string) => examples[q] || 'Big things are coming. Can
 /** Level every 100 XP; the main goal completes at 1000 XP. */
 export const level = (s: State) => 1 + Math.floor(s.xp / 100);
 export const goalPct = (s: State) => Math.min(100, Math.floor(s.xp / 10));
+export const verificationFollowers = 10_000;
+export const verificationMilestone = 'Gain 10,000 followers for verification';
+const earnedVerification = (s: State) => s.followers - (s.f0 ?? s.followers) >= verificationFollowers;
+export const verifiedPlayer = (s: State) => earnedVerification(s) || (s.miles || []).includes(verificationMilestone);
 
 /** Older saves have no progress fields; fill them in without touching anything else. */
 export function upgrade(raw: Partial<State>): State {
@@ -180,7 +185,7 @@ function seedHistory(s: State, a: Id, c?: Celeb) {
 /** What someone posts about a moment of the player's, in their own stance: news reports it, rivals mock it, friends back it, strangers gossip. */
 export function aboutYou(s: State, a: Id, m: Moment): string {
   const [n, bio] = who(s, a),
-    q = '“' + String(m.text).replace(/\s+/g, ' ').trim().slice(0, 70) + '”',
+    q = '“' + short(String(m.response || m.text).replace(/\s+/g, ' ').trim(), 85) + '”',
     at = '@' + accountHandle(s, -1),
     t = s.trust[a] ?? 0,
     rival = /rival|enemy|ex/i.test(s.chem?.[a] || ''),
@@ -389,6 +394,7 @@ function judge(t: string, hot: boolean, kind: boolean, work: boolean): Partial<S
 
 /** Milestones: [task, done when, XP]. Checked after every action; each pays once. */
 export const milestones: [string, (s: State) => boolean, number][] = [
+  [verificationMilestone, earnedVerification, 80],
   ['Follow 3 people', (s) => s.following.length >= 3, 15],
   ['Make your first post', (s) => s.posts.some((p) => p.a === -1), 20],
   ['Get your first reply', (s) => s.posts.some((p) => p.a === -1 && p.replies.some(([a]) => a !== -1)), 20],
@@ -415,7 +421,15 @@ export function milestone(s: State): [string, number][] {
 }
 
 /** Plans for a later day: [day, what, people]. They happen when that day arrives. */
-export const today = (s: State) => 1 + Math.floor((s.time + 1080) / 1440);
+export const dayAt = (time: number) => 1 + Math.floor((time + 1080) / 1440);
+export const today = (s: State) => dayAt(s.time);
+export const hoursUntilTomorrow = (s: State) => (1440 + 540 - ((s.time + 1080) % 1440)) / 60;
+export const scheduledBy = (s: State, hours: number) =>
+  (s.scheduledReactions || []).filter(({ day }) => day <= dayAt(s.time + Math.round(hours * 60)));
+
+function scheduleReactions(s: State, moment: Moment, posts: RawPost[] = []) {
+  (s.scheduledReactions ??= []).push({ day: today(s) + 1, moment, posts });
+}
 export function plan(s: State, day: number, what: string, people: Id[]) {
   upgrade(s);
   s.plans.push([day, what, people.slice(0, 4)]);
@@ -477,14 +491,14 @@ export function spread(s: State, p: Post, h = heat(p.text)): Post {
   return Object.assign(p, reach(fans(s, p.a), h, p.id), { heat: h });
 }
 
-export function add(s: State, a: Id | string, text: string, likes = 0, replies: RawReply[] = []): Post {
+export function add(s: State, a: Id | string, text: string, likes = 0, replies: RawReply[] = [], time = s.time): Post {
   const p: Post = {
     id: s.seq++,
     a: acct(s, a),
     text,
     likes,
     replies: replies.map(([x, t]): Reply => [acct(s, x), t]),
-    time: s.time,
+    time,
     shares: 0,
   };
   spread(s, p);
@@ -504,9 +518,11 @@ export function publish(s: State, t: string, ai?: PostAI | null): Post {
     work = /contract|launch|team|company/i.test(t),
     q = t.includes('?');
   const n = castOf(s).length;
-  const usual = s.cast ? [s.seq % n] : hot ? [2, 3] : kind ? [0, 1] : work ? [4, 2] : [q ? 1 : 5];
+  const usual = s.cast
+    ? Array.from({ length: Math.min(n, Math.max(1, Math.floor(heat(t) / 2))) }, (_, i) => (s.seq + i) % n)
+    : hot ? [2, 3] : kind ? [0, 1] : work ? [4, 2] : [q ? 1 : 5];
   const given = (ai?.reactions || []).filter(([a]) => !(s.blocked as (Id | string)[]).includes(a));
-  const targets = addressed(s, t).slice(0, 6);
+  const targets = addressed(s, t).slice(0, 10);
   const responses: RawReply[] = (targets.length ? targets : given.length ? [] : usual)
     .filter((a) => !s.blocked.includes(a))
     .map(
@@ -516,7 +532,7 @@ export function publish(s: State, t: string, ai?: PostAI | null): Post {
           targets.length ? mentionPlayer(s, answerText(s, a, t, 'post')) : answerText(s, a, t, 'post'),
         ],
     );
-  responses.push(...given.filter(([a]) => !(targets as (Id | string)[]).includes(a)).slice(0, 6 - responses.length));
+  responses.push(...given.filter(([a]) => !(targets as (Id | string)[]).includes(a)).slice(0, 10 - responses.length));
   const p = add(s, -1, t, 0, responses);
   if (Number.isFinite(ai?.heat)) spread(s, p, Math.max(0, Math.min(10, Math.round(ai!.heat!))));
   for (const [a] of p.replies) note(s, a, 'replied to your post', 'post', p.id);
@@ -574,11 +590,7 @@ export function publish(s: State, t: string, ai?: PostAI | null): Post {
     if (hot) dm(s, 0, 'I saw “' + short(t) + '”. Who upset you? This stays between us.');
     else if (!s.posts.slice(1).some((x) => x.a === -1)) dm(s, 0, 'Saw your first post. How are you holding up after the deal?');
   }
-  // Others post about you when it is big enough (Claude decides; news and fan pages included).
-  for (const [a, x] of ai?.buzz || []) {
-    const b = add(s, a, x, Math.round(s.followers * 0.01) + 20);
-    note(s, b.a, 'posted about you', 'post', b.id);
-  }
+  scheduleReactions(s, { kind: 'post', text: t, heat: p.heat }, (ai?.buzz || []).map(([a, text]) => [a, text, []]));
   s.followers += f;
   return p;
 }
@@ -677,38 +689,45 @@ export const postsFor = (h: number) => Math.min(6, Math.max(1, Math.round(h / 3)
 /** Closest people first; the player (-1) never appears here. */
 export const close = (s: State) => castOf(s).map((_, i) => i).sort((a, b) => s.trust[b] - s.trust[a]);
 
-/**
- * Time passes. world = Claude's posts [[a,text,replies]]; scripted otherwise.
- * dms = characters who message the player first; offline one friend does after 3+ hours.
- * about = the moment a next-day wave reacts to: 10 posts, 3-5 of them about the player.
- */
-export function advance(
-  s: State,
-  h: number,
-  world?: [Id | string, string, RawReply[]][] | null,
-  dms?: Reply[] | null,
-  about?: Moment | null,
-) {
-  s.time += h * 60;
-  if (world?.length) for (const [a, text, replies] of world) add(s, a, text, 12 + ((s.seq * 37) % 300), replies);
-  else {
-    const n = castOf(s).length,
-      total = about ? 10 : postsFor(h),
-      mine = about ? ((about.heat ?? heat(about.text)) >= 6 ? 5 : 3) : 0,
-      used = new Set<number>();
-    for (let k = 0; k < total; k++) {
+/** Time passes. Public follow-ups are released on their scheduled simulated day. */
+export function advance(s: State, h: number, world?: RawPost[] | null, dms?: Reply[] | null) {
+  const scheduled = scheduledBy(s, h);
+  s.time += Math.round(h * 60);
+  if (scheduled.length) s.scheduledReactions = s.scheduledReactions!.filter(({ day }) => day > today(s));
+  const moment = scheduled.at(-1)?.moment;
+  const queued = scheduled.flatMap(({ day, posts }) => posts.map((post) => ({ day, post })));
+  const total = moment ? Math.max(0, 10 - queued.length) : postsFor(h);
+  const draft: RawPost[] = world?.slice(0, moment ? total : world.length) || [];
+  const n = castOf(s).length;
+  if (n && (!draft.length || moment)) {
+    const seen = new Set([...draft.map(([a]) => a), ...queued.map(({ post: [a] }) => a)]);
+    const tagsPlayer = (text: string) => [...resolvedMentions(s, text).values()].includes(-1);
+    const targets = scheduled.slice(-5).reverse();
+    const desired = moment ? Math.max(targets.length, (moment.heat ?? heat(moment.text)) >= 6 ? 5 : 3) : 0;
+    const need = Math.max(0, Math.min(total, desired - queued.length - draft.filter(([, text]) => tagsPlayer(text)).length));
+    for (let k = 0, given = draft.length; k < total - given; k++) {
       let a = (s.seq * 7 + 3 + k * 5) % n;
-      for (let j = 0; used.has(a) && j < n; j++) a = (a + 1) % n;
-      used.add(a);
-      const text =
-        k < mine
-          ? aboutYou(s, a, about!)
-          : s.cast || !dubaiSecond[a]
-            ? plain[(s.seq + k) % plain.length]
-            : dubaiSecond[a] + ' ' + ['#Dubai', '#AfterHours', '#CityLife'][s.seq % 3];
-      add(s, a, text, 0, k < mine ? [] : [[(a + 1) % n, 'Just saw this. Call me?']]);
+      for (let j = 0; seen.has(a) && j < n; j++) a = (a + 1) % n;
+      seen.add(a);
+      const topic = k < need ? targets[k % targets.length].moment : null;
+      const text = topic ? aboutYou(s, a, topic)
+        : s.cast || !dubaiSecond[a]
+          ? plain[(s.seq + k) % plain.length]
+          : dubaiSecond[a] + ' ' + ['#Dubai', '#AfterHours', '#CityLife'][(s.seq + k) % 3];
+      draft.push([a, text, topic ? [] : [[(a + 1) % n, 'Just saw this. Call me?']]]);
     }
   }
+  if (moment) {
+    draft.sort((a, b) => Number(a[1].toLowerCase().includes('@' + s.me.handle.toLowerCase())) -
+      Number(b[1].toLowerCase().includes('@' + s.me.handle.toLowerCase())));
+  }
+  for (const [a, text, replies] of draft) add(s, a, text, 0, replies);
+  for (const { day, post: [a, text, replies] } of queued) {
+    const time = Math.min(s.time, (day - 1) * 1440 - 1080 + 540);
+    const p = add(s, a, text, 0, replies, day === today(s) ? s.time : time);
+    note(s, p.a, 'posted about you', 'post', p.id);
+  }
+  if (queued.some(({ day }) => day < today(s))) s.posts.sort((a, b) => b.time - a.time);
   if (h >= 24) for (const a of [...(s.blocked || [])]) bond(s, a, 4, 'Cooled off a little.');
   if (dms) for (const [a, t] of dms) dm(s, a, t);
   else if (h >= 3) {
@@ -724,38 +743,47 @@ export function incident(s: State) {
   return { title, story, choices: ['Address it head-on', 'Laugh it off in public', 'Say nothing and let it pass'] };
 }
 
-/** What happened after the player answered: Claude's result, or { title, story, k } offline. */
-export function happen(s: State, e: EventResult) {
+/** What happened after the player answered. Public reactions are delivered tomorrow. */
+export function happen(s: State, e: EventResult, immediate = false) {
   upgrade(s);
-  const n = castOf(s).length;
-  if (!e?.posts) {
-    const i = dramas.findIndex((d) => d[0] === e?.title),
-      [title, story, msg] = dramas[i < 0 ? s.seq % dramas.length : i],
-      k = e?.k ?? 0,
-      a = (s.seq * 5 + 1) % n,
-      b = close(s).find((x) => x !== a)!;
+  const response = e.choice?.trim();
+  if (!e.posts) {
+    const original = dramas.find(([title]) => title === e.title);
+    const k = e.k ?? (/\b(cancel|decline|leave|walk away|step away|ignore|stay quiet|say nothing)\b/i.test(response || '') ? 2
+      : /\b(laugh|joke|meme|tease)\b/i.test(response || '') ? 1
+      : /\b(ask|clarify|check|investigate|verify)\b/i.test(response || '') ? 3 : 0);
+    const story = e.story || original?.[1] || 'Your circle is waiting to see what you’ll do.';
+    const consequences = ['Your response gets people talking.', 'The tension eases as people pick up on the joke.', 'The attention fades as you step back.', 'People hold off on taking sides while you ask for more details.'];
+    const a = (s.seq * 5 + 1) % castOf(s).length;
+    const b = close(s).find((x) => x !== a);
+    const responseText = response ? ' You chose: “' + response + '” ' : ' ' + ['You face it directly.', 'You laugh it off.', 'You stay quiet.'][k] + ' ';
+    const followUp = response
+      ? mentionPlayer(s, 'responded to “' + e.title + '”: “' + short(response, 120) + '” ' + consequences[k])
+      : mentionPlayer(s, 'was at the centre of “' + e.title + '”. ' + consequences[k]);
+    const context = e.story && e.story !== original?.[1] ? ' ' + short(e.story, 140) : '';
     e = {
-      title,
-      story: story + ' ' + ['You face it directly.', 'You laugh it off.', 'You stay quiet.'][k],
-      followers: [60, 30, 5][k],
-      posts: [[a, story, [[b, 'Wait, what?']]]],
-      dm: [b, msg],
-      changes: [[a, [-2, 1, -1][k], ['Did not like being called out.', 'Laughed along with you.', 'Read your silence as guilt.'][k]]],
+      title: e.title,
+      story: story + responseText + consequences[k],
+      followers: [60, 30, 5, 14][k],
+      posts: Number.isInteger(a) ? [[a, followUp + context, []]] : [],
+      dm: b === undefined ? null : [b, response ? 'I heard about “' + short(response, 85) + '”. How are you feeling?' : original?.[2] || 'How are you holding up?'],
+      changes: Number.isInteger(a) ? [[a, [-2, 1, -1, 2][k], ['Had mixed feelings about your public response.', 'Laughed along with you.', 'Took your silence as distance.', 'Respected that you asked for more details.'][k]]] : [],
     };
   }
-  let first: Post | undefined;
-  for (const [a, t, r] of e.posts!) {
-    const q = add(s, a, t, 40 + ((s.seq * 29) % 400), r);
-    first ??= q;
-  }
+  const story = e.title + '. ' + e.story;
+  if (immediate) {
+    for (const [a, text, replies] of e.posts!) {
+      const p = add(s, a, text, 0, replies);
+      note(s, p.a, 'posted about you', 'post', p.id);
+    }
+  } else scheduleReactions(s, { kind: 'event', text: e.title, response, heat: 7 }, e.posts);
   if (e.dm) dm(s, e.dm[0], e.dm[1]);
   for (const [a, v, r] of e.changes || []) bond(s, a, v, r);
   s.followers += e.followers || 0;
   s.xp += 20;
   s.log.push(e.title);
   s.events = (s.events || 0) + 1;
-  if (first) note(s, first.a, 'posted about you', 'post', first.id);
-  return { f: e.followers || 0, xp: 20, changes: e.changes || [], done: [] as Quest[], story: e.title + '. ' + e.story };
+  return { f: e.followers || 0, xp: 20, changes: e.changes || [], done: [] as Quest[], story };
 }
 
 /** The player replies to a post. ai = Claude's replies [[a,text]]; the author (and anyone tagged) answers otherwise. */
@@ -766,7 +794,8 @@ export function comment(s: State, id: number, t: string, ai?: RawReply[] | null)
   if (p.a >= 0) bond(s, p.a, 2);
   const responses: RawReply[] = (ai || []).slice();
   const tagged = addressed(s, t);
-  const targets = [...new Set([p.a, ...tagged])].filter((a) => a >= 0 && !s.blocked?.includes(a));
+  const previous = p.a === -1 && !tagged.length ? p.replies.findLast(([a]) => a >= 0)?.[0] : undefined;
+  const targets = [...new Set([previous ?? p.a, ...tagged])].filter((a) => a >= 0 && !s.blocked?.includes(a));
   for (const a of targets.slice(0, 6))
     if (!responses.some(([x]) => x === a)) {
       const text = answerText(s, a, t, 'reply', p.text);

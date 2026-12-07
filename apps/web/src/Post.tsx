@@ -2,7 +2,7 @@
 import { Fragment } from 'react';
 import { useNavigate } from 'react-router';
 import { motion } from 'motion/react';
-import { bond, today, who, type Post } from '@alter/core';
+import { bond, dayAt, today, verifiedPlayer, who, type Post } from '@alter/core';
 import { Badge, Icon, MentionText, Person, handleOf, nameOf, num, pathOf } from './ui';
 import { safePhoto, starOf } from './photos';
 import { OutcomeBody, ago, postMenu } from './sheets';
@@ -35,9 +35,9 @@ function Control({ p, action }: { p: Post; action: Action }) {
       <motion.span
         key={String(on)}
         style={{ display: 'inline-flex' }}
-        initial={on ? { scale: 0.6 } : false}
+        initial={on ? { scale: 0.84 } : false}
         animate={{ scale: 1 }}
-        transition={{ type: 'spring', stiffness: 600, damping: 12 }}
+        transition={{ duration: 0.2, ease: [0.2, 0.8, 0.2, 1] }}
       >
         <Icon n={action} w={18} />
       </motion.span>
@@ -53,7 +53,8 @@ export function PostCard({ p, open = false }: { p?: Post; open?: boolean }) {
   const s = world(),
     a = p.a,
     c = starOf(a);
-  const big = a >= 0 && (c || /^News/.test(who(s, a)?.[1] || ''));
+  const gold = a >= 0 && !c && /^News/.test(who(s, a)?.[1] || '');
+  const big = c || gold || (a === -1 && verifiedPlayer(s));
   const aboutMe = a !== -1 && (p.text.includes('@' + s.me.handle) || p.text.includes(s.me.name));
   const img = safePhoto(p.img);
   return (
@@ -68,7 +69,7 @@ export function PostCard({ p, open = false }: { p?: Post; open?: boolean }) {
         <div className="by">
           <button type="button" className="who" onClick={() => go(pathOf(a))}>
             <b>{nameOf(a)}</b>
-            {big && <Badge gold={!c} />}
+            {big && <Badge gold={gold} />}
             <small>
               @{handleOf(a)} · {ago(s, p.time)}
             </small>
@@ -106,7 +107,7 @@ export function PostCard({ p, open = false }: { p?: Post; open?: boolean }) {
             onClick={() => go('/post/' + p.id)}
           >
             <Icon n="messages" w={18} />
-            {num(Math.max(p.replies.length, p.talk || 0))}
+            {p.replies.length.toLocaleString()}
           </button>
           <Control p={p} action="repost" />
           <Control p={p} action="like" />
@@ -168,16 +169,17 @@ export function Feed({ posts }: { posts: Post[] }) {
   if (!posts.length) return <p className="empty">Nothing here yet.</p>;
   // A divider whenever the feed crosses into an earlier day.
   const rows = [];
-  let last = today(s);
+  let last: number | undefined;
+  const current = today(s);
   for (const p of posts) {
-    const d = 1 + Math.floor((p.time + 1080) / 1440);
+    const d = dayAt(p.time);
     rows.push(
       <Fragment key={p.id}>
-        {d < last && <p className="day">{today(s) - d === 1 ? t('Yesterday') : 'Day ' + d}</p>}
+        {d !== last && <p className="day">{d === current ? t('Today') : d === current - 1 ? t('Yesterday') : 'Day ' + d}</p>}
         <PostCard p={p} />
       </Fragment>,
     );
-    last = Math.min(last, d);
+    last = d;
   }
   return <>{rows}</>;
 }

@@ -89,7 +89,7 @@ function Shell() {
   const aiOn = useStore((x) => x.aiOn),
     volatile = useStore((x) => x.volatile);
   const go = useNavigate(),
-    { pathname, key } = useLocation();
+    { pathname } = useLocation();
   const s = world();
   const person = useMatch('/u/:id'),
     starPage = useMatch('/star/:i');
@@ -140,7 +140,7 @@ function Shell() {
           <Row a={-1} text={'@' + s.me.handle} onClick={() => go('/profile')} />
         </div>
       </aside>
-      <section className="main enter" key={key}>
+      <section className="main enter" key={pathname}>
         <header>
           {back ? (
             <button type="button" data-a="back" aria-label={t('Back')} title={t('Back')} onClick={() => go(-1)}>
@@ -157,7 +157,7 @@ function Shell() {
               <Pic a={-1} w={33} />
             </button>
           )}
-          <h3>{title}</h3>
+          <h3>{!back && pathname === '/' ? <><span className="home-title">{title}</span><span className="home-brand"><Logo /></span></> : title}</h3>
           <button type="button" className="clock" aria-label="Timeline" title="Timeline" onClick={timeView}>
             <Icon n="time" w={16} />
             {clock()}
@@ -188,7 +188,7 @@ function Shell() {
             <Icon n="time" w={16} />
             {t('Advance time')}
           </button>
-          <button type="button" onClick={startEvent}>
+          <button type="button" onClick={() => void startEvent()}>
             <Icon n="event" w={16} />
             {t('Start an event')}
           </button>
@@ -271,7 +271,9 @@ function Intro() {
     }
   });
   useEffect(() => {
-    if (show) setTimeout(() => setShow(false), 1200);
+    if (!show) return;
+    const timer = setTimeout(() => setShow(false), 620);
+    return () => clearTimeout(timer);
   }, [show]);
   return show ? (
     <div className="intro" aria-hidden="true">

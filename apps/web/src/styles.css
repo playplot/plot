@@ -1763,7 +1763,7 @@ dialog[open] {
 }
 .mention {
   display: inline;
-  color: var(--accent);
+  color: var(--mention);
   font: inherit;
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -1880,8 +1880,9 @@ html {
     1.001 56.6%,
     1
   );
-  --fast: 160ms;
-  --med: 260ms;
+  --fast: 150ms;
+  --med: 220ms;
+  --mention: #66baff;
 }
 .intro {
   position: fixed;
@@ -1889,23 +1890,23 @@ html {
   z-index: 100;
   display: grid;
   place-items: center;
-  background: var(--bg);
-  animation: introOut 0.35s ease 0.8s both;
+  background: radial-gradient(ellipse at 50% 58%, color-mix(in srgb, var(--accent) 16%, var(--bg)), var(--bg) 64%);
+  animation: introOut 220ms var(--ease) 370ms both;
   pointer-events: none;
 }
 .intro .logo {
   transform-origin: center;
-  animation: introPop 0.7s var(--spring) both;
-  font-size: 28px;
+  animation: introPop 360ms var(--ease) both;
+  font-size: clamp(32px, 7vw, 52px);
 }
 @keyframes introPop {
   from {
     opacity: 0;
-    transform: scale(0.6);
+    transform: translateY(8px) scale(0.96);
   }
   to {
     opacity: 1;
-    transform: scale(1);
+    transform: none;
   }
 }
 @keyframes introOut {
@@ -1915,21 +1916,21 @@ html {
   }
 }
 .main.enter > :not(header) {
-  animation: enter var(--med) var(--spring) both;
+  animation: enter var(--med) var(--ease) both;
 }
 .main.enter #feed > article:nth-of-type(2) {
-  animation: enter var(--med) var(--spring) 40ms both;
+  animation: enter var(--med) var(--ease) 25ms both;
 }
 .main.enter #feed > article:nth-of-type(3) {
-  animation: enter var(--med) var(--spring) 80ms both;
+  animation: enter var(--med) var(--ease) 50ms both;
 }
 .main.enter #feed > article:nth-of-type(4) {
-  animation: enter var(--med) var(--spring) 120ms both;
+  animation: enter var(--med) var(--ease) 75ms both;
 }
 @keyframes enter {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(5px);
   }
   to {
     opacity: 1;
@@ -1957,7 +1958,7 @@ button {
     color var(--fast) ease;
 }
 button:not(:disabled):active {
-  transform: scale(0.96);
+  transform: scale(0.98);
 }
 .navmini {
   display: none;
@@ -2220,4 +2221,129 @@ dialog.drawer::backdrop {
 }
 article.about-me {
   box-shadow: inset 3px 0 0 #1d9bf0;
+}
+
+html[data-theme='light'] {
+  --mention: #125fb3;
+}
+
+.main > header .home-brand {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .main > header .home-title {
+    display: none;
+  }
+  .main > header .home-brand {
+    display: inline-flex;
+    color: var(--accent);
+  }
+  .home-brand .logo {
+    font-size: 15px;
+    letter-spacing: 0.16em;
+    gap: 7px;
+  }
+  .home-brand svg {
+    width: 20px;
+    height: 19px;
+  }
+}
+
+.profile-counts,
+.actions,
+.daycard {
+  font-variant-numeric: tabular-nums;
+}
+
+.verification-hint {
+  margin-block-end: 10px;
+  color: var(--dim);
+}
+
+.event-sheet {
+  --event-selected: color-mix(in srgb, var(--accent) 14%, var(--bg));
+}
+.event-heading,
+.event-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.event-heading {
+  justify-content: space-between;
+  padding-block: 2px 4px;
+  color: var(--dim);
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.event-tools {
+  flex-wrap: wrap;
+}
+.event-tools button {
+  min-height: 44px;
+  padding-inline: 8px;
+  color: var(--accent);
+  border-radius: 8px;
+}
+.event-tools button:hover {
+  background: var(--hover);
+}
+.event-story {
+  color: var(--fg);
+  font-size: 17px;
+  line-height: 1.45;
+  margin-block: 4px 14px;
+}
+.event-choices {
+  display: grid;
+  gap: 8px;
+}
+.event-choices .option {
+  margin: 0;
+  text-align: start;
+}
+.event-choices [aria-pressed='true'] {
+  background: var(--event-selected);
+  border-color: var(--accent);
+}
+.event-choices [aria-pressed='true'] svg {
+  color: var(--accent);
+}
+.event-sheet textarea {
+  height: auto;
+  min-height: 88px;
+  max-height: 26dvh;
+  field-sizing: content;
+}
+.event-sheet #pick .full {
+  margin-block: 14px 0;
+}
+.event-sheet button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+
+.first-follow {
+  width: 100%;
+  min-height: 46px;
+  justify-content: start;
+  padding-inline: 16px;
+  border-bottom: 1px solid var(--line);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 6%, var(--bg));
+  font-weight: 650;
+}
+.first-follow span {
+  flex: 1;
+  text-align: start;
+}
+.first-follow:hover {
+  background: color-mix(in srgb, var(--accent) 11%, var(--bg));
+}
+.mine {
+  --mention: #093876;
+}
+html[data-theme='light'] .mine {
+  --mention: #d9edff;
 }
