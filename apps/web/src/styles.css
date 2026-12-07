@@ -1417,6 +1417,9 @@ button.copy:hover {
   border-radius: 8px;
   color: var(--dim);
 }
+.filters.regions {
+  margin-top: 2px;
+}
 .filters .chosen {
   color: var(--accent);
   background: var(--panel);

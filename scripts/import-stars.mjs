@@ -37,6 +37,6 @@ const index = new URL('packages/core/src/stars/index.ts', root);
 let idx = readFileSync(index, 'utf8');
 const line = `  ${/^\w+$/.test(region) ? region : JSON.stringify(region)}: () => import('./${region}'),`;
 if (!idx.includes(`import('./${region}')`))
-  idx = idx.replace(/const regions: Record<string, \(\) => Promise<\{ default: StarRow\[\] \}>> = \{\n?/, (m) => m.replace(/\{\n?$/, '{\n') + line + '\n');
+  idx = idx.replace(/const regions: Record<\w+, \(\) => Promise<\{ default: StarRow\[\] \}>> = \{\n?/, (m) => m.replace(/\{\n?$/, '{\n') + line + '\n');
 writeFileSync(index, idx);
 console.log(`${region}: ${rows.length} stars from ${files.length} file(s)`);

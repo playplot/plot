@@ -9,6 +9,8 @@ import {
   goal as dubaiGoal,
   goalPct,
   groups,
+  regions,
+  regionOf,
   level,
   milestones,
   stats,
@@ -51,19 +53,20 @@ import { useWorldVersion, commit, prefs, removeWorld, say, switchTo, useStore, w
 import { nav } from './nav';
 import { t, tv } from './i18n';
 
-import { Chooser, Trending, catalogPerson, matches } from './pages';
+import { Chooser, RegionChips, Trending, catalogPerson, matches } from './pages';
 
 const recentSearches: string[] = [];
-let lastSearch = { q: '', category: '' };
+let lastSearch = { q: '', category: '', region: '' };
 export function Explore() {
   useWorldVersion();
   const s = world(),
     go = useNavigate();
   const [q, setQ] = useState(lastSearch.q);
   const [category, setCategory] = useState(lastSearch.category);
+  const [region, setRegion] = useState(lastSearch.region);
   useEffect(() => {
-    lastSearch = { q, category };
-  }, [q, category]);
+    lastSearch = { q, category, region };
+  }, [q, category, region]);
   const remember = () => {
     const x = q.trim();
     if (!x) return;
@@ -82,10 +85,14 @@ export function Explore() {
       const list = celebs
         .map((c, k) => [c, k] as const)
         .filter(
-          ([c]) => c[2] === g && (!category || category === g) && matches(q, c[0], c[1], label, accountSlug(c[0])),
+          ([c]) =>
+            c[2] === g &&
+            (!category || category === g) &&
+            (!region || regionOf(c) === region) &&
+            matches(q, c[0], c[1], label, regions[regionOf(c)], accountSlug(c[0])),
         )
-        // A dozen per group until the player searches or picks a group; there are well over a thousand stars.
-        .slice(0, q || category ? 300 : 12);
+        // A dozen per group until the player searches or picks a group or region; there are about a thousand stars.
+        .slice(0, q || category || region ? 300 : 12);
       if (!list.length) return null;
       return (
         <div key={g}>
@@ -136,9 +143,10 @@ export function Explore() {
             </button>
           ))}
         </div>
+        <RegionChips region={region} setRegion={setRegion} />
       </div>
       <div id="results">
-        {!q && !category && recentSearches.length > 0 && (
+        {!q && !category && !region && recentSearches.length > 0 && (
           <div className="pad">
             <h3>{t('Recent searches')}</h3>
             <div className="chips">
@@ -150,8 +158,8 @@ export function Explore() {
             </div>
           </div>
         )}
-        {!q && !category && <Trending />}
-        {(!category || category === 'People' || category === 'News') && (
+        {!q && !category && !region && <Trending />}
+        {!region && (!category || category === 'People' || category === 'News') && (
           <>
             <h3 className="pad group">{t('People in your world')}</h3>
             <div id="people">

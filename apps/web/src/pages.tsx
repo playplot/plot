@@ -2,7 +2,7 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { useNavigate } from 'react-router';
 import { AnimatePresence, m } from 'motion/react';
-import { castOf, celebs, groups, presets, preset, accountSlug, type Celeb, type Group, type Me } from '@alter/core';
+import { castOf, celebs, groups, presets, preset, accountSlug, regions, regionOf, type Celeb, type Group, type Me, type Region } from '@alter/core';
 import { Feed } from './Post';
 import { Logo, Ava, Icon, Pic, Row, nameOf, Person, easeOut, motionTime } from './ui';
 import { catalogPhoto, commons, storyPeople, commonsOn } from './photos';
@@ -195,10 +195,25 @@ export function Trending() {
   );
 }
 
+/** A row of country and region chips; tapping the chosen one again clears it. */
+export function RegionChips({ region, setRegion }: { region: string; setRegion: (r: string) => void }) {
+  return (
+    <div className="filters regions" aria-label={t('Regions')}>
+      {(Object.entries(regions) as [Region, string][]).map(([r, label]) => (
+        <button type="button" key={r} className={r === region ? 'chosen' : ''} onClick={() => setRegion(r === region ? '' : r)}>
+          {t(label)}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 /** Ready-made worlds, or your own with the stars you pick. Used when joining and on the Worlds page. */
 export function Chooser({ me }: { me: Me }) {
   const aiOn = useStore((x) => x.aiOn);
   const [q, setQ] = useState('');
+  const [group, setGroup] = useState('');
+  const [region, setRegion] = useState('');
   const [picked, setPicked] = useState<Set<number>>(new Set());
   const [setting, setSetting] = useState('');
   const [goal, setGoal] = useState('');
@@ -209,8 +224,14 @@ export function Chooser({ me }: { me: Me }) {
       .map((c) => <Ava key={c[0]} n={c[0]} src={catalogPhoto(c)} w={34} />);
   const shown = celebs
     .map((c, k) => [c, k] as const)
-    .filter(([c]) => matches(q, c[0], c[1], groups[c[2]], accountSlug(c[0])))
-    .filter(([, k], i) => i < (q ? 150 : 60) || picked.has(k));
+    .filter(
+      ([c, k]) =>
+        picked.has(k) ||
+        ((!group || c[2] === group) &&
+          (!region || regionOf(c) === region) &&
+          matches(q, c[0], c[1], groups[c[2]], regions[regionOf(c)], accountSlug(c[0]))),
+    )
+    .filter(([, k], i) => i < (q || group || region ? 300 : 60) || picked.has(k));
   return (
     <>
       <div className="worldgrid">
@@ -261,11 +282,19 @@ export function Chooser({ me }: { me: Me }) {
         <label htmlFor="starq">{t('Who is in your world')}</label>
         <input
           id="starq"
-          placeholder={t('Search 100+ stars')}
+          placeholder={t('Search 900+ stars')}
           autoComplete="off"
           value={q}
           onChange={(e) => setQ(e.target.value)}
         />
+        <div className="filters">
+          {Object.entries(groups).map(([g, label]) => (
+            <button type="button" key={g} className={g === group ? 'chosen' : ''} onClick={() => setGroup(g === group ? '' : g)}>
+              {t(label)}
+            </button>
+          ))}
+        </div>
+        <RegionChips region={region} setRegion={setRegion} />
         <div className="star-picker" id="starlist">
           {shown.length ? (
             shown.map(([c, k]) => (

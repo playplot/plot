@@ -211,14 +211,35 @@ export const starLines: Record<string, string[]> = {};
 export const ownLines = (name: unknown) => arabicLines(name) || starLines[String(name)];
 
 /** Appends stars after the built-in ones, so existing indices, saves and /star/:i links never move. Names already present are skipped. */
-export function addStars(rows: StarRow[]) {
+export function addStars(rows: StarRow[], region?: Region) {
   const have = new Set(celebs.map((c) => c[0]));
   for (const [n, bio, g, followers, photo, first, story, lang, native, lines] of rows) {
     if (have.has(n)) continue;
     have.add(n);
     celebs.push([n, bio, g, followers, photo, first]);
+    if (region) starRegion[n] = region;
     if (story) starStory[n] = story;
     if (lang === 'ar') starArabic[n] = [native, ...lines];
     else if (lines.length) starLines[n] = lines;
   }
 }
+
+export type Region = 'usa' | 'canada' | 'latam' | 'europe' | 'mena' | 'africa' | 'japan_korea' | 'south_asia' | 'greater_china' | 'sea_oceania';
+export const regions: Record<Region, string> = {
+  usa: 'USA', canada: 'Canada', latam: 'Latin America', europe: 'Europe', mena: 'Middle East & North Africa', africa: 'Africa',
+  japan_korea: 'Japan & Korea', south_asia: 'South Asia', greater_china: 'Greater China', sea_oceania: 'Southeast Asia & Oceania',
+};
+/** Where each regional star comes from, filled by addStars. Built-in stars use regionOf below. */
+export const starRegion: Record<string, Region> = {};
+const builtinRegion: Record<string, Region> = Object.fromEntries(
+  ([
+    ['canada', 'Justin Bieber|The Weeknd|Shawn Mendes|Drake|Ryan Reynolds|Keanu Reeves'],
+    ['latam', 'Camila Cabello|Bad Bunny|Neymar|Vinícius Júnior|Lionel Messi|Rihanna|Usain Bolt'],
+    ['europe', 'Dua Lipa|Ed Sheeran|Harry Styles|Charli XCX|Tom Holland|Florence Pugh|Anya Taylor-Joy|Cristiano Ronaldo|Kylian Mbappé|Erling Haaland|Jude Bellingham|Lamine Yamal|Lewis Hamilton|Max Verstappen|Novak Djokovic|Carlos Alcaraz|KSI|Khaby Lame'],
+    ['sea_oceania', 'Margot Robbie|Chris Hemsworth|LISA'],
+    ['mena', 'Mohamed Salah'],
+  ] as [Region, string][]).flatMap(([r, names]) => names.split('|').map((n) => [n, r])),
+);
+/** A star's region: regional stars from their file, built-in stars from the list above, K-pop in Japan & Korea, Arab stars in MENA, the rest in the USA. */
+export const regionOf = (c: Celeb): Region =>
+  starRegion[c[0]] || builtinRegion[c[0]] || (c[2] === 'kpop' ? 'japan_korea' : c[2] === 'arab' ? 'mena' : 'usa');
