@@ -11,7 +11,11 @@ export default defineConfig(({ mode }) => {
   const offline = mode === 'offline';
   return {
     base: './',
-    define: { 'import.meta.env.OFFLINE': JSON.stringify(offline) },
+    define: {
+      'import.meta.env.OFFLINE': JSON.stringify(offline),
+      // PLOT_PHOTOS=1 (the GitHub Pages build): the offline file shows real Commons photos when opened from a web address.
+      'import.meta.env.PHOTOS': JSON.stringify(!!process.env.PLOT_PHOTOS),
+    },
     // 127.0.0.1:4317 is the same origin the old build used, so existing saves load.
     server: { host: '127.0.0.1', port: 4317, strictPort: true, proxy: { '/api': 'http://127.0.0.1:4318' } },
     build: offline ? { outDir: 'dist-offline', emptyOutDir: true, assetsInlineLimit: Infinity } : { outDir: 'dist', emptyOutDir: true },

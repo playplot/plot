@@ -26,6 +26,8 @@ jobs:
       - run: npm ci
       - run: npx vite build --mode offline
         working-directory: apps/web
+        env:
+          PLOT_PHOTOS: '1' # real photos from Wikimedia on the web; the downloaded file opened from disk keeps letters
       - name: Page folder
         run: mkdir site && cp apps/web/dist/PLOT.html site/index.html && cp apps/web/dist/PLOT.html site/PLOT.html
       - uses: actions/upload-pages-artifact@v3

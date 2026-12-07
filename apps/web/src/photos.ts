@@ -34,7 +34,7 @@ export const credit = (f: string) =>
   'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(f.replaceAll(' ', '_'));
 export const safePhoto = (src: unknown) =>
   typeof src === 'string' && /^data:image\/(?:jpeg|png|webp|gif);base64,[a-z\d+/=]+$/i.test(src) ? src : '';
-export const commonsOn = () => onlineEdition && /^https?:$/.test(location.protocol);
+export const commonsOn = () => (onlineEdition || !!import.meta.env.PHOTOS) && /^https?:$/.test(location.protocol);
 export const hashOf = (label: string) => [...label].reduce((total, char) => total + (char.codePointAt(0) || 0), 0);
 
 /** The star behind a cast member, if they are one. */

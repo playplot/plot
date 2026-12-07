@@ -34,7 +34,7 @@ import {
 } from './sheets';
 import { Bookmarks, Home, Trending, Welcome } from './pages';
 import { Icon, Logo, Pic, Row, nameOf } from './ui';
-import { commons } from './photos';
+import { commons, commonsOn } from './photos';
 import { t, tv } from './i18n';
 
 const mobileLinks: Link[] = ['home', 'explore', 'create', 'notes', 'messages'];
@@ -215,7 +215,7 @@ function Shell() {
           <Icon n="explore" w={18} /> {t('Search PLOT')}
         </button>
         <div className="world">
-          {mosaic.length > 0 && location.protocol.startsWith('http') && !import.meta.env.OFFLINE && (
+          {mosaic.length > 0 && commonsOn() && (
             <div className="mosaic" aria-hidden="true">
               {mosaic.slice(0, 8).map((f) => (
                 <img key={f} src={commons(f)} alt="" loading="lazy" onError={(e) => e.currentTarget.remove()} />
