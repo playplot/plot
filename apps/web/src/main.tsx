@@ -14,7 +14,7 @@ import {
 import { LazyMotion, MotionConfig } from 'motion/react';
 import { castOf, celebs, close as closest, star } from '@alter/core';
 import './styles.css';
-import { useStore, world } from './store';
+import { useStore, world, prefs } from './store';
 import { checkStatus, onlineEdition } from './api';
 import { bindNav } from './nav';
 import { clock, startEvent } from './actions';
@@ -33,6 +33,7 @@ import {
 import { Bookmarks, Home, Trending, Welcome } from './pages';
 import { Icon, Logo, Pic, Row, nameOf } from './ui';
 import { commons } from './photos';
+import { t, tv } from './i18n';
 
 const mobileLinks: Link[] = ['home', 'explore', 'create', 'notes', 'messages'];
 const titles: [string, string][] = [
@@ -56,9 +57,9 @@ class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   override render() {
     return this.state.failed ? (
       <div className="pad empty" role="alert">
-        <p>Something went wrong on this screen. Your save is safe.</p>
+        <p>{t('Something went wrong on this screen. Your save is safe.')}</p>
         <button type="button" className="primary" onClick={() => location.reload()}>
-          Reload
+          {t('Reload')}
         </button>
       </div>
     ) : (
@@ -74,13 +75,13 @@ function NavLink({ n, mobile = false }: { n: Link; mobile?: boolean }) {
     n !== 'settings' && n !== 'create' && (linkPath[n] === '/' ? pathname === '/' : pathname.startsWith(linkPath[n]));
   const count = n === 'notes' ? s.seen : n === 'messages' ? s.unread.length : 0;
   const cls = [selected ? 'selected' : '', n, !mobile && !mobileLinks.includes(n) ? 'desktop-only' : ''].join(' ');
-  const label = linkLabel[n];
+  const label = t(linkLabel[n]);
   return (
     <button
       type="button"
       className={cls}
       aria-current={selected ? 'page' : undefined}
-      aria-label={label + (count ? ' (' + count + ' unread)' : '')}
+      aria-label={label + (count ? ' ' + tv('({n} unread)', { n: count }) : '')}
       title={label}
       onClick={() => follow(n)}
     >
@@ -118,7 +119,7 @@ function Shell() {
       ? celebs[Number(starPage.params.i)]?.[0] || ''
       : pathname === '/profile'
         ? s.me.name
-        : titles.find(([p]) => pathname.startsWith(p))?.[1] || 'Home';
+        : t(titles.find(([p]) => pathname.startsWith(p))?.[1] || 'Home');
   const mosaic = castOf(s)
     .map((c) => star(c[0])?.[4])
     .filter((f): f is string => !!f);
@@ -128,7 +129,7 @@ function Shell() {
         onPointerDown={(e) => (asideX = e.clientX)}
         onPointerUp={(e) => {
           if (asideX == null) return;
-          const dx = e.clientX - asideX;
+          const dx = (e.clientX - asideX) * (prefs().lang === 'ar' ? -1 : 1);
           asideX = null;
           if (Math.abs(dx) > 60) toggleNav(dx < 0 ? 'mini' : '');
         }}
@@ -136,19 +137,19 @@ function Shell() {
         <button
           type="button"
           className="logo-toggle"
-          aria-label="Collapse or expand the sidebar"
-          title="Collapse or expand the sidebar"
+          aria-label={t('Collapse or expand the sidebar')}
+          title={t('Collapse or expand the sidebar')}
           onClick={() => (matchMedia('(min-width:1131px)').matches ? toggleNav() : go('/'))}
         >
           <Logo />
         </button>
-        <nav className="desktop-nav" aria-label="Main navigation">
+        <nav className="desktop-nav" aria-label={t('Main navigation')}>
           {mainLinks.map((n) => (
             <NavLink key={n} n={n} />
           ))}
           <NavLink n="create" />
         </nav>
-        <nav className="mobile-nav" aria-label="Mobile navigation">
+        <nav className="mobile-nav" aria-label={t('Mobile navigation')}>
           {mobileLinks.map((n) => (
             <NavLink key={n} n={n} mobile />
           ))}
@@ -160,15 +161,15 @@ function Shell() {
       <section className="main enter" key={pathname}>
         <header>
           {back ? (
-            <button type="button" data-a="back" aria-label="Back" title="Back" onClick={() => go(-1)}>
+            <button type="button" data-a="back" aria-label={t('Back')} title={t('Back')} onClick={() => go(-1)}>
               <Icon n="back" />
             </button>
           ) : (
             <button
               type="button"
               className="mobile-only drawer-open"
-              aria-label="Open navigation"
-              title="Open navigation"
+              aria-label={t('Open navigation')}
+              title={t('Open navigation')}
               onClick={openDrawer}
             >
               <Pic a={-1} w={33} />
@@ -189,7 +190,7 @@ function Shell() {
               title
             )}
           </h3>
-          <button type="button" className="clock" aria-label="Timeline" title="Timeline" onClick={timeView}>
+          <button type="button" className="clock" aria-label={t('Timeline')} title={t('Timeline')} onClick={timeView}>
             <Icon n="time" w={16} />
             {clock()}
           </button>
@@ -207,9 +208,9 @@ function Shell() {
           </Suspense>
         </Guard>
       </section>
-      <section className="rail" aria-label="Current world">
+      <section className="rail" aria-label={t('Current world')}>
         <button type="button" className="rail-search" onClick={() => go('/explore')}>
-          <Icon n="explore" w={18} /> Search ALTER
+          <Icon n="explore" w={18} /> {t('Search ALTER')}
         </button>
         <div className="world">
           {mosaic.length > 0 && location.protocol.startsWith('http') && !import.meta.env.OFFLINE && (
@@ -225,15 +226,15 @@ function Shell() {
         <div className="rail-actions">
           <button type="button" onClick={timeView}>
             <Icon n="time" w={16} />
-            Advance time
+            {t('Advance time')}
           </button>
           <button type="button" onClick={() => void startEvent()}>
             <Icon n="event" w={16} />
-            Start an event
+            {t('Start an event')}
           </button>
         </div>
         <Trending />
-        <h3>In your circle</h3>
+        <h3>{t('In your circle')}</h3>
         {closest(s)
           .filter((a) => s.trust[a] >= 30)
           .slice(0, 4)
@@ -241,10 +242,10 @@ function Shell() {
             <Row key={a} a={a} text={castOf(s)[a][1].split(' · ')[0]} />
           ))}
         {!closest(s).some((a) => s.trust[a] >= 30) && (
-          <p className="empty-hint">Nobody yet. Follow, reply and DM people to build your circle.</p>
+          <p className="empty-hint">{t('Nobody yet. Follow, reply and DM people to build your circle.')}</p>
         )}
         <small>
-          {aiOn ? 'Claude replies' : 'Local simulation'} · {volatile ? 'Session only' : 'Autosaved'}
+          {t(aiOn ? 'Claude replies' : 'Local simulation')} · {t(volatile ? 'Session only' : 'Autosaved')}
         </small>
       </section>
     </div>
@@ -258,14 +259,14 @@ function Toast() {
     <div id="toast" role="status">
       {toast && (
         <>
-          {toast.text}
+          {t(toast.text)}
           {toast.action && (
             <button
               type="button"
               className="undo"
               onClick={() => (useStore.setState({ toast: null }), toast.action?.run())}
             >
-              {toast.action.label}
+              {t(toast.action.label)}
             </button>
           )}
         </>
@@ -278,17 +279,19 @@ function Root() {
   const go = useNavigate();
   bindNav(go);
   const playing = useStore((x) => !!x.slot.s);
-  const theme = useStore((x) => x.prefs.theme);
+  const { theme, lang } = useStore((x) => x.prefs);
   useStore((x) => x.v);
   useEffect(() => {
     const html = document.documentElement;
     html.dataset.theme = theme;
+    html.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    html.lang = lang;
     try {
       html.dataset.nav = localStorage.getItem('alter.nav') || '';
     } catch {
       /* default sidebar */
     }
-  }, [theme]);
+  }, [theme, lang]);
   useEffect(() => {
     // Ctrl/Cmd+Enter sends any composer; N starts a post when nothing is being typed and no sheet is open.
     const keys = (e: KeyboardEvent) => {

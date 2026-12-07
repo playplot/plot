@@ -3,6 +3,7 @@ import { useRef, useState, type InputHTMLAttributes, type KeyboardEvent } from '
 import { accountHandle, castOf } from '@alter/core';
 import { world } from './store';
 import { nameOf } from './ui';
+import { t } from './i18n';
 
 type Props = Omit<InputHTMLAttributes<HTMLInputElement & HTMLTextAreaElement>, 'value' | 'onChange'> & {
   value: string;
@@ -60,7 +61,7 @@ export function MentionField({ value, onChange, multiline, onKeyDown, ...rest }:
     <>
       {multiline ? <textarea {...common} /> : <input autoComplete="off" {...common} />}
       {options && (
-        <div className="mention-options" aria-label="Mention someone">
+        <div className="mention-options" aria-label={t('Mention someone')}>
           {options.ids.map((a) => (
             <button type="button" className="mention-choice" key={a} onClick={() => pick(a)}>
               {nameOf(a)} <small>@{accountHandle(world(), a)}</small>

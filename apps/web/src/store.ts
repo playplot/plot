@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { create } from 'zustand';
 import { KEYS, localSaveStore, milestone, upgrade, type KeyValue, type Slot, type State } from '@alter/core';
 
-export type Prefs = { theme: 'dark' | 'light'; photos: 'on' | 'off' };
+export type Prefs = { theme: 'dark' | 'light'; photos: 'on' | 'off'; lang: 'en' | 'ar' };
 export interface Sheet {
   title: string;
   body: ReactNode;
@@ -63,6 +63,7 @@ export const useStore = create<Store>(() => ({
   prefs: {
     theme: storage.getItem(KEYS.theme) === 'light' ? 'light' : 'dark',
     photos: storage.getItem(KEYS.photos) === 'off' ? 'off' : 'on',
+    lang: storage.getItem(KEYS.lang) === 'ar' ? 'ar' : 'en',
   },
   v: 0,
   aiOn: false,
@@ -106,6 +107,7 @@ export function commit() {
     saves.save(slot, others);
     storage.setItem(KEYS.theme, p.theme);
     storage.setItem(KEYS.photos, p.photos);
+    storage.setItem(KEYS.lang, p.lang);
     set({ volatile: false });
   } catch {
     set({ volatile: true });

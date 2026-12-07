@@ -48,6 +48,7 @@ import { addSomeone, bringStar, followStar, replyToPost, sendDm } from './action
 import { crop, editProfile, settings } from './sheets';
 import { useWorldVersion, commit, prefs, removeWorld, say, switchTo, useStore, world } from './store';
 import { nav } from './nav';
+import { t, tv } from './i18n';
 
 import { Chooser, Trending, catalogPerson, matches } from './pages';
 
@@ -85,7 +86,7 @@ export function Explore() {
       if (!list.length) return null;
       return (
         <div key={g}>
-          <h3 className="pad group">{label}</h3>
+          <h3 className="pad group">{t(label)}</h3>
           {list.map(([c, k]) => {
             const i = catalogPerson(c);
             return (
@@ -101,7 +102,7 @@ export function Explore() {
                 follow={
                   i < 0 ? (
                     <button type="button" className="follow" onClick={() => (remember(), followStar(c))}>
-                      Follow
+                      {t('Follow')}
                     </button>
                   ) : (
                     <FollowButton a={i} />
@@ -122,13 +123,13 @@ export function Explore() {
           type="search"
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="Search people or interests"
-          aria-label="Search people"
+          placeholder={t('Search people or interests')}
+          aria-label={t('Search people')}
         />
         <div className="filters">
           {[['', 'For you'], ['People', 'People'], ['News', 'News'], ...Object.entries(groups)].map(([g, label]) => (
             <button type="button" key={g} className={g === category ? 'chosen' : ''} onClick={() => setCategory(g)}>
-              {label}
+              {t(label)}
             </button>
           ))}
         </div>
@@ -136,7 +137,7 @@ export function Explore() {
       <div id="results">
         {!q && !category && recentSearches.length > 0 && (
           <div className="pad">
-            <h3>Recent searches</h3>
+            <h3>{t('Recent searches')}</h3>
             <div className="chips">
               {recentSearches.map((x) => (
                 <button type="button" className="chip" key={x} onClick={() => setQ(x)}>
@@ -149,7 +150,7 @@ export function Explore() {
         {!q && !category && <Trending />}
         {(!category || category === 'People' || category === 'News') && (
           <>
-            <h3 className="pad group">People in your world</h3>
+            <h3 className="pad group">{t('People in your world')}</h3>
             <div id="people">
               {people.length ? (
                 people.map((a) => (
@@ -166,15 +167,15 @@ export function Explore() {
                   />
                 ))
               ) : (
-                <p className="empty">No people found.</p>
+                <p className="empty">{t('No people found.')}</p>
               )}
             </div>
           </>
         )}
         {category !== 'People' && category !== 'News' && (
           <>
-            <h3 className="pad">Celebrities</h3>
-            <div id="stars">{starRows.length ? starRows : <p className="empty">No celebrities found.</p>}</div>
+            <h3 className="pad">{t('Celebrities')}</h3>
+            <div id="stars">{starRows.length ? starRows : <p className="empty">{t('No celebrities found.')}</p>}</div>
           </>
         )}
       </div>
@@ -195,29 +196,29 @@ function AddSomeone() {
         void addSomeone(v.name.trim(), v.about.trim(), v.chem, Number(v.fol) || 0);
       }}
     >
-      <h3>Add someone</h3>
-      <label htmlFor="pname">Name</label>
+      <h3>{t('Add someone')}</h3>
+      <label htmlFor="pname">{t('Name')}</label>
       <input
         id="pname"
         required
         maxLength={40}
         dir="auto"
         autoComplete="off"
-        placeholder="Anyone, real or made up"
+        placeholder={t('Anyone, real or made up')}
         value={v.name}
         onChange={(e) => setV({ ...v, name: e.target.value })}
       />
-      <label htmlFor="pabout">Who they are</label>
+      <label htmlFor="pabout">{t('Who they are')}</label>
       <input
         id="pabout"
         maxLength={300}
         dir="auto"
         autoComplete="off"
-        placeholder="e.g. Pop star, my old classmate"
+        placeholder={t('e.g. Pop star, my old classmate')}
         value={v.about}
         onChange={(e) => setV({ ...v, about: e.target.value })}
       />
-      <label htmlFor="pfol">Followers (optional)</label>
+      <label htmlFor="pfol">{t('Followers (optional)')}</label>
       <input
         id="pfol"
         type="number"
@@ -228,13 +229,13 @@ function AddSomeone() {
         value={v.fol}
         onChange={(e) => setV({ ...v, fol: e.target.value })}
       />
-      <label htmlFor="pchem">Chemistry</label>
+      <label htmlFor="pchem">{t('Chemistry')}</label>
       <select id="pchem" value={v.chem} onChange={(e) => setV({ ...v, chem: e.target.value })}>
         {names.map((k) => (
           <option key={k}>{k}</option>
         ))}
       </select>
-      <button className="primary full">Add to my world</button>
+      <button className="primary full">{t('Add to my world')}</button>
     </form>
   );
 }
@@ -279,7 +280,7 @@ export function Notifications() {
     kind === 'post' ? '/post/' + id : kind === 'chat' ? '/messages/' + id : pathOf(id);
   return (
     <>
-      <div className="filters pad" aria-label="Notification filters">
+      <div className="filters pad" aria-label={t('Notification filters')}>
         {noteFilters.map(([key, label]) => (
           <button
             type="button"
@@ -287,23 +288,23 @@ export function Notifications() {
             className={key === filter ? 'chosen' : ''}
             onClick={() => setFilter((noteFilter = key))}
           >
-            {label}
+            {t(label)}
           </button>
         ))}
       </div>
       <div id="notes-results">
         {fresh > 0 && (
           <div className="notes-head pad">
-            <h4 className="eyebrow">New</h4>
+            <h4 className="eyebrow">{t('New')}</h4>
             <button type="button" className="mark-read" onClick={() => setFresh(0)}>
-              Mark all read
+              {t('Mark all read')}
             </button>
           </div>
         )}
         {sections.map((part, k) => [
           k === 1 && fresh > 0 && part.size > 0 && (
             <h4 className="eyebrow notes-head pad" key="earlier">
-              Earlier
+              {t('Earlier')}
             </h4>
           ),
           ...[...part.values()].map(({ who: w, text, kind, id, key }) => (
@@ -317,8 +318,8 @@ export function Notifications() {
                 <span className="grow">
                   <b>
                     {w.length < 3
-                      ? w.map(nameOf).join(' and ')
-                      : nameOf(w[0]) + ', ' + nameOf(w[1]) + ' and ' + (w.length - 2) + ' others'}
+                      ? w.map(nameOf).join(' ' + t('and') + ' ')
+                      : nameOf(w[0]) + ', ' + nameOf(w[1]) + ' ' + t('and') + ' ' + (w.length - 2) + ' ' + t('others')}
                   </b>
                   <small>{text}</small>
                 </span>
@@ -326,7 +327,7 @@ export function Notifications() {
             </div>
           )),
         ])}
-        {!sections[0].size && !sections[1].size && <p className="empty">No matching activity.</p>}
+        {!sections[0].size && !sections[1].size && <p className="empty">{t('No matching activity.')}</p>}
       </div>
     </>
   );
@@ -345,8 +346,8 @@ function Conversations({ previews = true }: { previews?: boolean }) {
       <div className="conversation-search">
         <input
           type="search"
-          placeholder="Search conversations"
-          aria-label="Search conversations"
+          placeholder={t('Search conversations')}
+          aria-label={t('Search conversations')}
           value={q}
           onChange={(e) => setQ(e.target.value)}
         />
@@ -361,11 +362,11 @@ function Conversations({ previews = true }: { previews?: boolean }) {
                 a={a}
                 text={previews ? s.chat[a].at(-1)?.[1] || '' : '@' + handleOf(a)}
                 onClick={() => go('/messages/' + a)}
-                extra={s.unread.includes(a) ? <i aria-label="Unread" /> : null}
+                extra={s.unread.includes(a) ? <i aria-label={t('Unread')} /> : null}
               />
             ))
         ) : (
-          <p className="empty">Open a profile to start a conversation.</p>
+          <p className="empty">{t('Open a profile to start a conversation.')}</p>
         )}
       </div>
     </>
@@ -416,7 +417,7 @@ export function Chat() {
     setAtEnd(true);
     void sendDm(idx, x);
   };
-  if (!who(s, idx)) return <p className="empty">This conversation is unavailable.</p>;
+  if (!who(s, idx)) return <p className="empty">{t('This conversation is unavailable.')}</p>;
   return (
     <div className="chat-split">
       <section className="conversation-list">
@@ -427,7 +428,7 @@ export function Chat() {
         <div
           className="history"
           data-chat={idx}
-          aria-label="Messages"
+          aria-label={t('Messages')}
           ref={history}
           onScroll={(e) =>
             setAtEnd(e.currentTarget.scrollHeight - e.currentTarget.scrollTop - e.currentTarget.clientHeight < 60)
@@ -439,7 +440,7 @@ export function Chat() {
           {waiting && <Bubble a={-1} text={pendingChat.text} />}
         </div>
         <button type="button" className="latest" hidden={atEnd} onClick={() => setAtEnd(true)}>
-          Latest messages
+          {t('Latest messages')}
         </button>
         {waiting && <Typing name={nameOf(idx)} />}
         <form className="send" id="dm" onSubmit={send}>
@@ -448,10 +449,10 @@ export function Chat() {
             maxLength={400}
             value={text}
             onChange={setText}
-            placeholder="Write a message"
-            aria-label="Write a message"
+            placeholder={t('Write a message')}
+            aria-label={t('Write a message')}
           />
-          <button className="primary" aria-label="Send" disabled={busy || waiting}>
+          <button className="primary" aria-label={t('Send')} disabled={busy || waiting}>
             <Icon n="send" />
           </button>
         </form>
@@ -512,10 +513,10 @@ export function PostPage() {
             maxLength={400}
             value={text}
             onChange={setText}
-            placeholder="Write a reply"
-            aria-label="Write a reply"
+            placeholder={t('Write a reply')}
+            aria-label={t('Write a reply')}
           />
-          <button className="primary" aria-label="Send" disabled={busy || waiting}>
+          <button className="primary" aria-label={t('Send')} disabled={busy || waiting}>
             <Icon n="send" />
           </button>
         </form>
@@ -537,8 +538,8 @@ export function Profile({ mode }: { mode: 'me' | 'person' | 'star' }) {
   const key = mode + ':' + (params.id || params.i || '');
   const [tab, setTab] = useState(profileTabs.get(key) || 0);
   useEffect(() => void profileTabs.set(key, tab), [key, tab]);
-  if (mode === 'star' && !entry) return <p className="empty">This profile is unavailable.</p>;
-  if (mode === 'person' && !who(s, a)) return <p className="empty">This profile is unavailable.</p>;
+  if (mode === 'star' && !entry) return <p className="empty">{t('This profile is unavailable.')}</p>;
+  if (mode === 'person' && !who(s, a)) return <p className="empty">{t('This profile is unavailable.')}</p>;
   if (entry) {
     const existing = catalogPerson(entry);
     if (existing >= 0) return <Navigate to={'/u/' + existing} replace />;
@@ -553,7 +554,7 @@ export function Profile({ mode }: { mode: 'me' | 'person' | 'star' }) {
   const originalPosts = posts.filter((p) => p.a === a).length;
   const isVerified = player && verifiedPlayer(s);
   const replies = active ? s.posts.filter((p) => p.replies.some(([id]) => id === a)) : [];
-  const category = c ? groups[c[2]] : player ? '' : bio.split(' · ')[0];
+  const category = c ? t(groups[c[2]]) : player ? '' : bio.split(' · ')[0];
   const file = c && commonsOn() ? c[4] : active && !player && a < 1000 ? npcFile(a) : '';
   const cover =
     c && commonsOn()
@@ -563,7 +564,7 @@ export function Profile({ mode }: { mode: 'me' | 'person' | 'star' }) {
       : (active && safePhoto(s.covers[a])) || catalogCover(c);
   const upload = (cover_: boolean) => (
     <label className="option upload">
-      {cover_ ? 'Change cover' : 'Upload a photo'}
+      {t(cover_ ? 'Change cover' : 'Upload a photo')}
       <input type="file" accept="image/*" onChange={(e) => e.target.files?.[0] && crop(e.target.files[0], a, cover_)} />
     </label>
   );
@@ -589,22 +590,22 @@ export function Profile({ mode }: { mode: 'me' | 'person' | 'star' }) {
                   className="follow"
                   onClick={() => go('/u/' + followStar(entry), { replace: true })}
                 >
-                  Follow
+                  {t('Follow')}
                 </button>
                 <button type="button" className="secondary" onClick={() => go('/messages/' + bringStar(entry))}>
-                  Message
+                  {t('Message')}
                 </button>
               </>
             ) : player ? (
               <button type="button" className="secondary" onClick={settings}>
-                Settings
+                {t('Settings')}
               </button>
             ) : (
               <>
                 <FollowButton a={a} />
                 {!s.blocked.includes(a) && (
                   <button type="button" className="secondary" onClick={() => go('/messages/' + a)}>
-                    Message
+                    {t('Message')}
                   </button>
                 )}
               </>
@@ -621,31 +622,31 @@ export function Profile({ mode }: { mode: 'me' | 'person' | 'star' }) {
         </p>
         <div className="profile-counts">
           <span>
-            <b>{entry ? num(entry[3]) : player ? <Count n={s.followers} /> : num(fans(s, a))}</b> followers
+            <b>{entry ? num(entry[3]) : player ? <Count n={s.followers} /> : num(fans(s, a))}</b> {t('followers')}
           </span>
           {player && (
             <span>
-              <b>{s.following.length}</b> {'Following'.toLowerCase()}
+              <b>{s.following.length}</b> {t('Following').toLowerCase()}
             </span>
           )}
           <span>
-            <b>{originalPosts.toLocaleString()}</b> {originalPosts === 1 ? 'post' : 'posts'}
+            <b>{originalPosts.toLocaleString()}</b> {t(originalPosts === 1 ? 'post' : 'posts')}
           </span>
         </div>
         {player && !isVerified && (
           <small className="verification-hint">
-            Earn blue verification at {verificationFollowers.toLocaleString()} followers
+            {t('Earn blue verification at')} {verificationFollowers.toLocaleString()} {t('followers')}
           </small>
         )}
         {c?.[0] === 'Cristiano Ronaldo' && (commonsOn() || prefs().photos === 'on') ? (
           <small>
             Photos by Anna Nessi ·{' '}
             <a href={credit('Cristiano Ronaldo 2018.jpg')} target="_blank" rel="noopener">
-              Portrait
+              {t('Portrait')}
             </a>{' '}
             ·{' '}
             <a href={credit('Rui Patrício & Cristiano Ronaldo.jpg')} target="_blank" rel="noopener">
-              Cover
+              {t('Cover')}
             </a>{' '}
             ·{' '}
             <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">
@@ -656,32 +657,32 @@ export function Profile({ mode }: { mode: 'me' | 'person' | 'star' }) {
           file && (
             <small>
               <a href={credit(file)} target="_blank" rel="noopener">
-                Photo: Wikimedia Commons
+                {t('Photo: Wikimedia Commons')}
               </a>
             </small>
           )
         )}
-        <small className="simulation-note">Fictional simulation</small>
+        <small className="simulation-note">{t('Fictional simulation')}</small>
         {active && (
           <details>
-            <summary>{player ? 'Edit photo' : 'Account details'}</summary>
+            <summary>{t(player ? 'Edit photo' : 'Account details')}</summary>
             {!c && (
               <>
                 {upload(false)}
                 {upload(true)}
                 {s.pics[a] && (
                   <button type="button" className="option" onClick={() => restore('pics')}>
-                    Restore default picture
+                    {t('Restore default picture')}
                   </button>
                 )}
                 {s.covers[a] && (
                   <button type="button" className="option" onClick={() => restore('covers')}>
-                    Restore default cover
+                    {t('Restore default cover')}
                   </button>
                 )}
                 {player && (
                   <button type="button" className="option" onClick={editProfile}>
-                    Edit profile
+                    {t('Edit profile')}
                   </button>
                 )}
               </>
@@ -693,14 +694,14 @@ export function Profile({ mode }: { mode: 'me' | 'person' | 'star' }) {
       <div className="tabs slide" style={{ '--i': tab, '--n': tabs.length } as CSSProperties}>
         {tabs.map((label, i) => (
           <button type="button" key={label} className={tab === i ? 'active' : ''} onClick={() => setTab(i)}>
-            {label}
+            {t(label)}
           </button>
         ))}
       </div>
       {entry && tab === 0 ? (
         <section className="preview-post">
           <strong>{n}</strong>
-          <small>Sample post</small>
+          <small>{t('Sample post')}</small>
           <p dir="auto">{entry[5]}</p>
         </section>
       ) : (
@@ -715,7 +716,7 @@ function Details({ a, n }: { a: Id; n: string }) {
   const s = world();
   return (
     <>
-      <label htmlFor="chem">Your chemistry</label>
+      <label htmlFor="chem">{t('Your chemistry')}</label>
       <select
         id="chem"
         value={s.chem?.[a] || ''}
@@ -726,13 +727,14 @@ function Details({ a, n }: { a: Id; n: string }) {
           say(e.target.value ? nameOf(a) + ' · ' + e.target.value : 'Chemistry cleared');
         }}
       >
-        <option value="">None</option>
+        <option value="">{t('None')}</option>
         {Object.keys(chemistry).map((k) => (
           <option key={k}>{k}</option>
         ))}
       </select>
       <p>
-        {s.blocked.includes(a) ? 'Blocked you · ' : ''}Trust {s.trust[a]} / 100
+        {s.blocked.includes(a) ? 'Blocked you · ' : ''}
+        {t('Trust')} {s.trust[a]} / 100
         {s.why[a] && (
           <>
             {' · '}
@@ -742,7 +744,7 @@ function Details({ a, n }: { a: Id; n: string }) {
       </p>
       {s.facts[a]?.length > 0 && (
         <>
-          <h3>What {n.split(' ')[0]} remembers</h3>
+          <h3>{tv('What {name} remembers', { name: n.split(' ')[0] })}</h3>
           {s.facts[a].map((f, i) => (
             <small key={i}>{f}</small>
           ))}
@@ -762,53 +764,59 @@ export function Progress() {
     <>
       <div className="pad progress">
         <section className="goal-card">
-          <small className="eyebrow">Main goal</small>
-          <h2>{s.goal || dubaiGoal}</h2>
+          <small className="eyebrow">{t('Main goal')}</small>
+          <h2>{t(s.goal || dubaiGoal)}</h2>
           <p className="meter">
-            <span>Goal</span>
+            <span>{t('Goal')}</span>
             <b>{goalPct(s)}%</b>
           </p>
-          <Bar n={goalPct(s)} label="Goal" />
+          <Bar n={goalPct(s)} label={t('Goal')} />
           <p className="meter">
-            <span>Level {level(s)}</span>
-            <b>{s.xp % 100} / 100 XP</b>
+            <span>
+              {t('Level')} {level(s)}
+            </span>
+            <b>
+              {s.xp % 100} {t('/ 100 XP')}
+            </b>
           </p>
-          <Bar n={s.xp % 100} label="Level" />
+          <Bar n={s.xp % 100} label={t('Level')} />
         </section>
-        <h3>Side quests</h3>
+        <h3>{t('Side quests')}</h3>
         {s.quests.map(([q, x]) => (
           <p className="quest" key={q}>
-            {q} <b>+{x} XP</b>
+            {t(q)} <b>+{x} XP</b>
           </p>
         ))}
-        <h3>Skills</h3>
+        <h3>{t('Skills')}</h3>
         {stats.map((k) => (
           <div key={k}>
             <p className="stat">
-              <span>{k}</span>
+              <span>{t(k)}</span>
               <b>{s.stats[k]}%</b>
             </p>
-            <Bar n={s.stats[k]} label={k} />
+            <Bar n={s.stats[k]} label={t(k)} />
           </div>
         ))}
         <h3>
-          Milestones ({milestones.filter(([m]) => s.miles.includes(m)).length}/{milestones.length})
+          {t('Milestones')} ({milestones.filter(([m]) => s.miles.includes(m)).length}/{milestones.length})
         </h3>
         {milestones.map(([m, , x]) => (
           <p className={'quest' + (s.miles.includes(m) ? ' got' : '')} key={m}>
             <span>
               {s.miles.includes(m) ? '✓ ' : ''}
-              {m}
+              {t(m)}
               {m === verificationMilestone && !verifiedPlayer(s) && (
                 <small>
-                  {s.followers.toLocaleString()} / {verificationFollowers.toLocaleString()} followers
+                  {s.followers.toLocaleString()} / {verificationFollowers.toLocaleString()} {t('followers')}
                 </small>
               )}
             </span>
             <b>+{x} XP</b>
           </p>
         ))}
-        <h3>Relationships ({known.length})</h3>
+        <h3>
+          {t('Relationships')} ({known.length})
+        </h3>
       </div>
       {known.map((a) => (
         <Row
@@ -834,10 +842,10 @@ export function Worlds() {
   return (
     <>
       <div className="pad">
-        <small>NOW PLAYING</small>
-        <h2>{s.name || 'Dubai After Hours (old save)'}</h2>
+        <small>{t('NOW PLAYING')}</small>
+        <h2>{t(s.name || 'Dubai After Hours (old save)')}</h2>
         <p>
-          Day {today(s)} · {s.followers.toLocaleString()} followers
+          {t('Day')} {today(s)} · {s.followers.toLocaleString()} {t('followers')}
         </p>
         {others.map((d, k) =>
           d.s ? (
@@ -848,9 +856,9 @@ export function Worlds() {
                 onClick={() => (switchTo(k), nav('/'), say(world().name || 'Dubai After Hours (old save)'))}
               >
                 <span className="grow">
-                  <b>{d.s.name || 'Dubai After Hours'}</b>
+                  <b>{t(d.s.name || 'Dubai After Hours')}</b>
                   <small>
-                    Day {today(d.s)} · {d.s.followers.toLocaleString()} followers
+                    {t('Day')} {today(d.s)} · {d.s.followers.toLocaleString()} {t('followers')}
                   </small>
                 </span>
                 <Icon n="arrow" w={17} />
@@ -858,8 +866,8 @@ export function Worlds() {
               <button
                 type="button"
                 className="danger"
-                aria-label={'Delete ' + (d.s.name || 'Dubai After Hours')}
-                title={'Delete ' + (d.s.name || 'Dubai After Hours')}
+                aria-label={tv('Delete {name}', { name: d.s.name || 'Dubai After Hours' })}
+                title={tv('Delete {name}', { name: d.s.name || 'Dubai After Hours' })}
                 onClick={() => {
                   if (armed !== k) return setArmed(k);
                   setArmed(-1);
@@ -867,12 +875,12 @@ export function Worlds() {
                   say('World deleted');
                 }}
               >
-                {armed === k ? 'Tap again to delete' : 'Delete'}
+                {t(armed === k ? 'Tap again to delete' : 'Delete')}
               </button>
             </div>
           ) : null,
         )}
-        <h3>New world</h3>
+        <h3>{t('New world')}</h3>
       </div>
       <Chooser me={s.me} />
     </>

@@ -88,3 +88,7 @@ NPC defaults now use local real images chosen from the character bio or a stable
 - The intro plays for 3 seconds on every load, at the player's request (2026-12-07).
 - The Username box no longer copies the display name as you type; players type their own (2026-12-07).
 - Stories: every celebrity shows a photo of themselves (their stage shot, else their portrait) and their own words (their latest posts or signature line). Nobody in the story bar shares a photo or line with another person (2026-12-07).
+
+## Arabic interface, complete (2026-12-07)
+
+- Arabic is back (Settings › Language), now fully translated: menus, buttons, labels read aloud, toasts, post times, quests, milestones and the ready-made worlds. Right-to-left layout as before.

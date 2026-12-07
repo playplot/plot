@@ -8,7 +8,8 @@ import { Logo, Ava, Icon, Pic, Row, nameOf, Person, easeOut, motionTime } from '
 import { catalogPhoto, commons, storyPeople, commonsOn } from './photos';
 import { enter, makeWorld, startEvent } from './actions';
 import { compose, showStory, trend } from './sheets';
-import { useWorldVersion, say, useStore, world } from './store';
+import { useWorldVersion, prefs, say, useStore, world } from './store';
+import { t, tv } from './i18n';
 
 export const matches = (q: string, ...terms: string[]) =>
   q
@@ -49,7 +50,7 @@ export function Home() {
             type="button"
             id="newpill"
             className="newpill"
-            aria-label="Show new posts"
+            aria-label={t('Show new posts')}
             initial={{ y: -8, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: -4, opacity: 0 }}
@@ -63,7 +64,7 @@ export function Home() {
               });
             }}
           >
-            <Icon n="arrow" w={14} /> {newPosts} new posts
+            <Icon n="arrow" w={14} /> {newPosts} {t('new posts')}
           </m.button>
         )}
       </AnimatePresence>
@@ -71,8 +72,8 @@ export function Home() {
         <div className="story-tray">
           <button
             type="button"
-            aria-label="Previous stories"
-            title="Previous stories"
+            aria-label={t('Previous stories')}
+            title={t('Previous stories')}
             onClick={() => scrollTray(tray.current, -1)}
           >
             <Icon n="back" w={16} />
@@ -83,8 +84,8 @@ export function Home() {
                 type="button"
                 key={a}
                 className={s.viewed.includes(a) ? 'viewed' : ''}
-                aria-label={'View story by ' + nameOf(a)}
-                title={'View story by ' + nameOf(a)}
+                aria-label={tv('View story by {name}', { name: nameOf(a) })}
+                title={tv('View story by {name}', { name: nameOf(a) })}
                 onClick={() => showStory(a)}
               >
                 <span>
@@ -96,8 +97,8 @@ export function Home() {
           </div>
           <button
             type="button"
-            aria-label="More stories"
-            title="More stories"
+            aria-label={t('More stories')}
+            title={t('More stories')}
             onClick={() => scrollTray(tray.current, 1)}
           >
             <Icon n="arrow" w={16} />
@@ -107,26 +108,31 @@ export function Home() {
       {s.following.length === 0 && (
         <button type="button" className="first-follow" onClick={() => go('/explore')}>
           <Icon n="explore" w={18} />
-          <span>Choose your first follow</span>
+          <span>{t('Choose your first follow')}</span>
           <Icon n="arrow" w={16} />
         </button>
       )}
       <div className="quick">
         <Person a={-1} w={39} />
         <button type="button" className="grow" onClick={compose}>
-          What’s happening?
+          {t('What’s happening?')}
         </button>
-        <button type="button" aria-label="Start an event" title="Start an event" onClick={() => void startEvent()}>
+        <button
+          type="button"
+          aria-label={t('Start an event')}
+          title={t('Start an event')}
+          onClick={() => void startEvent()}
+        >
           <Icon n="event" w={19} />
         </button>
-        <button type="button" aria-label="Write a post" title="Write a post" onClick={compose}>
+        <button type="button" aria-label={t('Write a post')} title={t('Write a post')} onClick={compose}>
           <Icon n="edit" w={19} />
         </button>
       </div>
       <div className="tabs slide" style={{ '--i': tab, '--n': 3 } as CSSProperties}>
         {['For you', 'Following', 'Saved'].map((label, i) => (
           <button type="button" key={label} className={tab === i ? 'active' : ''} onClick={() => choose(i)}>
-            {label}
+            {t(label)}
           </button>
         ))}
       </div>
@@ -138,7 +144,7 @@ export function Home() {
 }
 const scrollTray = (el: HTMLElement | null, dir: number) =>
   el?.scrollBy({
-    left: dir * 240,
+    left: dir * 240 * (prefs().lang === 'ar' ? -1 : 1),
     behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
   });
 
@@ -159,7 +165,7 @@ export function Trending() {
   if (!tags.size && recentPosts.length)
     return (
       <>
-        <h3>Active conversations</h3>
+        <h3>{t('Active conversations')}</h3>
         {[...recentPosts]
           .sort((a, b) => b.replies.length - a.replies.length)
           .slice(0, 2)
@@ -171,7 +177,7 @@ export function Trending() {
   if (!tags.size) return null;
   return (
     <>
-      <h3>Trending in your world</h3>
+      <h3>{t('Trending in your world')}</h3>
       {[...tags]
         .sort((a, b) => b[1] - a[1])
         .slice(0, 3)
@@ -210,9 +216,11 @@ export function Chooser({ me }: { me: Me }) {
         {presets.map(([n, set, g, , gs], k) => (
           <button type="button" className="worldcard" key={n} onClick={() => enter(preset(me, k))}>
             <span className="stack">{face4(gs)}</span>
-            <b>{n}</b>
-            <small>{set}</small>
-            <small className="goal">Goal · {g}</small>
+            <b>{t(n)}</b>
+            <small>{t(set)}</small>
+            <small className="goal">
+              {t('Goal')} · {t(g)}
+            </small>
           </button>
         ))}
       </div>
@@ -229,30 +237,30 @@ export function Chooser({ me }: { me: Me }) {
           );
         }}
       >
-        <h3>Make my own</h3>
-        <label htmlFor="setting">World setting</label>
+        <h3>{t('Make my own')}</h3>
+        <label htmlFor="setting">{t('World setting')}</label>
         <textarea
           id="setting"
           maxLength={1600}
           dir="auto"
-          placeholder="Where and when it happens, who is in it, what is going on, and who you are there"
+          placeholder={t('Where and when it happens, who is in it, what is going on, and who you are there')}
           value={setting}
           onChange={(e) => setSetting(e.target.value)}
         />
-        <label htmlFor="goal">Main goal</label>
+        <label htmlFor="goal">{t('Main goal')}</label>
         <input
           id="goal"
           maxLength={140}
           dir="auto"
-          placeholder="e.g. Become the biggest artist in London"
+          placeholder={t('e.g. Become the biggest artist in London')}
           autoComplete="off"
           value={goal}
           onChange={(e) => setGoal(e.target.value)}
         />
-        <label htmlFor="starq">Who is in your world</label>
+        <label htmlFor="starq">{t('Who is in your world')}</label>
         <input
           id="starq"
-          placeholder="Search 100+ stars"
+          placeholder={t('Search 100+ stars')}
           autoComplete="off"
           value={q}
           onChange={(e) => setQ(e.target.value)}
@@ -264,7 +272,7 @@ export function Chooser({ me }: { me: Me }) {
                 <Ava n={c[0]} src={catalogPhoto(c)} w={48} />
                 <span className="grow">
                   <b>{c[0]}</b>
-                  <small>{groups[c[2]]}</small>
+                  <small>{t(groups[c[2]])}</small>
                 </span>
                 <input
                   type="checkbox"
@@ -277,17 +285,19 @@ export function Chooser({ me }: { me: Me }) {
               </label>
             ))
           ) : (
-            <p className="empty">No celebrities found.</p>
+            <p className="empty">{t('No celebrities found.')}</p>
           )}
         </div>
         <small id="star-count" aria-live="polite">
-          {picked.size} selected
+          {picked.size} {t('selected')}
         </small>
-        <button className="primary full">Create my world</button>
+        <button className="primary full">{t('Create my world')}</button>
         <small>
-          {aiOn
-            ? 'Claude builds the rest of the cast around your setting (about a minute).'
-            : 'Offline: your stars plus a best friend, a rival and a news page. Run npm run dev for Claude-built worlds.'}
+          {t(
+            aiOn
+              ? 'Claude builds the rest of the cast around your setting (about a minute).'
+              : 'Offline: your stars plus a best friend, a rival and a news page. Run npm run dev for Claude-built worlds.',
+          )}
         </small>
       </form>
     </>
@@ -302,8 +312,10 @@ export function Welcome() {
     return (
       <div className="pick-world">
         <Logo />
-        <h2>Choose your world</h2>
-        <p>Hi {me.name}. Pick a ready-made world or make your own.</p>
+        <h2>{t('Choose your world')}</h2>
+        <p>
+          {t('Hi')} {me.name}. {t('Pick a ready-made world or make your own.')}
+        </p>
         <Chooser me={me} />
       </div>
     );
@@ -321,13 +333,14 @@ export function Welcome() {
         <Logo />
         <div>
           <h1>
-            Live another
+            {t('Live another')}
             <br />
-            life.
+            {t('life.')}
           </h1>
           <p>
-            Post, DM and make choices while 100+ stars, rivals and news pages react, remember and change their minds
-            about you.
+            {t(
+              'Post, DM and make choices while 100+ stars, rivals and news pages react, remember and change their minds about you.',
+            )}
           </p>
         </div>
       </section>
@@ -342,20 +355,20 @@ export function Welcome() {
           }}
         >
           <div className="eyebrow">ALTER &nbsp; / &nbsp; LIVE ANOTHER LIFE</div>
-          <h2>Create your persona</h2>
-          <p>Then choose the world you enter.</p>
-          <label htmlFor="name">Display name</label>
+          <h2>{t('Create your persona')}</h2>
+          <p>{t('Then choose the world you enter.')}</p>
+          <label htmlFor="name">{t('Display name')}</label>
           <input
             id="name"
             maxLength={28}
-            placeholder="Your name"
+            placeholder={t('Your name')}
             required
             autoComplete="off"
             dir="auto"
             value={v.name}
             onChange={(e) => setV({ ...v, name: e.target.value })}
           />
-          <label htmlFor="handle">Username</label>
+          <label htmlFor="handle">{t('Username')}</label>
           <input
             id="handle"
             maxLength={22}
@@ -366,19 +379,19 @@ export function Welcome() {
             value={v.handle}
             onChange={(e) => setV({ ...v, handle: e.target.value })}
           />
-          <label htmlFor="bio">Bio</label>
+          <label htmlFor="bio">{t('Bio')}</label>
           <input
             id="bio"
             maxLength={110}
-            placeholder="Who you are, in a line"
+            placeholder={t('Who you are, in a line')}
             dir="auto"
             value={v.bio}
             onChange={(e) => setV({ ...v, bio: e.target.value })}
           />
           <button className="primary full">
-            Continue <Icon n="arrow" />
+            {t('Continue')} <Icon n="arrow" />
           </button>
-          <small className="center">Your persona and worlds are saved in this browser.</small>
+          <small className="center">{t('Your persona and worlds are saved in this browser.')}</small>
         </form>
       </section>
     </div>

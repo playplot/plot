@@ -5,6 +5,7 @@ import { useReducedMotion } from 'motion/react';
 import { accountHandle, mentionTokens, resolvedMentions, who, type Id } from '@alter/core';
 import { npcFallback, photoOf, starOf } from './photos';
 import { closeSheet, commit, open, world } from './store';
+import { t, tv } from './i18n';
 
 const paths = {
   home: 'M3 10L12 3L21 10V21H15V14H9V21H3Z',
@@ -161,7 +162,7 @@ export function Typing({ name }: { name: string }) {
         <i />
         <i />
       </span>
-      {name ? name + ' ' + 'is typing…' : 'People are replying…'}
+      {name ? name + ' ' + t('is typing…') : t('People are replying…')}
     </span>
   );
 }
@@ -180,8 +181,8 @@ export function Person({ a, w = 44 }: { a: Id; w?: number }) {
     <button
       type="button"
       className="portrait"
-      aria-label={'View ' + (a === -1 ? 'your profile' : nameOf(a))}
-      title={'View ' + (a === -1 ? 'your profile' : nameOf(a))}
+      aria-label={a === -1 ? t('View your profile') : tv('View {name}', { name: nameOf(a) })}
+      title={a === -1 ? t('View your profile') : tv('View {name}', { name: nameOf(a) })}
       onClick={() => go(pathOf(a))}
     >
       <Pic a={a} w={w} />
@@ -214,7 +215,7 @@ const badgePath = (() => {
   return d + 'Z';
 })();
 export const Badge = () => (
-  <svg className="verified" viewBox="0 0 24 24" width="18" height="18" role="img" aria-label="Verified account">
+  <svg className="verified" viewBox="0 0 24 24" width="18" height="18" role="img" aria-label={t('Verified account')}>
     <path d={badgePath} strokeWidth="2.4" strokeLinejoin="round" />
     <path
       d="M7.6 12.4l3 3 5.8-6.2"
@@ -248,7 +249,7 @@ export function Identity(props: {
             {props.badge && <Badge />}
           </b>
           <small>
-            @{props.user} · {num(props.followers)} followers
+            @{props.user} · {num(props.followers)} {t('followers')}
           </small>
           <span className="account-bio" dir="auto">
             {props.bio}
@@ -268,18 +269,18 @@ export function FollowButton({ a }: { a: Id }) {
       return open(
         'Unfollow ' + nameOf(a) + '?',
         <>
-          <p>Their posts will leave your Following feed.</p>
+          <p>{t('Their posts will leave your Following feed.')}</p>
           <SheetButton className="primary" onClick={() => setFollow(a, false)}>
-            Unfollow
+            {t('Unfollow')}
           </SheetButton>
-          <SheetButton className="secondary">Cancel</SheetButton>
+          <SheetButton className="secondary">{t('Cancel')}</SheetButton>
         </>,
       );
     setFollow(a, true);
   };
   return (
     <button type="button" className={'follow' + (on ? ' on' : '')} aria-pressed={on} onClick={toggle}>
-      {on ? 'Following' : 'Follow'}
+      {t(on ? 'Following' : 'Follow')}
     </button>
   );
 }

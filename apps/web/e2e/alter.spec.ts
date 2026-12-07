@@ -100,7 +100,7 @@ test('a whole day, offline', async ({ page }) => {
     await page.keyboard.press('Escape');
   }
 
-  // Progress, Worlds, a theme that survives a reload, and Undo of a deleted post.
+  // Progress, Worlds, Arabic that survives a reload, and Undo of a deleted post.
   await go(page, '/progress');
   await expect(page.locator('.progress h2')).toBeVisible();
   await go(page, '/profile');
@@ -110,10 +110,9 @@ test('a whole day, offline', async ({ page }) => {
   await page.locator('#toast .undo').click();
   await expect(page.locator('#toast')).toContainText('Post restored');
   await page.locator('nav.desktop-nav .settings').click();
-  await expect(sheet(page).locator('.option', { hasText: 'Language' })).toHaveCount(0);
-  await sheet(page).locator('.option', { hasText: 'Switch theme' }).click();
+  await sheet(page).locator('.option', { hasText: 'Language' }).click();
   await page.reload();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   expect(
     await page.evaluate(() =>
       JSON.parse(localStorage.getItem('alter.afterhours.1')!).s.posts.some((p: { a: number }) => p.a === -1),
@@ -301,4 +300,55 @@ test('every visible control on a 375px phone has a 44px tap area', async ({ page
     );
     expect(small, path).toEqual([]);
   }
+});
+
+test('Arabic shows no English interface text', async ({ page }) => {
+  await join(page);
+  await page.locator('nav.desktop-nav .settings').click();
+  await sheet(page).locator('.option', { hasText: 'Language' }).click();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  // Interface only: posts, people's names, bios and chat bubbles are content, not interface.
+  const english = () =>
+    page.evaluate(() => {
+      const skip =
+        'article, .row, .account, .notice .grow b, .bubble, .story, .who, .mention, .worldcard, .profile-top, .history, .rail h2, .goal-card h2, .profile h2, .profile-bio, .profile small[dir=ltr], .stories, .trend, #toast';
+      const allow =
+        /^(ALTER|Claude|XP|Wikimedia|Commons|CC|BY|SA|Dubai|After|Hours|English|PM|AM|Sam|Test|npm|run|dev)$/; // Sam Test is the test player; npm run dev is a command.
+      const words = new Set<string>();
+      for (const el of document.querySelectorAll<HTMLElement>(
+        'button, h2, h3, h4, label, small, .empty, p, summary, [aria-label], [placeholder], [title]',
+      )) {
+        if (el.closest(skip) || !el.getClientRects().length) continue;
+        const own = [...el.childNodes]
+          .filter((n) => n.nodeType === 3)
+          .map((n) => n.textContent)
+          .join(' ');
+        const text = [
+          own,
+          el.getAttribute('aria-label'),
+          el.getAttribute('placeholder'),
+          el.getAttribute('title'),
+        ].join(' ');
+        for (const w of text.match(/[A-Za-z]{3,}/g) || []) if (!allow.test(w)) words.add(w);
+      }
+      return [...words];
+    });
+  for (const path of [
+    '/',
+    '/explore',
+    '/notifications',
+    '/messages',
+    '/progress',
+    '/profile',
+    '/worlds',
+    '/bookmarks',
+  ]) {
+    await go(page, path);
+    await expect(page.locator('.main header h3')).toBeVisible();
+    await expect(page.locator('.main [aria-busy]')).toHaveCount(0);
+    expect(await english(), path).toEqual([]);
+  }
+  await page.locator('nav.desktop-nav .settings').click();
+  expect(await english(), 'settings').toEqual([]);
 });

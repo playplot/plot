@@ -36,18 +36,21 @@ import {
 import { claude, onlineEdition, recent, thread } from './api';
 import { begin, checkpoint, commit, importSlots, say, useStore, world, type Pending } from './store';
 import { nav } from './nav';
+import { t } from './i18n';
 import { showOutcome, revealDay, showEvent, showEventLoading } from './sheets';
 
 export const clock = (s: Pick<State, 'time'> = world()) => {
   const m = s.time + 1080;
   return (
-    'Day ' +
+    t('Day') +
+    ' ' +
     (1 + Math.floor(m / 1440)) +
     ' · ' +
     (Math.floor(m / 60) % 12 || 12) +
     ':' +
     String(m % 60).padStart(2, '0') +
-    (m % 1440 >= 720 ? ' PM' : ' AM')
+    ' ' +
+    t(m % 1440 >= 720 ? 'PM' : 'AM')
   );
 };
 const set = useStore.setState;

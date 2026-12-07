@@ -13,3 +13,5 @@
 **Monochrome (2026-12-07).** The blue-accent theme was replaced with X's black and white: the main button is the text color, and blue is kept only where it carries meaning (mentions, the verified badge). Muted text is #7a7f84 rather than X's #71767b, which falls under 4.5:1 on the raised dark surfaces. The tab underline is CSS, not Motion's `layoutId`, so Motion's layout features stay out of the bundle (only `domAnimation` loads, after first paint).
 
 **English-only interface (2026-12-07).** The Arabic interface was dropped: only about 140 strings were translated, so Arabic mode was half English. Removed the language setting, `i18n.ts` and the right-to-left styles. Arabic game content stays: Arab stars, Claude answering in Arabic when the player writes it, and the "Write a post in Arabic" quest.
+
+**Arabic restored (2026-12-07, same day).** Brought back because ALTER has Arab stars, this time complete: every visible string, label read aloud, toast, quest, milestone and ready-made world goes through `t()`, and an e2e test fails on any English interface word in Arabic. Saved world names stay English in the save and are translated when shown.

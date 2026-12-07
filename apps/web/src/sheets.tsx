@@ -47,6 +47,7 @@ import { MentionField } from './mentions';
 import { storyOf, storyPeople } from './photos';
 import { onlineEdition } from './api';
 import { nav } from './nav';
+import { t, tv } from './i18n';
 
 export function SheetHost() {
   const sheet = useStore((x) => x.sheet);
@@ -80,14 +81,14 @@ export function SheetHost() {
       onTouchStart={(e) => (x0.current = e.changedTouches[0].clientX)}
       onTouchEnd={(e) => {
         const dx = e.changedTouches[0].clientX - x0.current;
-        if (drawer && -dx > 50) closeSheet();
+        if (drawer && (prefs().lang === 'ar' ? dx : -dx) > 50) closeSheet();
       }}
     >
       {sheet && (
         <>
           <header>
-            <h3 id="dialog-title">{sheet.title}</h3>
-            <button type="button" aria-label="Close" title="Close" onClick={closeSheet}>
+            <h3 id="dialog-title">{t(sheet.title)}</h3>
+            <button type="button" aria-label={t('Close')} title={t('Close')} onClick={closeSheet}>
               <Icon n="close" />
             </button>
           </header>
@@ -104,13 +105,16 @@ export function OutcomeBody({ o, heat }: { o: Outcome; heat?: number }) {
     <div className="outcome">
       <p>
         <b>
-          <Signed v={o.f} /> followers
+          <Signed v={o.f} /> {t('followers')}
         </b>{' '}
         · <b>+{o.xp} XP</b>
         {heat != null && (
           <>
             {' '}
-            · <b>Heat {heat}/10</b>
+            ·{' '}
+            <b>
+              {t('Heat')} {heat}/10
+            </b>
           </>
         )}
       </p>
@@ -120,7 +124,7 @@ export function OutcomeBody({ o, heat }: { o: Outcome; heat?: number }) {
           {Object.entries(o.stats).map(([k, v], i) => (
             <span key={k}>
               {i ? ' · ' : ''}
-              {k} <Signed v={v} unit=" pp" />
+              {t(k)} <Signed v={v} unit=" pp" />
             </span>
           ))}
         </p>
@@ -130,7 +134,7 @@ export function OutcomeBody({ o, heat }: { o: Outcome; heat?: number }) {
       ))}
       {o.done.map(([q, x]) => (
         <p className="quest" key={q}>
-          ✓ {q} <b>+{x} XP</b>
+          ✓ {t(q)} <b>+{x} XP</b>
         </p>
       ))}
     </div>
@@ -142,13 +146,17 @@ export function showOutcome(o: Outcome, what: 'post' | 'event' | 'plan' = 'post'
     'Outcome',
     <>
       <OutcomeBody o={o} heat={heat} />
-      {world().quests?.[0] && <p className="meter">Next quest: {world().quests[0][0]}</p>}
+      {world().quests?.[0] && (
+        <p className="meter">
+          {t('Next quest')}: {t(world().quests[0][0])}
+        </p>
+      )}
       <SheetButton className="primary full nextday" onClick={nextDay}>
-        See tomorrow’s reactions <Icon n="arrow" w={18} />
+        {t('See tomorrow’s reactions')} <Icon n="arrow" w={18} />
       </SheetButton>
       {useStore.getState().slot.undo && (
         <SheetButton onClick={undo}>
-          <Icon n="rewind" /> {'Undo this ' + what}
+          <Icon n="rewind" /> {t('Undo this ' + what)}
         </SheetButton>
       )}
     </>,
@@ -167,13 +175,15 @@ export function revealDay(n: number) {
         animate={{ y: 0, scale: 1, opacity: 1 }}
         transition={{ duration: motionTime.base, ease: easeOut }}
       >
-        <small>A new day</small>
-        <h2>Day {today(world())}</h2>
+        <small>{t('A new day')}</small>
+        <h2>
+          {t('Day')} {today(world())}
+        </h2>
         <p>
-          {clock().split(' · ')[1]} · {n} new posts
+          {clock().split(' · ')[1]} · {n} {t('new posts')}
         </p>
       </m.div>
-      <SheetButton className="primary full">See what people said</SheetButton>
+      <SheetButton className="primary full">{t('See what people said')}</SheetButton>
     </>,
     'sheet daycard-sheet',
   );
@@ -183,9 +193,9 @@ export function revealDay(n: number) {
 /** Opens straight away while Claude writes the event, so the wait has a place to happen. */
 export function showEventLoading() {
   open(
-    'Something is happening…',
+    t('Something is happening…'),
     <div className="event-loading" role="status" aria-live="polite">
-      <p>Writing what happens next…</p>
+      <p>{t('Writing what happens next…')}</p>
       <span className="skeleton" />
       <span className="skeleton" />
       <span className="skeleton short" />
@@ -211,13 +221,13 @@ function EventBody({ event }: { event: Pending }) {
   return (
     <>
       <div className="event-heading">
-        <span>Situation</span>
+        <span>{t('Situation')}</span>
         <div className="event-tools">
           <button type="button" disabled={busy} onClick={() => void startEvent(event)}>
-            <Icon n="rewind" w={16} /> Reroll
+            <Icon n="rewind" w={16} /> {t('Reroll')}
           </button>
           <button type="button" disabled={busy} aria-expanded={editing} onClick={() => setEditing(!editing)}>
-            <Icon n="edit" w={16} /> Rewrite event
+            <Icon n="edit" w={16} /> {t('Rewrite event')}
           </button>
         </div>
       </div>
@@ -229,12 +239,12 @@ function EventBody({ event }: { event: Pending }) {
             if (title.trim() && story.trim()) void rewriteEvent(title.trim(), story.trim());
           }}
         >
-          <label htmlFor="event-title">Event title</label>
+          <label htmlFor="event-title">{t('Event title')}</label>
           <input id="event-title" value={title} maxLength={90} required onChange={(e) => setTitle(e.target.value)} />
-          <label htmlFor="event-story">What happens?</label>
+          <label htmlFor="event-story">{t('What happens?')}</label>
           <MentionField multiline id="event-story" value={story} maxLength={500} required onChange={setStory} />
           <button type="submit" className="primary full" disabled={busy}>
-            Update event
+            {t('Update event')}
           </button>
         </form>
       ) : (
@@ -242,7 +252,7 @@ function EventBody({ event }: { event: Pending }) {
           <p className="event-story" dir="auto">
             <MentionText text={event.story} />
           </p>
-          <div className="event-choices" role="group" aria-label="Suggested answers">
+          <div className="event-choices" role="group" aria-label={t('Suggested answers')}>
             {event.choices.map((text, i) => (
               <button
                 type="button"
@@ -267,18 +277,18 @@ function EventBody({ event }: { event: Pending }) {
               if (answer.trim()) void answerEvent(answer.trim());
             }}
           >
-            <label htmlFor="own">{choice === null ? 'Write my own response' : 'Your response'}</label>
+            <label htmlFor="own">{t(choice === null ? 'Write my own response' : 'Your response')}</label>
             <MentionField
               multiline
               id="own"
               required
               maxLength={300}
               value={answer}
-              placeholder="Choose an answer above or write your own"
+              placeholder={t('Choose an answer above or write your own')}
               onChange={setAnswer}
             />
             <button type="submit" className="primary full" disabled={busy || !answer.trim()}>
-              Send response
+              {t('Send response')}
             </button>
           </form>
         </>
@@ -336,7 +346,7 @@ function Compose() {
             }}
           >
             <Icon n="edit" w={14} />
-            {q}
+            {t(q)}
           </button>
         ))}
       </div>
@@ -349,23 +359,23 @@ function Compose() {
             onChange={setText}
             required
             maxLength={500}
-            placeholder={writing ? 'Writing…' : 'What’s happening?'}
-            aria-label="Post text"
+            placeholder={writing ? 'Writing…' : t('What’s happening?')}
+            aria-label={t('Post text')}
           />
         </div>
-        {shot && <img id="preview" src={shot} alt="Attachment preview" />}
+        {shot && <img id="preview" src={shot} alt={t('Attachment preview')} />}
         {shot && (
           <button
             type="button"
             className="option"
             onClick={() => (setShot(null), file.current && (file.current.value = ''))}
           >
-            Remove photo
+            {t('Remove photo')}
           </button>
         )}
         <div className="compose-actions">
           <label className="attach">
-            <Icon n="image" w={20} /> Photo
+            <Icon n="image" w={20} /> {t('Photo')}
             <input
               type="file"
               accept="image/*"
@@ -381,7 +391,7 @@ function Compose() {
             />
           </label>
           <span id="post-length">{text.length} / 500</span>
-          <button className="primary">Publish</button>
+          <button className="primary">{t('Publish')}</button>
         </div>
       </form>
     </>
@@ -390,7 +400,7 @@ function Compose() {
 
 export function timeView() {
   const s = world(),
-    { theme, photos } = prefs(),
+    { theme, photos, lang } = prefs(),
     { volatile, aiOn } = useStore.getState();
   open(
     'Your timeline',
@@ -399,37 +409,40 @@ export function timeView() {
         {clock()} · {s.name || 'Your world'}
       </p>
       <SheetButton onClick={planView}>
-        <Icon n="event" w={18} /> Plan something
+        <Icon n="event" w={18} /> {t('Plan something')}
         {s.plans.length ? ' · ' + s.plans.length + ' coming up' : ''}
       </SheetButton>
       {[1, 3, 24].map((h) => (
         <SheetButton key={h} onClick={() => advanceBy(h)}>
-          Advance {h === 24 ? 'one day' : h + ' hour' + (h > 1 ? 's' : '')}
+          {t('Advance')} {h === 24 ? 'one day' : h + ' hour' + (h > 1 ? 's' : '')}
           <Icon n="arrow" w={17} />
         </SheetButton>
       ))}
       <SheetButton onClick={() => nav('/worlds')}>
-        Worlds · {s.name || 'Dubai After Hours'}
+        {t('Worlds')} · {s.name || 'Dubai After Hours'}
         <Icon n="arrow" w={17} />
       </SheetButton>
       <SheetButton onClick={() => setPrefs({ theme: theme === 'dark' ? 'light' : 'dark' })}>
-        <Icon n="theme" /> Use {theme === 'dark' ? 'light' : 'dark'} mode
+        <Icon n="theme" /> {t(theme === 'dark' ? 'Use light mode' : 'Use dark mode')}
       </SheetButton>
       <SheetButton onClick={() => setPrefs({ photos: photos === 'on' ? 'off' : 'on' })}>
-        Real photos · {photos === 'on' ? 'On (Wikimedia Commons)' : 'Off'}
+        {t('Real photos')} · {photos === 'on' ? t('On') + ' (Wikimedia Commons)' : t('Off')}
       </SheetButton>
-      <SheetButton onClick={exportSave}>Download save</SheetButton>
+      <SheetButton onClick={() => setPrefs({ lang: lang === 'ar' ? 'en' : 'ar' })}>
+        {t('Language')} · {lang === 'ar' ? 'العربية' : 'English'}
+      </SheetButton>
+      <SheetButton onClick={exportSave}>{t('Download save')}</SheetButton>
       <ImportSave />
       <small>
-        {volatile ? 'Storage unavailable' : 'Autosaved in this browser'} ·{' '}
-        {aiOn ? 'Claude replies' : 'Local simulation'}
+        {t(volatile ? 'Storage unavailable' : 'Autosaved in this browser')} ·{' '}
+        {t(aiOn ? 'Claude replies' : 'Local simulation')}
       </small>
     </>,
   );
 }
 const ImportSave = () => (
   <label className="option">
-    Import a save
+    {t('Import a save')}
     <input
       type="file"
       accept="application/json,.json"
@@ -445,31 +458,36 @@ const ImportSave = () => (
 );
 
 export function settings() {
-  const { photos, theme } = prefs(),
+  const { photos, lang, theme } = prefs(),
     aiOn = useStore.getState().aiOn;
   open(
     'Settings',
     <>
-      <h4>Account</h4>
-      <SheetButton onClick={() => nav('/profile')}>Profile</SheetButton>
-      <h4>Appearance & accessibility</h4>
-      <SheetButton onClick={() => setPrefs({ theme: theme === 'dark' ? 'light' : 'dark' })}>Switch theme</SheetButton>
-      <small>Uses your device’s reduced motion preference.</small>
-      {!onlineEdition && <h4>Photos</h4>}
+      <h4>{t('Account')}</h4>
+      <SheetButton onClick={() => nav('/profile')}>{t('Profile')}</SheetButton>
+      <h4>{t('Appearance & accessibility')}</h4>
+      <SheetButton onClick={() => setPrefs({ theme: theme === 'dark' ? 'light' : 'dark' })}>
+        {t('Switch theme')}
+      </SheetButton>
+      <small>{t('Uses your device’s reduced motion preference.')}</small>
+      <h4>{t('Language & photos')}</h4>
+      <SheetButton onClick={() => (setPrefs({ lang: lang === 'ar' ? 'en' : 'ar' }), settings())}>
+        {t('Language')} · {lang === 'ar' ? 'العربية' : 'English'}
+      </SheetButton>
       {!onlineEdition && (
         <SheetButton onClick={() => (setPrefs({ photos: photos === 'on' ? 'off' : 'on' }), settings())}>
-          Real photos · {photos === 'on' ? 'On' : 'Off'}
+          {t('Real photos')} · {t(photos === 'on' ? 'On' : 'Off')}
         </SheetButton>
       )}
-      <h4>Gameplay</h4>
-      <SheetButton onClick={() => nav('/worlds')}>Worlds</SheetButton>
-      <SheetButton onClick={timeView}>Your timeline</SheetButton>
-      <small>{aiOn ? 'Claude replies' : 'Local simulation'}</small>
-      <h4>Save management</h4>
-      <SheetButton onClick={exportSave}>Download save</SheetButton>
+      <h4>{t('Gameplay')}</h4>
+      <SheetButton onClick={() => nav('/worlds')}>{t('Worlds')}</SheetButton>
+      <SheetButton onClick={timeView}>{t('Your timeline')}</SheetButton>
+      <small>{t(aiOn ? 'Claude replies' : 'Local simulation')}</small>
+      <h4>{t('Save management')}</h4>
+      <SheetButton onClick={exportSave}>{t('Download save')}</SheetButton>
       <ImportSave />
-      <h4>About ALTER</h4>
-      <small>Live another life. Posts and conversations are fictional simulations.</small>
+      <h4>{t('About ALTER')}</h4>
+      <small>{t('Live another life. Posts and conversations are fictional simulations.')}</small>
     </>,
     'settings',
   );
@@ -499,25 +517,25 @@ function PlanForm() {
           say('Planned for Day ' + day);
         }}
       >
-        <label htmlFor="what">What are you planning?</label>
+        <label htmlFor="what">{t('What are you planning?')}</label>
         <textarea
           id="what"
           required
           maxLength={300}
           dir="auto"
-          placeholder="e.g. Studio session, then dinner at the marina"
+          placeholder={t('e.g. Studio session, then dinner at the marina')}
           value={what}
           onChange={(e) => setWhat(e.target.value)}
         />
-        <label htmlFor="day">When</label>
+        <label htmlFor="day">{t('When')}</label>
         <select id="day" value={day} onChange={(e) => setDay(Number(e.target.value))}>
           {[1, 2, 3, 7].map((k) => (
             <option key={k} value={d + k}>
-              {(k === 1 ? 'Tomorrow' : 'In ' + k + ' days') + ' · Day ' + (d + k)}
+              {(k === 1 ? t('Tomorrow') : tv('In {n} days', { n: k })) + ' · ' + t('Day') + ' ' + (d + k)}
             </option>
           ))}
         </select>
-        <label>Who is coming</label>
+        <label>{t('Who is coming')}</label>
         <div className="who">
           {people.map((a) => (
             <label className="pick" key={a}>
@@ -530,14 +548,14 @@ function PlanForm() {
             </label>
           ))}
         </div>
-        <button className="primary full">Add to schedule</button>
+        <button className="primary full">{t('Add to schedule')}</button>
       </form>
       {s.plans.length > 0 && (
         <>
-          <h3>Coming up</h3>
+          <h3>{t('Coming up')}</h3>
           {s.plans.map(([day_, w, p], i) => (
             <p className="quest" key={i}>
-              Day {day_} · {w}
+              {t('Day')} {day_} · {w}
               {p.length ? ' · with ' + p.map(nameOf).join(', ') : ''}
             </p>
           ))}
@@ -561,7 +579,7 @@ function EditProfile() {
         closeSheet();
       }}
     >
-      <label htmlFor="edit-name">Display name</label>
+      <label htmlFor="edit-name">{t('Display name')}</label>
       <input
         id="edit-name"
         required
@@ -569,7 +587,7 @@ function EditProfile() {
         value={v.name}
         onChange={(e) => setV({ ...v, name: e.target.value })}
       />
-      <label htmlFor="edit-handle">Username</label>
+      <label htmlFor="edit-handle">{t('Username')}</label>
       <input
         id="edit-handle"
         required
@@ -578,7 +596,7 @@ function EditProfile() {
         value={v.handle}
         onChange={(e) => setV({ ...v, handle: e.target.value })}
       />
-      <label htmlFor="edit-bio">Bio</label>
+      <label htmlFor="edit-bio">{t('Bio')}</label>
       <textarea
         id="edit-bio"
         maxLength={110}
@@ -586,7 +604,7 @@ function EditProfile() {
         value={v.bio}
         onChange={(e) => setV({ ...v, bio: e.target.value })}
       />
-      <button className="primary full">Save profile</button>
+      <button className="primary full">{t('Save profile')}</button>
     </form>
   );
 }
@@ -643,14 +661,14 @@ export function openDrawer() {
           <b>{s.me.name}</b>
           <small>@{s.me.handle}</small>
           <small>
-            <b>{num(s.followers)}</b> followers · <b>{s.following.length}</b> {'Following'.toLowerCase()}
+            <b>{num(s.followers)}</b> {t('followers')} · <b>{s.following.length}</b> {t('Following').toLowerCase()}
           </small>
         </span>
       </SheetButton>
       {mainLinks.map((n) => (
         <SheetButton key={n} onClick={() => follow(n)}>
           <Icon n={linkIcon(n)} w={20} />
-          {linkLabel[n]}
+          {t(linkLabel[n])}
         </SheetButton>
       ))}
     </>,
@@ -662,7 +680,7 @@ export const postMenu = (id: number) =>
   open(
     'Post',
     <SheetButton className="option danger" onClick={() => confirmDelete(id)}>
-      <Icon n="close" w={18} /> Delete
+      <Icon n="close" w={18} /> {t('Delete')}
     </SheetButton>,
     'sheet',
   );
@@ -671,13 +689,14 @@ const confirmDelete = (id: number) =>
     'Delete post?',
     <>
       <p>
-        This can’t be undone and it will be removed from your profile, the timeline of any accounts that follow you, and
-        from search results.
+        {t(
+          'This can’t be undone and it will be removed from your profile, the timeline of any accounts that follow you, and from search results.',
+        )}
       </p>
       <SheetButton className="primary danger full" onClick={() => deletePost(id)}>
-        Delete
+        {t('Delete')}
       </SheetButton>
-      <SheetButton className="secondary full">Cancel</SheetButton>
+      <SheetButton className="secondary full">{t('Cancel')}</SheetButton>
     </>,
     'sheet',
   );
@@ -718,7 +737,7 @@ function Story({ first }: { first: Id }) {
     const key = (e: KeyboardEvent) => {
       if ((e.target as Element).matches('input,textarea') || !['ArrowRight', 'ArrowLeft'].includes(e.key)) return;
       e.preventDefault();
-      step(e.key === 'ArrowRight' ? 1 : -1);
+      step((e.key === 'ArrowRight' ? 1 : -1) * (prefs().lang === 'ar' ? -1 : 1));
     };
     document.addEventListener('keydown', key);
     return () => (cancelAnimationFrame(frame), document.removeEventListener('keydown', key));
@@ -732,30 +751,36 @@ function Story({ first }: { first: Id }) {
         <button
           type="button"
           data-a="storyStep:-1"
-          aria-label="Previous story"
-          title="Previous story"
+          aria-label={t('Previous story')}
+          title={t('Previous story')}
           onClick={() => step(-1)}
         >
           <Icon n="back" w={18} />
         </button>
         <button type="button" onClick={() => setPaused(!paused)}>
-          {paused ? 'Resume' : 'Pause'}
+          {t(paused ? 'Resume' : 'Pause')}
         </button>
-        <button type="button" data-a="storyStep:1" aria-label="Next story" title="Next story" onClick={() => step(1)}>
+        <button
+          type="button"
+          data-a="storyStep:1"
+          aria-label={t('Next story')}
+          title={t('Next story')}
+          onClick={() => step(1)}
+        >
           <Icon n="arrow" w={18} />
         </button>
       </div>
-      <progress className="story-progress" max={8000} defaultValue={0} ref={bar} aria-label="Story progress" />
+      <progress className="story-progress" max={8000} defaultValue={0} ref={bar} aria-label={t('Story progress')} />
       <div
         className="story"
         onTouchStart={(e) => (x0.current = e.changedTouches[0].clientX)}
         onTouchEnd={(e) => {
           const d = e.changedTouches[0].clientX - x0.current;
-          if (Math.abs(d) > 45) step(d < 0 ? 1 : -1);
+          if (Math.abs(d) > 45) step((d < 0 ? 1 : -1) * (prefs().lang === 'ar' ? -1 : 1));
         }}
       >
         <Person a={a} w={64} />
-        {st.img && <PhotoImage className="storyimg" src={st.img} kind={st.kind} alt="Story attachment" />}
+        {st.img && <PhotoImage className="storyimg" src={st.img} kind={st.kind} alt={t('Story attachment')} />}
         <strong dir="auto">
           <MentionText text={st.text} />
         </strong>
@@ -777,18 +802,18 @@ function Story({ first }: { first: Id }) {
           <MentionField
             required
             maxLength={300}
-            placeholder="Write a reply"
-            aria-label="Reply to story"
+            placeholder={t('Write a reply')}
+            aria-label={t('Reply to story')}
             value={reply}
             onChange={setReply}
             onFocus={() => (typing.current = true)}
             onBlur={() => (typing.current = false)}
           />
-          <button className="primary" aria-label="Send">
+          <button className="primary" aria-label={t('Send')}>
             <Icon n="send" />
           </button>
           {onlineEdition && addressed(s, reply).some((id) => id !== a) && (
-            <small className="story-share">Shared with the author and anyone you tag.</small>
+            <small className="story-share">{t('Shared with the author and anyone you tag.')}</small>
           )}
         </form>
       )}
@@ -798,7 +823,13 @@ function Story({ first }: { first: Id }) {
 
 export const ago = (s: State, time: number) => {
   const m = s.time - time;
-  return m < 1 ? 'now' : m < 60 ? m + 'm' : m < 1440 ? Math.floor(m / 60) + 'h' : Math.floor(m / 1440) + 'd';
+  return m < 1
+    ? t('now')
+    : m < 60
+      ? m + t('m')
+      : m < 1440
+        ? Math.floor(m / 60) + t('h')
+        : Math.floor(m / 1440) + t('d');
 };
 
 /** Position a new profile or cover photo; the old one stays until the player saves. */
@@ -857,12 +888,12 @@ function Crop({ img, a, cover }: { img: HTMLImageElement; a: Id; cover: boolean 
         ref={canvas}
         width={cover ? 600 : 160}
         height={cover ? 200 : 160}
-        aria-label="Photo crop preview"
+        aria-label={t('Photo crop preview')}
       />
       {range('x', 'Horizontal position')}
       {range('y', 'Vertical position')}
       {range('zoom', 'Zoom', 100, 220)}
-      <button className="primary full">Save photo</button>
+      <button className="primary full">{t('Save photo')}</button>
     </form>
   );
 }
