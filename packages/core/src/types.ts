@@ -87,7 +87,11 @@ export interface State {
   chem: Record<number, string>;
   pics: Record<number, string>;
   covers: Record<number, string>;
-  stories: [Id, string, number?][];
+  stories: [Id, string, number?, Reply[]?][];
+  /** Freeform world: stars outside your world drop in now and then; you choose who joins. */
+  free?: boolean;
+  /** What each person remembers about this world, newest last (remember() keeps 12). */
+  mind?: Record<number, string[]>;
   stats: Stats;
   f0: number;
   miles: string[];

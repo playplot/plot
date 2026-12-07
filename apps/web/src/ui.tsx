@@ -2,9 +2,9 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router';
 import { useReducedMotion } from 'motion/react';
-import { accountHandle, mentionTokens, resolvedMentions, who, type Id } from '@alter/core';
+import { accountHandle, addPerson, castOf, celebs, mentionTokens, resolvedMentions, who, type Celeb, type Id } from '@alter/core';
 import { npcFallback, photoOf, starOf } from './photos';
-import { closeSheet, commit, open, world } from './store';
+import { closeSheet, commit, open, say, world } from './store';
 import { t, tv } from './i18n';
 
 const paths = {
@@ -173,7 +173,11 @@ export function Pic({ a, w }: { a: Id; w: number }) {
 
 export const nameOf = (a: Id) => (a === -1 ? world().me.name : who(world(), a)[0]);
 export const handleOf = (a: Id) => accountHandle(world(), a);
-export const pathOf = (a: Id) => (a === -1 ? '/profile' : '/u/' + a);
+/** A star posting from outside the world (Freeform) opens their catalog page, where you can follow them in. */
+export const pathOf = (a: Id) => {
+  const c = a >= 1000 ? starOf(a) : undefined;
+  return a === -1 ? '/profile' : c ? '/star/' + celebs.indexOf(c) : '/u/' + a;
+};
 
 export function Person({ a, w = 44 }: { a: Id; w?: number }) {
   const go = useNavigate();
@@ -284,7 +288,16 @@ export function FollowButton({ a }: { a: Id }) {
     </button>
   );
 }
+/** A star from outside the world joins it at 0% trust, followed. */
+function followIn(c: Celeb) {
+  const s = world();
+  if (!castOf(s).some((x) => x[0] === c[0])) addPerson(s, [c[0], c[1], c[5], 0, c[3]], '');
+  commit();
+  say(c[0] + ' is In your world');
+}
 export function setFollow(a: Id, on: boolean) {
+  const c = a >= 1000 && on ? starOf(a) : undefined;
+  if (c) return void followIn(c);
   const s = world();
   s.following = on ? [...new Set([...s.following, a])] : s.following.filter((x) => x !== a);
   commit();

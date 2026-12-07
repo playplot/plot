@@ -1,6 +1,9 @@
 // The legacy engine.test.js, same assertions. Checks of Claude's output clean-up live with the server.
 import { test, expect } from 'vitest';
 import {
+  freeform,
+  paced,
+  regionOf,
   loadAllStars,
   ownLines,
   starArabic,
@@ -526,4 +529,33 @@ test('regional stars load after the built-in ones without moving them, each with
     expect(groups[c[2]], c[0]).toBeTruthy();
     expect(ownLines(c[0])?.length, c[0]).toBe(6);
   }
+});
+
+test('Freeform starts with nobody followed and stars dropping in from outside, with no trust', () => {
+  const s = freeform({ name: 'Me', handle: 'me' } as never);
+  expect(s.free).toBe(true);
+  expect(s.following).toEqual([]);
+  expect(castOf(s).length).toBe(2);
+  const outside = s.posts.filter((p) => p.a >= 1000);
+  expect(outside.length).toBeGreaterThan(0);
+  const before = s.posts.length;
+  advance(s, 6);
+  expect(s.posts.filter((p) => p.a >= 1000).length).toBeGreaterThan(outside.length);
+  expect(s.posts.length).toBeGreaterThan(before);
+  const id = addPerson(s, ['Taylor Swift', 'Singer', 'hi', 0, 1], '');
+  expect(s.trust[id]).toBe(0);
+});
+
+test('trust moves faster with close people and slower with rivals', () => {
+  expect(paced('Partner', 4)).toBeGreaterThan(paced(undefined, 4));
+  expect(paced('Rival', 4)).toBeLessThan(paced(undefined, 4));
+  expect(paced('Enemy', -4)).toBeLessThan(-4);
+  expect(paced('Rival', 1)).toBe(1);
+});
+
+test('every star has a region', async () => {
+  await loadAllStars();
+  expect(regionOf(celebs.find((c) => c[0] === 'Drake')!)).toBe('canada');
+  expect(regionOf(celebs.find((c) => c[0] === 'Amr Diab')!)).toBe('mena');
+  expect(regionOf(celebs.find((c) => c[0] === 'Burna Boy')!)).toBe('africa');
 });

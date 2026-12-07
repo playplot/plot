@@ -111,6 +111,37 @@ export function preset(me: Me, k: number): State {
   return s;
 }
 
+/** Freeform: only a news page and a gossip page; every star can be found, and a few drop in now and then. */
+export function freeform(me: Me): State {
+  const s = create(me, {
+    name: 'Freeform',
+    setting: 'The open internet: every star and creator is out there, posting their own lives. Nobody knows you yet.',
+    goal: 'Build your own circle',
+    followers: 120,
+    cast: [
+      ['Daily Buzz', 'News · what everyone is talking about', 'Morning. Here is what the internet is arguing about today.', 0],
+      ['Tea Spill', 'Gossip page · spill it', 'Who has the tea today? DMs open.', 0],
+    ],
+    dms: [],
+    quests: [],
+  });
+  s.free = true;
+  dropIn(s, 4);
+  return s;
+}
+
+/** n posts from stars who are not in the world, as outside accounts (no trust, not followed). */
+export function dropIn(s: State, n: number) {
+  const inWorld = new Set(castOf(s).map((c) => c[0]));
+  for (let k = 0; k < n && celebs.length; k++) {
+    const c = celebs[(s.seq * 37 + k * 101) % celebs.length];
+    if (inWorld.has(c[0])) continue;
+    const text = ownLines(c[0])?.[(s.seq + k) % 6] || c[5];
+    const p = add(s, acct(s, c[0]), text, Math.round(c[3] / 2000) + 40);
+    p.time = s.time - k * 37;
+  }
+}
+
 /** Characters the player added (s.extra) come after the world's own cast. */
 export const castOf = (s?: Partial<State> | null): CastEntry[] => (s?.cast || dubaiCast).concat(s?.extra || []);
 
@@ -122,7 +153,7 @@ export function acct(s: State, x: Id | string): Id {
   return 1000 + k;
 }
 export const who = (s: State, a: Id): [string, string, string?] =>
-  a >= 1000 ? [s.crowd[a - 1000], 'Fan, news or gossip account'] : castOf(s)[a];
+  a >= 1000 ? [s.crowd[a - 1000], star(s.crowd[a - 1000])?.[1] || 'Fan, news or gossip account'] : castOf(s)[a];
 export const accountSlug = (text: unknown) =>
   String(text)
     .toLowerCase()
@@ -376,9 +407,22 @@ export function dm(s: State, a: Id, t: string) {
   note(s, a, 'sent you a message', 'chat', a);
 }
 
+/** How fast trust moves with each relationship: close people warm up faster, rivals and enemies slower (and cool off faster). */
+const pace: Record<string, number> = {
+  Partner: 1.5, 'Best friend': 1.5, Fan: 1.3, Friend: 1.2, Family: 1.2, Crush: 1.2, 'Love interest': 1.2, "It's complicated": 1.1,
+  Mentor: 1, 'Business partner': 0.8, Ex: 0.7, Rival: 0.6, Enemy: 0.4,
+};
+export function paced(chem: string | undefined, v: number) {
+  const r = pace[chem || ''] ?? 1;
+  if (!v || r === 1) return v;
+  const x = v > 0 ? v * r : r < 1 ? v / r : v;
+  return Math.sign(v) * Math.max(1, Math.round(Math.abs(x)));
+}
+
 /** Trust 5 or less: they block you. It lifts once trust climbs back to 20. */
 export function bond(s: State, i: Id, v: number, why?: string) {
   if (!(i >= 0 && i < 1000)) return;
+  v = paced(s.chem?.[i], v);
   s.trust[i] = Math.max(0, Math.min(100, s.trust[i] + v));
   if (why) (s.why ??= {})[i] = [v, why];
   const b = (s.blocked ??= []);
@@ -886,6 +930,7 @@ export function advance(s: State, h: number, world?: RawPost[] | null, dms?: Rep
     note(s, p.a, 'posted about you', 'post', p.id);
   }
   if (queued.some(({ day }) => day < today(s))) s.posts.sort((a, b) => b.time - a.time);
+  if (s.free) dropIn(s, Math.min(3, Math.max(1, Math.round(h / 4))));
   if (h >= 24) for (const a of [...(s.blocked || [])]) bond(s, a, 4, 'Cooled off a little.');
   if (dms) for (const [a, t] of dms) dm(s, a, t);
   else if (h >= 3) {

@@ -2,7 +2,7 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { useNavigate } from 'react-router';
 import { AnimatePresence, m } from 'motion/react';
-import { castOf, celebs, groups, presets, preset, accountSlug, regions, regionOf, type Celeb, type Group, type Me, type Region } from '@alter/core';
+import { castOf, celebs, freeform, groups, presets, preset, accountSlug, regions, regionOf, type Celeb, type Group, type Me, type Region } from '@alter/core';
 import { Feed } from './Post';
 import { Logo, Ava, Icon, Pic, Row, nameOf, Person, easeOut, motionTime } from './ui';
 import { catalogPhoto, commons, storyPeople, commonsOn } from './photos';
@@ -235,6 +235,14 @@ export function Chooser({ me }: { me: Me }) {
   return (
     <>
       <div className="worldgrid">
+        <button type="button" className="worldcard free" onClick={() => enter(freeform(me))}>
+          <span className="stack">{face4(['pop', 'sport', 'film', 'leaders'])}</span>
+          <b>{t('Freeform')}</b>
+          <small>{t('Every star is out there. Nobody knows you yet: follow who you want, and they start at 0%.')}</small>
+          <small className="goal">
+            {t('Goal')} · {t('Build your own circle')}
+          </small>
+        </button>
         {presets.map(([n, set, g, , gs], k) => (
           <button type="button" className="worldcard" key={n} onClick={() => enter(preset(me, k))}>
             <span className="stack">{face4(gs)}</span>

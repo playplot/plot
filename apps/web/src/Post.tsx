@@ -130,7 +130,7 @@ export function PostCard({ p, open = false }: { p?: Post; open?: boolean }) {
               <div>
                 <button type="button" onClick={() => go(pathOf(i))}>
                   <b>{nameOf(i)}</b>
-                  {i >= 0 && i < 1000 && starOf(i) && <Badge />}
+                  {i >= 0 && starOf(i) && <Badge />}
                 </button>{' '}
                 <small>@{handleOf(i)}</small>
                 <div dir="auto">

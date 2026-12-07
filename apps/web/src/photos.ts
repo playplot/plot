@@ -38,7 +38,7 @@ export const commonsOn = () => onlineEdition && /^https?:$/.test(location.protoc
 export const hashOf = (label: string) => [...label].reduce((total, char) => total + (char.codePointAt(0) || 0), 0);
 
 /** The star behind a cast member, if they are one. */
-export const starOf = (a: Id): Celeb | undefined => (a >= 0 && a < 1000 ? star(who(world(), a)?.[0]) : undefined);
+export const starOf = (a: Id): Celeb | undefined => (a >= 0 ? star(who(world(), a)?.[0]) : undefined);
 
 export function catalogPhoto(c?: Celeb) {
   if (!c || (!commonsOn() && prefs().photos !== 'on')) return '';

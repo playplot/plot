@@ -750,8 +750,14 @@ function Details({ a, n }: { a: Id; n: string }) {
       </select>
       <p>
         {s.blocked.includes(a) ? 'Blocked you · ' : ''}
-        {t('Trust')} {s.trust[a]} / 100
-        {s.why[a] && (
+        {s.following.includes(a) ? (
+          <>
+            {t('Trust')} {s.trust[a]} / 100
+          </>
+        ) : (
+          t('Follow them to start a relationship')
+        )}
+        {s.following.includes(a) && s.why[a] && (
           <>
             {' · '}
             <Signed v={s.why[a][0]} /> {s.why[a][1]}
@@ -841,7 +847,13 @@ export function Progress() {
           text={s.why[a]?.[1] || castOf(s)[a]?.[1] || ''}
           extra={
             <span className="trust">
-              {s.trust[a]}%{s.why[a] && <> {<Signed v={s.why[a][0]} />}</>}
+              {s.following.includes(a) ? (
+                <>
+                  {s.trust[a]}%{s.why[a] && <> {<Signed v={s.why[a][0]} />}</>}
+                </>
+              ) : (
+                '—'
+              )}
             </span>
           }
         />
