@@ -120,4 +120,4 @@ NPC defaults now use local real images chosen from the character bio or a stable
 - The About PLOT box (Settings) and the README say PLOT is a fan simulation: what real people say is written by the game or by AI, and they are not part of it.
 - New README for players first (play in the browser, download one file, or run with your own Claude key) and builders second (how core, web and server fit together). Added CONTRIBUTING.md, bug and idea issue templates, and a funding file (GitHub Sponsors and Ko-fi, to be set up).
 - New `Play online` workflow: on every push to `main` it builds the offline `PLOT.html` and publishes it to GitHub Pages, so anyone can play free with built-in replies and no API cost; on every Release it attaches `PLOT.html`. It needs the repo public (or a paid plan) and Pages set to "GitHub Actions".
-- Links point to `plot-game/plot`, the planned organization and repo name.
+- Links point to `playplot/plot`, the planned organization and repo name.
