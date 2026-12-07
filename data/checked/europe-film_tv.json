@@ -1,0 +1,656 @@
+{
+ "region": "europe",
+ "category": "film_tv",
+ "stars": [
+  {
+   "name": "Daniel Radcliffe",
+   "bio": "Actor · UK",
+   "f": 1000000,
+   "post": "Stage rehearsal today.",
+   "lines": [
+    "Rehearsal",
+    "Set day",
+    "Reading",
+    "Thank you",
+    "Theatre",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Stage rehearsal today.",
+   "story_lines": [
+    "Rehearsal",
+    "Set day",
+    "Reading",
+    "Thank you",
+    "Theatre",
+    "Coffee"
+   ],
+   "photo": "DanielRadcliffe-byPhilipRomano.jpg"
+  },
+  {
+   "name": "Emma Watson",
+   "bio": "Actress · UK",
+   "f": 70000000,
+   "post": "Reading something wonderful.",
+   "lines": [
+    "Book club",
+    "Set day",
+    "Reading",
+    "Thank you",
+    "Garden",
+    "Tea"
+   ],
+   "language": "en",
+   "followers": 70000000,
+   "first_post": "Reading something wonderful.",
+   "story_lines": [
+    "Book club",
+    "Set day",
+    "Reading",
+    "Thank you",
+    "Garden",
+    "Tea"
+   ],
+   "photo": "Emma Watson 2013.jpg"
+  },
+  {
+   "name": "Tom Hiddleston",
+   "bio": "Actor · UK",
+   "f": 10000000,
+   "post": "Back on set.",
+   "lines": [
+    "Set day",
+    "Rehearsal",
+    "Run",
+    "Thank you",
+    "Theatre",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Back on set.",
+   "story_lines": [
+    "Set day",
+    "Rehearsal",
+    "Run",
+    "Thank you",
+    "Theatre",
+    "Coffee"
+   ],
+   "photo": "Tom Hiddleston at the 2024 Toronto International Film Festival (cropped).jpg"
+  },
+  {
+   "name": "Benedict Cumberbatch",
+   "bio": "Actor · UK",
+   "f": 3000000,
+   "post": "Script in hand.",
+   "lines": [
+    "Set day",
+    "Rehearsal",
+    "Reading",
+    "Thank you",
+    "Premiere",
+    "Tea"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Script in hand.",
+   "story_lines": [
+    "Set day",
+    "Rehearsal",
+    "Reading",
+    "Thank you",
+    "Premiere",
+    "Tea"
+   ],
+   "photo": "Benedict Cumberbatch-67555.jpg"
+  },
+  {
+   "name": "Idris Elba",
+   "bio": "Actor · DJ · UK",
+   "f": 15000000,
+   "post": "Set by day, decks by night.",
+   "lines": [
+    "Set day",
+    "DJ set",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Studio"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Set by day, decks by night.",
+   "story_lines": [
+    "Set day",
+    "DJ set",
+    "Gym",
+    "Thank you",
+    "Premiere",
+    "Studio"
+   ],
+   "photo": "Idris Elba A House of Dynamite-21 (cropped).jpg"
+  },
+  {
+   "name": "Henry Cavill",
+   "bio": "Actor · UK",
+   "f": 20000000,
+   "post": "Painting miniatures between scenes.",
+   "lines": [
+    "Set day",
+    "Gym",
+    "Warhammer",
+    "Thank you",
+    "Dog walk",
+    "Script read"
+   ],
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "Painting miniatures between scenes.",
+   "story_lines": [
+    "Set day",
+    "Gym",
+    "Warhammer",
+    "Thank you",
+    "Dog walk",
+    "Script read"
+   ],
+   "photo": "Henry Cavill (48417913146) (cropped).jpg"
+  },
+  {
+   "name": "Robert Pattinson",
+   "bio": "Actor · UK",
+   "f": 1000000,
+   "post": "Night shoot.",
+   "lines": [
+    "Set day",
+    "Script read",
+    "Coffee",
+    "Thank you",
+    "Premiere",
+    "Rehearsal"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Night shoot.",
+   "story_lines": [
+    "Set day",
+    "Script read",
+    "Coffee",
+    "Thank you",
+    "Premiere",
+    "Rehearsal"
+   ],
+   "photo": "Robert Pattinson Venice Film Festival (3x4 cropped).jpg"
+  },
+  {
+   "name": "Millie Bobby Brown",
+   "bio": "Actress · UK",
+   "f": 60000000,
+   "post": "Set life ✨",
+   "lines": [
+    "Set day",
+    "Glam",
+    "Family",
+    "Thank you",
+    "Premiere",
+    "Dogs"
+   ],
+   "language": "en",
+   "followers": 60000000,
+   "first_post": "Set life ✨",
+   "story_lines": [
+    "Set day",
+    "Glam",
+    "Family",
+    "Thank you",
+    "Premiere",
+    "Dogs"
+   ],
+   "photo": "Millie Bobby Brown 2025 (1).png"
+  },
+  {
+   "name": "Kate Winslet",
+   "bio": "Actress · UK",
+   "f": 2000000,
+   "post": "Grateful for this role.",
+   "lines": [
+    "Set day",
+    "Rehearsal",
+    "Family",
+    "Thank you",
+    "Premiere",
+    "Tea"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Grateful for this role.",
+   "story_lines": [
+    "Set day",
+    "Rehearsal",
+    "Family",
+    "Thank you",
+    "Premiere",
+    "Tea"
+   ],
+   "photo": "KateWinslet (cropped).jpg"
+  },
+  {
+   "name": "Keira Knightley",
+   "bio": "Actress · UK",
+   "f": 1000000,
+   "post": "Costume fitting today.",
+   "lines": [
+    "Set day",
+    "Fitting",
+    "Family",
+    "Thank you",
+    "Premiere",
+    "Tea"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Costume fitting today.",
+   "story_lines": [
+    "Set day",
+    "Fitting",
+    "Family",
+    "Thank you",
+    "Premiere",
+    "Tea"
+   ],
+   "photo": "Knightley Bafta 2015 07.png"
+  },
+  {
+   "name": "Penélope Cruz",
+   "bio": "Actress · Spain",
+   "f": 10000000,
+   "post": "Nuevo rodaje.",
+   "lines": [
+    "Set day",
+    "Rehearsal",
+    "Family",
+    "Gracias",
+    "Premiere",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Nuevo rodaje.",
+   "story_lines": [
+    "Set day",
+    "Rehearsal",
+    "Family",
+    "Gracias",
+    "Premiere",
+    "Coffee"
+   ],
+   "photo": "Penelope Cruz Venice Film Festival.jpg"
+  },
+  {
+   "name": "Javier Bardem",
+   "bio": "Actor · Spain",
+   "f": 2000000,
+   "post": "Script read.",
+   "lines": [
+    "Set day",
+    "Rehearsal",
+    "Family",
+    "Gracias",
+    "Premiere",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Script read.",
+   "story_lines": [
+    "Set day",
+    "Rehearsal",
+    "Family",
+    "Gracias",
+    "Premiere",
+    "Coffee"
+   ],
+   "photo": "Javier Bardem - Bunker - TIFF 2026-12.jpg"
+  },
+  {
+   "name": "Antonio Banderas",
+   "bio": "Actor · Spain",
+   "f": 5000000,
+   "post": "Theatre rehearsal in Málaga.",
+   "lines": [
+    "Rehearsal",
+    "Theatre",
+    "Set day",
+    "Gracias",
+    "Premiere",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Theatre rehearsal in Málaga.",
+   "story_lines": [
+    "Rehearsal",
+    "Theatre",
+    "Set day",
+    "Gracias",
+    "Premiere",
+    "Coffee"
+   ],
+   "photo": "Goyas 2025 - Antonio Banderas (cropped).jpg"
+  },
+  {
+   "name": "Monica Bellucci",
+   "bio": "Actress · Italy",
+   "f": 5000000,
+   "post": "Ciao from set.",
+   "lines": [
+    "Set day",
+    "Shoot",
+    "Family",
+    "Grazie",
+    "Premiere",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Ciao from set.",
+   "story_lines": [
+    "Set day",
+    "Shoot",
+    "Family",
+    "Grazie",
+    "Premiere",
+    "Coffee"
+   ],
+   "photo": "Monica Bellucci at \"Ketticè\" photocall during the 79th Locarno Film Festival 2 (cropped).jpg"
+  },
+  {
+   "name": "Marion Cotillard",
+   "bio": "Actress · France",
+   "f": 10000000,
+   "post": "Tournage aujourd'hui.",
+   "lines": [
+    "Set day",
+    "Rehearsal",
+    "Family",
+    "Merci",
+    "Premiere",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Tournage aujourd'hui.",
+   "story_lines": [
+    "Set day",
+    "Rehearsal",
+    "Family",
+    "Merci",
+    "Premiere",
+    "Coffee"
+   ],
+   "photo": "Marion Cotillard-1061.jpg"
+  },
+  {
+   "name": "Omar Sy",
+   "bio": "Actor · France",
+   "f": 10000000,
+   "post": "Big smile on set 😄",
+   "lines": [
+    "Set day",
+    "Rehearsal",
+    "Family",
+    "Merci",
+    "Premiere",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Big smile on set 😄",
+   "story_lines": [
+    "Set day",
+    "Rehearsal",
+    "Family",
+    "Merci",
+    "Premiere",
+    "Coffee"
+   ],
+   "photo": "Omar Sy (2020).jpg"
+  },
+  {
+   "name": "Mads Mikkelsen",
+   "bio": "Actor · Denmark",
+   "f": 1000000,
+   "post": "Back to work.",
+   "lines": [
+    "Set day",
+    "Rehearsal",
+    "Cycling",
+    "Tak",
+    "Premiere",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Back to work.",
+   "story_lines": [
+    "Set day",
+    "Rehearsal",
+    "Cycling",
+    "Tak",
+    "Premiere",
+    "Coffee"
+   ],
+   "photo": "Mads Mikkelsen at 82nd Venice International Film Festival (cropped2).jpg"
+  },
+  {
+   "name": "Cillian Murphy",
+   "bio": "Actor · Ireland",
+   "f": 500000,
+   "post": "Quiet set day.",
+   "lines": [
+    "Set day",
+    "Reading",
+    "Music",
+    "Thank you",
+    "Premiere",
+    "Tea"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "Quiet set day.",
+   "story_lines": [
+    "Set day",
+    "Reading",
+    "Music",
+    "Thank you",
+    "Premiere",
+    "Tea"
+   ],
+   "photo": "Cillian Murphy at the London premier of Steve in September 2025 (cropped).jpg"
+  },
+  {
+   "name": "Paul Mescal",
+   "bio": "Actor · Ireland",
+   "f": 3000000,
+   "post": "Rehearsal day.",
+   "lines": [
+    "Set day",
+    "Rehearsal",
+    "Gaelic football",
+    "Thank you",
+    "Premiere",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "Rehearsal day.",
+   "story_lines": [
+    "Set day",
+    "Rehearsal",
+    "Gaelic football",
+    "Thank you",
+    "Premiere",
+    "Coffee"
+   ],
+   "photo": "Paul Mescal at the Toronto International Film Festival in 2025 2 (cropped 2).jpg"
+  },
+  {
+   "name": "Saoirse Ronan",
+   "bio": "Actress · Ireland",
+   "f": 1000000,
+   "post": "New film, new accent.",
+   "lines": [
+    "Set day",
+    "Accent practice",
+    "Rehearsal",
+    "Thank you",
+    "Premiere",
+    "Tea"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "New film, new accent.",
+   "story_lines": [
+    "Set day",
+    "Accent practice",
+    "Rehearsal",
+    "Thank you",
+    "Premiere",
+    "Tea"
+   ],
+   "photo": "MKr349648 Saoirse Ronan (The Outrun, Berlinale 2024).jpg"
+  },
+  {
+   "name": "Andrew Garfield",
+   "bio": "Actor · UK",
+   "f": 1000000,
+   "post": "Grateful to be here.",
+   "lines": [
+    "Set day",
+    "Rehearsal",
+    "Reading",
+    "Thank you",
+    "Theatre",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Grateful to be here.",
+   "story_lines": [
+    "Set day",
+    "Rehearsal",
+    "Reading",
+    "Thank you",
+    "Theatre",
+    "Coffee"
+   ],
+   "photo": "Andrew Garfield at the 2026 New York Film Festival-18.jpg"
+  },
+  {
+   "name": "Rowan Atkinson",
+   "bio": "Comedian · actor · UK",
+   "f": 1000000,
+   "post": "Cars and comedy.",
+   "lines": [
+    "Set day",
+    "Car drive",
+    "Rehearsal",
+    "Thank you",
+    "Premiere",
+    "Tea"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Cars and comedy.",
+   "story_lines": [
+    "Set day",
+    "Car drive",
+    "Rehearsal",
+    "Thank you",
+    "Premiere",
+    "Tea"
+   ],
+   "photo": "Rowan Atkinson, 2011.jpg"
+  },
+  {
+   "name": "Ricky Gervais",
+   "bio": "Comedian · UK",
+   "f": 15000000,
+   "post": "Writing new stand-up.",
+   "lines": [
+    "Writing",
+    "Stand-up",
+    "Dog walk",
+    "Thank you",
+    "Studio",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Writing new stand-up.",
+   "story_lines": [
+    "Writing",
+    "Stand-up",
+    "Dog walk",
+    "Thank you",
+    "Studio",
+    "Coffee"
+   ],
+   "photo": "GervaisPall230921 (15 of 17) (51527411486) (cropped 2).jpg"
+  },
+  {
+   "name": "Jodie Comer",
+   "bio": "Actress · UK",
+   "f": 2000000,
+   "post": "Stage rehearsal.",
+   "lines": [
+    "Rehearsal",
+    "Set day",
+    "Theatre",
+    "Thank you",
+    "Premiere",
+    "Tea"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Stage rehearsal.",
+   "story_lines": [
+    "Rehearsal",
+    "Set day",
+    "Theatre",
+    "Thank you",
+    "Premiere",
+    "Tea"
+   ],
+   "photo": "Jodie Comer, The Bikeriders premiere.jpg"
+  },
+  {
+   "name": "Alexander Skarsgård",
+   "bio": "Actor · Sweden",
+   "f": 1000000,
+   "post": "Set day.",
+   "lines": [
+    "Set day",
+    "Rehearsal",
+    "Hike",
+    "Tack",
+    "Premiere",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Set day.",
+   "story_lines": [
+    "Set day",
+    "Rehearsal",
+    "Hike",
+    "Tack",
+    "Premiere",
+    "Coffee"
+   ],
+   "photo": "Alexander Skarsgård at NYFF 2025 04 (cropped).jpg"
+  }
+ ]
+}

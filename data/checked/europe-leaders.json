@@ -1,0 +1,550 @@
+{
+ "region": "europe",
+ "category": "leaders",
+ "stars": [
+  {
+   "name": "Charles III",
+   "leader_type": "head_of_state",
+   "bio": "King · United Kingdom",
+   "f": 10000000,
+   "post": "Congratulations to all this year's award winners.",
+   "lines": [
+    "Garden visit",
+    "Opening a hospital wing",
+    "Thank you to the volunteers",
+    "Commonwealth Day",
+    "Visiting a farm",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Congratulations to all this year's award winners.",
+   "story_lines": [
+    "Garden visit",
+    "Opening a hospital wing",
+    "Thank you to the volunteers",
+    "Commonwealth Day",
+    "Visiting a farm",
+    "Thank you to the staff"
+   ],
+   "photo": "King Charles III (July 2023).jpg"
+  },
+  {
+   "name": "William, Prince of Wales",
+   "leader_type": "royal_public",
+   "bio": "Prince of Wales",
+   "f": 15000000,
+   "post": "Proud of this year's Earthshot finalists.",
+   "lines": [
+    "Visiting a school",
+    "Football match",
+    "Thank you to volunteers",
+    "Charity visit",
+    "Family",
+    "Opening a centre"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Proud of this year's Earthshot finalists.",
+   "story_lines": [
+    "Visiting a school",
+    "Football match",
+    "Thank you to volunteers",
+    "Charity visit",
+    "Family",
+    "Opening a centre"
+   ],
+   "photo": "Prince of Wales at State Banquet 2025-09-17 (0.75 crop).jpg"
+  },
+  {
+   "name": "Catherine, Princess of Wales",
+   "leader_type": "royal_public",
+   "bio": "Princess of Wales",
+   "f": 15000000,
+   "post": "Early years matter.",
+   "lines": [
+    "Visiting a nursery",
+    "Garden",
+    "Thank you to volunteers",
+    "Charity visit",
+    "Family",
+    "Tennis"
+   ],
+   "language": "en",
+   "followers": 15000000,
+   "first_post": "Early years matter.",
+   "story_lines": [
+    "Visiting a nursery",
+    "Garden",
+    "Thank you to volunteers",
+    "Charity visit",
+    "Family",
+    "Tennis"
+   ],
+   "photo": "Princess of Wales at State Banquet 2025-09-17 (0.75 crop).jpg"
+  },
+  {
+   "name": "Keir Starmer",
+   "leader_type": "head_of_state",
+   "bio": "Prime Minister · UK",
+   "f": 2000000,
+   "post": "Congratulations to the Lionesses!",
+   "lines": [
+    "Visiting a hospital",
+    "Football match",
+    "Thank you to the volunteers",
+    "Remembrance",
+    "Morning run",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Congratulations to the Lionesses!",
+   "story_lines": [
+    "Visiting a hospital",
+    "Football match",
+    "Thank you to the volunteers",
+    "Remembrance",
+    "Morning run",
+    "Thank you to the staff"
+   ],
+   "photo": null
+  },
+  {
+   "name": "Emmanuel Macron",
+   "leader_type": "head_of_state",
+   "bio": "President · France",
+   "f": 10000000,
+   "post": "Bonne fête nationale ! 🇫🇷",
+   "lines": [
+    "Congratulations to Les Bleus",
+    "Visiting a factory",
+    "Thank you to the volunteers",
+    "Bastille Day",
+    "Morning walk",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 10000000,
+   "first_post": "Bonne fête nationale ! 🇫🇷",
+   "story_lines": [
+    "Congratulations to Les Bleus",
+    "Visiting a factory",
+    "Thank you to the volunteers",
+    "Bastille Day",
+    "Morning walk",
+    "Thank you to the staff"
+   ],
+   "photo": "Emmanuel Macron 2025 (cropped).jpg"
+  },
+  {
+   "name": "Friedrich Merz",
+   "leader_type": "head_of_state",
+   "bio": "Chancellor · Germany",
+   "f": 1000000,
+   "post": "Tag der Deutschen Einheit 🇩🇪",
+   "lines": [
+    "Congratulations to the team",
+    "Visiting a company",
+    "Thank you to the volunteers",
+    "Unity Day",
+    "Morning walk",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Tag der Deutschen Einheit 🇩🇪",
+   "story_lines": [
+    "Congratulations to the team",
+    "Visiting a company",
+    "Thank you to the volunteers",
+    "Unity Day",
+    "Morning walk",
+    "Thank you to the staff"
+   ],
+   "photo": "2024-08-21 Friedrich Merz in Erfurt 2024 STP 3041 by Stepro (3x4 cropped).jpg"
+  },
+  {
+   "name": "Giorgia Meloni",
+   "leader_type": "head_of_state",
+   "bio": "Prime Minister · Italy",
+   "f": 5000000,
+   "post": "Buona Festa della Repubblica 🇮🇹",
+   "lines": [
+    "Congratulations to the Azzurri",
+    "Visiting a school",
+    "Thank you to the volunteers",
+    "Republic Day",
+    "Family",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Buona Festa della Repubblica 🇮🇹",
+   "story_lines": [
+    "Congratulations to the Azzurri",
+    "Visiting a school",
+    "Thank you to the volunteers",
+    "Republic Day",
+    "Family",
+    "Thank you to the staff"
+   ],
+   "photo": "Giorgia Meloni Official 2024 (cropped).jpg"
+  },
+  {
+   "name": "Pedro Sánchez",
+   "leader_type": "head_of_state",
+   "bio": "Prime Minister · Spain",
+   "f": 3000000,
+   "post": "¡Feliz Día de la Hispanidad! 🇪🇸",
+   "lines": [
+    "Congratulations to La Roja",
+    "Visiting a school",
+    "Thank you to the volunteers",
+    "National Day",
+    "Morning run",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 3000000,
+   "first_post": "¡Feliz Día de la Hispanidad! 🇪🇸",
+   "story_lines": [
+    "Congratulations to La Roja",
+    "Visiting a school",
+    "Thank you to the volunteers",
+    "National Day",
+    "Morning run",
+    "Thank you to the staff"
+   ],
+   "photo": null
+  },
+  {
+   "name": "Felipe VI",
+   "leader_type": "head_of_state",
+   "bio": "King · Spain",
+   "f": 2000000,
+   "post": "Congratulations to all the award winners.",
+   "lines": [
+    "Award ceremony",
+    "Visiting a university",
+    "Thank you to the volunteers",
+    "National Day",
+    "Sailing",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Congratulations to all the award winners.",
+   "story_lines": [
+    "Award ceremony",
+    "Visiting a university",
+    "Thank you to the volunteers",
+    "National Day",
+    "Sailing",
+    "Thank you to the staff"
+   ],
+   "photo": "Daiga Mieriņa tiekas ar Spānijas karali - 53814974005 (cropped)-2.jpg"
+  },
+  {
+   "name": "Queen Letizia of Spain",
+   "w": "Queen Letizia of Spain",
+   "leader_type": "royal_public",
+   "bio": "Queen · Spain",
+   "f": 2000000,
+   "post": "Visiting a school today.",
+   "lines": [
+    "School visit",
+    "Award ceremony",
+    "Thank you to volunteers",
+    "Charity visit",
+    "Reading",
+    "Family"
+   ],
+   "wikipedia_title": "Queen Letizia of Spain",
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Visiting a school today.",
+   "story_lines": [
+    "School visit",
+    "Award ceremony",
+    "Thank you to volunteers",
+    "Charity visit",
+    "Reading",
+    "Family"
+   ],
+   "photo": "Queen Letizia 2026 (cropped).jpg"
+  },
+  {
+   "name": "Ursula von der Leyen",
+   "leader_type": "head_of_state",
+   "bio": "President · European Commission",
+   "f": 2000000,
+   "post": "Happy Europe Day! 🇪🇺",
+   "lines": [
+    "Visiting a research centre",
+    "Congratulations to the winners",
+    "Thank you to the staff",
+    "Europe Day",
+    "Morning ride",
+    "Thank you to the volunteers"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Happy Europe Day! 🇪🇺",
+   "story_lines": [
+    "Visiting a research centre",
+    "Congratulations to the winners",
+    "Thank you to the staff",
+    "Europe Day",
+    "Morning ride",
+    "Thank you to the volunteers"
+   ],
+   "photo": "Ursula von der Leyen 2024.jpg"
+  },
+  {
+   "name": "Frederik X",
+   "leader_type": "head_of_state",
+   "bio": "King · Denmark",
+   "f": 1000000,
+   "post": "Congratulations to the Danish team!",
+   "lines": [
+    "Sailing",
+    "Visiting a town",
+    "Thank you to the volunteers",
+    "National day",
+    "Running",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Congratulations to the Danish team!",
+   "story_lines": [
+    "Sailing",
+    "Visiting a town",
+    "Thank you to the volunteers",
+    "National day",
+    "Running",
+    "Thank you to the staff"
+   ],
+   "photo": "King Frederik X in 2025.jpg"
+  },
+  {
+   "name": "Willem-Alexander of the Netherlands",
+   "leader_type": "head_of_state",
+   "bio": "King · Netherlands",
+   "f": 1000000,
+   "post": "Happy King's Day! 🧡",
+   "lines": [
+    "King's Day",
+    "Visiting a town",
+    "Thank you to the volunteers",
+    "Sport event",
+    "Family",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Happy King's Day! 🧡",
+   "story_lines": [
+    "King's Day",
+    "Visiting a town",
+    "Thank you to the volunteers",
+    "Sport event",
+    "Family",
+    "Thank you to the staff"
+   ],
+   "photo": null
+  },
+  {
+   "name": "Queen Máxima of the Netherlands",
+   "w": "Queen Máxima of the Netherlands",
+   "leader_type": "royal_public",
+   "bio": "Queen · Netherlands",
+   "f": 1000000,
+   "post": "Visiting entrepreneurs today.",
+   "lines": [
+    "Visit",
+    "Award ceremony",
+    "Thank you to volunteers",
+    "King's Day",
+    "Family",
+    "Reading"
+   ],
+   "wikipedia_title": "Queen Máxima of the Netherlands",
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Visiting entrepreneurs today.",
+   "story_lines": [
+    "Visit",
+    "Award ceremony",
+    "Thank you to volunteers",
+    "King's Day",
+    "Family",
+    "Reading"
+   ],
+   "photo": "Koningin-maxima-okt-15-s.jpg"
+  },
+  {
+   "name": "Albert II, Prince of Monaco",
+   "leader_type": "head_of_state",
+   "bio": "Sovereign Prince · Monaco",
+   "f": 500000,
+   "post": "Congratulations to the Grand Prix winners.",
+   "lines": [
+    "Grand Prix",
+    "Ocean conference",
+    "Thank you to the volunteers",
+    "National Day",
+    "Family",
+    "Thank you to the staff"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "Congratulations to the Grand Prix winners.",
+   "story_lines": [
+    "Grand Prix",
+    "Ocean conference",
+    "Thank you to the volunteers",
+    "National Day",
+    "Family",
+    "Thank you to the staff"
+   ],
+   "photo": "Albert II - 08.06.2025 - Encontro com Sua Alteza o Príncipe de Mônaco, Alberto II (54574973880).jpg"
+  },
+  {
+   "name": "Bernard Arnault",
+   "leader_type": "business",
+   "bio": "CEO · LVMH",
+   "f": 1000000,
+   "post": "Excellence takes time.",
+   "lines": [
+    "Store visit",
+    "Fashion show",
+    "Meeting",
+    "Merci",
+    "Piano",
+    "Reading"
+   ],
+   "language": "en",
+   "followers": 1000000,
+   "first_post": "Excellence takes time.",
+   "story_lines": [
+    "Store visit",
+    "Fashion show",
+    "Meeting",
+    "Merci",
+    "Piano",
+    "Reading"
+   ],
+   "photo": "Bernard Arnault (3) - 2017 (cropped).jpg"
+  },
+  {
+   "name": "Daniel Ek",
+   "leader_type": "business",
+   "bio": "Founder · Spotify",
+   "f": 500000,
+   "post": "Music for everyone.",
+   "lines": [
+    "Team meeting",
+    "Football match",
+    "Reading",
+    "Thank you team",
+    "Conference",
+    "Coffee"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "Music for everyone.",
+   "story_lines": [
+    "Team meeting",
+    "Football match",
+    "Reading",
+    "Thank you team",
+    "Conference",
+    "Coffee"
+   ],
+   "photo": "Daniel Ek EC 2025 (cropped).jpg"
+  },
+  {
+   "name": "Richard Branson",
+   "leader_type": "business",
+   "bio": "Founder · Virgin",
+   "f": 20000000,
+   "post": "Screw it, let's do it!",
+   "lines": [
+    "Kitesurfing",
+    "Island morning",
+    "Team meeting",
+    "Thank you",
+    "Space flight memories",
+    "Tennis"
+   ],
+   "language": "en",
+   "followers": 20000000,
+   "first_post": "Screw it, let's do it!",
+   "story_lines": [
+    "Kitesurfing",
+    "Island morning",
+    "Team meeting",
+    "Thank you",
+    "Space flight memories",
+    "Tennis"
+   ],
+   "photo": "Richard Branson Addresses the Our Ocean Conference 2015 in Valparaíso (21783214958) (cropped).jpg"
+  },
+  {
+   "name": "James Dyson",
+   "leader_type": "business",
+   "bio": "Inventor · Dyson",
+   "f": 500000,
+   "post": "Engineers solve problems.",
+   "lines": [
+    "Lab visit",
+    "Farm",
+    "Prototype",
+    "Thank you team",
+    "Reading",
+    "Walk"
+   ],
+   "language": "en",
+   "followers": 500000,
+   "first_post": "Engineers solve problems.",
+   "story_lines": [
+    "Lab visit",
+    "Farm",
+    "Prototype",
+    "Thank you team",
+    "Reading",
+    "Walk"
+   ],
+   "photo": "Sir James Dyson CBE FREng FRS.jpg"
+  },
+  {
+   "name": "Amancio Ortega",
+   "leader_type": "business",
+   "bio": "Founder · Inditex",
+   "f": 100000,
+   "post": "Work and humility.",
+   "lines": [
+    "Office",
+    "Store visit",
+    "Walk",
+    "Gracias",
+    "Family",
+    "Meeting"
+   ],
+   "language": "en",
+   "followers": 100000,
+   "first_post": "Work and humility.",
+   "story_lines": [
+    "Office",
+    "Store visit",
+    "Walk",
+    "Gracias",
+    "Family",
+    "Meeting"
+   ],
+   "photo": "Maeztu Lleons 2015 02.jpg"
+  }
+ ]
+}

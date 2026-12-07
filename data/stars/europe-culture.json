@@ -1,0 +1,12 @@
+{"region":"europe","category":"culture","stars":[
+{"name":"Gordon Ramsay","bio":"Chef · TV host · UK","f":30000000,"post":"Taste it. Season it. Perfect.","lines":["Kitchen","Restaurant visit","Run","Thank you","Filming","Family"]},
+{"name":"Jamie Oliver","bio":"Chef · UK","f":10000000,"post":"Simple food, big flavour.","lines":["Kitchen","Garden","Filming","Thank you","Family","Recipe"]},
+{"name":"Nigella Lawson","bio":"Cook · writer · UK","f":3000000,"post":"Recipe of the day.","lines":["Kitchen","Writing","Reading","Thank you","Baking","Tea"]},
+{"name":"Donatella Versace","bio":"Fashion designer · Italy","f":10000000,"post":"Fashion is courage.","lines":["Fittings","Studio","Show","Grazie","Sketches","Milan"]},
+{"name":"Stella McCartney","bio":"Fashion designer · UK","f":5000000,"post":"Sustainable and beautiful.","lines":["Studio","Fittings","Show","Thank you","Garden","Sketches"]},
+{"name":"Victoria Beckham","bio":"Fashion designer · UK","f":30000000,"post":"Studio day ✨","lines":["Studio","Fittings","Workout","Thank you","Family","Show"]},
+{"name":"Simon Porte Jacquemus","w":"Simon Porte Jacquemus","bio":"Fashion designer · France","f":5000000,"post":"Soleil in the studio ☀️","lines":["Studio","Provence","Show","Merci","Sketches","Fittings"]},
+{"name":"Massimo Bottura","bio":"Chef · Italy","f":2000000,"post":"Tradition in evolution.","lines":["Kitchen","Restaurant","Market","Grazie","Family","Music"]},
+{"name":"Olafur Eliasson","bio":"Artist · Denmark · Iceland","f":500000,"post":"Light and space today.","lines":["Studio","Exhibition","Sketches","Tak","Travel","Workshop"]},
+{"name":"Mary Berry","bio":"Baker · UK","f":2000000,"post":"A good bake needs patience.","lines":["Baking","Garden","Filming","Thank you","Tea","Recipe"]}
+]}
