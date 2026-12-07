@@ -1,0 +1,110 @@
+{
+ "region": "africa",
+ "category": "creators",
+ "stars": [
+  {
+   "name": "Taaooma",
+   "bio": "Comedian · creator · Nigeria",
+   "f": 5000000,
+   "post": "New skit is up 😂",
+   "lines": [
+    "Skit shoot",
+    "Edit",
+    "Family",
+    "Thank you",
+    "Writing",
+    "Glam"
+   ],
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "New skit is up 😂",
+   "story_lines": [
+    "Skit shoot",
+    "Edit",
+    "Family",
+    "Thank you",
+    "Writing",
+    "Glam"
+   ],
+   "photo": "Taooma in a Plus TV Interview (cropped).png"
+  },
+  {
+   "name": "Sabinus",
+   "w": "Mr Funny",
+   "bio": "Comedian · creator · Nigeria",
+   "f": 5000000,
+   "post": "Someone has fallen 😂",
+   "lines": [
+    "Skit shoot",
+    "Edit",
+    "Tour",
+    "Thank you",
+    "Writing",
+    "Lagos"
+   ],
+   "wikipedia_title": "Mr Funny",
+   "language": "en",
+   "followers": 5000000,
+   "first_post": "Someone has fallen 😂",
+   "story_lines": [
+    "Skit shoot",
+    "Edit",
+    "Tour",
+    "Thank you",
+    "Writing",
+    "Lagos"
+   ]
+  },
+  {
+   "name": "Wode Maya",
+   "bio": "YouTuber · Ghana",
+   "f": 2000000,
+   "post": "Exploring Africa, one country at a time.",
+   "lines": [
+    "Vlog",
+    "Travel",
+    "Edit",
+    "Thank you",
+    "Interview",
+    "Food"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Exploring Africa, one country at a time.",
+   "story_lines": [
+    "Vlog",
+    "Travel",
+    "Edit",
+    "Thank you",
+    "Interview",
+    "Food"
+   ],
+   "photo": "Wode Maya at Ham's Residence.jpg"
+  },
+  {
+   "name": "Elsa Majimbo",
+   "bio": "Comedian · creator · Kenya",
+   "f": 2000000,
+   "post": "Crunching chips, as always.",
+   "lines": [
+    "Video",
+    "Chips",
+    "Glam",
+    "Thank you",
+    "Shoot",
+    "Writing"
+   ],
+   "language": "en",
+   "followers": 2000000,
+   "first_post": "Crunching chips, as always.",
+   "story_lines": [
+    "Video",
+    "Chips",
+    "Glam",
+    "Thank you",
+    "Shoot",
+    "Writing"
+   ]
+  }
+ ]
+}
