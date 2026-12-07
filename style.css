@@ -325,3 +325,4 @@ dialog.drawer::backdrop{background:#0009;animation:fadeIn var(--med) ease both}
 .drawer-me{border-bottom:1px solid var(--line);margin-bottom:8px;padding-bottom:12px}
 .drawer-me small{display:block}
 .empty-hint{color:var(--dim);font-size:14px;padding:4px 16px 12px}
+.replyto{display:inline-flex;align-items:center;gap:4px;margin-top:4px;padding:4px 8px;min-height:32px;border-radius:999px;border:0;background:none;color:var(--dim);font-size:13px}.replyto:hover{color:#1d9bf0;background:color-mix(in srgb,#1d9bf0 12%,transparent)}

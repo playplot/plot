@@ -215,7 +215,7 @@ function post(p,open=false){
  '<div class="actions">'+btn('post'+k,icon('messages',18)+num(Math.max(p.replies.length,p.talk||0)),'reply','Replies')+postControl(p,'repost')+postControl(p,'like')+
  '<span class="views" aria-label="'+num(views(p))+' views">'+icon('views',16)+num(views(p))+'</span></div></div>'+
  (open&&p.out?'<details class="wide-out"><summary>Post outcome</summary>'+outcomeHtml(p.out)+'</details>':'')+
- (open?'<div class="thread">'+p.replies.map(([i,t])=>'<div class="comment">'+person(i,36)+'<div>'+btn('person:'+i,'<b>'+name(i)+'</b>')+' <small>@'+handle(i)+'</small><div dir="auto">'+mentionText(t)+'</div></div></div>').join('')+'</div>':'')+'</article>';
+ (open?'<div class="thread">'+p.replies.map(([i,t])=>'<div class="comment">'+person(i,36)+'<div>'+btn('person:'+i,'<b>'+name(i)+'</b>'+(i>=0&&i<1000&&starOf(i)?publicBadge():''))+' <small>@'+handle(i)+'</small><div dir="auto">'+mentionText(t)+'</div>'+(i===-1?'':btn('replyto:'+i,icon('messages',14)+' Reply','replyto','Reply to '+name(i)))+'</div></div>').join('')+'</div>':'')+'</article>';
 }
 function updatePostControl(p,action){
  for(const el of document.querySelectorAll('[data-a="'+action+':'+p.id+'"]')){
@@ -480,6 +480,7 @@ let [a,n]=b.dataset.a.split(':'),i=Number(n);if(a==='pickMention')return pickMen
 if(a==='hint')return hint(i);if(!['removePhoto','storyStep','pauseStory'].includes(a))modal.close();if(a!=='undo')db.undo=null;if(a!=='del')armed=-1;
 if(a==='close')return;
 if(a==='back'){rememberView();let [p,k,y,t]=stack.pop()||['home',-1,0,0];page=p;idx=k;profileTab=t;render();scrollTo(0,y);return}
+if(a==='replyto'){const f=$('#reply input');if(!f)return;f.value='@'+handle(i)+' ';f.focus();f.setSelectionRange(f.value.length,f.value.length);f.closest('form').dataset.replyTo=i;f.scrollIntoView({block:'center',behavior:'smooth'});return}
 if(a==='more')return pop('Post',btn('delpost:'+i,icon('close',18)+' Delete','option danger'),'sheet');
 if(a==='delpost')return pop('Delete post?','<p>This can’t be undone and it will be removed from your profile, the timeline of any accounts that follow you, and from search results.</p>'+btn('confirmDel:'+i,'Delete','primary danger full')+btn('close','Cancel','secondary full'),'sheet');
 if(a==='confirmDel'){const k=s.posts.findIndex(p=>p.id===i&&p.a===-1);if(k<0)return;deleted=[s.posts.splice(k,1)[0],k,s.notes.filter(n=>n[2]==='post'&&n[3]===i)];s.notes=s.notes.filter(n=>!(n[2]==='post'&&n[3]===i));save();modal.close();if(page==='post'&&idx===i)go('home');else render();clearTimeout(timer);$('#toast').innerHTML='Your post was deleted '+btn('undoDel','Undo','undo');timer=setTimeout(()=>{$('#toast').textContent='';deleted=null},5000);return}
@@ -632,8 +633,8 @@ if(aiOn&&(f.id==='publish'||f.id==='dm')){
 if(f.id==='publish'){db.undo=structuredClone(s);let p=publish(s,t);if(img)p.img=img;modal.close();tab=0;go('home');outcomeView(p.out);return}
 if(f.id==='dm'){message(s,idx,t);drafts.delete(idx);f.querySelector('input').value='';save();appendMessages(s.chat[idx].slice(-2));return}
 if(f.id==='reply'){let p=s.posts.find(p=>p.id===idx);
- if(aiOn&&p.a>=0&&p.a<1000){if(busy)return toast('Waiting for a reply…');busy=true;const w=s;f.querySelector('input').value='';toast(name(p.a)+' is typing…');
-  claude('reply',{post:[p.a,p.text],thread:thread(w,p.replies),text:t,me:w.me,trust:w.trust,world:wd(w,[p.a,...relevant(w,t,6)])}).then(r=>{busy=false;comment(w,p.id,t,r?.replies);if(r)toast('');save();render()});return}
+ if(aiOn&&(p.a===-1||p.a>=0&&p.a<1000)){if(busy)return toast('Waiting for a reply…');busy=true;const w=s;f.querySelector('input').value='';toast(name(p.a)+' is typing…');
+  claude('reply',{post:[p.a,p.text],thread:thread(w,p.replies),text:t,me:w.me,trust:w.trust,world:wd(w,p.a>=0?[p.a,...relevant(w,t,6)]:[...addressed(w,t),...p.replies.map(([x])=>x).filter(x=>x>=0&&x<1000).slice(-2),...relevant(w,t,5)])}).then(r=>{busy=false;comment(w,p.id,t,r?.replies);if(r)toast('');save();render()});return}
  comment(s,idx,t)}
 save();render();f.id==='dm'?$('#dm input').focus():$('#reply input').scrollIntoView()
 });

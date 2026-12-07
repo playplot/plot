@@ -131,6 +131,7 @@ async function character({name,about:desc,chemistry,me,world}){
 const replySchema={type:'object',additionalProperties:false,required:['replies'],properties:{replies:{type:'array',items:voice}}};
 // body: {post:[speaker,text], thread:[[speaker,text]], text, me, trust, world}. Public replies to the player's comment.
 async function reply({post,thread,text,me,trust,world}){
+ if(post?.[0]===-1)return ownReply({post,thread,text,me,trust,world});
  const c=castOf(world),a=post?.[0];
  if(!c[a])throw new Error('unknown character');
  const system=about(world)+'\n'+who(me)+'\nThe player just replied in public under '+c[a][0]+'\'s post. Write 1-2 public replies: first '+c[a][0]+' answers the player in their own voice, then optionally one other character or outside account who would plausibly chime in. '+crowd+' Short, social-media style; react to what the player actually said. If the player also tags another character, favor that character as the second reply. '+dialogue+' '+guard+'\n\nCast (index. name - bio):\n'+roster(c,trust);
@@ -185,4 +186,15 @@ function clean(out,active=3,c=cast,cap=5000){
 }
 
 const ready=()=>!!(process.env.ANTHROPIC_API_KEY||process.env.ANTHROPIC_AUTH_TOKEN);
+// The player answering people in the thread under their own post: whoever they tag (or the last commenter) answers first.
+async function ownReply({post,thread,text,me,trust,world}){
+ const c=castOf(world);
+ const system=about(world)+'\n'+who(me)+'\nThe player just replied in the thread under their own post. Write 1-2 public replies: first the character the player tagged (or, if nobody is tagged, the last character who commented) answers the player in their own voice, then optionally one other character or outside account who would plausibly chime in. '+crowd+' Short, social-media style; react to what the player actually said. '+dialogue+' '+guard+'\n\nCast (index. name - bio):\n'+roster(c,trust);
+ const content='The player\'s post: '+tag(post?.[1],400)+'\n\nReplies so far:\n'+(thread||[]).slice(-12).map(([p,t])=>line(c,p,t)).join('\n')+'\n\nPlayer\'s new reply: '+tag(text,400);
+ const out=JSON.parse(await ask(system,content,{type:'json_schema',schema:replySchema},4000));
+ const r=voices(out?.replies,c).slice(0,2);
+ if(!r.length)throw new Error('no replies');
+ return {replies:r};
+}
+
 module.exports={chat,react,life,world,event,resolve,character,suggest,reply,clean,pick,voices,ready,model};

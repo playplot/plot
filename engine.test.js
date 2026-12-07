@@ -124,3 +124,10 @@ test('reach follows followers and how wild the post is',()=>{
  assert.ok(reach(95e6,heat('New song out now'),3).likes>=1e5);
  const r=reach(5e5,5,9);assert.ok(r.shares<r.likes&&r.talk<r.shares);
 });
+test('you can answer a commenter under your own post and they reply',()=>{
+ const {comment,accountHandle,castOf}=require('./engine');let s=world();
+ const p=publish(s,'New chapter starts today');const a=p.replies.find(([x])=>x>=0&&x<1000)[0];
+ comment(s,p.id,'@'+accountHandle(s,a)+' thank you, means a lot');
+ const last=p.replies.at(-1);assert.equal(last[0],a);assert.ok(last[1].length>0);
+ assert.equal(p.replies.at(-2)[0],-1);
+});
