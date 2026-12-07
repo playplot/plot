@@ -4,7 +4,7 @@ import { expect, test, type Page } from '@playwright/test';
 const widths = [320, 360, 375, 390, 393, 412, 430, 768, 1024, 1280, 1440, 1920];
 
 async function join(page: Page, world = 'Football & Sports') {
-  await page.goto('ALTER.html');
+  await page.goto('PLOT.html');
   await page.evaluate(() => localStorage.setItem('alter.photos', 'off'));
   await page.reload();
   await page.fill('#name', 'Sam Test');
@@ -21,7 +21,7 @@ const go = (page: Page, path: string) => page.evaluate((p) => (location.hash = '
 for (const width of widths)
   test(`fits at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 840 });
-    await page.goto('ALTER.html');
+    await page.goto('PLOT.html');
     expect(await fits(page)).toBe(true);
     await join(page);
     for (const path of [
@@ -337,7 +337,7 @@ test('Arabic shows no English interface text', async ({ page }) => {
       const skip =
         'article, .row, .account, .notice .grow b, .bubble, .story, .who, .mention, .worldcard, .profile-top, .history, .rail h2, .goal-card h2, .profile h2, .profile-bio, .profile small[dir=ltr], .stories, .trend, #toast';
       const allow =
-        /^(ALTER|Claude|XP|Wikimedia|Commons|CC|BY|SA|Dubai|After|Hours|English|PM|AM|Sam|Test|npm|run|dev)$/; // Sam Test is the test player; npm run dev is a command.
+        /^(PLOT|Claude|XP|Wikimedia|Commons|CC|BY|SA|Dubai|After|Hours|English|PM|AM|Sam|Test|npm|run|dev)$/; // Sam Test is the test player; npm run dev is a command.
       const words = new Set<string>();
       for (const el of document.querySelectorAll<HTMLElement>(
         'button, h2, h3, h4, label, small, .empty, p, summary, [aria-label], [placeholder], [title]',

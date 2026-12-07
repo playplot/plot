@@ -14,6 +14,8 @@ import {
 import { LazyMotion, MotionConfig } from 'motion/react';
 import { castOf, celebs, close as closest, loadAllStars, star } from '@alter/core';
 import './styles.css';
+import introLogo from './assets/plot-logo.webp';
+import introSong from './assets/plot-intro.mp3';
 import { useStore, world, prefs } from './store';
 import { checkStatus, onlineEdition } from './api';
 import { bindNav } from './nav';
@@ -210,7 +212,7 @@ function Shell() {
       </section>
       <section className="rail" aria-label={t('Current world')}>
         <button type="button" className="rail-search" onClick={() => go('/explore')}>
-          <Icon n="explore" w={18} /> {t('Search ALTER')}
+          <Icon n="explore" w={18} /> {t('Search PLOT')}
         </button>
         <div className="world">
           {mosaic.length > 0 && location.protocol.startsWith('http') && !import.meta.env.OFFLINE && (
@@ -331,35 +333,64 @@ function Root() {
   );
 }
 
-/** A 3-second intro on every page load (Esc skips it on the website); off for reduced motion. */
+/**
+ * The PLOT intro: the logo for 3 seconds with the song's drop (plot-intro.mp3 is cut from 16.3 s).
+ * The first open in a browser session asks for a tap, because browsers only allow sound after one;
+ * later reloads play it silently. Esc or a tap skips it; off for reduced motion and for test browsers.
+ */
 function Intro() {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [show, setShow] = useState(() => {
+  const audio = useRef<HTMLAudioElement | null>(null);
+  const [stage, setStage] = useState<'tap' | 'play' | 'done'>(() => {
     try {
-      return !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (navigator.webdriver || matchMedia('(prefers-reduced-motion: reduce)').matches) return 'done';
+      return sessionStorage.getItem('plot.entered') ? 'play' : 'tap';
     } catch {
-      return false;
+      return 'done';
     }
   });
+  const end = () => {
+    audio.current?.pause();
+    setStage('done');
+  };
+  const enter = () => {
+    try {
+      sessionStorage.setItem('plot.entered', '1');
+    } catch {
+      /* private mode: ask again next time */
+    }
+    audio.current = new Audio(introSong);
+    audio.current.play().catch(() => {});
+    setStage('play');
+  };
 
   useEffect(() => {
-    if (!show) return;
+    if (stage === 'done') return;
     if (dialog.current && !dialog.current.open) dialog.current.showModal();
-    const timer = setTimeout(() => setShow(false), 3000);
+    if (stage !== 'play') return;
+    const timer = setTimeout(end, 3000);
     return () => clearTimeout(timer);
-  }, [show]);
+  }, [stage]);
+  useEffect(() => () => audio.current?.pause(), []);
 
-  if (!show) return null;
-  return onlineEdition ? (
-    <dialog ref={dialog} className="intro online-intro" aria-label="ALTER" onClose={() => setShow(false)}>
-      <div className="intro-mark">
-        <Logo />
+  if (stage === 'done') return null;
+  return (
+    <dialog
+      ref={dialog}
+      className={'intro ' + stage}
+      aria-label="PLOT"
+      onCancel={(e) => (e.preventDefault(), end())}
+      onClick={stage === 'tap' ? enter : end}
+    >
+      <div className="intro-logo">
+        <img src={introLogo} alt="PLOT" width={930} height={340} />
       </div>
+      {stage === 'tap' && (
+        <button type="button" className="intro-tap" autoFocus>
+          {t('Tap to enter')}
+        </button>
+      )}
     </dialog>
-  ) : (
-    <div className="intro" aria-hidden="true">
-      <Logo />
-    </div>
   );
 }
 

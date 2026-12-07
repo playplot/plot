@@ -1,4 +1,4 @@
-// End-to-end checks against the offline build (dist/ALTER.html): no Claude, no network, and every test
+// End-to-end checks against the offline build (dist/PLOT.html): no Claude, no network, and every test
 // gets fresh storage, so a real save is never touched. Replaces the old browser.js and flow.test.js.
 import { defineConfig } from '@playwright/test';
 
@@ -18,7 +18,7 @@ export default defineConfig({
   },
   webServer: {
     command: `npx vite preview --port ${port} --strictPort --host 127.0.0.1 --bypass-lock`,
-    url: `http://127.0.0.1:${port}/ALTER.html`,
+    url: `http://127.0.0.1:${port}/PLOT.html`,
     reuseExistingServer: false,
   },
 });

@@ -501,5 +501,5 @@ export function importSave(file: File) {
       nav('/worlds');
       say('Imported · ' + list.length + ' world(s) added');
     })
-    .catch(() => say('That file is not an ALTER save'));
+    .catch(() => say('That file is not a PLOT save'));
 }

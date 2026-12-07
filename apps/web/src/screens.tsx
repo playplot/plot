@@ -1,4 +1,4 @@
-// Secondary screens, loaded on first visit (a separate chunk on the hosted build; inlined in ALTER.html).
+// Secondary screens, loaded on first visit (a separate chunk on the hosted build; inlined in PLOT.html).
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type CSSProperties } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router';
 import {

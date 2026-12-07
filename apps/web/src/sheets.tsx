@@ -494,7 +494,7 @@ export function settings() {
       <h4>{t('Save management')}</h4>
       <SheetButton onClick={exportSave}>{t('Download save')}</SheetButton>
       <ImportSave />
-      <h4>{t('About ALTER')}</h4>
+      <h4>{t('About PLOT')}</h4>
       <small>{t('Live another life. Posts and conversations are fictional simulations.')}</small>
     </>,
     'settings',

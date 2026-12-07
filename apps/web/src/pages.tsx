@@ -392,7 +392,7 @@ export function Welcome() {
             window.scrollTo(0, 0);
           }}
         >
-          <div className="eyebrow">ALTER &nbsp; / &nbsp; LIVE ANOTHER LIFE</div>
+          <div className="eyebrow">PLOT &nbsp; / &nbsp; LIVE ANOTHER LIFE</div>
           <h2>{t('Create your persona')}</h2>
           <p>{t('Then choose the world you enter.')}</p>
           <label htmlFor="name">{t('Display name')}</label>

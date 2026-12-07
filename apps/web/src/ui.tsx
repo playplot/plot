@@ -6,6 +6,7 @@ import { accountHandle, addPerson, castOf, celebs, mentionTokens, resolvedMentio
 import { npcFallback, photoOf, starOf } from './photos';
 import { closeSheet, commit, open, say, world } from './store';
 import { t, tv } from './i18n';
+import plotMark from './assets/plot-mark.webp';
 
 const paths = {
   home: 'M3 10L12 3L21 10V21H15V14H9V21H3Z',
@@ -54,10 +55,8 @@ export const Icon = ({ n, w = 21 }: { n: IconName; w?: number }) => (
 
 export const Logo = () => (
   <span className="logo">
-    <svg aria-hidden="true" width="31" height="29" viewBox="0 0 32 30">
-      <path fill="currentColor" d="M0 28L14 2H20L7 28ZM17 13L21 6L32 28H14L17 22H22Z" />
-    </svg>
-    <span>ALTER</span>
+    <i className="logo-mark" aria-hidden="true" style={{ maskImage: `url(${plotMark})`, WebkitMaskImage: `url(${plotMark})` }} />
+    <span>PLOT</span>
   </span>
 );
 

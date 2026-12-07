@@ -1,6 +1,6 @@
 // Two builds from one source:
 //   vite build                 → dist/        the hosted app (real URLs, installable PWA, Claude through /api)
-//   vite build --mode offline  → dist/ALTER.html  one self-contained file: no network, scripted replies
+//   vite build --mode offline  → dist/PLOT.html   one self-contained file: no network, scripted replies
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { viteSingleFile } from 'vite-plugin-singlefile';
@@ -23,7 +23,7 @@ export default defineConfig(({ mode }) => {
             {
               name: 'alter-offline-name',
               closeBundle: () => {
-                renameSync('dist-offline/index.html', 'dist/ALTER.html');
+                renameSync('dist-offline/index.html', 'dist/PLOT.html');
                 rmSync('dist-offline', { recursive: true });
               },
             },
@@ -31,14 +31,17 @@ export default defineConfig(({ mode }) => {
         : VitePWA({
             registerType: 'autoUpdate',
             manifest: {
-              name: 'ALTER',
-              short_name: 'ALTER',
+              name: 'PLOT',
+              short_name: 'PLOT',
               description: 'Live another life.',
               start_url: './',
               display: 'standalone',
               background_color: '#000000',
               theme_color: '#000000',
-              icons: [{ src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }],
+              icons: [
+                { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
+                { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
+              ],
             },
             workbox: {
               navigateFallbackDenylist: [/^\/api\//],

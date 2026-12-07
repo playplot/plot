@@ -338,6 +338,14 @@ img.face {
   margin: auto;
   padding: 28px 18px 60px;
 }
+.logo-mark {
+  flex: none;
+  width: 24px;
+  height: 31px;
+  background: currentColor;
+  mask: center / contain no-repeat;
+  -webkit-mask: center / contain no-repeat;
+}
 .pick-world > .logo {
   margin-bottom: 28px;
 }
@@ -1204,7 +1212,7 @@ summary {
     flex-wrap: wrap;
   }
 }
-/* ALTER navigation and account surfaces */
+/* PLOT navigation and account surfaces */
 .shell {
   grid-template-columns: 244px minmax(0, 640px) minmax(250px, 326px);
   max-width: 1240px;
@@ -1951,35 +1959,116 @@ html {
   --fast: var(--motion-fast);
   --med: var(--motion-base);
 }
-.intro {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
+/* PLOT intro: the logo image on its own near-black (#08080a, sampled from the artwork). */
+dialog.intro[open] {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
   display: grid;
   place-items: center;
-  background: radial-gradient(ellipse at 50% 58%, color-mix(in srgb, var(--accent) 16%, var(--bg)), var(--bg) 64%);
-  animation: introOut var(--motion-base) var(--ease) 2.76s both;
-  pointer-events: none;
+  align-content: center;
+  gap: 28px;
+  background: #08080a;
+  color: #fff;
+  cursor: pointer;
+  overflow: hidden;
 }
-.intro .logo {
-  transform-origin: center;
-  animation: introPop var(--motion-slow) var(--ease) both;
-  font-size: clamp(32px, 7vw, 52px);
+dialog.intro::backdrop {
+  background: #08080a;
 }
-@keyframes introPop {
+.intro-logo {
+  position: relative;
+  width: min(78vw, 640px);
+  overflow: hidden;
+}
+.intro-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.intro.tap .intro-logo {
+  opacity: 0.55;
+  animation: introBreathe 2.4s ease-in-out infinite;
+}
+.intro-tap {
+  border: 1px solid rgb(255 255 255 / 0.28);
+  border-radius: 999px;
+  padding: 12px 26px;
+  min-height: 44px;
+  background: rgb(255 255 255 / 0.06);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  animation: introPulse 1.6s ease-in-out infinite;
+}
+.intro-tap:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+/* 0-0.5 s pop in on the drop, then a slow push and one light sweep; fade out from 2.4 s. */
+dialog.intro.play[open] {
+  animation: introOut 0.6s var(--ease) 2.4s both;
+}
+.intro.play .intro-logo {
+  animation:
+    introIn 0.5s var(--ease) both,
+    introPush 2.5s linear 0.5s both;
+}
+.intro.play .intro-logo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.45) 50%, transparent 65%);
+  mix-blend-mode: overlay;
+  transform: translateX(-120%);
+  animation: introSweep 1.1s var(--ease) 0.7s both;
+}
+@keyframes introIn {
   from {
     opacity: 0;
-    transform: translateY(8px) scale(0.96);
+    transform: scale(0.92);
+    filter: blur(6px);
   }
   to {
     opacity: 1;
-    transform: none;
+    transform: scale(1);
+    filter: none;
+  }
+}
+@keyframes introPush {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.04);
+  }
+}
+@keyframes introSweep {
+  to {
+    transform: translateX(120%);
+  }
+}
+@keyframes introBreathe {
+  50% {
+    opacity: 0.75;
+  }
+}
+@keyframes introPulse {
+  50% {
+    opacity: 0.6;
   }
 }
 @keyframes introOut {
   to {
     opacity: 0;
-    visibility: hidden;
   }
 }
 .main.enter > :not(header) {
@@ -2296,7 +2385,7 @@ article.about-me {
 }
 
 @media (max-width: 700px) {
-  /* Hidden on screen, still the heading's name for screen readers (it read "HomeALTER"). */
+  /* Hidden on screen, still the heading's name for screen readers (it read "HomePLOT"). */
   .main > header .home-title {
     position: absolute;
     width: 1px;
@@ -2512,65 +2601,8 @@ article.about-me {
   margin-block-start: 2px;
 }
 
-dialog.online-intro[open] {
-  width: 100%;
-  max-width: none;
-  height: 100dvh;
-  max-height: none;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-  pointer-events: auto;
-  display: grid;
-  place-items: center;
-  color: var(--fg);
-  background: var(--bg);
-  animation: introOut var(--motion-base) var(--ease) 2.76s both;
-}
-
-dialog.online-intro::backdrop {
-  background: transparent;
-}
-
-.online-intro .intro-mark {
-  animation: online-mark 3s var(--ease) both;
-}
-
-.online-intro .logo {
-  animation: none;
-  font-size: clamp(38px, 9vw, 66px);
-}
-
-.online-intro .logo svg {
-  width: 1em;
-  height: .95em;
-  animation: online-symbol 0.8s var(--ease) both;
-}
-
-.online-intro .logo span {
-  animation: online-wordmark 0.8s var(--ease) 0.35s both;
-}
-
-@keyframes online-mark {
-  from { transform: scale(.93); }
-  to { transform: scale(1.04); }
-}
-
-@keyframes online-symbol {
-  from { opacity: 0; transform: translateX(12px) scale(.75); }
-  to { opacity: 1; transform: none; }
-}
-
-@keyframes online-wordmark {
-  from { opacity: 0; transform: translateX(-12px); clip-path: inset(0 100% 0 0); }
-  to { opacity: 1; transform: none; clip-path: inset(0); }
-}
-
-
 @media (prefers-reduced-motion: reduce) {
-  dialog.online-intro[open], .typing-dots i {
+  .typing-dots i {
     animation: none;
   }
 }
