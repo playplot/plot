@@ -121,6 +121,19 @@ test('a whole day, offline', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+test('an Arab star posts stories in Arabic', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await join(page, 'Pop Stars');
+  await go(page, '/explore');
+  await page.fill('#search', 'Amr Diab');
+  await page.locator('#stars .account', { hasText: 'Amr Diab' }).locator('.follow').click();
+  await page.locator('#stars .account', { hasText: 'Amr Diab' }).locator('.row').click();
+  await expect(page.locator('.profile .native-name')).toHaveText('عمرو دياب');
+  await go(page, '/');
+  await page.getByRole('button', { name: 'View story by Amr Diab' }).click();
+  await expect(page.locator('dialog.story-viewer[open] .story strong')).toHaveText(/[ء-ي]/);
+});
+
 test('stories: open, step, pause, reply', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await join(page, 'Pop Stars');

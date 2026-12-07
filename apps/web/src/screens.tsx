@@ -18,6 +18,7 @@ import {
   verificationFollowers,
   verificationMilestone,
   accountSlug,
+  starArabic,
   type Group,
   type Id,
 } from '@alter/core';
@@ -616,6 +617,11 @@ export function Profile({ mode }: { mode: 'me' | 'person' | 'star' }) {
           {n}
           {(c || isVerified) && <Badge />}
         </h2>
+        {c && starArabic[c[0]] && (
+          <p className="native-name" lang="ar" dir="rtl">
+            {starArabic[c[0]][0]}
+          </p>
+        )}
         <small dir="ltr">@{user}</small>
         <p className="profile-bio" dir="auto">
           {bio}

@@ -1488,6 +1488,11 @@ button.copy:hover {
 .profile h2 {
   font-size: var(--text-2xl);
 }
+.profile .native-name {
+  margin: 0;
+  color: var(--muted);
+  text-align: start;
+}
 .simulation-note {
   margin-top: 4px;
 }

@@ -114,3 +114,4 @@ Contrast (text on bg / panel / raised; WCAG AA needs 4.5):
 ## Arabic interface, complete (2026-12-07)
 
 - Reverted the removal, then translated the 150+ strings a TypeScript scan found outside `t()`. `npm test` 33, typecheck, lint, both builds clean; `E2E_PORT=4364 npm run e2e`: 21 passed. The new test switches to Arabic and fails on any English word in interface text on Home, Explore, Notifications, Messages, Progress, Profile, Worlds, Bookmarks and Settings (posts, names and bios are content and excluded).
+- Arab stars in Arabic: `npm test` 34 (new: all 11 have an Arabic name and 6 Arabic lines, and Amr Diab replies in Arabic offline and online-fallback), typecheck, lint clean; `E2E_PORT=4364 npm run e2e`: 22 passed (new: follow Amr Diab, his profile shows عمرو دياب and his story caption is Arabic).

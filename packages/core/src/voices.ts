@@ -1,3 +1,4 @@
+import { arabicLines } from './catalog';
 import type { State } from './types';
 
 export const speechKey = (text: string) =>
@@ -32,7 +33,12 @@ export function voiceDirection(name: string, bio: string) {
 /** Keep real details from the current exchange and pick a different phrasing when a template repeats. */
 export function distinctReply(name: string, bio: string, detail: string, previous: Set<string>, suffix = '') {
   const { role, seed } = rank(name, bio);
-  const alternatives = [
+  const alternatives = arabicLines(name) ? [
+    'وصلني كلامك عن «' + detail + '». احكيلي أكتر',
+    'بخصوص «' + detail + '»، شو رأيك إنت؟',
+    'فكرت كتير في «' + detail + '». بحب أسمعها منك',
+    '«' + detail + '» مهم. قولّي شو بدك يصير بعدين',
+  ] : [
     role.opener + ': “' + detail + '.” ' + role.question,
     'You brought up “' + detail + '.” ' + role.question,
     'I’ve been thinking about “' + detail + '.” I’d rather hear it from you.',
@@ -47,8 +53,9 @@ export function distinctReply(name: string, bio: string, detail: string, previou
 
 export function distinctPost(name: string, bio: string, seed: number, previous: Set<string>) {
   const { role } = rank(name, bio);
-  const offset = (fingerprint(name) + seed) % role.posts.length;
-  const posts = [...role.posts.slice(offset), ...role.posts.slice(0, offset)];
+  const own = arabicLines(name) || role.posts;
+  const offset = (fingerprint(name) + seed) % own.length;
+  const posts = [...own.slice(offset), ...own.slice(0, offset)];
   const text = posts.find((line) => !previous.has(speechKey(line)));
   if (text) previous.add(speechKey(text));
   return text;

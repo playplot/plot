@@ -108,14 +108,14 @@ export const celebs: Celeb[] = [
   ["Khaby Lame","Creator","creators",5000000,"KhabyLame.jpg","Simple."],
   ["Amr Diab","Singer · The Plateau","arab",8000000,"Amr Diab With World Music Awards.jpg","ألبوم جديد قريب جدا ❤️"],
   ["Nancy Ajram","Singer · Lebanon","arab",13000000,"Nancy Ajram signing ceremony.jpg","بحبكم كتير، شكرا على كل الحب"],
-  ["Elissa","Singer · Lebanon","arab",16000000,"Elissa - August 24, 2012 (2).jpg","Grateful for every concert, every fan."],
-  ["Haifa Wehbe","Singer · actress","arab",6000000,"Haifa Wehbe 2016 (cropped).jpg","New look, same energy."],
+  ["Elissa","Singer · Lebanon","arab",16000000,"Elissa - August 24, 2012 (2).jpg","ممتنة لكل حفلة ولكل واحد فيكن"],
+  ["Haifa Wehbe","Singer · actress","arab",6000000,"Haifa Wehbe 2016 (cropped).jpg","لوك جديد، نفس الطاقة ✨"],
   ["Assala","Singer · Syria","arab",8000000,"أصالة نصري.jpg","صوتكم هو اللي بيكملني"],
   ["Mohamed Ramadan","Actor · singer · Egypt","arab",8000000,"محمد رمضان.jpg","نمبر وان. خليك فاكر."],
-  ["Ahmed Helmy","Actor · comedian · Egypt","arab",11000000,"Ahmed Helmy in Sawiris 2018.jpg","Laughing is the best medicine. Still true."],
-  ["Wegz","Rapper · Egypt","arab",1000000,"Wegz 2023.jpg","Alexandria nights. New track soon."],
-  ["Riyad Mahrez","Footballer · Algeria · Al Ahli","arab",3000000,"Mahrez 2021.jpg","Dima Algeria 🇩🇿"],
-  ["Achraf Hakimi","Footballer · PSG · Morocco","arab",2000000,"Achraf Hakimi Morocco v Norway 7 June 2026-16.jpg","Dima Maghrib 🇲🇦"],
+  ["Ahmed Helmy","Actor · comedian · Egypt","arab",11000000,"Ahmed Helmy in Sawiris 2018.jpg","الضحك أحسن علاج. لسه الكلام ده صح"],
+  ["Wegz","Rapper · Egypt","arab",1000000,"Wegz 2023.jpg","ليالي إسكندرية. تراك جديد قريب"],
+  ["Riyad Mahrez","Footballer · Algeria · Al Ahli","arab",3000000,"Mahrez 2021.jpg","ديما الجزائر 🇩🇿"],
+  ["Achraf Hakimi","Footballer · PSG · Morocco","arab",2000000,"Achraf Hakimi Morocco v Norway 7 June 2026-16.jpg","ديما مغرب 🇲🇦"],
   ["Ramy Youssef","Comedian · actor · writer","arab",1000000,"Ramy Youssef Cropped.png","Writing jokes my mom won’t like."],
   ["Mohammed Assaf","Singer · Palestine","arab",2000000,"Mohamamd Assaf.jpg","غنيت الليلة من القلب"],
 ];
@@ -133,3 +133,21 @@ export const presets: Preset[] = [
 export const starStory: Record<string, string> = {"Beyoncé":"Beyoncé Ave Maria.JPG","Rihanna":"Rihanna-DSC 3377- 3.24.2013 (8588359265).jpg","Ariana Grande":"Ariana Grande Eternal Sunshine Tour on Stage.jpg","Dua Lipa":"Dua Lipa-69803.jpg","The Weeknd":"The Weeknd Universal Studios Hollywood.jpg","Katy Perry":"Katy Perry - The Prismatic (Newark) 23.jpg","Shawn Mendes":"Shawn Mendes Live in Concert.jpg","Camila Cabello":"Camila Cabello Sundance 2024.jpg","Charli XCX":"Charli XCX at the 2025 Toronto International Film Festival. 02.jpg","Kendrick Lamar":"Kendrick Lamar 3 F.I.B. 2016.jpg","Nicki Minaj":"Nicki Minaj (55022755074).jpg","Doja Cat":"Doja Cat Planet Her Day Party 2.jpg","Post Malone":"Post Malone (28150758223).jpg","Megan Thee Stallion":"Megan Thee Stallion 2019 2.jpg","J. Cole":"COLE ZEKE WIKI.jpg","Ice Spice":"Ice Spice, 2024 2.jpg","Zendaya":"Zendaya 2012.jpg","Tom Holland":"Tom Holland Bali 2019 2.jpg","Leonardo DiCaprio":"Leonardo DiCaprio at the One Battle After Another's premiere in Mexico City.jpg","Scarlett Johansson":"Scarlett Ingrid Johansson.jpg","Florence Pugh":"Florence Pugh in 2019.jpg","Sydney Sweeney":"Sydney Sweeney 2019 by Glenn Francis.jpg","Chris Hemsworth":"Chris Hemsworth (48470840671).jpg","Anya Taylor-Joy":"Anya Taylor-Joy by Gage Skidmore.jpg","Jenna Ortega":"Jenna Ortega-63800.jpg","Austin Butler":"Austin Butler 2019 by Glenn Francis.jpg","Erling Haaland":"Erling Haaland 2023.jpg","Jude Bellingham":"25th Laureus World Sports Awards - Red Carpet - Jude Bellingham - 240422 190626-2.jpg","Lamine Yamal":"Lamine Yamal in 2025.jpg","Serena Williams":"Serena Williams July 2008.jpg","Max Verstappen":"Max Verstappen during Hungarian Formula 1 GP.jpg","Usain Bolt":"Usain Bolt 2011-09-04 001.jpg","Novak Djokovic":"Novak Djokovic Hopman Cup 2011.jpg","Carlos Alcaraz":"Carlos Alcaraz (cropped).jpg","JENNIE":"170514 Jennie Kim at YG x UNICEF Walking Festival 05.jpg","JISOO":"Jisoo at YG x UNICEF Walking Festival on May 14th, 2017 03.jpg","Jung Kook":"Jeon Jung-kook accepting the Order of Cultural Merit, 24 October 2018 03.jpg","Jimin":"Jimin on Melon Music Awards 2016.jpg","Mark Zuckerberg":"Mark Zuckerberg at the 37th G8 Summit in Deauville 018 v1.jpg","Bill Gates":"Bill Gates at Telluride Film Festival.jpg","Sam Altman":"“Sam Altman” by Village Global (Cropped).jpg","Jensen Huang":"Jensen Huang at NVIDIA GTC in Washington, DC. On 2 December 2026 3.jpg","Kai Cenat":"Kai Cenat July 2025.jpg","IShowSpeed":"IShowSpeed at Trifecta Somerset, Singapore.jpg","Logan Paul":"Logan Paul (48086787847).jpg","Charli D'Amelio":"Charli D'Amelio 2.jpg","Amr Diab":"Arash Mohseni, Amr Diab.jpg","Nancy Ajram":"Nancy Ajram.jpg","Haifa Wehbe":"Haifa Wehbe in Murex D’or 2011 (3).jpg","Ahmed Helmy":"Ahmed Helmy conf2018.jpg","Achraf Hakimi":"AdliHakimi.jpg","Ramy Youssef":"Ramy Youssef.jpg","Mohammed Assaf":"Mohammed assaf in nazareth 2014.JPG"};
 
 /** Wide free-licence scenes for star covers, by field. */
+
+/** Arab stars who post in Arabic, in their own dialect: their name in Arabic, then six lines about their public work and day. Ramy Youssef posts in English, so he is not here. */
+export const starArabic: Record<string, [native: string, ...lines: string[]]> = {
+  "Amr Diab": ["عمرو دياب", "بروفة طويلة النهارده، والفرقة في أحلى حالاتها 🎶", "الجمهور امبارح كان حاجة تانية. شكراً من قلبي", "تمرين الصبح الأول، وبعدين الاستوديو", "لحن جديد مش راضي يسيبني من امبارح", "مستنيكم في الحفلة الجاية ❤️", "البحر والهدوء وشوية موسيقى. يوم مثالي"],
+  "Nancy Ajram": ["نانسي عجرم", "صباح الخير ☀️ يوم حلو للتسجيل", "شكراً على الحب يلي وصلني بالحفلة، ما في أحلى منكن", "بروفات الحفلة الجاية بلّشت 💃", "قعدة عيلة وغنية جديدة عم تنسمع بالسيارة", "لبست الفستان وجاهزة للمسرح", "كل كلمة منكن بتفرّحني، بحبكن"],
+  "Elissa": ["إليسا", "بالاستوديو لساعة متأخرة، الصوت هيك بيطلع أصدق", "بروفة اليوم كانت طويلة بس بتستاهل", "قهوة الصبح وكتاب حلو قبل الشغل", "شو بحب لما بتغنّوا معي كل كلمة", "سفر جديد وحفلة جديدة، ناطرتكن ✈️", "الموسيقى بتشفي، هيدا يلي بعرفو"],
+  "Haifa Wehbe": ["هيفاء وهبي", "يوم تصوير طويل بس الأجواء كانت حلوة", "جلسة تصوير اليوم، ناطرين الصور؟", "بروفة رقص قبل الحفلة 💃", "شكراً لكل حدا بعتلي رسالة حلوة", "استراحة صغيرة بين التصوير والسفر", "المسرح بيتي التاني"],
+  "Assala": ["أصالة", "بروفة الليلة مع الفرقة، صوتي مشتاق للمسرح", "شكراً لكل حدا حضر الحفلة، كنتوا رائعين", "قهوة وعود وشوية دندنة", "عم سجّل أغنية جديدة، قريباً بتسمعوها", "ولادي أحلى جمهور عندي", "كل حفلة بتحسسني إنها الأولى"],
+  "Mohamed Ramadan": ["محمد رمضان", "يوم تصوير طويل في اللوكيشن 🎬", "التمرين قبل أي حاجة", "الكليب الجديد قرب ينزل، جاهزين؟", "شكراً لجمهوري الحبيب في كل مكان", "رايح الحفلة دلوقتي، استعدوا", "شغل وتعب ونجاح. ده المبدأ"],
+  "Ahmed Helmy": ["أحمد حلمي", "قريت سيناريو النهارده ضحكني جداً", "يوم تصوير طويل والفريق كله عسل", "قعدة هادية مع العيلة بعد التصوير", "شكراً على كل الرسايل الحلوة", "بنحضّر لحاجة جديدة، استنوا 😄", "أحلى حاجة إن الناس تضحك من قلبها"],
+  "Wegz": ["ويجز", "في الاستوديو لحد الفجر 🎧", "إسكندرية دايماً في القلب", "الحفلة امبارح كانت نار، شكراً", "بكتب على بيت جديد مش راضي يخلص", "راحة يوم وبعدين نرجع للشغل", "الجمهور هو اللي بيعمل الحفلة"],
+  "Riyad Mahrez": ["رياض محرز", "تمرين الصبح مع الفريق 💪", "فوز مهم الليلة، شكراً للجماهير", "يوم استشفاء، الراحة جزء من الشغل", "التركيز على الماتش الجاي", "الأجواء في جدة رائعة", "عائلتي هي قوتي"],
+  "Achraf Hakimi": ["أشرف حكيمي", "تمرين قوي اليوم 💪", "ماتش كبير الليلة، يلا", "شكراً على الدعم ديما", "نهار راحة مع العائلة", "خدمة وصبر. هادي هي الطريقة", "الأسود ديما مع بعض 🦁"],
+  "Mohammed Assaf": ["محمد عساف", "بروفة الحفلة الليلة، يا رب تنبسطوا", "شكراً لكل حدا غنّى معي", "سفر جديد وحفلة جديدة ✈️", "عم سجّل أغنية جديدة", "صباح الخير، قهوة ودندنة", "المسرح والجمهور، أحلى إحساس"],
+};
+
+/** Arabic lines for a star who posts in Arabic, or undefined. */
+export const arabicLines = (name: unknown) => starArabic[String(name)]?.slice(1);

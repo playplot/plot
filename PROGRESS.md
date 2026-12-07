@@ -92,3 +92,4 @@ NPC defaults now use local real images chosen from the character bio or a stable
 ## Arabic interface, complete (2026-12-07)
 
 - Arabic is back (Settings › Language), now fully translated: menus, buttons, labels read aloud, toasts, post times, quests, milestones and the ready-made worlds. Right-to-left layout as before.
+- Arab stars speak Arabic in their own dialect: Amr Diab, Nancy Ajram, Elissa, Haifa Wehbe, Assala, Mohamed Ramadan, Ahmed Helmy, Wegz, Riyad Mahrez, Achraf Hakimi and Mohammed Assaf post, reply and tell stories in Arabic, offline and with Claude. Their profile shows their name in Arabic. Ramy Youssef stays in English because that is how he posts (`starArabic` in `catalog.ts`).

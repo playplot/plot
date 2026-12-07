@@ -1,6 +1,7 @@
 // The legacy engine.test.js, same assertions. Checks of Claude's output clean-up live with the server.
 import { test, expect } from 'vitest';
 import {
+  starArabic,
   addPerson,
   acct,
   accountHandle,
@@ -427,6 +428,21 @@ test('stars have a story photo that is not their avatar, and a signature line of
   for (const c of celebs) if (starStory[c[0]]) expect(starStory[c[0]], c[0]).not.toBe(c[4]);
   expect(new Set(celebs.map((c) => c[5])).size).toBe(celebs.length);
   expect(Object.keys(starStory).length).toBeGreaterThanOrEqual(40);
+});
+
+test('Arab stars post and reply in Arabic', () => {
+  const arabic = /[ء-ي]/;
+  for (const [name, [native, ...lines]] of Object.entries(starArabic)) {
+    expect(star(name), name).toBeTruthy();
+    expect(native).toMatch(arabic);
+    expect(lines.length, name).toBe(6);
+    for (const line of lines) expect(line, name).toMatch(arabic);
+  }
+  const s = preset({ name: 'Me', handle: 'me', bio: 'x' }, 0);
+  const c = star('Amr Diab')!;
+  const a = addPerson(s, [c[0], c[1], c[5], 0, c[3]], '');
+  expect(message(s, a, 'Hey, how was the concert?')).toMatch(arabic);
+  expect(message(s, a, 'What are you working on?', undefined, true)).toMatch(arabic);
 });
 
 test('the next-day wave writes 10 posts, 3-5 about the player, from different people', () => {

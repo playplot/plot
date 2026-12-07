@@ -1,6 +1,6 @@
 // The simulation: cast, posts, trust, time, quests and the scripted replies used when Claude is off.
 // A line-for-line port of the old engine.js; behaviour is pinned by engine.test.ts.
-import { celebs, presets, type Celeb } from './catalog';
+import { arabicLines, celebs, presets, type Celeb } from './catalog';
 import { distinctPost, distinctReply, recentPublicSpeech, speechKey } from './voices';
 import {
   chemistry,
@@ -178,7 +178,7 @@ function seedHistory(s: State, a: Id, c?: Celeb) {
           'Extra finishing drills after training. Repetition is its own kind of confidence.',
           'Recovery day. Rest is part of the work too.',
         ]
-      : [historicPosts[c[2]]];
+      : [arabicLines(c[0])?.[0] || historicPosts[c[2]]];
   texts.forEach((text, i) =>
     s.posts.push({
       id: s.seq++,
@@ -711,7 +711,8 @@ function onlineReply(
     return situational;
   }
   const detail = short(topic.replace(/[.!?؟]+$/, ''), 85);
-  const suffix = other === undefined ? '' : ' What does @' + accountHandle(s, other) + ' think?';
+  const suffix =
+    other === undefined ? '' : arabicLines(name) ? ' شو رأي @' + accountHandle(s, other) + '؟' : ' What does @' + accountHandle(s, other) + ' think?';
   return distinctReply(name, bio, detail, seen, suffix);
 }
 
@@ -750,7 +751,7 @@ export function answerText(s: State, a: Id, t: string, channel: 'post' | 'dm' | 
   const rival = /rival|enemy|ex/i.test(bondType) || trust < 30;
   const closeFriend = /friend|partner|family|crush|love interest/i.test(bondType) || trust >= 70;
   const privateChat = channel === 'dm';
-  if (/[ء-ي]/.test(words)) {
+  if (/[ء-ي]/.test(words) || arabicLines(who(s, a)?.[0])) {
     if (/كذب|خيانة|غيور|غيرة|غضب/.test(words)) return 'عن «' + detail + '»؟ خلّينا نحكي بصراحة. ليش قلت هيك؟';
     if (/[؟?]/.test(words)) return 'سؤالك عن «' + detail + '» مهم. شو النتيجة اللي بدّك توصل إلها؟';
     return closeFriend
@@ -850,7 +851,7 @@ export function advance(s: State, h: number, world?: RawPost[] | null, dms?: Rep
       const text = topic
         ? aboutYou(s, a, topic)
         : s.cast || !dubaiSecond[a]
-          ? plain[(s.seq + k) % plain.length]
+          ? arabicLines(who(s, a)?.[0])?.[(s.seq + k) % 6] || plain[(s.seq + k) % plain.length]
           : dubaiSecond[a] + ' ' + ['#Dubai', '#AfterHours', '#CityLife'][(s.seq + k) % 3];
       if (online) {
         const [name, bio] = who(s, a);
