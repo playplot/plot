@@ -92,6 +92,10 @@ export interface State {
   free?: boolean;
   /** What each person remembers about this world, newest last (remember() keeps 12). */
   mind?: Record<number, string[]>;
+  /** When each chat last had a line (either side), to notice being left on read. */
+  chatAt?: Record<number, number>;
+  /** People who already checked in during the current silence. */
+  pinged?: Record<number, boolean>;
   stats: Stats;
   f0: number;
   miles: string[];

@@ -430,8 +430,60 @@ export function note(s: State, a: Id, t: string, d: NoteKind, id: number) {
 }
 export function dm(s: State, a: Id, t: string) {
   (s.chat[a] ??= []).push([a, t]);
+  (s.chatAt ??= {})[a] = s.time;
   if (!s.unread.includes(a)) s.unread.push(a);
   note(s, a, 'sent you a message', 'chat', a);
+}
+
+/** Whole days the player has left a person's last message unanswered (0 if the player spoke last). */
+export function leftOnRead(s: State, a: Id) {
+  const h = s.chat[a];
+  if (!h?.length || h.at(-1)![0] !== a) return 0;
+  return Math.floor((s.time - (s.chatAt?.[a] ?? s.time)) / 1440);
+}
+const welcomeBack: Record<Temper, string> = {
+  sassy: 'oh, NOW you remember me? 💅',
+  proud: 'look who’s back.',
+  dramatic: 'wow. you’re alive. incredible.',
+  clingy: 'finally!! i was actually worried 🥺',
+  warm: 'hey you! missed you 🤍',
+  chill: '',
+};
+const checkInLines: Partial<Record<Temper, string[]>> = {
+  clingy: ['hey where are you?? 🥺', 'did i do something? you went quiet', 'ok i miss talking to you, text me back'],
+  warm: ['hey, just checking in. all good?', 'thinking of you, hope your week is ok 🤍'],
+  dramatic: ['ok so we’re ignoring me now 🙃', 'wow. left on read. iconic.', 'fine. i’ll just talk to myself then'],
+};
+/** People left on read check in or stay silent, by personality: clingy after a day, warm and dramatic after two; proud, sassy and chill never. Once per silence, and it costs a little trust. */
+export function checkIns(s: State) {
+  for (const k of Object.keys(s.chat)) {
+    const a = Number(k);
+    if (!(a >= 0 && a < 1000) || s.blocked?.includes(a) || s.pinged?.[a]) continue;
+    const days = leftOnRead(s, a),
+      mood = temper(s, a),
+      lines = checkInLines[mood];
+    if (!lines || days < (mood === 'clingy' ? 1 : 2)) continue;
+    dm(s, a, lines[(a + days) % lines.length]);
+    (s.pinged ??= {})[a] = true;
+    bond(s, a, mood === 'warm' ? -1 : -3, 'You left them on read.');
+    remember(s, a, 'I checked on the player after ' + days + ' days of silence');
+  }
+}
+
+/** Relationships change with trust: rivals can become something complicated, then more; close people who fall out become rivals. */
+const drifts: [from: RegExp, to: string, when: (t: number) => boolean][] = [
+  [/^(Rival|Enemy)$/, "It's complicated", (t) => t > 60],
+  [/^It's complicated$/, 'Love interest', (t) => t > 75],
+  [/^(Friend|Best friend|Crush|Love interest|Partner)$/, 'Rival', (t) => t < 15],
+];
+function drift(s: State, a: Id) {
+  const was = s.chem?.[a];
+  if (!was) return;
+  const d = drifts.find(([from, , when]) => from.test(was) && when(s.trust[a]));
+  if (!d) return;
+  s.chem[a] = d[1];
+  note(s, a, 'is now your ' + d[1].toLowerCase() + ' (was ' + was.toLowerCase() + ')', 'person', a);
+  remember(s, a, 'Our relationship changed: ' + was + ' → ' + d[1]);
 }
 
 /** How fast trust moves with each relationship: close people warm up faster, rivals and enemies slower (and cool off faster). */
@@ -452,6 +504,7 @@ export function bond(s: State, i: Id, v: number, why?: string) {
   v = paced(s.chem?.[i], v);
   s.trust[i] = Math.max(0, Math.min(100, s.trust[i] + v));
   if (why) (s.why ??= {})[i] = [v, why];
+  drift(s, i);
   const b = (s.blocked ??= []);
   const before = s.trust[i] - v;
   if (v < 0 && s.trust[i] <= 5 && (before > 5 || v <= -5) && !b.includes(i)) {
@@ -731,7 +784,9 @@ const recallAsk = /remember|recall|what did i|my secret\?|تتذكر/i;
 export function message(s: State, a: Id, t: string, given?: string, online = false): string {
   const h = (s.chat[a] ??= []),
     m = (s.memory[a] ??= []);
+  const away = h.at(-1)?.[0] === a ? leftOnRead(s, a) : 0;
   h.push([-1, t]);
+  if (s.pinged) delete s.pinged[a];
   const prev = m.at(-1);
   let ans = given;
   if (!ans)
@@ -752,8 +807,11 @@ export function message(s: State, a: Id, t: string, given?: string, online = fal
     );
     ans = onlineReply(s, a, t, 'dm', seen, given || (/secret|private|between us|don.t tell|سرّي/i.test(t) ? ans : ''));
   }
+  if (!given && away >= 1) ans = (welcomeBack[temper(s, a)] + ' ' + ans).trim();
+  if (away >= 1) remember(s, a, 'The player came back after leaving me on read for ' + away + (away === 1 ? ' day' : ' days'));
   if (!recallAsk.test(t)) m.push(t);
   h.push([a, ans]);
+  (s.chatAt ??= {})[a] = s.time;
   bond(s, a, 2);
   return ans;
 }
@@ -820,7 +878,7 @@ export function answerText(s: State, a: Id, t: string, channel: 'post' | 'dm' | 
   const bondType = s.chem?.[a] || '';
   const trust = s.trust[a] ?? 38;
   const rival = /rival|enemy|ex/i.test(bondType) || trust < 30;
-  const closeFriend = /friend|partner|family|crush|love interest/i.test(bondType) || trust >= 70;
+  const closeFriend = /friend|partner|family|crush|love interest|complicated/i.test(bondType) || trust >= 70;
   const privateChat = channel === 'dm';
   if (/[ء-ي]/.test(words) || arabicLines(who(s, a)?.[0])) {
     if (/كذب|خيانة|غيور|غيرة|غضب/.test(words)) return 'عن «' + detail + '»؟ خلّينا نحكي بصراحة. ليش قلت هيك؟';
@@ -958,6 +1016,7 @@ export function advance(s: State, h: number, world?: RawPost[] | null, dms?: Rep
   }
   if (queued.some(({ day }) => day < today(s))) s.posts.sort((a, b) => b.time - a.time);
   if (s.free) dropIn(s, Math.min(3, Math.max(1, Math.round(h / 4))));
+  checkIns(s);
   if (h >= 24) for (const a of [...(s.blocked || [])]) bond(s, a, 4, 'Cooled off a little.');
   if (dms) for (const [a, t] of dms) dm(s, a, t);
   else if (h >= 3) {
@@ -1107,8 +1166,8 @@ export function storyThread(s: State, a: Id, caption: string): StoryEntry {
   let e = s.stories.findLast((x) => x[0] === a && x[1] === caption);
   if (!e) {
     e = [a, caption, s.time];
-    s.stories.push(e);
-    s.stories.splice(0, s.stories.length - 30);
+    s.stories.unshift(e);
+    s.stories.length = Math.min(s.stories.length, 30);
   }
   if (!e[3]) {
     const seed = [...caption].length + a * 7 + s.seq;

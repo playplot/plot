@@ -21,7 +21,7 @@ const world = worldSchema.optional();
 const posts = z.array(said).max(60).optional();
 
 export const requests = {
-  chat: z.object({ a: id, me, trust: z.number(), history: z.array(said).max(200), posts, facts: z.array(text).max(50).optional(), story: z.object({ author: text, caption: text }).optional(), world }),
+  chat: z.object({ a: id, me, trust: z.number(), history: z.array(said).max(200), posts, facts: z.array(text).max(50).optional(), story: z.object({ author: text, caption: text }).optional(), away: z.number().int().min(0).max(999).optional(), world }),
   react: z.object({ text, me, trust, followers: z.number(), quests: z.array(text).max(10), posts, world }),
   life: z.object({
     hours: z.number(),

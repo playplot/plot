@@ -2,6 +2,10 @@
 import { test, expect } from 'vitest';
 import {
   freeform,
+  bond,
+  checkIns,
+  temper,
+  dm,
   replyOutcome,
   storyThread,
   storyComment,
@@ -597,4 +601,33 @@ test('stories get comments with the owner answering, and commenting gives an out
   expect(s.followers).toBe(f + o.f);
   expect(o.changes.find(([x]) => x === a)?.[1]).toBeGreaterThan(0);
   expect(o.story).toMatch(/replied to you on the story/);
+});
+
+test('left on read: clingy people check in once, proud ones stay quiet, and coming back gets a reaction', () => {
+  const s = freeform({ name: 'Me', handle: 'me' } as never);
+  const ids = ['Taylor Swift', 'Drake', 'Rihanna', 'Adele', 'Zendaya', 'Ed Sheeran', 'Dua Lipa', 'SZA'].map((n) =>
+    addPerson(s, [n, 'Star', 'hi', 40, 1], ''),
+  );
+  for (const a of ids) dm(s, a, 'hey');
+  s.time += 2 * 1440 + 10;
+  checkIns(s);
+  for (const a of ids) {
+    const mood = temper(s, a),
+      pinged = s.chat[a].length > 1;
+    expect(pinged, mood).toBe(['clingy', 'warm', 'dramatic'].includes(mood));
+  }
+  const n = s.chat[ids[0]].length;
+  checkIns(s);
+  expect(s.chat[ids[0]].length).toBe(n); // once per silence
+  const sassy = ids.find((a) => temper(s, a) === 'sassy' || temper(s, a) === 'proud');
+  if (sassy !== undefined) expect(message(s, sassy, 'hi')).toMatch(/NOW you remember me|look who/);
+});
+
+test('a rival who warms up becomes complicated, with a note and a memory', () => {
+  const s = freeform({ name: 'Me', handle: 'me' } as never);
+  const a = addPerson(s, ['Drake', 'Rapper', 'yo', 55, 1], 'Rival');
+  bond(s, a, 10, 'Respect');
+  expect(s.chem[a]).toBe("It's complicated");
+  expect(s.notes.some((x) => String(x[1]).includes("it's complicated"))).toBe(true);
+  expect(s.mind![a].at(-1)).toMatch(/Rival → It's complicated/);
 });

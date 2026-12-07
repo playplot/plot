@@ -216,7 +216,7 @@ export function createAI(ask: Ask): Handlers {
 
   return {
     // Only this character's own DMs are sent, so private chats with others stay unknown to them.
-    async chat({ a, me, trust, history, posts, facts, story, world }) {
+    async chat({ a, me, trust, history, posts, facts, story, away, world }) {
       const c = castOf(world);
       const person = c[a];
       if (!person) throw new Error('unknown character');
@@ -241,6 +241,7 @@ export function createAI(ask: Ask): Handlers {
         .join('\n');
       const content =
         (notes ? 'Your notes about the player (from earlier, keep them consistent):\n' + notes + '\n\n' : '') +
+        (away ? 'You messaged the player last and they left you on read for ' + Number(away) + ' day(s). React to that first, the way your personality in your bio would (sassy, hurt, proud, relieved or unbothered), then answer.\n\n' : '') +
         (story ? 'The player is responding to a story posted by ' + tag(story.author, 40) +
           ' with the caption ' + tag(story.caption, 200) + '. Reply in that context.\n\n' : '') +
         'Recent public posts:\n' +
