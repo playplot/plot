@@ -333,15 +333,31 @@ function Root() {
   );
 }
 
+/** Turns a song down over `ms`, then stops it. */
+function fadeOut(a: HTMLAudioElement | null, ms = 600) {
+  if (!a || a.paused) return;
+  const start = a.volume,
+    t0 = performance.now();
+  const step = setInterval(() => {
+    const k = Math.min(1, (performance.now() - t0) / ms);
+    a.volume = start * (1 - k);
+    if (k < 1) return;
+    clearInterval(step);
+    a.pause();
+  }, 30);
+}
+
 /**
- * The PLOT intro: the logo for 3 seconds with the song's drop (plot-intro.mp3 is cut from 16.3 s).
- * The first open in a browser session asks for a tap, because browsers only allow sound after one;
- * later reloads play it silently. Esc or a tap skips it; off for reduced motion and for test browsers.
+ * The PLOT start screen and intro. plot-intro.mp3 is 20 s cut from 16.3 s of the song (the drop).
+ * First open in a browser session: the logo and "Tap to enter". The song starts at once and loops
+ * if the browser allows it; the press then fades it out and enters the game. If the browser blocks
+ * sound until a tap, the press starts it with the 3-second intro instead. Later reloads play the
+ * intro silently. Off for reduced motion and for test browsers.
  */
 function Intro() {
   const dialog = useRef<HTMLDialogElement>(null);
   const audio = useRef<HTMLAudioElement | null>(null);
-  const [stage, setStage] = useState<'tap' | 'play' | 'done'>(() => {
+  const [stage, setStage] = useState<'tap' | 'play' | 'leave' | 'done'>(() => {
     try {
       if (navigator.webdriver || matchMedia('(prefers-reduced-motion: reduce)').matches) return 'done';
       return sessionStorage.getItem('plot.entered') ? 'play' : 'tap';
@@ -350,7 +366,7 @@ function Intro() {
     }
   });
   const end = () => {
-    audio.current?.pause();
+    fadeOut(audio.current);
     setStage('done');
   };
   const enter = () => {
@@ -359,11 +375,27 @@ function Intro() {
     } catch {
       /* private mode: ask again next time */
     }
-    audio.current = new Audio(introSong);
-    audio.current.play().catch(() => {});
+    const a = audio.current;
+    if (a && !a.paused) {
+      // The song is already playing: fade it out with the screen and go in.
+      fadeOut(a);
+      setStage('leave');
+      setTimeout(() => setStage('done'), 600);
+      return;
+    }
+    a?.play().catch(() => {});
     setStage('play');
   };
 
+  useEffect(() => {
+    if (stage !== 'tap') return;
+    const a = new Audio(introSong);
+    a.loop = true;
+    audio.current = a;
+    a.play().catch(() => {}); // allowed only if the browser lets this site autoplay sound
+    return () => a.pause();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, for the start screen
+  }, []);
   useEffect(() => {
     if (stage === 'done') return;
     if (dialog.current && !dialog.current.open) dialog.current.showModal();
@@ -371,7 +403,6 @@ function Intro() {
     const timer = setTimeout(end, 3000);
     return () => clearTimeout(timer);
   }, [stage]);
-  useEffect(() => () => audio.current?.pause(), []);
 
   if (stage === 'done') return null;
   return (
@@ -379,7 +410,7 @@ function Intro() {
       ref={dialog}
       className={'intro ' + stage}
       aria-label="PLOT"
-      onCancel={(e) => (e.preventDefault(), end())}
+      onCancel={(e) => (e.preventDefault(), stage === 'tap' ? enter() : end())}
       onClick={stage === 'tap' ? enter : end}
     >
       <div className="intro-logo">

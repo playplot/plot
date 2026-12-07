@@ -2017,6 +2017,13 @@ dialog.intro::backdrop {
 dialog.intro.play[open] {
   animation: introOut 0.6s var(--ease) 2.4s both;
 }
+/* Pressed while the song was already playing: zoom gently and fade into the game. */
+dialog.intro.leave[open] {
+  animation: introOut 0.6s var(--ease) both;
+}
+.intro.leave .intro-logo {
+  animation: introPush 0.6s var(--ease) both;
+}
 .intro.play .intro-logo {
   animation:
     introIn 0.5s var(--ease) both,
