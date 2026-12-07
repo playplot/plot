@@ -209,7 +209,8 @@ export function Chooser({ me }: { me: Me }) {
       .map((c) => <Ava key={c[0]} n={c[0]} src={catalogPhoto(c)} w={34} />);
   const shown = celebs
     .map((c, k) => [c, k] as const)
-    .filter(([c]) => matches(q, c[0], c[1], groups[c[2]], accountSlug(c[0])));
+    .filter(([c]) => matches(q, c[0], c[1], groups[c[2]], accountSlug(c[0])))
+    .filter(([, k], i) => i < (q ? 150 : 60) || picked.has(k));
   return (
     <>
       <div className="worldgrid">

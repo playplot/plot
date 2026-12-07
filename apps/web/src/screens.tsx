@@ -83,7 +83,9 @@ export function Explore() {
         .map((c, k) => [c, k] as const)
         .filter(
           ([c]) => c[2] === g && (!category || category === g) && matches(q, c[0], c[1], label, accountSlug(c[0])),
-        );
+        )
+        // A dozen per group until the player searches or picks a group; there are well over a thousand stars.
+        .slice(0, q || category ? 300 : 12);
       if (!list.length) return null;
       return (
         <div key={g}>

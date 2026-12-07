@@ -2,12 +2,12 @@
 // Photos are freely licensed Wikimedia Commons files, loaded only when real photos are on.
 // Generated once from the old celebs.js; edit here from now on.
 
-export type Group = "pop" | "hiphop" | "film" | "sport" | "kpop" | "tech" | "creators" | "arab";
+export type Group = "pop" | "hiphop" | "film" | "sport" | "kpop" | "tech" | "creators" | "arab" | "gaming" | "leaders";
 export type Celeb = [name: string, bio: string, group: Group, followers: number, photo: string, firstPost: string];
 /** [name, setting, goal, starting followers, star groups, own cast [name, bio, first post, trust]] */
 export type Preset = [name: string, setting: string, goal: string, followers: number, groups: Group[], own: [string, string, string, number][]];
 
-export const groups: Record<Group, string> = {"pop":"Pop","hiphop":"Hip-hop & R&B","film":"Hollywood","sport":"Sports","kpop":"K-pop","tech":"Tech & business","creators":"Creators","arab":"Arab stars"};
+export const groups: Record<Group, string> = {"pop":"Pop","hiphop":"Hip-hop & R&B","film":"Hollywood","sport":"Sports","kpop":"K-pop","tech":"Tech & business","creators":"Creators","arab":"Arab stars","gaming":"Gaming","leaders":"World leaders"};
 
 export const celebs: Celeb[] = [
   ["Taylor Swift","Singer-songwriter · Eras era forever","pop",95000000,"Taylor Swift at the 2023 MTV Video Music Awards (3).png","Writing something new tonight. You’ll hear it when it’s ready."],
@@ -201,3 +201,18 @@ export const starArabic: Record<string, [native: string, ...lines: string[]]> = 
 
 /** Arabic lines for a star who posts in Arabic, or undefined. */
 export const arabicLines = (name: unknown) => starArabic[String(name)]?.slice(1);
+
+/** A star from a region file (packages/core/src/stars): the Celeb fields, then an optional story photo and Arabic name and lines. */
+export type StarRow = [...Celeb, storyPhoto: string, arabic: [native: string, ...lines: string[]] | null];
+
+/** Appends stars after the built-in ones, so existing indices, saves and /star/:i links never move. Names already present are skipped. */
+export function addStars(rows: StarRow[]) {
+  const have = new Set(celebs.map((c) => c[0]));
+  for (const [n, bio, g, followers, photo, first, story, arabic] of rows) {
+    if (have.has(n)) continue;
+    have.add(n);
+    celebs.push([n, bio, g, followers, photo, first]);
+    if (story) starStory[n] = story;
+    if (arabic) starArabic[n] = arabic;
+  }
+}

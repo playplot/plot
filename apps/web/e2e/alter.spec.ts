@@ -129,6 +129,10 @@ test('an Arab star posts stories in Arabic', async ({ page }) => {
   await page.locator('#stars .account', { hasText: 'Amr Diab' }).locator('.follow').click();
   await page.locator('#stars .account', { hasText: 'Amr Diab' }).locator('.row').click();
   await expect(page.locator('.profile .native-name')).toHaveText('عمرو دياب');
+  // Regional stars load after the first screen and are searchable like the built-in ones.
+  await go(page, '/explore');
+  await page.fill('#search', 'Yassine Bounou');
+  await expect(page.locator('#stars .account', { hasText: 'Yassine Bounou' })).toBeVisible();
   await go(page, '/');
   await page.getByRole('button', { name: 'View story by Amr Diab' }).click();
   await expect(page.locator('dialog.story-viewer[open] .story strong')).toHaveText(/[ء-ي]/);

@@ -136,6 +136,8 @@ Object.assign(ar, {
   'Tech & business': 'التقنية والأعمال',
   Creators: 'صنّاع المحتوى',
   'Arab stars': 'نجوم العرب',
+  Gaming: 'الألعاب',
+  'World leaders': 'قادة العالم',
   // Ready-made worlds (names, settings and goals live in @alter/core).
   'Pop Stars': 'نجوم البوب',
   'Football & Sports': 'كرة القدم والرياضة',

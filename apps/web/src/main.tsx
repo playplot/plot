@@ -12,7 +12,7 @@ import {
   useNavigate,
 } from 'react-router';
 import { LazyMotion, MotionConfig } from 'motion/react';
-import { castOf, celebs, close as closest, star } from '@alter/core';
+import { castOf, celebs, close as closest, loadAllStars, star } from '@alter/core';
 import './styles.css';
 import { useStore, world, prefs } from './store';
 import { checkStatus, onlineEdition } from './api';
@@ -405,3 +405,5 @@ createRoot(document.getElementById('app')!).render(
     <RouterProvider router={router} />
   </StrictMode>,
 );
+// The regional stars load after the first screen, then every list redraws with them.
+void loadAllStars().then(() => useStore.setState((x) => ({ v: x.v + 1 })));

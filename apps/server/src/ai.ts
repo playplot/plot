@@ -2,7 +2,7 @@
 // Model output is untrusted JSON: it is
 // checked field by field below (known characters only, trimmed text, clamped numbers, no duplicates).
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { accountSlug, dubaiCast, starArabic, speechKey, type RequestOf, type Responses, type Route } from '@alter/core';
+import { accountSlug, dubaiCast, loadAllStars, starArabic, speechKey, type RequestOf, type Responses, type Route } from '@alter/core';
 
 /** Sends one request to Claude and returns the text of the answer. Injected so tests never make paid calls. */
 export type Ask = (system: string, content: string, format: { type: 'json_schema'; schema: object }, maxTokens: number) => Promise<string>;
@@ -13,6 +13,8 @@ type Me = RequestOf<'chat'>['me'];
 
 const dubai =
   'Setting: "Dubai After Hours", a fictional social network in present-day Dubai. Everyone is a fictional adult. The player just signed a big cybersecurity contract; Rami is hosting a private Meridian rooftop dinner; Zaid runs the rival company Sentinel.';
+// Regional stars first, so the Arabic-speaking ones are named in the rules below.
+await loadAllStars();
 const rules =
   'Everyone is an adult. Real public figures may appear under their own names (no labels like "(fictional)"), keeping their public persona, but never write sexual content about real people, and never present invented crimes or scandals by them as fact. ' +
   'These stars post, reply and write stories in natural Arabic in their own dialect (Egyptian for Egyptian stars, Levantine for Lebanese, Syrian and Palestinian stars, Darija for Algerian and Moroccan stars): ' +
