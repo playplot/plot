@@ -7,7 +7,7 @@ import type { Change, Id, Quest, RawReply, Reply, State } from './types';
 const id = z.number().int();
 const text = z.string().max(5000);
 const said = z.tuple([id, text]);
-const me = z.looseObject({ name: z.string().max(200), handle: z.string().max(200), bio: z.string().max(1000).optional() });
+const me = z.object({ name: z.string().max(200), handle: z.string().max(200), bio: z.string().max(1000).optional() });
 const trust = z.array(z.number().nullable()).max(2000);
 /** A world as sent to Claude: at most a few people, [index, name, bio], so cost stays flat in big worlds. */
 export const worldSchema = z.looseObject({

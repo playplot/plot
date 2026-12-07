@@ -1,0 +1,776 @@
+// Everything that opens over the page, in one native <dialog> (focus trap and Escape come free).
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { motion } from 'motion/react';
+import { chemistry, close as closest, plan, today, who, type Id, type Outcome, type State } from '@alter/core';
+import { closeSheet, commit, open, prefs, say, setPrefs, useStore, world } from './store';
+import {
+  advanceBy,
+  answerEvent,
+  clock,
+  deletePost,
+  exportSave,
+  importSave,
+  nextDay,
+  publishPost,
+  startEvent,
+  suggest,
+  undo,
+  sendDm,
+} from './actions';
+import { Icon, Pic, Row, Signed, SheetButton, nameOf, num, handleOf, Person } from './ui';
+import { MentionField } from './mentions';
+import { storyOf, storyPeople } from './photos';
+import { nav } from './nav';
+import { t } from './i18n';
+
+export function SheetHost() {
+  const sheet = useStore((x) => x.sheet);
+  useStore((x) => x.v);
+  const ref = useRef<HTMLDialogElement>(null);
+  useLayoutEffect(() => {
+    const d = ref.current;
+    if (!d) return;
+    if (sheet && !d.open) d.showModal();
+    if (!sheet && d.open) d.close();
+    d.querySelector<HTMLElement>('textarea, #sreply input')?.focus();
+  }, [sheet]);
+  const drawer = sheet?.kind === 'drawer';
+  const x0 = useRef(0);
+  return (
+    <dialog
+      id="modal"
+      ref={ref}
+      className={sheet?.kind || ''}
+      aria-labelledby="dialog-title"
+      onClose={closeSheet}
+      onClick={(e) => drawer && e.target === e.currentTarget && closeSheet()}
+      onTouchStart={(e) => (x0.current = e.changedTouches[0].clientX)}
+      onTouchEnd={(e) => {
+        const dx = e.changedTouches[0].clientX - x0.current;
+        if (drawer && (prefs().lang === 'ar' ? dx : -dx) > 50) closeSheet();
+      }}
+    >
+      {sheet && (
+        <>
+          <header>
+            <h3 id="dialog-title">{t(sheet.title)}</h3>
+            <button type="button" aria-label={t('Close')} title={t('Close')} onClick={closeSheet}>
+              <Icon n="close" />
+            </button>
+          </header>
+          {sheet.body}
+        </>
+      )}
+    </dialog>
+  );
+}
+
+/** What a post, event or plan did: followers, XP, who changed their mind and why, quests done. */
+export function OutcomeBody({ o }: { o: Outcome }) {
+  return (
+    <div className="outcome">
+      <p>
+        <b>
+          <Signed v={o.f} /> {t('followers')}
+        </b>{' '}
+        · <b>+{o.xp} XP</b>
+      </p>
+      <p>{o.story}</p>
+      {o.stats && Object.keys(o.stats).length > 0 && (
+        <p className="skills">
+          {Object.entries(o.stats).map(([k, v], i) => (
+            <span key={k}>
+              {i ? ' · ' : ''}
+              {k} <Signed v={v} />
+            </span>
+          ))}
+        </p>
+      )}
+      {o.changes.map(([a, v, r]) => (
+        <Row key={a} a={a} text={r} onClick={() => (closeSheet(), nav('/u/' + a))} extra={<Signed v={v} />} />
+      ))}
+      {o.done.map(([q, x]) => (
+        <p className="quest" key={q}>
+          ✓ {q} <b>+{x} XP</b>
+        </p>
+      ))}
+    </div>
+  );
+}
+
+export function showOutcome(o: Outcome, what: 'post' | 'event' | 'plan' = 'post') {
+  const s = world(),
+    mine = s.posts.find((p) => p.a === -1);
+  const r = o as Outcome & { title?: string };
+  useStore.setState({
+    lastMoment: {
+      kind: what,
+      text: what === 'post' ? mine?.text || '' : (r.title ? r.title + '. ' : '') + (o.story || ''),
+      heat: what === 'post' ? mine?.heat : 7,
+    },
+  });
+  open(
+    'Outcome',
+    <>
+      <OutcomeBody o={o} />
+      <SheetButton className="primary full nextday" onClick={nextDay}>
+        See tomorrow’s reactions <Icon n="arrow" w={18} />
+      </SheetButton>
+      {useStore.getState().slot.undo && (
+        <SheetButton onClick={undo}>
+          <Icon n="rewind" /> {t('Undo this ' + what)}
+        </SheetButton>
+      )}
+    </>,
+  );
+}
+
+/** The next morning: a day card that flips in, then the new posts with a pill like X. */
+export function revealDay(n: number) {
+  useStore.setState({ newPosts: n });
+  open(
+    '',
+    <>
+      <motion.div
+        className="daycard"
+        initial={{ rotateX: -90, opacity: 0 }}
+        animate={{ rotateX: 0, opacity: 1 }}
+        transition={{ type: 'spring', stiffness: 220, damping: 18 }}
+      >
+        <small>A new day</small>
+        <h2>Day {today(world())}</h2>
+        <p>
+          {clock().split(' · ')[1]} · {n} new posts
+        </p>
+      </motion.div>
+      <SheetButton className="primary full">See what people said</SheetButton>
+    </>,
+    'sheet daycard-sheet',
+  );
+}
+
+/** The event the player must answer: its choices, a free answer, or something else entirely. */
+export function showEvent() {
+  const e = useStore.getState().pending;
+  if (!e) return;
+  open(e.title, <EventBody story={e.story} choices={e.choices} />);
+}
+function EventBody({ story, choices }: { story: string; choices: string[] }) {
+  const [own, setOwn] = useState('');
+  return (
+    <>
+      <p>{story}</p>
+      {choices.map((c, k) => (
+        <SheetButton key={k} onClick={() => answerEvent(c, k)}>
+          {c}
+          <Icon n="arrow" w={17} />
+        </SheetButton>
+      ))}
+      <form
+        id="pick"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (!own.trim()) return;
+          closeSheet();
+          void answerEvent(own.trim(), 3);
+        }}
+      >
+        <label htmlFor="own">{t('Write my own response')}</label>
+        <textarea id="own" required maxLength={300} dir="auto" value={own} onChange={(e) => setOwn(e.target.value)} />
+        <button className="primary full">{t('Respond')}</button>
+      </form>
+      <SheetButton onClick={startEvent}>
+        <Icon n="rewind" /> {t('Something else')}
+      </SheetButton>
+    </>
+  );
+}
+
+// A photo for the next post: up to 720 px, kept in the save.
+// ponytail: photos live in localStorage (about 5 MB); move them to IndexedDB if players post many.
+function shrink(file: File, max: number, quality: number): Promise<string> {
+  return new Promise((ok, fail) => {
+    const img = new Image(),
+      url = URL.createObjectURL(file);
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const k = Math.min(1, max / img.width),
+        c = document.createElement('canvas');
+      c.width = img.width * k;
+      c.height = img.height * k;
+      c.getContext('2d')?.drawImage(img, 0, 0, c.width, c.height);
+      ok(c.toDataURL('image/jpeg', quality));
+    };
+    img.onerror = () => (URL.revokeObjectURL(url), fail(new Error('not an image')));
+    img.src = url;
+  });
+}
+
+export const compose = () => open('New post', <Compose />);
+function Compose() {
+  const s = world();
+  const [text, setText] = useState('');
+  const [shot, setShot] = useState<string | null>(null);
+  const [writing, setWriting] = useState(false);
+  const file = useRef<HTMLInputElement>(null);
+  const form = useRef<HTMLFormElement>(null);
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    if (!text.trim()) return say('Enter some text first');
+    closeSheet();
+    void publishPost(text.trim(), shot);
+  };
+  return (
+    <>
+      <div className="chips">
+        {s.quests.map(([q], k) => (
+          <button
+            type="button"
+            className="chip"
+            key={q}
+            onClick={async () => {
+              setWriting(true);
+              const r = await suggest(k);
+              setWriting(false);
+              if (r) setText(r);
+            }}
+          >
+            <Icon n="edit" w={14} />
+            {q}
+          </button>
+        ))}
+      </div>
+      <form id="publish" ref={form} onSubmit={submit}>
+        <div className="compose-entry">
+          <Pic a={-1} w={40} />
+          <MentionField
+            multiline
+            value={text}
+            onChange={setText}
+            required
+            maxLength={500}
+            placeholder={writing ? 'Writing…' : t('What’s happening?')}
+            aria-label="Post text"
+            onKeyDown={(e) => e.key === 'Enter' && (e.ctrlKey || e.metaKey) && form.current?.requestSubmit()}
+          />
+        </div>
+        {shot && <img id="preview" src={shot} alt="Attachment preview" />}
+        {shot && (
+          <button
+            type="button"
+            className="option"
+            onClick={() => (setShot(null), file.current && (file.current.value = ''))}
+          >
+            {t('Remove photo')}
+          </button>
+        )}
+        <div className="compose-actions">
+          <label className="attach">
+            <Icon n="image" w={20} /> Photo
+            <input
+              type="file"
+              accept="image/*"
+              id="pimg"
+              ref={file}
+              onChange={(e) => {
+                const f = e.target.files?.[0];
+                if (f)
+                  shrink(f, 720, 0.72)
+                    .then(setShot)
+                    .catch(() => say('That file is not an image'));
+              }}
+            />
+          </label>
+          <span id="post-length">{text.length} / 500</span>
+          <button className="primary">{t('Publish')}</button>
+        </div>
+      </form>
+    </>
+  );
+}
+
+export function timeView() {
+  const s = world(),
+    { theme, photos, lang } = prefs(),
+    { volatile, aiOn } = useStore.getState();
+  open(
+    'Your timeline',
+    <>
+      <p>
+        {clock()} · {s.name || 'Your world'}
+      </p>
+      <SheetButton onClick={planView}>
+        <Icon n="event" w={18} /> {t('Plan something')}
+        {s.plans.length ? ' · ' + s.plans.length + ' coming up' : ''}
+      </SheetButton>
+      {[1, 3, 24].map((h) => (
+        <SheetButton key={h} onClick={() => advanceBy(h)}>
+          Advance {h === 24 ? 'one day' : h + ' hour' + (h > 1 ? 's' : '')}
+          <Icon n="arrow" w={17} />
+        </SheetButton>
+      ))}
+      <SheetButton onClick={() => nav('/worlds')}>
+        Worlds · {s.name || 'Dubai After Hours'}
+        <Icon n="arrow" w={17} />
+      </SheetButton>
+      <SheetButton onClick={() => setPrefs({ theme: theme === 'dark' ? 'light' : 'dark' })}>
+        <Icon n="theme" /> Use {theme === 'dark' ? 'light' : 'dark'} mode
+      </SheetButton>
+      <SheetButton onClick={() => setPrefs({ photos: photos === 'on' ? 'off' : 'on' })}>
+        Real photos · {photos === 'on' ? 'On (Wikimedia Commons)' : 'Off'}
+      </SheetButton>
+      <SheetButton onClick={() => setPrefs({ lang: lang === 'ar' ? 'en' : 'ar' })}>
+        Language · {lang === 'ar' ? 'العربية' : 'English'}
+      </SheetButton>
+      <SheetButton onClick={exportSave}>{t('Download save')}</SheetButton>
+      <ImportSave />
+      <small>
+        {volatile ? 'Storage unavailable' : 'Autosaved in this browser'} ·{' '}
+        {aiOn ? 'Claude replies' : 'Local simulation'}
+      </small>
+    </>,
+  );
+}
+const ImportSave = () => (
+  <label className="option">
+    {t('Import a save')}
+    <input
+      type="file"
+      accept="application/json,.json"
+      hidden
+      onChange={(e) => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        closeSheet();
+        importSave(f);
+      }}
+    />
+  </label>
+);
+
+export function settings() {
+  const { photos, lang, theme } = prefs(),
+    aiOn = useStore.getState().aiOn;
+  open(
+    'Settings',
+    <>
+      <h4>Account</h4>
+      <SheetButton onClick={() => nav('/profile')}>{t('Profile')}</SheetButton>
+      <h4>Appearance & accessibility</h4>
+      <SheetButton onClick={() => setPrefs({ theme: theme === 'dark' ? 'light' : 'dark' })}>Switch theme</SheetButton>
+      <small>Uses your device’s reduced motion preference.</small>
+      <h4>Language & photos</h4>
+      <SheetButton onClick={() => (setPrefs({ lang: lang === 'ar' ? 'en' : 'ar' }), settings())}>
+        Language · {lang === 'ar' ? 'العربية' : 'English'}
+      </SheetButton>
+      <SheetButton onClick={() => (setPrefs({ photos: photos === 'on' ? 'off' : 'on' }), settings())}>
+        Real photos · {photos === 'on' ? 'On' : 'Off'}
+      </SheetButton>
+      <h4>Gameplay</h4>
+      <SheetButton onClick={() => nav('/worlds')}>{t('Worlds')}</SheetButton>
+      <SheetButton onClick={timeView}>{t('Your timeline')}</SheetButton>
+      <small>{aiOn ? 'Claude replies' : 'Local simulation'}</small>
+      <h4>Save management</h4>
+      <SheetButton onClick={exportSave}>{t('Download save')}</SheetButton>
+      <ImportSave />
+      <h4>About ALTER</h4>
+      <small>Live another life. Posts and conversations are fictional simulations.</small>
+    </>,
+    'settings',
+  );
+}
+
+/** Plan a day: when, who, what. It happens when that day comes. */
+export const planView = () => open('Plan something', <PlanForm />);
+function PlanForm() {
+  const s = world(),
+    d = today(s),
+    people = closest(s)
+      .filter((a) => !s.blocked.includes(a))
+      .slice(0, 8);
+  const [what, setWhat] = useState(''),
+    [day, setDay] = useState(d + 1),
+    [who_, setWho] = useState<Id[]>([]);
+  return (
+    <>
+      <form
+        id="plan"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (!what.trim()) return;
+          plan(s, day, what.trim(), who_);
+          commit();
+          closeSheet();
+          say('Planned for Day ' + day);
+        }}
+      >
+        <label htmlFor="what">{t('What are you planning?')}</label>
+        <textarea
+          id="what"
+          required
+          maxLength={300}
+          dir="auto"
+          placeholder="e.g. Studio session, then dinner at the marina"
+          value={what}
+          onChange={(e) => setWhat(e.target.value)}
+        />
+        <label htmlFor="day">{t('When')}</label>
+        <select id="day" value={day} onChange={(e) => setDay(Number(e.target.value))}>
+          {[1, 2, 3, 7].map((k) => (
+            <option key={k} value={d + k}>
+              {(k === 1 ? 'Tomorrow' : 'In ' + k + ' days') + ' · Day ' + (d + k)}
+            </option>
+          ))}
+        </select>
+        <label>{t('Who is coming')}</label>
+        <div className="who">
+          {people.map((a) => (
+            <label className="pick" key={a}>
+              <input
+                type="checkbox"
+                checked={who_.includes(a)}
+                onChange={(e) => setWho(e.target.checked ? [...who_, a] : who_.filter((x) => x !== a))}
+              />{' '}
+              {nameOf(a)}
+            </label>
+          ))}
+        </div>
+        <button className="primary full">{t('Add to schedule')}</button>
+      </form>
+      {s.plans.length > 0 && (
+        <>
+          <h3>Coming up</h3>
+          {s.plans.map(([day_, w, p], i) => (
+            <p className="quest" key={i}>
+              Day {day_} · {w}
+              {p.length ? ' · with ' + p.map(nameOf).join(', ') : ''}
+            </p>
+          ))}
+        </>
+      )}
+    </>
+  );
+}
+
+export const editProfile = () => open('Edit profile', <EditProfile />);
+function EditProfile() {
+  const me = world().me;
+  const [v, setV] = useState({ name: me.name, handle: me.handle, bio: me.bio || '' });
+  return (
+    <form
+      id="edit-profile"
+      onSubmit={(e) => {
+        e.preventDefault();
+        Object.assign(me, v);
+        commit();
+        closeSheet();
+      }}
+    >
+      <label htmlFor="edit-name">{t('Display name')}</label>
+      <input
+        id="edit-name"
+        required
+        maxLength={28}
+        value={v.name}
+        onChange={(e) => setV({ ...v, name: e.target.value })}
+      />
+      <label htmlFor="edit-handle">{t('Username')}</label>
+      <input
+        id="edit-handle"
+        required
+        maxLength={22}
+        pattern="[A-Za-z0-9_.]{1,22}"
+        value={v.handle}
+        onChange={(e) => setV({ ...v, handle: e.target.value })}
+      />
+      <label htmlFor="edit-bio">{t('Bio')}</label>
+      <textarea
+        id="edit-bio"
+        maxLength={110}
+        dir="auto"
+        value={v.bio}
+        onChange={(e) => setV({ ...v, bio: e.target.value })}
+      />
+      <button className="primary full">Save profile</button>
+    </form>
+  );
+}
+
+export const mainLinks = [
+  'home',
+  'explore',
+  'notes',
+  'messages',
+  'bookmarks',
+  'progress',
+  'worlds',
+  'profile',
+  'settings',
+] as const;
+export type Link = (typeof mainLinks)[number] | 'create';
+export const linkPath: Record<Link, string> = {
+  home: '/',
+  explore: '/explore',
+  notes: '/notifications',
+  messages: '/messages',
+  bookmarks: '/bookmarks',
+  progress: '/progress',
+  worlds: '/worlds',
+  profile: '/profile',
+  settings: '',
+  create: '',
+};
+export const linkLabel: Record<Link, string> = {
+  home: 'Home',
+  explore: 'Explore',
+  notes: 'Notifications',
+  messages: 'Messages',
+  bookmarks: 'Bookmarks',
+  progress: 'Progress',
+  worlds: 'Worlds',
+  profile: 'Profile',
+  settings: 'Settings',
+  create: 'New post',
+};
+export const linkIcon = (n: Link) =>
+  (({ worlds: 'explore', bookmarks: 'save', settings: 'time' }) as const)[n as 'worlds'] || (n as 'home');
+export const follow = (n: Link) => (n === 'settings' ? settings() : n === 'create' ? compose() : nav(linkPath[n]));
+
+/** Phone drawer: your profile on top, slides in from the side, swipe or tap outside to close. */
+export function openDrawer() {
+  const s = world();
+  open(
+    '',
+    <>
+      <SheetButton className="row drawer-me" onClick={() => nav('/profile')}>
+        <Pic a={-1} w={44} />
+        <span className="grow">
+          <b>{s.me.name}</b>
+          <small>@{s.me.handle}</small>
+          <small>
+            <b>{num(s.followers)}</b> {t('followers')} · <b>{s.following.length}</b> {t('Following').toLowerCase()}
+          </small>
+        </span>
+      </SheetButton>
+      {mainLinks.map((n) => (
+        <SheetButton key={n} onClick={() => follow(n)}>
+          <Icon n={linkIcon(n)} w={20} />
+          {t(linkLabel[n])}
+        </SheetButton>
+      ))}
+    </>,
+    'drawer',
+  );
+}
+
+export const postMenu = (id: number) =>
+  open(
+    'Post',
+    <SheetButton className="option danger" onClick={() => confirmDelete(id)}>
+      <Icon n="close" w={18} /> {t('Delete')}
+    </SheetButton>,
+    'sheet',
+  );
+const confirmDelete = (id: number) =>
+  open(
+    'Delete post?',
+    <>
+      <p>
+        This can’t be undone and it will be removed from your profile, the timeline of any accounts that follow you, and
+        from search results.
+      </p>
+      <SheetButton className="primary danger full" onClick={() => deletePost(id)}>
+        {t('Delete')}
+      </SheetButton>
+      <SheetButton className="secondary full">Cancel</SheetButton>
+    </>,
+    'sheet',
+  );
+
+/** Stories: 8 seconds each, tap or swipe or arrow keys to move, pause while typing a reply. */
+export const showStory = (a: Id) => open(nameOf(a), <Story first={a} />, 'story-viewer');
+function Story({ first }: { first: Id }) {
+  const [a, setA] = useState(first);
+  const [paused, setPaused] = useState(false);
+  const [reply, setReply] = useState('');
+  const bar = useRef<HTMLProgressElement>(null);
+  const typing = useRef(false);
+  const s = world();
+  const step = (n: number) => {
+    const list = storyPeople(),
+      next = list[list.indexOf(a) + n];
+    if (next === undefined) return n > 0 && closeSheet();
+    setA(next);
+  };
+  useEffect(() => {
+    if (!s.viewed.includes(a)) {
+      s.viewed.push(a);
+      commit();
+    }
+    useStore.setState((x) => ({ sheet: x.sheet && { ...x.sheet, title: nameOf(a) } }));
+    let last = 0,
+      frame = 0,
+      value = 0;
+    const tick = (time: number) => {
+      if (!last) last = time;
+      if (!paused && !typing.current) value += time - last;
+      last = time;
+      if (bar.current) bar.current.value = value;
+      if (value >= 8000) return step(1);
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    const key = (e: KeyboardEvent) => {
+      if ((e.target as Element).matches('input,textarea') || !['ArrowRight', 'ArrowLeft'].includes(e.key)) return;
+      e.preventDefault();
+      step((e.key === 'ArrowRight' ? 1 : -1) * (prefs().lang === 'ar' ? -1 : 1));
+    };
+    document.addEventListener('keydown', key);
+    return () => (cancelAnimationFrame(frame), document.removeEventListener('keydown', key));
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- restart the clock only when the person or pause changes
+  }, [a, paused]);
+  const st = storyOf(a);
+  const x0 = useRef(0);
+  return (
+    <>
+      <div className="story-tools">
+        <button
+          type="button"
+          data-a="storyStep:-1"
+          aria-label="Previous story"
+          title="Previous story"
+          onClick={() => step(-1)}
+        >
+          <Icon n="back" w={18} />
+        </button>
+        <button type="button" onClick={() => setPaused(!paused)}>
+          {t(paused ? 'Resume' : 'Pause')}
+        </button>
+        <button type="button" data-a="storyStep:1" aria-label="Next story" title="Next story" onClick={() => step(1)}>
+          <Icon n="arrow" w={18} />
+        </button>
+      </div>
+      <progress className="story-progress" max={8000} defaultValue={0} ref={bar} aria-label="Story progress" />
+      <div
+        className="story"
+        onTouchStart={(e) => (x0.current = e.changedTouches[0].clientX)}
+        onTouchEnd={(e) => {
+          const d = e.changedTouches[0].clientX - x0.current;
+          if (Math.abs(d) > 45) step((d < 0 ? 1 : -1) * (prefs().lang === 'ar' ? -1 : 1));
+        }}
+      >
+        <Person a={a} w={64} />
+        {st.img && <img className="storyimg" src={st.img} alt="Story attachment" />}
+        <strong dir="auto">{st.text}</strong>
+        <small>{st.time != null ? ago(s, st.time) : 'Story'}</small>
+      </div>
+      {!s.blocked.includes(a) && (
+        <form
+          className="send"
+          id="sreply"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (!reply.trim()) return;
+            closeSheet();
+            nav('/messages/' + a);
+            void sendDm(a, reply.trim());
+          }}
+        >
+          <input
+            required
+            maxLength={300}
+            dir="auto"
+            autoComplete="off"
+            placeholder={t('Write a reply')}
+            aria-label="Reply to story"
+            value={reply}
+            onChange={(e) => setReply(e.target.value)}
+            onFocus={() => (typing.current = true)}
+            onBlur={() => (typing.current = false)}
+          />
+          <button className="primary" aria-label={t('Send')}>
+            <Icon n="send" />
+          </button>
+        </form>
+      )}
+    </>
+  );
+}
+
+export const ago = (s: State, time: number) => {
+  const m = s.time - time;
+  return m < 1 ? 'now' : m < 60 ? m + 'm' : m < 1440 ? Math.floor(m / 60) + 'h' : Math.floor(m / 1440) + 'd';
+};
+
+/** Position a new profile or cover photo; the old one stays until the player saves. */
+export function crop(file: File, a: Id, cover: boolean) {
+  const url = URL.createObjectURL(file),
+    img = new Image(),
+    s = world();
+  img.onerror = () => (URL.revokeObjectURL(url), say('That file is not an image'));
+  img.onload = () => {
+    URL.revokeObjectURL(url);
+    if (world() !== s) return;
+    open(cover ? 'Position cover' : 'Position profile photo', <Crop img={img} a={a} cover={cover} />);
+  };
+  img.src = url;
+}
+function Crop({ img, a, cover }: { img: HTMLImageElement; a: Id; cover: boolean }) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const [v, setV] = useState({ x: 50, y: 50, zoom: 100 });
+  useEffect(() => {
+    const c = canvas.current,
+      ctx = c?.getContext('2d');
+    if (!c || !ctx) return;
+    const scale = (Math.max(c.width / img.width, c.height / img.height) * v.zoom) / 100,
+      w = img.width * scale,
+      h = img.height * scale;
+    ctx.clearRect(0, 0, c.width, c.height);
+    ctx.drawImage(img, ((c.width - w) * v.x) / 100, ((c.height - h) * v.y) / 100, w, h);
+  }, [img, v]);
+  const range = (k: 'x' | 'y' | 'zoom', label: string, min = 0, max = 100) => (
+    <>
+      <label htmlFor={'crop-' + k}>{label}</label>
+      <input
+        id={'crop-' + k}
+        type="range"
+        min={min}
+        max={max}
+        value={v[k]}
+        onChange={(e) => setV({ ...v, [k]: Number(e.target.value) })}
+      />
+    </>
+  );
+  return (
+    <form
+      id="crop"
+      onSubmit={(e) => {
+        e.preventDefault();
+        const s = world();
+        (cover ? s.covers : s.pics)[a] = canvas.current?.toDataURL('image/jpeg', 0.82) || '';
+        commit();
+        closeSheet();
+        say('Photo saved');
+      }}
+    >
+      <canvas
+        id="crop-view"
+        ref={canvas}
+        width={cover ? 600 : 160}
+        height={cover ? 200 : 160}
+        aria-label="Photo crop preview"
+      />
+      {range('x', 'Horizontal position')}
+      {range('y', 'Vertical position')}
+      {range('zoom', 'Zoom', 100, 220)}
+      <button className="primary full">Save photo</button>
+    </form>
+  );
+}
+
+/** Every post with a hashtag, in a sheet. */
+export const trend = (tag: string, feed: ReactNode) => open(tag, feed);
+
+export const chemistryNames = Object.keys(chemistry);
+export const whoName = (a: Id) => who(world(), a)[0];
+export { handleOf };

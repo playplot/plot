@@ -675,7 +675,7 @@ export function short(t: string, n = 60) {
 /** About one post per three simulated hours, 1 to 6 per advance. */
 export const postsFor = (h: number) => Math.min(6, Math.max(1, Math.round(h / 3)));
 /** Closest people first; the player (-1) never appears here. */
-const close = (s: State) => castOf(s).map((_, i) => i).sort((a, b) => s.trust[b] - s.trust[a]);
+export const close = (s: State) => castOf(s).map((_, i) => i).sort((a, b) => s.trust[b] - s.trust[a]);
 
 /**
  * Time passes. world = Claude's posts [[a,text,replies]]; scripted otherwise.
