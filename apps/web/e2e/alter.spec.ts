@@ -8,6 +8,7 @@ async function join(page: Page, world = 'Football & Sports') {
   await page.evaluate(() => localStorage.setItem('alter.photos', 'off'));
   await page.reload();
   await page.fill('#name', 'Sam Test');
+  await page.fill('#handle', 'sam.test');
   await page.fill('#bio', 'A fictional sports writer');
   await page.click('#join button.primary');
   await page.locator('.worldcard', { hasText: world }).click();

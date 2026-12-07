@@ -297,7 +297,7 @@ export function Chooser({ me }: { me: Me }) {
 /** The first screens: create a persona, then choose a world. */
 export function Welcome() {
   const [me, setMe] = useState<Me | null>(null);
-  const [v, setV] = useState({ name: '', handle: '', bio: '', edited: false });
+  const [v, setV] = useState({ name: '', handle: '', bio: '' });
   if (me)
     return (
       <div className="pick-world">
@@ -353,20 +353,7 @@ export function Welcome() {
             autoComplete="off"
             dir="auto"
             value={v.name}
-            onChange={(e) =>
-              setV({
-                ...v,
-                name: e.target.value,
-                handle: v.edited
-                  ? v.handle
-                  : e.target.value
-                      .toLowerCase()
-                      .trim()
-                      .replace(/\s+/g, '.')
-                      .replace(/[^a-z0-9_.]/g, '')
-                      .slice(0, 22),
-              })
-            }
+            onChange={(e) => setV({ ...v, name: e.target.value })}
           />
           <label htmlFor="handle">Username</label>
           <input
@@ -377,7 +364,7 @@ export function Welcome() {
             required
             autoComplete="off"
             value={v.handle}
-            onChange={(e) => setV({ ...v, handle: e.target.value, edited: true })}
+            onChange={(e) => setV({ ...v, handle: e.target.value })}
           />
           <label htmlFor="bio">Bio</label>
           <input
