@@ -34,3 +34,10 @@ On 2026-12-07 Milestone 10 was checked. 18 engine tests and the DOM flow pass (n
 - It caught a real bug: offline, the outcome sheet closed itself right after posting (the dialog's late close event); fixed in `SheetHost`.
 - `npm test`: core 19, server 7. `npm run typecheck`, `npm run lint`, `npm run build`: clean.
 - The legacy files (app.js, engine.js, ai.js, celebs.js, build.js, browser.js, style.css, index.html, engine.test.js, flow.test.js) and the parity test are deleted. browser.js and flow.test.js are replaced by `apps/web/e2e`.
+
+## Small things (2026-12-07)
+
+- `npm run e2e`: 16 passed. New: stories (follow two stars, open the tray, pause and resume, step forward and back, reply lands in DMs, the bubble turns viewed), profile photo (upload a PNG, crop sheet, zoom, Save photo, the JPEG lands in `s.pics`, Restore default), and an event answered in your own words (outcome and next-day button).
+- `npm test` core 19, server 7; `npm run typecheck`, `npm run lint`, `npm run build`: clean after regenerating the lockfile.
+- `npm audit`: 0 vulnerabilities (a `glob` override to 15.0.2 for workbox-build; the PWA still precaches 9 files).
+- `npm run dev -w @alter/server` (`tsx watch`) restarts on edits again and answered `/api/status`.

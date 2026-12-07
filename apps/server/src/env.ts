@@ -1,5 +1,5 @@
 // Loads .env (repo root first, then this app's folder) before anything reads process.env.
-// Imported first by index.ts; a plain import, because top-level await hangs under `tsx watch`.
+// Imported first by index.ts; a plain import, because a top-level await here hangs `tsx watch` (the dev auto-restart).
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 

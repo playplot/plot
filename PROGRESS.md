@@ -45,3 +45,4 @@ New worlds start from zero: 0% trust with everyone, nobody followed, no opening 
 - Fixed on the way: the Claude next-day wave always crashed in `ai.js` (`life()` shadowed `about()`), so it fell back to scripted posts.
 - Dev: `npm run dev` runs Vite on 127.0.0.1:4317 (same origin as before, so saves load) and the API on 4318.
 - Done: Playwright e2e replaced browser.js and flow.test.js; the legacy files are deleted; README, ARCHITECTURE, DECISIONS and the agent instructions describe the new layout.
+- Small things: the API auto-restarts in dev again (`.env` loads from `env.ts` before anything else), `npm audit` is clean, and e2e now also covers stories, the photo crop and the written event answer.

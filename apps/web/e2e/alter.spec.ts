@@ -118,3 +118,69 @@ test('a whole day, offline', async ({ page }) => {
   ).toBe(true);
   expect(errors).toEqual([]);
 });
+
+test('stories: open, step, pause, reply', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await join(page, 'Pop Stars');
+  // Only followed stars post stories: follow the first star in the feed.
+  await go(page, '/explore');
+  await page.locator('#stars .account .follow').first().click();
+  await page.locator('#stars .account .follow').nth(1).click();
+  await go(page, '/');
+  const tray = page.locator('.stories button');
+  await expect(tray.first()).toBeVisible();
+  await tray.first().click();
+  const viewer = page.locator('dialog.story-viewer[open]');
+  await expect(viewer.locator('.story strong')).not.toBeEmpty();
+  const first = await viewer.locator('#dialog-title').textContent();
+  await viewer.locator('.story-tools button', { hasText: 'Pause' }).click();
+  await expect(viewer.locator('.story-tools button', { hasText: 'Resume' })).toBeVisible();
+  await viewer.locator('[data-a="storyStep:1"]').click();
+  await expect(viewer.locator('#dialog-title')).not.toHaveText(first || '');
+  await viewer.locator('[data-a="storyStep:-1"]').click();
+  await expect(viewer.locator('#dialog-title')).toHaveText(first || '');
+  await viewer.locator('#sreply input').fill('Love this');
+  await viewer.locator('#sreply button').click();
+  await expect(page).toHaveURL(/#\/messages\/\d+/);
+  await expect(page.locator('.history .bubble.mine').last()).toHaveText('Love this');
+  await expect(tray.first()).toHaveCount(0); // tray is on Home only
+  await go(page, '/');
+  await expect(page.locator('.stories button.viewed').first()).toBeVisible();
+});
+
+test('a new profile photo is positioned, saved and restorable', async ({ page }) => {
+  await join(page);
+  await go(page, '/profile');
+  await page.locator('.profile details summary').click();
+  // A 2x2 red PNG.
+  const png = Buffer.from(
+    'iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAEklEQVR4nGP4z8DAwMDAxAADAA4MAQGbnJc5AAAAAElFTkSuQmCC',
+    'base64',
+  );
+  await page
+    .locator('.profile details label.upload input')
+    .first()
+    .setInputFiles({ name: 'me.png', mimeType: 'image/png', buffer: png });
+  await expect(sheet(page).locator('#crop-view')).toBeVisible();
+  await sheet(page).locator('#crop-zoom').fill('150');
+  await sheet(page).locator('#crop button.primary').click();
+  await expect(page.locator('#toast')).toContainText('Photo saved');
+  await expect(page.locator('.profile-top .face img')).toHaveAttribute('src', /^data:image\/jpeg/);
+  expect(
+    await page.evaluate(() =>
+      JSON.parse(localStorage.getItem('alter.afterhours.1')!).s.pics['-1'].startsWith('data:image/jpeg'),
+    ),
+  ).toBe(true);
+  await page.locator('.profile details .option', { hasText: 'Restore default picture' }).click();
+  await expect(page.locator('.profile-top .face img')).toHaveCount(0);
+});
+
+test('an event answered in your own words', async ({ page }) => {
+  await join(page);
+  await page.locator('.quick [aria-label="Start an event"]').click();
+  await expect(sheet(page).locator('.option').first()).toBeVisible();
+  await sheet(page).locator('#own').fill('I call a press conference and tell the truth');
+  await sheet(page).locator('#pick button.primary').click();
+  await expect(sheet(page).locator('.outcome')).toBeVisible();
+  await expect(sheet(page).locator('.nextday')).toBeVisible();
+});
