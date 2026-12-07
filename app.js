@@ -99,7 +99,8 @@ function starPicks(query,selection=new Set()){
 // Everyone in the catalog, by group: add them to your world like following someone.
 const catalogPerson=c=>C().findIndex(x=>x[0].trim().toLowerCase()===c[0].trim().toLowerCase());
 const matches=(q,...terms)=>q.trim().replace(/^@/,'').toLowerCase().split(/\s+/).every(word=>terms.join(' ').toLowerCase().includes(word));
-const publicBadge=()=>'<span class="verified" aria-label="Simulated public figure">'+icon('check',12)+'</span>';
+const badgePath=(()=>{let d='';for(let i=0;i<16;i++){const r=i%2?9.6:11.4,t=i*Math.PI/8-Math.PI/2;d+=(i?'L':'M')+(12+r*Math.cos(t)).toFixed(2)+' '+(12+r*Math.sin(t)).toFixed(2)}return d+'Z'})();
+const publicBadge=(gold=false)=>'<svg class="verified'+(gold?' gold':'')+'" viewBox="0 0 24 24" width="18" height="18" role="img" aria-label="'+(gold?'Verified organisation':'Verified account')+'"><path d="'+badgePath+'" stroke-width="2.4" stroke-linejoin="round"/><path d="M7.6 12.4l3 3 5.8-6.2" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function identity(action,avatar,label,user,bio,followers,badge,follow){
  return '<div class="account">'+btn(action,avatar+'<span class="grow"><b>'+label+(badge?publicBadge():'')+'</b><small>@'+user+' · '+num(followers)+' followers</small><span class="account-bio" dir="auto">'+bio+'</span></span>','row')+follow+'</div>';
 }
@@ -209,7 +210,7 @@ function post(p,open=false){
  const img=safePhoto(p.img);
  return '<article class="'+(open?'open':'')+'" data-post="'+p.id+'">'+person(a,40)+'<div class="body">'+
  (p.shared?'<small class="re">'+icon('repost',14)+' You reposted</small>':'')+
- '<div class="by">'+btn('person:'+a,'<b>'+name(a)+'</b>'+(big?publicBadge():'')+'<small>@'+handle(a)+' · '+ago(p)+'</small>','who')+postControl(p,'save')+'</div>'+
+ '<div class="by">'+btn('person:'+a,'<b>'+name(a)+'</b>'+(big?publicBadge(!starOf(a)):'')+'<small>@'+handle(a)+' · '+ago(p)+'</small>','who')+(a===-1?btn('more'+k,'<span aria-hidden="true">···</span>','more','More options'):'')+postControl(p,'save')+'</div>'+
  copy+(img?'<img class="photo" src="'+img+'" alt="Photo in the post" loading="lazy">':'')+
  '<div class="actions">'+btn('post'+k,icon('messages',18)+num(Math.max(p.replies.length,p.talk||0)),'reply','Replies')+postControl(p,'repost')+postControl(p,'like')+
  '<span class="views" aria-label="'+num(views(p))+' views">'+icon('views',16)+num(views(p))+'</span></div></div>'+
@@ -371,7 +372,10 @@ function navLink(n,mobile=false){
  const classes=[selected?'selected':'',n,!mobile&&!mobileLinks.includes(n)?'desktop-only':''].join(' ');
  return btn(n,icon(navIcons[n]||n,22)+'<span>'+pages[n]+'</span>'+badge,classes,pages[n]+(count?' ('+count+' unread)':'')).replace('<button ',selected?'<button aria-current="page" ':'<button ');
 }
-let lastView='';
+let lastView='',deleted=null;
+// Phone drawer: your profile on top, slides in from the side, swipe or tap outside to close.
+function openDrawer(){pop('',btn('profile',pic(-1,44)+'<span class="grow"><b>'+esc(s.me.name)+'</b><small>@'+esc(s.me.handle)+'</small><small><b>'+num(s.followers)+'</b> followers · <b>'+s.following.length+'</b> following</small></span>','row drawer-me')+mainLinks.map(n=>btn(n,icon(navIcons[n]||n,20)+pages[n],'option')).join(''),'drawer');let x0=0;modal.ontouchstart=e=>{x0=e.changedTouches[0].clientX};modal.ontouchend=e=>{const dx=e.changedTouches[0].clientX-x0;if((lang==='ar'?dx:-dx)>50)modal.close()};modal.onclick=e=>{if(e.target===modal)modal.close()}}
+function toggleNav(force){const m=force??(document.documentElement.dataset.nav==='mini'?'':'mini');document.documentElement.dataset.nav=m;try{localStorage.setItem('alter.nav',m)}catch{}}
 function render(){
  document.documentElement.dataset.theme=theme;
  document.documentElement.dir=lang==='ar'?'rtl':'ltr';
@@ -388,13 +392,13 @@ function render(){
  const worldName=esc(s.name||'Dubai After Hours (old save)');
  try{document.documentElement.dataset.nav=localStorage.getItem('alter.nav')||''}catch{}
  const entering=page+':'+idx!==lastView;lastView=page+':'+idx;
- app.innerHTML='<div class="shell"><aside>'+codeLogo+btn('navmini',icon('back',18),'navmini','Collapse or expand the sidebar')+'<nav class="desktop-nav" aria-label="Main navigation">'+desktop+'</nav><nav class="mobile-nav" aria-label="Mobile navigation">'+mobile+'</nav><div class="bottom">'+row(-1,'@'+s.me.handle,'profile')+'</div></aside><section class="main'+(entering?' enter':'')+'"><header>'+
+ app.innerHTML='<div class="shell"><aside>'+btn('navmini',codeLogo,'logo-toggle','Collapse or expand the sidebar')+'<nav class="desktop-nav" aria-label="Main navigation">'+desktop+'</nav><nav class="mobile-nav" aria-label="Mobile navigation">'+mobile+'</nav><div class="bottom">'+row(-1,'@'+s.me.handle,'profile')+'</div></aside><section class="main'+(entering?' enter':'')+'"><header>'+
  (back?btn('back',icon('back'),'','Back'):btn('drawer',pic(-1,33),'mobile-only','Open navigation'))+
  '<h3>'+(['person','profile'].includes(page)?name(idx):page==='directory'?esc(celebs[idx][0]):pages[page])+'</h3>'+btn('time',icon('time',16)+clock(),'clock','Timeline')+'</header>'+content()+
  '</section><section class="rail" aria-label="Current world">'+btn('explore',icon('explore',18)+' Search ALTER','rail-search')+
  '<div class="world">'+mosaic(C().map(c=>star(c[0])?.[4]).filter(Boolean))+'<small>'+clock()+'</small><h2>'+worldName+'</h2></div>'+
  '<div class="rail-actions">'+btn('time',icon('time',16)+'Advance time')+btn('drama',icon('event',16)+'Start an event')+'</div>'+trending()+
- '<h3>In your circle</h3>'+close(s).slice(0,4).map(a=>row(a,C()[a][1].split(' · ')[0])).join('')+
+ '<h3>In your circle</h3>'+(close(s).filter(a=>s.trust[a]>=30).slice(0,4).map(a=>row(a,C()[a][1].split(' · ')[0])).join('')||'<p class="empty-hint">Nobody yet. Follow, reply and DM people to build your circle.</p>')+
  '<small>'+(aiOn?'Claude replies':'Local simulation')+' · '+(volatile?'Session only':'Autosaved')+'</small></section></div>';
  if(page==='home'&&$('.stories')?.querySelectorAll)$('.stories').scrollLeft=storyScroll;
  if(page==='chat'){
@@ -476,7 +480,11 @@ let [a,n]=b.dataset.a.split(':'),i=Number(n);if(a==='pickMention')return pickMen
 if(a==='hint')return hint(i);if(!['removePhoto','storyStep','pauseStory'].includes(a))modal.close();if(a!=='undo')db.undo=null;if(a!=='del')armed=-1;
 if(a==='close')return;
 if(a==='back'){rememberView();let [p,k,y,t]=stack.pop()||['home',-1,0,0];page=p;idx=k;profileTab=t;render();scrollTo(0,y);return}
-if(a==='drawer')return pop('Navigation',mainLinks.map(n=>btn(n,icon(navIcons[n]||n,20)+pages[n],'option')).join(''),'drawer');
+if(a==='more')return pop('Post',btn('delpost:'+i,icon('close',18)+' Delete','option danger'),'sheet');
+if(a==='delpost')return pop('Delete post?','<p>This can’t be undone and it will be removed from your profile, the timeline of any accounts that follow you, and from search results.</p>'+btn('confirmDel:'+i,'Delete','primary danger full')+btn('close','Cancel','secondary full'),'sheet');
+if(a==='confirmDel'){const k=s.posts.findIndex(p=>p.id===i&&p.a===-1);if(k<0)return;deleted=[s.posts.splice(k,1)[0],k,s.notes.filter(n=>n[2]==='post'&&n[3]===i)];s.notes=s.notes.filter(n=>!(n[2]==='post'&&n[3]===i));save();modal.close();if(page==='post'&&idx===i)go('home');else render();clearTimeout(timer);$('#toast').innerHTML='Your post was deleted '+btn('undoDel','Undo','undo');timer=setTimeout(()=>{$('#toast').textContent='';deleted=null},5000);return}
+if(a==='undoDel'){if(!deleted)return;const [p,k,ns]=deleted;s.posts.splice(k,0,p);s.notes.push(...ns);deleted=null;save();render();toast('Post restored');return}
+if(a==='drawer')return openDrawer();
 if(a==='settings')return settings();
 if(a==='editProfile')return editProfile();
 if(a==='restorePic'||a==='restoreCover'){
@@ -488,7 +496,7 @@ if(a==='removePhoto'){shot=null;$('#preview').hidden=true;$('#pimg').value='';b.
 if(a==='latest'){const history=$('.history');history.scrollTop=history.scrollHeight;return}
 if(a==='time')return timeView();
 if(a==='plan')return planView();
-if(a==='navmini'){const m=document.documentElement.dataset.nav==='mini'?'':'mini';document.documentElement.dataset.nav=m;try{localStorage.setItem('alter.nav',m)}catch{}return}
+if(a==='navmini'){if(matchMedia('(min-width:1131px)').matches)toggleNav();else go('home');return}
 if(a==='story')return showStory(i);
 if(a==='storyStep')return storyStep(i);
 if(a==='pauseStory'){const progress=$('.story-progress');progress.paused=!progress.paused;b.textContent=progress.paused?'Resume':'Pause';return}
@@ -629,6 +637,7 @@ if(f.id==='reply'){let p=s.posts.find(p=>p.id===idx);
  comment(s,idx,t)}
 save();render();f.id==='dm'?$('#dm input').focus():$('#reply input').scrollIntoView()
 });
+{let x0=null;document.addEventListener('pointerdown',e=>{x0=e.target.closest?.('aside')?e.clientX:null});document.addEventListener('pointerup',e=>{if(x0==null)return;const dx=(e.clientX-x0)*(lang==='ar'?-1:1);x0=null;if(Math.abs(dx)>60)toggleNav(dx<0?'mini':'')})}
 try{if(!sessionStorage.getItem('alter.intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.setItem('alter.intro','1');document.body.insertAdjacentHTML('beforeend','<div class="intro" aria-hidden="true">'+codeLogo+'</div>');setTimeout(()=>document.querySelector('.intro')?.remove(),1200)}}catch{}
 render();
 

@@ -292,3 +292,36 @@ button:not(:disabled):active{transform:scale(.96)}
  [data-nav=mini] .navmini svg{transform:rotate(180deg)}
 }
 @media(prefers-reduced-motion:reduce){.intro{display:none}}
+
+/* X-style verified badge */
+.verified{display:inline-block;width:18px;height:18px;background:none;border-radius:0;fill:#1d9bf0;stroke:#1d9bf0;vertical-align:-3.5px;margin-inline-start:3px;flex:none}
+.verified.gold{fill:#e2b719;stroke:#e2b719}
+.profile h2 .verified{width:22px;height:22px;vertical-align:-4px}
+/* post menu, delete sheet, undo toast */
+button.more{margin-inline-start:auto;color:var(--dim);min-width:36px;min-height:36px;border-radius:50%;font-weight:800;letter-spacing:1px}
+button.more:hover{background:color-mix(in srgb,#1d9bf0 12%,transparent);color:#1d9bf0}
+.danger,.option.danger{color:#f4212e}
+.primary.danger{background:#f4212e;color:#fff;border-color:#f4212e}
+.full{width:100%;margin-top:10px}
+dialog.sheet{max-width:340px}
+#toast .undo{margin-inline-start:12px;color:#1d9bf0;font-weight:700;background:none;border:0}
+/* sidebar: the logo toggles it; labels slide away while the column narrows */
+.navmini{display:none}
+.logo-toggle{display:flex;align-items:center;padding:8px;border-radius:999px;background:none;border:0;color:inherit;cursor:pointer}
+.logo-toggle:hover{background:var(--hover)}
+aside{overflow:hidden}
+nav button span,.bottom .grow{transition:opacity var(--med) ease,transform var(--med) var(--spring)}
+@media(min-width:1131px){
+ [data-nav=mini] nav span,[data-nav=mini] nav .create span,[data-nav=mini] .bottom .grow,[data-nav=mini] .desktop-label{display:inline;opacity:0;transform:translateX(-10px);width:0;overflow:hidden;white-space:nowrap}
+ [data-nav=mini] .logo-toggle .logo{font-size:0;gap:0}
+}
+/* phone drawer slides in */
+dialog.drawer[open]{animation:drawerIn var(--med) var(--spring) both}
+[dir=rtl] dialog.drawer[open]{animation-name:drawerInRtl}
+dialog.drawer::backdrop{background:#0009;animation:fadeIn var(--med) ease both}
+@keyframes drawerIn{from{transform:translateX(-100%)}to{transform:none}}
+@keyframes drawerInRtl{from{transform:translateX(100%)}to{transform:none}}
+@keyframes fadeIn{from{opacity:0}}
+.drawer-me{border-bottom:1px solid var(--line);margin-bottom:8px;padding-bottom:12px}
+.drawer-me small{display:block}
+.empty-hint{color:var(--dim);font-size:14px;padding:4px 16px 12px}
