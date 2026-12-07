@@ -55,7 +55,7 @@ export const Icon = ({ n, w = 21 }: { n: IconName; w?: number }) => (
 
 export const Logo = () => (
   <span className="logo">
-    <i className="logo-mark" aria-hidden="true" style={{ maskImage: `url(${plotMark})`, WebkitMaskImage: `url(${plotMark})` }} />
+    <span className="logo-mark" aria-hidden="true" style={{ maskImage: `url(${plotMark})`, WebkitMaskImage: `url(${plotMark})` }} />
     <span>PLOT</span>
   </span>
 );

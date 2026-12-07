@@ -14,7 +14,7 @@ import {
 import { LazyMotion, MotionConfig } from 'motion/react';
 import { castOf, celebs, close as closest, loadAllStars, star } from '@alter/core';
 import './styles.css';
-import introLogo from './assets/plot-logo.webp';
+import introLogo from './assets/plot-logo.webp?inline';
 import introSong from './assets/plot-intro.mp3';
 import { useStore, world, prefs } from './store';
 import { checkStatus, onlineEdition } from './api';

@@ -2410,9 +2410,9 @@ article.about-me {
     letter-spacing: 0.16em;
     gap: 7px;
   }
-  .home-brand svg {
-    width: 20px;
-    height: 19px;
+  .home-brand .logo-mark {
+    width: 16px;
+    height: 21px;
   }
 }
 
