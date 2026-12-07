@@ -1612,9 +1612,6 @@ dialog[open] {
     width: min(88vw, 340px);
     border-radius: 0;
   }
-  [dir='rtl'] dialog.drawer {
-    margin: 0 0 0 auto;
-  }
   .account {
     padding-inline: 0 12px;
   }
@@ -1703,19 +1700,6 @@ dialog[open] {
 }
 .bubble.mine {
   border-radius: 22px 22px 4px 22px;
-}
-[dir='rtl'] .bubble {
-  border-radius: 22px 22px 22px 4px;
-  border-end-start-radius: 4px;
-  border-end-end-radius: 22px;
-}
-[dir='rtl'] .bubble.mine {
-  border-end-start-radius: 22px;
-  border-end-end-radius: 4px;
-}
-[dir='rtl'] [data-a='back'] svg,
-[dir='rtl'] .story-tools [data-a^='storyStep'] svg {
-  transform: scaleX(-1);
 }
 .story-tools,
 .story-tray {
@@ -2168,9 +2152,6 @@ nav button span,
 dialog.drawer[open] {
   animation: drawerIn var(--med) var(--spring) both;
 }
-[dir='rtl'] dialog.drawer[open] {
-  animation-name: drawerInRtl;
-}
 dialog.drawer::backdrop {
   background: #0009;
   animation: fadeIn var(--med) ease both;
@@ -2178,14 +2159,6 @@ dialog.drawer::backdrop {
 @keyframes drawerIn {
   from {
     transform: translateX(-100%);
-  }
-  to {
-    transform: none;
-  }
-}
-@keyframes drawerInRtl {
-  from {
-    transform: translateX(100%);
   }
   to {
     transform: none;
@@ -2620,18 +2593,12 @@ dialog.online-intro::backdrop {
 }
 
 /* Audit fixes (phase 2a) */
-/* Reading text: 1.48 for Latin, 1.6 for Arabic so marks above and below never clip. */
+/* Reading text: 1.48 line height. */
 .copy,
 .comment > div,
 .bubble,
 .story p {
   line-height: 1.48;
-}
-[dir='rtl'] .copy,
-[dir='rtl'] .comment > div,
-[dir='rtl'] .bubble,
-[dir='rtl'] .story p {
-  line-height: 1.6;
 }
 /* Phone drawer: labels sit beside their icons; numbers inside the stats line stay inline. */
 .drawer .option {
@@ -2704,9 +2671,6 @@ dialog.online-intro::backdrop {
   background: linear-gradient(var(--accent), var(--accent)) center / 56px 100% no-repeat;
   transform: translateX(calc(100% * var(--i)));
   transition: transform var(--motion-base) var(--ease);
-}
-[dir='rtl'] .tabs.slide::after {
-  transform: translateX(calc(-100% * var(--i)));
 }
 /* Every post shares one entry animation, so a post moving into slot 2-4 never restarts it. */
 .main.enter #feed > article {

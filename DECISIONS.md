@@ -11,3 +11,5 @@
 **Tests.** Vitest for the engine (including scripted outcomes) and the server (fake Claude, no paid calls); Playwright on the offline build for layout at 12 widths and a full day of play. Local runs use the Edge that ships with Windows.
 
 **Monochrome (2026-12-07).** The blue-accent theme was replaced with X's black and white: the main button is the text color, and blue is kept only where it carries meaning (mentions, the verified badge). Muted text is #7a7f84 rather than X's #71767b, which falls under 4.5:1 on the raised dark surfaces. The tab underline is CSS, not Motion's `layoutId`, so Motion's layout features stay out of the bundle (only `domAnimation` loads, after first paint).
+
+**English-only interface (2026-12-07).** The Arabic interface was dropped: only about 140 strings were translated, so Arabic mode was half English. Removed the language setting, `i18n.ts` and the right-to-left styles. Arabic game content stays: Arab stars, Claude answering in Arabic when the player writes it, and the "Write a post in Arabic" quest.

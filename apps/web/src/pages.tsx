@@ -8,8 +8,7 @@ import { Logo, Ava, Icon, Pic, Row, nameOf, Person, easeOut, motionTime } from '
 import { catalogPhoto, commons, storyPeople, commonsOn } from './photos';
 import { enter, makeWorld, startEvent } from './actions';
 import { compose, showStory, trend } from './sheets';
-import { useWorldVersion, prefs, say, useStore, world } from './store';
-import { t } from './i18n';
+import { useWorldVersion, say, useStore, world } from './store';
 
 export const matches = (q: string, ...terms: string[]) =>
   q
@@ -108,21 +107,16 @@ export function Home() {
       {s.following.length === 0 && (
         <button type="button" className="first-follow" onClick={() => go('/explore')}>
           <Icon n="explore" w={18} />
-          <span>{t('Choose your first follow')}</span>
+          <span>Choose your first follow</span>
           <Icon n="arrow" w={16} />
         </button>
       )}
       <div className="quick">
         <Person a={-1} w={39} />
         <button type="button" className="grow" onClick={compose}>
-          {t('What’s happening?')}
+          What’s happening?
         </button>
-        <button
-          type="button"
-          aria-label={t('Start an event')}
-          title={t('Start an event')}
-          onClick={() => void startEvent()}
-        >
+        <button type="button" aria-label="Start an event" title="Start an event" onClick={() => void startEvent()}>
           <Icon n="event" w={19} />
         </button>
         <button type="button" aria-label="Write a post" title="Write a post" onClick={compose}>
@@ -132,7 +126,7 @@ export function Home() {
       <div className="tabs slide" style={{ '--i': tab, '--n': 3 } as CSSProperties}>
         {['For you', 'Following', 'Saved'].map((label, i) => (
           <button type="button" key={label} className={tab === i ? 'active' : ''} onClick={() => choose(i)}>
-            {t(label)}
+            {label}
           </button>
         ))}
       </div>
@@ -144,7 +138,7 @@ export function Home() {
 }
 const scrollTray = (el: HTMLElement | null, dir: number) =>
   el?.scrollBy({
-    left: dir * 240 * (prefs().lang === 'ar' ? -1 : 1),
+    left: dir * 240,
     behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
   });
 
@@ -165,7 +159,7 @@ export function Trending() {
   if (!tags.size && recentPosts.length)
     return (
       <>
-        <h3>{t('Active conversations')}</h3>
+        <h3>Active conversations</h3>
         {[...recentPosts]
           .sort((a, b) => b.replies.length - a.replies.length)
           .slice(0, 2)
@@ -177,7 +171,7 @@ export function Trending() {
   if (!tags.size) return null;
   return (
     <>
-      <h3>{t('Trending in your world')}</h3>
+      <h3>Trending in your world</h3>
       {[...tags]
         .sort((a, b) => b[1] - a[1])
         .slice(0, 3)
@@ -235,8 +229,8 @@ export function Chooser({ me }: { me: Me }) {
           );
         }}
       >
-        <h3>{t('Make my own')}</h3>
-        <label htmlFor="setting">{t('World setting')}</label>
+        <h3>Make my own</h3>
+        <label htmlFor="setting">World setting</label>
         <textarea
           id="setting"
           maxLength={1600}
@@ -245,7 +239,7 @@ export function Chooser({ me }: { me: Me }) {
           value={setting}
           onChange={(e) => setSetting(e.target.value)}
         />
-        <label htmlFor="goal">{t('Main goal')}</label>
+        <label htmlFor="goal">Main goal</label>
         <input
           id="goal"
           maxLength={140}
@@ -255,7 +249,7 @@ export function Chooser({ me }: { me: Me }) {
           value={goal}
           onChange={(e) => setGoal(e.target.value)}
         />
-        <label htmlFor="starq">{t('Who is in your world')}</label>
+        <label htmlFor="starq">Who is in your world</label>
         <input
           id="starq"
           placeholder="Search 100+ stars"
@@ -289,7 +283,7 @@ export function Chooser({ me }: { me: Me }) {
         <small id="star-count" aria-live="polite">
           {picked.size} selected
         </small>
-        <button className="primary full">{t('Create my world')}</button>
+        <button className="primary full">Create my world</button>
         <small>
           {aiOn
             ? 'Claude builds the rest of the cast around your setting (about a minute).'
@@ -308,7 +302,7 @@ export function Welcome() {
     return (
       <div className="pick-world">
         <Logo />
-        <h2>{t('Choose your world')}</h2>
+        <h2>Choose your world</h2>
         <p>Hi {me.name}. Pick a ready-made world or make your own.</p>
         <Chooser me={me} />
       </div>
@@ -348,9 +342,9 @@ export function Welcome() {
           }}
         >
           <div className="eyebrow">ALTER &nbsp; / &nbsp; LIVE ANOTHER LIFE</div>
-          <h2>{t('Create your persona')}</h2>
+          <h2>Create your persona</h2>
           <p>Then choose the world you enter.</p>
-          <label htmlFor="name">{t('Display name')}</label>
+          <label htmlFor="name">Display name</label>
           <input
             id="name"
             maxLength={28}
@@ -374,7 +368,7 @@ export function Welcome() {
               })
             }
           />
-          <label htmlFor="handle">{t('Username')}</label>
+          <label htmlFor="handle">Username</label>
           <input
             id="handle"
             maxLength={22}
@@ -385,7 +379,7 @@ export function Welcome() {
             value={v.handle}
             onChange={(e) => setV({ ...v, handle: e.target.value, edited: true })}
           />
-          <label htmlFor="bio">{t('Bio')}</label>
+          <label htmlFor="bio">Bio</label>
           <input
             id="bio"
             maxLength={110}
@@ -395,7 +389,7 @@ export function Welcome() {
             onChange={(e) => setV({ ...v, bio: e.target.value })}
           />
           <button className="primary full">
-            {t('Continue')} <Icon n="arrow" />
+            Continue <Icon n="arrow" />
           </button>
           <small className="center">Your persona and worlds are saved in this browser.</small>
         </form>

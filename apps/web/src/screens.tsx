@@ -48,7 +48,6 @@ import { addSomeone, bringStar, followStar, replyToPost, sendDm } from './action
 import { crop, editProfile, settings } from './sheets';
 import { useWorldVersion, commit, prefs, removeWorld, say, switchTo, useStore, world } from './store';
 import { nav } from './nav';
-import { t } from './i18n';
 
 import { Chooser, Trending, catalogPerson, matches } from './pages';
 
@@ -102,7 +101,7 @@ export function Explore() {
                 follow={
                   i < 0 ? (
                     <button type="button" className="follow" onClick={() => (remember(), followStar(c))}>
-                      {t('Follow')}
+                      Follow
                     </button>
                   ) : (
                     <FollowButton a={i} />
@@ -123,13 +122,13 @@ export function Explore() {
           type="search"
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder={t('Search people or interests')}
-          aria-label={t('Search people')}
+          placeholder="Search people or interests"
+          aria-label="Search people"
         />
         <div className="filters">
           {[['', 'For you'], ['People', 'People'], ['News', 'News'], ...Object.entries(groups)].map(([g, label]) => (
             <button type="button" key={g} className={g === category ? 'chosen' : ''} onClick={() => setCategory(g)}>
-              {t(label)}
+              {label}
             </button>
           ))}
         </div>
@@ -137,7 +136,7 @@ export function Explore() {
       <div id="results">
         {!q && !category && recentSearches.length > 0 && (
           <div className="pad">
-            <h3>{t('Recent searches')}</h3>
+            <h3>Recent searches</h3>
             <div className="chips">
               {recentSearches.map((x) => (
                 <button type="button" className="chip" key={x} onClick={() => setQ(x)}>
@@ -150,7 +149,7 @@ export function Explore() {
         {!q && !category && <Trending />}
         {(!category || category === 'People' || category === 'News') && (
           <>
-            <h3 className="pad group">{t('People in your world')}</h3>
+            <h3 className="pad group">People in your world</h3>
             <div id="people">
               {people.length ? (
                 people.map((a) => (
@@ -174,7 +173,7 @@ export function Explore() {
         )}
         {category !== 'People' && category !== 'News' && (
           <>
-            <h3 className="pad">{t('Celebrities')}</h3>
+            <h3 className="pad">Celebrities</h3>
             <div id="stars">{starRows.length ? starRows : <p className="empty">No celebrities found.</p>}</div>
           </>
         )}
@@ -196,8 +195,8 @@ function AddSomeone() {
         void addSomeone(v.name.trim(), v.about.trim(), v.chem, Number(v.fol) || 0);
       }}
     >
-      <h3>{t('Add someone')}</h3>
-      <label htmlFor="pname">{t('Name')}</label>
+      <h3>Add someone</h3>
+      <label htmlFor="pname">Name</label>
       <input
         id="pname"
         required
@@ -208,7 +207,7 @@ function AddSomeone() {
         value={v.name}
         onChange={(e) => setV({ ...v, name: e.target.value })}
       />
-      <label htmlFor="pabout">{t('Who they are')}</label>
+      <label htmlFor="pabout">Who they are</label>
       <input
         id="pabout"
         maxLength={300}
@@ -218,7 +217,7 @@ function AddSomeone() {
         value={v.about}
         onChange={(e) => setV({ ...v, about: e.target.value })}
       />
-      <label htmlFor="pfol">{t('Followers (optional)')}</label>
+      <label htmlFor="pfol">Followers (optional)</label>
       <input
         id="pfol"
         type="number"
@@ -229,13 +228,13 @@ function AddSomeone() {
         value={v.fol}
         onChange={(e) => setV({ ...v, fol: e.target.value })}
       />
-      <label htmlFor="pchem">{t('Chemistry')}</label>
+      <label htmlFor="pchem">Chemistry</label>
       <select id="pchem" value={v.chem} onChange={(e) => setV({ ...v, chem: e.target.value })}>
         {names.map((k) => (
           <option key={k}>{k}</option>
         ))}
       </select>
-      <button className="primary full">{t('Add to my world')}</button>
+      <button className="primary full">Add to my world</button>
     </form>
   );
 }
@@ -288,23 +287,23 @@ export function Notifications() {
             className={key === filter ? 'chosen' : ''}
             onClick={() => setFilter((noteFilter = key))}
           >
-            {t(label)}
+            {label}
           </button>
         ))}
       </div>
       <div id="notes-results">
         {fresh > 0 && (
           <div className="notes-head pad">
-            <h4 className="eyebrow">{t('New')}</h4>
+            <h4 className="eyebrow">New</h4>
             <button type="button" className="mark-read" onClick={() => setFresh(0)}>
-              {t('Mark all read')}
+              Mark all read
             </button>
           </div>
         )}
         {sections.map((part, k) => [
           k === 1 && fresh > 0 && part.size > 0 && (
             <h4 className="eyebrow notes-head pad" key="earlier">
-              {t('Earlier')}
+              Earlier
             </h4>
           ),
           ...[...part.values()].map(({ who: w, text, kind, id, key }) => (
@@ -346,8 +345,8 @@ function Conversations({ previews = true }: { previews?: boolean }) {
       <div className="conversation-search">
         <input
           type="search"
-          placeholder={t('Search conversations')}
-          aria-label={t('Search conversations')}
+          placeholder="Search conversations"
+          aria-label="Search conversations"
           value={q}
           onChange={(e) => setQ(e.target.value)}
         />
@@ -428,7 +427,7 @@ export function Chat() {
         <div
           className="history"
           data-chat={idx}
-          aria-label={t('Messages')}
+          aria-label="Messages"
           ref={history}
           onScroll={(e) =>
             setAtEnd(e.currentTarget.scrollHeight - e.currentTarget.scrollTop - e.currentTarget.clientHeight < 60)
@@ -440,7 +439,7 @@ export function Chat() {
           {waiting && <Bubble a={-1} text={pendingChat.text} />}
         </div>
         <button type="button" className="latest" hidden={atEnd} onClick={() => setAtEnd(true)}>
-          {t('Latest messages')}
+          Latest messages
         </button>
         {waiting && <Typing name={nameOf(idx)} />}
         <form className="send" id="dm" onSubmit={send}>
@@ -449,10 +448,10 @@ export function Chat() {
             maxLength={400}
             value={text}
             onChange={setText}
-            placeholder={t('Write a message')}
-            aria-label={t('Write a message')}
+            placeholder="Write a message"
+            aria-label="Write a message"
           />
-          <button className="primary" aria-label={t('Send')} disabled={busy || waiting}>
+          <button className="primary" aria-label="Send" disabled={busy || waiting}>
             <Icon n="send" />
           </button>
         </form>
@@ -513,10 +512,10 @@ export function PostPage() {
             maxLength={400}
             value={text}
             onChange={setText}
-            placeholder={t('Write a reply')}
-            aria-label={t('Write a reply')}
+            placeholder="Write a reply"
+            aria-label="Write a reply"
           />
-          <button className="primary" aria-label={t('Send')} disabled={busy || waiting}>
+          <button className="primary" aria-label="Send" disabled={busy || waiting}>
             <Icon n="send" />
           </button>
         </form>
@@ -564,7 +563,7 @@ export function Profile({ mode }: { mode: 'me' | 'person' | 'star' }) {
       : (active && safePhoto(s.covers[a])) || catalogCover(c);
   const upload = (cover_: boolean) => (
     <label className="option upload">
-      {cover_ ? 'Change cover' : t('Upload a photo')}
+      {cover_ ? 'Change cover' : 'Upload a photo'}
       <input type="file" accept="image/*" onChange={(e) => e.target.files?.[0] && crop(e.target.files[0], a, cover_)} />
     </label>
   );
@@ -590,22 +589,22 @@ export function Profile({ mode }: { mode: 'me' | 'person' | 'star' }) {
                   className="follow"
                   onClick={() => go('/u/' + followStar(entry), { replace: true })}
                 >
-                  {t('Follow')}
+                  Follow
                 </button>
                 <button type="button" className="secondary" onClick={() => go('/messages/' + bringStar(entry))}>
-                  {t('Message')}
+                  Message
                 </button>
               </>
             ) : player ? (
               <button type="button" className="secondary" onClick={settings}>
-                {t('Settings')}
+                Settings
               </button>
             ) : (
               <>
                 <FollowButton a={a} />
                 {!s.blocked.includes(a) && (
                   <button type="button" className="secondary" onClick={() => go('/messages/' + a)}>
-                    {t('Message')}
+                    Message
                   </button>
                 )}
               </>
@@ -622,20 +621,20 @@ export function Profile({ mode }: { mode: 'me' | 'person' | 'star' }) {
         </p>
         <div className="profile-counts">
           <span>
-            <b>{entry ? num(entry[3]) : player ? <Count n={s.followers} /> : num(fans(s, a))}</b> {t('followers')}
+            <b>{entry ? num(entry[3]) : player ? <Count n={s.followers} /> : num(fans(s, a))}</b> followers
           </span>
           {player && (
             <span>
-              <b>{s.following.length}</b> {t('Following').toLowerCase()}
+              <b>{s.following.length}</b> {'Following'.toLowerCase()}
             </span>
           )}
           <span>
-            <b>{originalPosts.toLocaleString()}</b> {t(originalPosts === 1 ? 'post' : 'posts')}
+            <b>{originalPosts.toLocaleString()}</b> {originalPosts === 1 ? 'post' : 'posts'}
           </span>
         </div>
         {player && !isVerified && (
           <small className="verification-hint">
-            {t('Earn blue verification at')} {verificationFollowers.toLocaleString()} {t('followers')}
+            Earn blue verification at {verificationFollowers.toLocaleString()} followers
           </small>
         )}
         {c?.[0] === 'Cristiano Ronaldo' && (commonsOn() || prefs().photos === 'on') ? (
@@ -662,7 +661,7 @@ export function Profile({ mode }: { mode: 'me' | 'person' | 'star' }) {
             </small>
           )
         )}
-        <small className="simulation-note">{t('Fictional simulation')}</small>
+        <small className="simulation-note">Fictional simulation</small>
         {active && (
           <details>
             <summary>{player ? 'Edit photo' : 'Account details'}</summary>
@@ -694,7 +693,7 @@ export function Profile({ mode }: { mode: 'me' | 'person' | 'star' }) {
       <div className="tabs slide" style={{ '--i': tab, '--n': tabs.length } as CSSProperties}>
         {tabs.map((label, i) => (
           <button type="button" key={label} className={tab === i ? 'active' : ''} onClick={() => setTab(i)}>
-            {t(label)}
+            {label}
           </button>
         ))}
       </div>
@@ -716,7 +715,7 @@ function Details({ a, n }: { a: Id; n: string }) {
   const s = world();
   return (
     <>
-      <label htmlFor="chem">{t('Your chemistry')}</label>
+      <label htmlFor="chem">Your chemistry</label>
       <select
         id="chem"
         value={s.chem?.[a] || ''}
@@ -763,39 +762,37 @@ export function Progress() {
     <>
       <div className="pad progress">
         <section className="goal-card">
-          <small className="eyebrow">{t('Main goal')}</small>
+          <small className="eyebrow">Main goal</small>
           <h2>{s.goal || dubaiGoal}</h2>
           <p className="meter">
-            <span>{t('Goal')}</span>
+            <span>Goal</span>
             <b>{goalPct(s)}%</b>
           </p>
-          <Bar n={goalPct(s)} label={t('Goal')} />
+          <Bar n={goalPct(s)} label="Goal" />
           <p className="meter">
-            <span>
-              {t('Level')} {level(s)}
-            </span>
+            <span>Level {level(s)}</span>
             <b>{s.xp % 100} / 100 XP</b>
           </p>
-          <Bar n={s.xp % 100} label={t('Level')} />
+          <Bar n={s.xp % 100} label="Level" />
         </section>
-        <h3>{t('Side quests')}</h3>
+        <h3>Side quests</h3>
         {s.quests.map(([q, x]) => (
           <p className="quest" key={q}>
             {q} <b>+{x} XP</b>
           </p>
         ))}
-        <h3>{t('Skills')}</h3>
+        <h3>Skills</h3>
         {stats.map((k) => (
           <div key={k}>
             <p className="stat">
-              <span>{t(k)}</span>
+              <span>{k}</span>
               <b>{s.stats[k]}%</b>
             </p>
-            <Bar n={s.stats[k]} label={t(k)} />
+            <Bar n={s.stats[k]} label={k} />
           </div>
         ))}
         <h3>
-          {t('Milestones')} ({milestones.filter(([m]) => s.miles.includes(m)).length}/{milestones.length})
+          Milestones ({milestones.filter(([m]) => s.miles.includes(m)).length}/{milestones.length})
         </h3>
         {milestones.map(([m, , x]) => (
           <p className={'quest' + (s.miles.includes(m) ? ' got' : '')} key={m}>
@@ -804,16 +801,14 @@ export function Progress() {
               {m}
               {m === verificationMilestone && !verifiedPlayer(s) && (
                 <small>
-                  {s.followers.toLocaleString()} / {verificationFollowers.toLocaleString()} {t('followers')}
+                  {s.followers.toLocaleString()} / {verificationFollowers.toLocaleString()} followers
                 </small>
               )}
             </span>
             <b>+{x} XP</b>
           </p>
         ))}
-        <h3>
-          {t('Relationships')} ({known.length})
-        </h3>
+        <h3>Relationships ({known.length})</h3>
       </div>
       {known.map((a) => (
         <Row
@@ -839,10 +834,10 @@ export function Worlds() {
   return (
     <>
       <div className="pad">
-        <small>{t('NOW PLAYING')}</small>
+        <small>NOW PLAYING</small>
         <h2>{s.name || 'Dubai After Hours (old save)'}</h2>
         <p>
-          Day {today(s)} · {s.followers.toLocaleString()} {t('followers')}
+          Day {today(s)} · {s.followers.toLocaleString()} followers
         </p>
         {others.map((d, k) =>
           d.s ? (
@@ -855,7 +850,7 @@ export function Worlds() {
                 <span className="grow">
                   <b>{d.s.name || 'Dubai After Hours'}</b>
                   <small>
-                    Day {today(d.s)} · {d.s.followers.toLocaleString()} {t('followers')}
+                    Day {today(d.s)} · {d.s.followers.toLocaleString()} followers
                   </small>
                 </span>
                 <Icon n="arrow" w={17} />
@@ -872,12 +867,12 @@ export function Worlds() {
                   say('World deleted');
                 }}
               >
-                {t(armed === k ? 'Tap again to delete' : 'Delete')}
+                {armed === k ? 'Tap again to delete' : 'Delete'}
               </button>
             </div>
           ) : null,
         )}
-        <h3>{t('New world')}</h3>
+        <h3>New world</h3>
       </div>
       <Chooser me={s.me} />
     </>

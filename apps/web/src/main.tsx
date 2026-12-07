@@ -14,7 +14,7 @@ import {
 import { LazyMotion, MotionConfig } from 'motion/react';
 import { castOf, celebs, close as closest, star } from '@alter/core';
 import './styles.css';
-import { useStore, world, prefs } from './store';
+import { useStore, world } from './store';
 import { checkStatus, onlineEdition } from './api';
 import { bindNav } from './nav';
 import { clock, startEvent } from './actions';
@@ -33,7 +33,6 @@ import {
 import { Bookmarks, Home, Trending, Welcome } from './pages';
 import { Icon, Logo, Pic, Row, nameOf } from './ui';
 import { commons } from './photos';
-import { t } from './i18n';
 
 const mobileLinks: Link[] = ['home', 'explore', 'create', 'notes', 'messages'];
 const titles: [string, string][] = [
@@ -57,9 +56,9 @@ class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   override render() {
     return this.state.failed ? (
       <div className="pad empty" role="alert">
-        <p>{t('Something went wrong on this screen. Your save is safe.')}</p>
+        <p>Something went wrong on this screen. Your save is safe.</p>
         <button type="button" className="primary" onClick={() => location.reload()}>
-          {t('Reload')}
+          Reload
         </button>
       </div>
     ) : (
@@ -75,7 +74,7 @@ function NavLink({ n, mobile = false }: { n: Link; mobile?: boolean }) {
     n !== 'settings' && n !== 'create' && (linkPath[n] === '/' ? pathname === '/' : pathname.startsWith(linkPath[n]));
   const count = n === 'notes' ? s.seen : n === 'messages' ? s.unread.length : 0;
   const cls = [selected ? 'selected' : '', n, !mobile && !mobileLinks.includes(n) ? 'desktop-only' : ''].join(' ');
-  const label = t(linkLabel[n]);
+  const label = linkLabel[n];
   return (
     <button
       type="button"
@@ -119,7 +118,7 @@ function Shell() {
       ? celebs[Number(starPage.params.i)]?.[0] || ''
       : pathname === '/profile'
         ? s.me.name
-        : t(titles.find(([p]) => pathname.startsWith(p))?.[1] || 'Home');
+        : titles.find(([p]) => pathname.startsWith(p))?.[1] || 'Home';
   const mosaic = castOf(s)
     .map((c) => star(c[0])?.[4])
     .filter((f): f is string => !!f);
@@ -129,7 +128,7 @@ function Shell() {
         onPointerDown={(e) => (asideX = e.clientX)}
         onPointerUp={(e) => {
           if (asideX == null) return;
-          const dx = (e.clientX - asideX) * (prefs().lang === 'ar' ? -1 : 1);
+          const dx = e.clientX - asideX;
           asideX = null;
           if (Math.abs(dx) > 60) toggleNav(dx < 0 ? 'mini' : '');
         }}
@@ -161,15 +160,15 @@ function Shell() {
       <section className="main enter" key={pathname}>
         <header>
           {back ? (
-            <button type="button" data-a="back" aria-label={t('Back')} title={t('Back')} onClick={() => go(-1)}>
+            <button type="button" data-a="back" aria-label="Back" title="Back" onClick={() => go(-1)}>
               <Icon n="back" />
             </button>
           ) : (
             <button
               type="button"
               className="mobile-only drawer-open"
-              aria-label={t('Open navigation')}
-              title={t('Open navigation')}
+              aria-label="Open navigation"
+              title="Open navigation"
               onClick={openDrawer}
             >
               <Pic a={-1} w={33} />
@@ -226,11 +225,11 @@ function Shell() {
         <div className="rail-actions">
           <button type="button" onClick={timeView}>
             <Icon n="time" w={16} />
-            {t('Advance time')}
+            Advance time
           </button>
           <button type="button" onClick={() => void startEvent()}>
             <Icon n="event" w={16} />
-            {t('Start an event')}
+            Start an event
           </button>
         </div>
         <Trending />
@@ -279,19 +278,17 @@ function Root() {
   const go = useNavigate();
   bindNav(go);
   const playing = useStore((x) => !!x.slot.s);
-  const { theme, lang } = useStore((x) => x.prefs);
+  const theme = useStore((x) => x.prefs.theme);
   useStore((x) => x.v);
   useEffect(() => {
     const html = document.documentElement;
     html.dataset.theme = theme;
-    html.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    html.lang = lang;
     try {
       html.dataset.nav = localStorage.getItem('alter.nav') || '';
     } catch {
       /* default sidebar */
     }
-  }, [theme, lang]);
+  }, [theme]);
   useEffect(() => {
     // Ctrl/Cmd+Enter sends any composer; N starts a post when nothing is being typed and no sheet is open.
     const keys = (e: KeyboardEvent) => {

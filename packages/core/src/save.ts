@@ -8,7 +8,6 @@ export const KEYS = {
   worlds: 'alter.worlds',
   theme: 'alter.theme',
   photos: 'alter.photos',
-  lang: 'alter.lang',
   nav: 'alter.nav',
 } as const;
 
@@ -30,7 +29,14 @@ const stateSchema = z.looseObject({
   followers: z.number(),
   trust: z.array(z.number()),
   following: z.array(z.number()),
-  posts: z.array(z.looseObject({ id: z.number(), a: z.number(), text: z.string(), replies: z.array(z.tuple([z.number(), z.string()])) })),
+  posts: z.array(
+    z.looseObject({
+      id: z.number(),
+      a: z.number(),
+      text: z.string(),
+      replies: z.array(z.tuple([z.number(), z.string()])),
+    }),
+  ),
   chat: z.record(z.string(), z.array(z.tuple([z.number(), z.string()]))),
   notes: z.array(z.tuple([z.number(), z.string(), z.string(), z.number()])),
 });

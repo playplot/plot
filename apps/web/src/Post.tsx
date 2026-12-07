@@ -7,7 +7,6 @@ import { Badge, Icon, MentionText, Person, easeOut, handleOf, motionTime, nameOf
 import { safePhoto, starOf } from './photos';
 import { OutcomeBody, ago, postMenu } from './sheets';
 import { commit, say, useWorldVersion, world } from './store';
-import { t } from './i18n';
 
 const keys = { like: 'liked', repost: 'shared', save: 'saved' } as const;
 type Action = keyof typeof keys;
@@ -144,7 +143,7 @@ export function PostCard({ p, open = false }: { p?: Post; open?: boolean }) {
                     title={'Reply to ' + nameOf(i)}
                     onClick={() => replyTo(i)}
                   >
-                    <Icon n="messages" w={14} /> {t('Reply')}
+                    <Icon n="messages" w={14} /> Reply
                   </button>
                 )}
               </div>
@@ -174,7 +173,7 @@ export function Feed({ posts }: { posts: Post[] }) {
     const d = dayAt(p.time);
     rows.push(
       <Fragment key={p.id}>
-        {d !== last && <p className="day">{d === current ? t('Today') : d === current - 1 ? t('Yesterday') : 'Day ' + d}</p>}
+        {d !== last && <p className="day">{d === current ? 'Today' : d === current - 1 ? 'Yesterday' : 'Day ' + d}</p>}
         <PostCard p={p} />
       </Fragment>,
     );

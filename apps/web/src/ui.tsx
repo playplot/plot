@@ -5,7 +5,6 @@ import { useReducedMotion } from 'motion/react';
 import { accountHandle, mentionTokens, resolvedMentions, who, type Id } from '@alter/core';
 import { npcFallback, photoOf, starOf } from './photos';
 import { closeSheet, commit, open, world } from './store';
-import { t } from './i18n';
 
 const paths = {
   home: 'M3 10L12 3L21 10V21H15V14H9V21H3Z',
@@ -162,7 +161,7 @@ export function Typing({ name }: { name: string }) {
         <i />
         <i />
       </span>
-      {name ? name + ' ' + t('is typing…') : t('People are replying…')}
+      {name ? name + ' ' + 'is typing…' : 'People are replying…'}
     </span>
   );
 }
@@ -249,7 +248,7 @@ export function Identity(props: {
             {props.badge && <Badge />}
           </b>
           <small>
-            @{props.user} · {num(props.followers)} {t('followers')}
+            @{props.user} · {num(props.followers)} followers
           </small>
           <span className="account-bio" dir="auto">
             {props.bio}
@@ -280,7 +279,7 @@ export function FollowButton({ a }: { a: Id }) {
   };
   return (
     <button type="button" className={'follow' + (on ? ' on' : '')} aria-pressed={on} onClick={toggle}>
-      {t(on ? 'Following' : 'Follow')}
+      {on ? 'Following' : 'Follow'}
     </button>
   );
 }

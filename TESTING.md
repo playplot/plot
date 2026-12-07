@@ -99,3 +99,8 @@ Contrast (text on bg / panel / raised; WCAG AA needs 4.5):
 | Light | danger #d0182a | 5.46 / 5.17 / 4.89 |
 | Light | repost #007a55 | 5.36 / 5.08 / 4.80 |
 | Light | #fff on the #0f1419 button | 18.51 |
+
+## English-only interface (2026-12-07)
+
+- `npm test`: core 24, server 9. `npm run typecheck`, `npm run lint`, both builds: clean. `E2E_PORT=4364 npm run e2e`: 20 passed. The whole-day test now checks that Settings has no Language option and that the light theme survives a reload.
+- Live on 127.0.0.1:4317 with the real save (53 posts afterwards): Settings and the phone drawer have no Language option; Home, Explore and Profile fit at 375 and 1024 px with no error card. The error boundary was checked by making Progress throw on purpose (change not kept): the Reload card showed, the sidebar kept working and the save was untouched.

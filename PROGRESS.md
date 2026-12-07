@@ -81,3 +81,7 @@ NPC defaults now use local real images chosen from the character bio or a stable
 - Motion: three speeds (140, 240, 420 ms), a press effect on buttons, a sliding tab underline, and posts no longer re-animate when new ones arrive.
 - Faster first load: secondary screens and animation code load when needed (first-load script 225 KB to 193 KB gzip).
 - Notifications show New and Earlier with Mark all read. `N` writes a post; Ctrl/Cmd+Enter sends. The post outcome shows its heat and the next quest. A broken screen shows a Reload card instead of a blank page.
+
+## English-only interface (2026-12-07)
+
+- Removed the Arabic interface and its Language setting (it was only partly translated). Arabic stars and Arabic replies from Claude are unchanged. The old `alter.lang` browser setting is ignored.

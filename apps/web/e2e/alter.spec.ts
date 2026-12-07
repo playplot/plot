@@ -99,7 +99,7 @@ test('a whole day, offline', async ({ page }) => {
     await page.keyboard.press('Escape');
   }
 
-  // Progress, Worlds, Arabic that survives a reload, and Undo of a deleted post.
+  // Progress, Worlds, a theme that survives a reload, and Undo of a deleted post.
   await go(page, '/progress');
   await expect(page.locator('.progress h2')).toBeVisible();
   await go(page, '/profile');
@@ -109,9 +109,10 @@ test('a whole day, offline', async ({ page }) => {
   await page.locator('#toast .undo').click();
   await expect(page.locator('#toast')).toContainText('Post restored');
   await page.locator('nav.desktop-nav .settings').click();
-  await sheet(page).locator('.option', { hasText: 'Language' }).click();
+  await expect(sheet(page).locator('.option', { hasText: 'Language' })).toHaveCount(0);
+  await sheet(page).locator('.option', { hasText: 'Switch theme' }).click();
   await page.reload();
-  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   expect(
     await page.evaluate(() =>
       JSON.parse(localStorage.getItem('alter.afterhours.1')!).s.posts.some((p: { a: number }) => p.a === -1),
