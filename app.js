@@ -206,9 +206,10 @@ function postControl(p,action){
 function post(p,open=false){
  if(!p)return '<p class="empty">This post is unavailable.</p>';
  const a=p.a,k=':'+p.id,big=a>=0&&(starOf(a)||/^News/.test(who(s,a)?.[1]||''));
+ const aboutMe=a!==-1&&(p.text.includes('@'+s.me.handle)||p.text.includes(s.me.name));
  const copy='<div class="copy" dir="auto"'+(open?'':' data-post-body="'+p.id+'"')+'>'+mentionText(p.text)+'</div>';
  const img=safePhoto(p.img);
- return '<article class="'+(open?'open':'')+'" data-post="'+p.id+'">'+person(a,40)+'<div class="body">'+
+ return '<article class="'+(open?'open':'')+(aboutMe?' about-me':'')+'" data-post="'+p.id+'">'+person(a,40)+'<div class="body">'+
  (p.shared?'<small class="re">'+icon('repost',14)+' You reposted</small>':'')+
  '<div class="by">'+btn('person:'+a,'<b>'+name(a)+'</b>'+(big?publicBadge(!starOf(a)):'')+'<small>@'+handle(a)+' · '+ago(p)+'</small>','who')+(a===-1?btn('more'+k,'<span aria-hidden="true">···</span>','more','More options'):'')+postControl(p,'save')+'</div>'+
  copy+(img?'<img class="photo" src="'+img+'" alt="Photo in the post" loading="lazy">':'')+
@@ -233,7 +234,10 @@ const num=n=>Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:1}
 const bar=n=>'<div class="bar"><i style="width:'+n+'%"></i></div>',signed=v=>'<span class="'+(v<0?'down':'up')+'">'+(v>0?'+':'')+v+'</span>';
 // What a post did: followers, XP, who changed their mind about you and why, quests finished.
 function outcomeHtml(o){return '<div class="outcome"><p><b>'+signed(o.f)+' followers</b> · <b>+'+o.xp+' XP</b></p><p>'+esc(o.story)+'</p>'+(o.stats&&Object.keys(o.stats).length?'<p class="skills">'+Object.entries(o.stats).map(([k,v])=>k+' '+signed(v)).join(' · ')+'</p>':'')+o.changes.map(([a,v,r])=>row(a,r,'person:'+a,signed(v))).join('')+o.done.map(([t,x])=>'<p class="quest">✓ '+esc(t)+' <b>+'+x+' XP</b></p>').join('')+'</div>'}
-function outcomeView(o,what='post'){pop('Outcome',outcomeHtml(o)+(db.undo?btn('undo',icon('rewind')+' Undo this '+what,'option'):''))}
+let lastMoment=null;
+function outcomeView(o,what='post'){const mine=s.posts.find(p=>p.a===-1);lastMoment={kind:what,text:what==='post'?mine?.text||'':(o.title?o.title+'. ':'')+(o.story||''),heat:what==='post'?mine?.heat:7};pop('Outcome',outcomeHtml(o)+btn('nextday','See tomorrow’s reactions '+icon('arrow',18),'primary full nextday')+(db.undo?btn('undo',icon('rewind')+' Undo this '+what,'option'):''))}
+// The next morning: a day card, then the new posts drop in with a pill like X.
+function revealDay(n){pop('','<div class="daycard"><small>A new day</small><h2>Day '+today(s)+'</h2><p>'+clock().split(' · ')[1]+' · '+n+' new posts</p></div>'+btn('close','See what people said','primary full'),'sheet daycard-sheet');if(n)$('.main header')?.insertAdjacentHTML('afterend',btn('newposts',icon('arrow',14)+' '+n+' new posts','newpill','Show new posts').replace('<button','<button id="newpill"'))}
 // Notifications about the same thing are grouped: "Omar, Layla and 2 others replied to your post".
 const noteFilters=[['','All'],['replied','Replies'],['mention','Mentions'],['liked','Likes'],['repost','Reposts'],['followed','Followers'],['message','Messages'],['story','Stories'],['event','Events'],['relationship','Relationships']];
 function inbox(){
@@ -528,11 +532,14 @@ if(a==='drama'){
  claude('event',{me:w.me,trust:w.trust,followers:w.followers,posts:recent(w,20),world:wd(w,relevant(w))}).then(e=>{busy=false;show(e)});return}
 if(a==='pick')return answer(pending?.choices[i],i);
 if(a==='undo'){if(db.undo){db.s=s=db.undo;db.undo=null;tab=0;go('home');toast('Post undone')}return}
-if(a==='advance'){
- const step=(world,dms)=>{advance(w,i,world,dms);tab=0;go('home');if(!runPlans(w))toast(clock())},w=s;
+if(a==='nextday'){modal.close();const m=(s.time+1080)%1440;return advanceBy(((540-m+1440)%1440||1440)/60,lastMoment)}
+if(a==='newposts'){$('#newpill')?.remove();window.scrollTo({top:0,behavior:'smooth'});return}
+if(a==='advance')return advanceBy(i);
+function advanceBy(i,about){
+ const step=(world,dms)=>{const before=s.posts.length;advance(w,i,world,dms,about);tab=0;lastView='';go('home');if(about)revealDay(s.posts.length-before);else if(!runPlans(w))toast(clock())},w=s;
  if(!aiOn)return step();
  if(busy)return toast('Waiting for a reply…');busy=true;toast('Time passes…');
- claude('life',{hours:i,count:postsFor(i),clock:clock(),me:w.me,trust:w.trust,posts:recent(w,20),world:wd(w,[...relevant(w,'',6),...castOf(w).map((_,i)=>i).filter(i=>(i+w.seq)%7===0)])}).then(r=>{busy=false;if(Array.isArray(r?.stories)&&r.stories.length){(w.stories??=[]).unshift(...r.stories.map(([a,x])=>[a,String(x).slice(0,120),w.time]));w.stories.length=Math.min(w.stories.length,30)}step(r?.posts,r?.dms)});return}
+ claude('life',{hours:i,count:about?10:postsFor(i),about:about||undefined,clock:clock(),me:w.me,trust:w.trust,posts:recent(w,20),world:wd(w,[...relevant(w,'',6),...castOf(w).map((_,i)=>i).filter(i=>(i+w.seq)%7===0)])}).then(r=>{busy=false;if(Array.isArray(r?.stories)&&r.stories.length){(w.stories??=[]).unshift(...r.stories.map(([a,x])=>[a,String(x).slice(0,120),w.time]));w.stories.length=Math.min(w.stories.length,30)}step(r?.posts,r?.dms)});return}
 if(a==='theme'){theme=theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;save();return}
 else if(a==='tab'){
  tab=i;const target=$('#feed');

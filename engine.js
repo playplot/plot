@@ -103,7 +103,15 @@ function seedHistory(s,a,c){
  texts.forEach((text,i)=>s.posts.push({id:s.seq++,a,text,time:s.time-(i+2)*1440-(a%20),likes:21+(a*19+i*41)%230,shares:(a+i)%11,art:null,replies:[]}));
  s.posts.sort((p,q)=>q.time-p.time);
 }
-const plain=['Long day. Worth it.','Who else is still up?','Small win today.','Plans changed again.','Coffee first, then the world.','Some weeks feel like a month.'];
+const plain=['Long day. Worth it.','Who else is still up?','Small win today.','Plans changed again.','Coffee first, then the world.','Some weeks feel like a month.','Gym at 6, regret at 6:05.','Hot take: nobody actually likes brunch.','New playlist, zero skips.','I need a vacation from my vacation.','Reading the comments was a mistake.','Not me starting three shows at once.','The group chat is on fire today.','Can someone explain why traffic is like this?'];
+// What someone posts about a moment of the player's, in their own stance: news reports it, rivals mock it, friends back it, strangers gossip.
+function aboutYou(s,a,m){const [n,bio]=who(s,a),q='“'+String(m.text).replace(/\s+/g,' ').trim().slice(0,70)+'”',at='@'+accountHandle(s,-1),t=s.trust[a]??0,rival=/rival|enemy|ex/i.test(s.chem?.[a]||''),hot=(m.heat??heat(m.text))>=6;
+ if(/^News|gossip|tea|pulse|daily/i.test(bio+' '+n))return (hot?'BREAKING: ':'')+at+' '+(m.kind==='event'?'is at the centre of it: ':'posted ')+q+(hot?' The internet is not okay.':' Thoughts?');
+ if(rival||t<0)return hot?'So we are just saying anything for attention now? '+at:'Some people will post anything. '+q+'… okay.';
+ if(t>=60)return hot?'Whatever happens, I’m with '+at+'. Let them talk.':'Proud of '+at+'. '+q+' is exactly them.';
+ const pick=l=>l[(a*3+(s.seq||0))%l.length];
+ return hot?pick(['Wait. '+at+' really said '+q+'?? I need context.','Not '+at+' choosing chaos before breakfast.','Everyone pretending they didn’t screenshot what '+at+' posted last night.','I log off for ONE evening and '+at+' does this.','Receipts or it didn’t happen, '+at+'.','The group chat has not recovered from '+at+'’s post.','Bold of '+at+' to say that out loud. Respect, I guess?']):pick(['Saw '+at+' post '+q+'. Not mad at it.','Okay '+at+', I see you.',at+' woke up and chose to be honest. Fair.','Me reading '+at+'’s post at 2am: same.','Low-key agree with '+at+' on this one.'])}
+
 // w = {name, setting, goal, followers, cast:[[name,bio,firstPost,trust]], dms:[[a,text]], quests:[[text,xp]]} from Claude.
 function create(me,w){
 let n=w.cast.length,posts=w.cast.map(([,,t],i)=>({id:i,a:i,text:t,time:-5-i*23,likes:12+(i*137)%602,shares:i%31,art:null,replies:[]})),chat={};
@@ -226,10 +234,13 @@ const dramas=[['A rumour spreads','Someone claims you were seen leaving a privat
 const close=s=>castOf(s).map((_,i)=>i).sort((a,b)=>s.trust[b]-s.trust[a]);
 // world = optional [[a,text,replies]] posts from Claude; scripted posts otherwise.
 // dms = optional [[a,text]] characters who message the player first; offline one friend does after 3+ hours.
-function advance(s,h,world,dms){
+function advance(s,h,world,dms,about){
 s.time+=h*60;
 if(world?.length)for(let [a,text,replies] of world)add(s,a,text,12+s.seq*37%300,replies);
-else for(let k=postsFor(h),n=castOf(s).length;k--;){let a=(s.seq*7+3)%n;add(s,a,s.cast||!second[a]?plain[s.seq%plain.length]:second[a]+' '+['#Dubai','#AfterHours','#CityLife'][s.seq%3],12+s.seq%40,[[(a+1)%n,'Just saw this. Call me?']])}
+else{const n=castOf(s).length,total=about?10:postsFor(h),mine=about?((about.heat??heat(about.text))>=6?5:3):0,used=new Set();
+ for(let k=0;k<total;k++){let a=(s.seq*7+3+k*5)%n;for(let j=0;used.has(a)&&j<n;j++)a=(a+1)%n;used.add(a);
+  const text=k<mine?aboutYou(s,a,about):s.cast||!second[a]?plain[(s.seq+k)%plain.length]:second[a]+' '+['#Dubai','#AfterHours','#CityLife'][s.seq%3];
+  add(s,a,text,0,k<mine?[]:[[(a+1)%n,'Just saw this. Call me?']])}}
 if(h>=24)for(let a of [...s.blocked||[]])bond(s,a,4,'Cooled off a little.');
 if(dms)for(let [a,t] of dms)dm(s,a,t);
 else if(h>=3){let a=close(s)[s.seq%3];dm(s,a,first[s.seq%first.length])}
@@ -268,4 +279,4 @@ for(const [x,r] of responses){
 }
 return p
 }
-if(typeof module!=='undefined')module.exports={heat,reach,spread,cast,castOf,star,preset,who,acct,accountSlug,accountHandle,mentionTokens,resolvedMentions,addressed,chemistry,addPerson,incident,stats,grow,milestones,milestone,plan,due,hangout,today,fans,example,create,start,happen,comment,publish,message,advance,postsFor,upgrade,level,goalPct,goal};
+if(typeof module!=='undefined')module.exports={aboutYou,heat,reach,spread,cast,castOf,star,preset,who,acct,accountSlug,accountHandle,mentionTokens,resolvedMentions,addressed,chemistry,addPerson,incident,stats,grow,milestones,milestone,plan,due,hangout,today,fans,example,create,start,happen,comment,publish,message,advance,postsFor,upgrade,level,goalPct,goal};
