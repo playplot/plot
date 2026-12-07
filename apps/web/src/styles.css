@@ -2,21 +2,25 @@
   box-sizing: border-box;
 }
 html {
-  /* One theme for the website and the offline file. 60% calm surface, 30% panels and lines, 10% one blue accent
-     shared by buttons, links, mentions and focus. No pure white or black: easier on the eyes over long sessions. */
-  --bg: #0f1115;
-  --panel: #181b21;
-  --hover: #ffffff0a;
-  --line: #2a2f38;
-  --fg: #e7e9ee;
-  --dim: #9aa1ad;
-  --accent: #4ba3ec;
-  --on-accent: #08131f;
-  --mention: var(--accent);
-  --avatar: #3c4350;
-  --like: #ff72ae;
-  --repost: #6bd5ae;
-  --danger: #ff8293;
+  /* X-style monochrome. Black canvas, hairline borders, off-white text (no halation on true black), and buttons,
+     tabs, focus and progress in luminance steps of the text colour. Colour is functional only: badge and mentions
+     blue, like pink, repost/trust-up green, danger/trust-down red. Every text pair is 4.5:1 or better (TESTING.md). */
+  --bg: #000000;
+  --panel: #080808;
+  --raised: #121212;
+  --hover: rgba(255, 255, 255, 0.03);
+  --line: #2f3336;
+  --fg: #e7e9ea;
+  --dim: #7a7f84;
+  --accent: #eff3f4;
+  --accent-hover: #d7dbdc;
+  --on-accent: #0f1419;
+  --mention: #1d9bf0;
+  --verified: #1d9bf0;
+  --avatar: #333639;
+  --like: #f91880;
+  --repost: #00ba7c;
+  --danger: #f4212e;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   /* Type scale: every font-size uses one of these eight steps. */
   --text-xs: 12px;
@@ -30,18 +34,22 @@ html {
   color-scheme: dark;
 }
 html[data-theme='light'] {
-  --bg: #f7f8fa;
-  --panel: #eceff3;
-  --hover: #14171c0a;
-  --line: #d9dde3;
-  --fg: #14171c;
-  --dim: #566070;
-  --accent: #1666b8;
-  --on-accent: #fff;
-  --avatar: #566070;
-  --like: #b81861;
-  --repost: #067252;
-  --danger: #b72142;
+  --bg: #ffffff;
+  --panel: #f7f9f9;
+  --raised: #eff3f4;
+  --hover: rgba(15, 20, 25, 0.03);
+  --line: #eff3f4;
+  --fg: #0f1419;
+  --dim: #536471;
+  --accent: #0f1419;
+  --accent-hover: #272c30;
+  --on-accent: #ffffff;
+  /* Deeper tones of the same hues so their text stays readable on white. */
+  --mention: #0f6fc6;
+  --avatar: #cfd9de;
+  --like: #d4146c;
+  --repost: #007a55;
+  --danger: #d0182a;
   color-scheme: light;
 }
 body {
@@ -162,7 +170,7 @@ label {
   font-weight: 700;
 }
 .primary:hover {
-  opacity: 0.9;
+  background: var(--accent-hover);
 }
 .secondary,
 .follow {
@@ -224,8 +232,8 @@ img.face {
   overflow: hidden;
   display: inline-grid;
   place-items: center;
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--avatar);
+  color: var(--fg);
   font-weight: 800;
   border-radius: 50%;
 }
@@ -262,7 +270,7 @@ img.face {
   z-index: -2;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  background: #16181c;
+  background: var(--raised);
 }
 .mosaic img {
   width: 100%;
@@ -706,7 +714,7 @@ article .portrait {
   white-space: pre-wrap;
 }
 .art {
-  background-color: #333639;
+  background-color: var(--avatar);
   display: block;
   width: 100%;
   height: clamp(180px, 30vw, 285px);
@@ -1252,11 +1260,11 @@ nav .create {
 }
 .world {
   min-height: 144px;
-  background: #22233b;
+  background: var(--raised);
   border-radius: 12px;
 }
 .world::before {
-  background: linear-gradient(165deg, #28234855, #151524e8 90%);
+  background: linear-gradient(165deg, #0000, #000d 90%);
 }
 .world h2 {
   font-size: var(--text-2xl);
@@ -1415,7 +1423,7 @@ button.copy:hover {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  background: #303152;
+  background: var(--raised);
   color: #fff;
   display: flex;
   align-items: start;
@@ -1435,7 +1443,7 @@ button.copy:hover {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(120deg, #20213b40, #181629d9);
+  background: linear-gradient(155deg, #0002, #000d);
   z-index: -1;
 }
 .profile-cover span {
@@ -2052,8 +2060,8 @@ button:not(:disabled):active {
   height: 18px;
   background: none;
   border-radius: 0;
-  fill: #1d9bf0;
-  stroke: #1d9bf0;
+  fill: var(--verified);
+  stroke: var(--verified);
   vertical-align: -3.5px;
   margin-inline-start: 3px;
   flex: none;
@@ -2079,12 +2087,12 @@ button.more:hover {
 }
 .danger,
 .option.danger {
-  color: #f4212e;
+  color: var(--danger);
 }
 .primary.danger {
-  background: #f4212e;
+  background: var(--danger);
   color: #fff;
-  border-color: #f4212e;
+  border-color: var(--danger);
 }
 .full {
   width: 100%;
@@ -2386,22 +2394,12 @@ article.about-me {
   --mention: var(--on-accent);
 }
 
-[data-edition='online'] .world,
-[data-edition='online'] .profile-cover {
-  background: #262626;
-}
-
-[data-edition='online'] .world::before,
-[data-edition='online'] .profile-cover::after {
-  background: linear-gradient(155deg, #0002, #000d);
-}
-
-[data-edition='online'] .bubble.mine,
-[data-edition='online'] #toast {
+.bubble.mine,
+#toast {
   color: var(--on-accent);
 }
 
-[data-edition='online'] #toast .undo {
+#toast .undo {
   color: inherit;
   text-decoration: underline;
 }
@@ -2413,10 +2411,6 @@ article.about-me {
 
 .progress .quest b {
   white-space: nowrap;
-}
-
-[data-edition='online'] .copy {
-  line-height: 1.53;
 }
 
 [data-edition='online'] .by .who {
@@ -2510,8 +2504,8 @@ dialog.online-intro[open] {
   pointer-events: auto;
   display: grid;
   place-items: center;
-  color: #f5f5f5;
-  background: #101010;
+  color: var(--fg);
+  background: var(--bg);
   animation: introOut 250ms var(--ease) 1.2s both;
 }
 

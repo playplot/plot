@@ -227,7 +227,7 @@ test('profile totals and blue mentions match the actual actions', async ({ page 
   await expect(sheet(page).locator('.outcome')).toBeVisible();
   await sheet(page).getByRole('button', { name: 'Close' }).click();
   const playerPost = page.locator('#feed article').first();
-  await expect(playerPost.locator('.mention').first()).toHaveCSS('color', 'rgb(75, 163, 236)');
+  await expect(playerPost.locator('.mention').first()).toHaveCSS('color', 'rgb(29, 155, 240)');
   const displayedReplies = Number(await playerPost.locator('.reply').innerText());
   expect(displayedReplies).toBeGreaterThan(0);
   await playerPost.locator('.reply').click();
