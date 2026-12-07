@@ -30,7 +30,6 @@ import {
   replyToStoryMentions,
   resolvedMentions,
   star,
-  starCovers,
   starStory,
   start,
   speechKey,
@@ -424,10 +423,9 @@ test('you can answer a commenter under your own post and they reply', () => {
   expect(p.replies[p.replies.length - 2][0]).toBe(-1);
 });
 
-test('stars have a story photo that is not their avatar, and covers for every field', () => {
+test('stars have a story photo that is not their avatar, and a signature line of their own', () => {
   for (const c of celebs) if (starStory[c[0]]) expect(starStory[c[0]], c[0]).not.toBe(c[4]);
-  for (const k of ['music', 'sport', 'city', 'creators'] as const)
-    expect(starCovers[k].length, k).toBeGreaterThanOrEqual(4);
+  expect(new Set(celebs.map((c) => c[5])).size).toBe(celebs.length);
   expect(Object.keys(starStory).length).toBeGreaterThanOrEqual(40);
 });
 

@@ -1,5 +1,5 @@
 // Online photos use Commons and local fallbacks. The standalone build keeps its existing photo preference.
-import { celebs, starCovers, starStory, star, who, type Celeb, type Id, type State } from '@alter/core';
+import { starStory, star, who, type Celeb, type Id, type State } from '@alter/core';
 import { npcPool, storyLines } from './pool';
 import { prefs, world } from './store';
 import ronaldo from './assets/ronaldo.jpg';
@@ -44,19 +44,14 @@ export function catalogPhoto(c?: Celeb) {
   if (!c || (!commonsOn() && prefs().photos !== 'on')) return '';
   return bundled[c[0]] || (commonsOn() ? commons(c[4]) : '');
 }
-const starField = (c: Celeb) =>
-  ({ pop: 'music', hiphop: 'music', kpop: 'music', arab: 'music', sport: 'sport', creators: 'creators' })[
-    c[2] as string
-  ] || 'city';
 export function catalogCover(c?: Celeb) {
   if (commonsOn()) return catalogPhoto(c);
   return c?.[0] === 'Cristiano Ronaldo' && prefs().photos === 'on' ? ronaldoCover : '';
 }
+/** A star's story photo is always of that star: their stage or event shot, else their own portrait, larger. */
 function starStoryPhoto(c: Celeb) {
   if (!commonsOn()) return '';
-  if (starStory[c[0]]) return commons(starStory[c[0]], 640);
-  const l = starCovers[starField(c) as keyof typeof starCovers];
-  return commons(l[(celebs.indexOf(c) + 1) % l.length], 640);
+  return commons(starStory[c[0]] || c[4], 640);
 }
 
 export function npcAvatar(bio: string, label: string) {
@@ -113,27 +108,52 @@ export function photoOf(a: Id): { label: string; src: string; kind: string } {
   return { label, src: upload || catalogPhoto(personStar) || art || npcFallback(kind), kind };
 }
 
-/** A story for person a: their own words if Claude wrote one, else a line that fits who they are. */
-export function storyOf(a: Id) {
+/** The first of list, starting at k and wrapping, that nobody earlier in the tray already has. */
+const fresh = (list: string[], k: number, used: Set<string>) => {
+  const pick = list.map((_, i) => list[(k + i) % list.length]).find((x) => !used.has(x)) ?? list[k % list.length];
+  used.add(pick);
+  return pick;
+};
+
+function storyFor(a: Id, usedImg: Set<string>, usedText: Set<string>) {
   const s = world();
   const n = who(s, a)[0],
     c = starOf(a),
     own = (s.stories || []).find((x) => x[0] === a);
   const kind = c ? 'star' : npcAvatar(who(s, a)[1], n),
-    k = hashOf(n) + ((s.time / 1440) | 0);
+    k = a + ((s.time / 1440) | 0);
   let img = safePhoto(s.pics?.[a]) || '';
   if (c) img = starStoryPhoto(c) || catalogPhoto(c) || img;
   else if (!img && commonsOn()) {
-    const list = npcPool[kind] || npcPool.any;
-    img = commons(list[(k + 1) % list.length], 640);
+    const list = (npcPool[kind] || npcPool.any).filter((f) => f !== npcFile(a));
+    img = commons(fresh([...list, ...npcPool.any], k + 1, usedImg), 640);
   }
-  const lines = storyLines[kind] || storyLines.back;
+  // Everyone speaks in their own words first: their latest posts, then a star's signature line or a fitting line.
+  const lines = [
+    ...s.posts
+      .filter((p) => p.a === a)
+      .slice(0, 3)
+      .map((p) => p.text),
+    ...(c ? [c[5]] : storyLines[kind] || storyLines.back),
+  ];
   return {
     img,
     kind: c ? undefined : npcProfileTheme(who(s, a)[1], n),
-    text: own ? own[1] : lines[k % lines.length],
+    text: own ? own[1] : fresh(lines, k, usedText),
     time: own ? own[2] : null,
   };
+}
+
+/** A story for person a: Claude's words if it wrote one, else their own post or a fitting line, never the same
+ * photo or line as someone before them in the tray. */
+export function storyOf(a: Id) {
+  const usedImg = new Set<string>(),
+    usedText = new Set<string>();
+  for (const b of storyPeople()) {
+    const st = storyFor(b, usedImg, usedText);
+    if (b === a) return st;
+  }
+  return storyFor(a, usedImg, usedText);
 }
 
 /** Followed characters can post stories online. */

@@ -109,3 +109,4 @@ Contrast (text on bg / panel / raised; WCAG AA needs 4.5):
 
 - The intro now plays for 3 s on every load (Esc skips it on the website; still off for reduced motion). `npm test` 33, typecheck, lint, both builds clean; `E2E_PORT=4364 npm run e2e`: 20 passed. Live on 127.0.0.1:4317 the intro dialog stayed open about 3 s after each reload.
 - Username auto-fill removed (the e2e join step now types a username). `npm test` 33, typecheck, lint, both builds clean; `E2E_PORT=4364 npm run e2e`: 20 passed.
+- Stories: `npm test` 33 (new check: all 108 stars have their own signature line), lint, typecheck clean; `E2E_PORT=4364 npm run e2e`: 20 passed. On the real save's story bar (6 people), all 6 photos and all 6 lines were different; Sabrina Carpenter and Drake showed their own photos and words. Nothing was written to the save.
