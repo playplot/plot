@@ -28,7 +28,7 @@ import {
   undo,
   sendDm,
 } from './actions';
-import { Icon, Pic, Row, Signed, SheetButton, nameOf, num, handleOf, Person, MentionText, PhotoImage } from './ui';
+import { Icon, Pic, easeOut, motionTime, Row, Signed, SheetButton, nameOf, num, handleOf, Person, MentionText, PhotoImage } from './ui';
 import { MentionField } from './mentions';
 import { storyOf, storyPeople } from './photos';
 import { onlineEdition } from './api';
@@ -145,7 +145,7 @@ export function revealDay(n: number) {
         className="daycard"
         initial={{ y: 12, scale: 0.98, opacity: 0 }}
         animate={{ y: 0, scale: 1, opacity: 1 }}
-        transition={{ duration: 0.28, ease: [0.2, 0.8, 0.2, 1] }}
+        transition={{ duration: motionTime.base, ease: easeOut }}
       >
         <small>A new day</small>
         <h2>Day {today(world())}</h2>

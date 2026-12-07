@@ -22,6 +22,11 @@ html {
   --repost: #00ba7c;
   --danger: #f4212e;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Motion: three durations. fast = press, hover, toggles; base = sheets, drawer, tabs, entering posts;
+     slow = intro, celebrations, the day card. Loops (typing dots, skeleton shimmer) keep their own rhythm. */
+  --motion-fast: 140ms;
+  --motion-base: 240ms;
+  --motion-slow: 420ms;
   /* Type scale: every font-size uses one of these eight steps. */
   --text-xs: 12px;
   --text-sm: 13px;
@@ -84,8 +89,8 @@ button {
   gap: 8px;
   position: relative;
   transition:
-    color 0.15s,
-    background-color 0.15s;
+    color var(--motion-fast),
+    background-color var(--motion-fast);
 }
 button:focus-visible,
 a:focus-visible,
@@ -1507,7 +1512,7 @@ body:has(dialog[open]) {
   overflow: hidden;
 }
 dialog[open] {
-  animation: appear 0.2s var(--ease) both;
+  animation: appear var(--motion-base) var(--ease) both;
 }
 @keyframes appear {
   from {
@@ -1799,7 +1804,7 @@ dialog[open] {
   color: var(--accent);
 }
 .bubble.received {
-  animation: appear 0.18s var(--ease) both;
+  animation: appear var(--motion-base) var(--ease) both;
 }
 .conversation-search {
   padding: 8px;
@@ -1932,8 +1937,8 @@ html {
     1.001 56.6%,
     1
   );
-  --fast: 150ms;
-  --med: 220ms;
+  --fast: var(--motion-fast);
+  --med: var(--motion-base);
 }
 .intro {
   position: fixed;
@@ -1942,12 +1947,12 @@ html {
   display: grid;
   place-items: center;
   background: radial-gradient(ellipse at 50% 58%, color-mix(in srgb, var(--accent) 16%, var(--bg)), var(--bg) 64%);
-  animation: introOut 220ms var(--ease) 370ms both;
+  animation: introOut var(--motion-base) var(--ease) 370ms both;
   pointer-events: none;
 }
 .intro .logo {
   transform-origin: center;
-  animation: introPop 360ms var(--ease) both;
+  animation: introPop var(--motion-slow) var(--ease) both;
   font-size: clamp(32px, 7vw, 52px);
 }
 @keyframes introPop {
@@ -1989,7 +1994,7 @@ html {
   }
 }
 .burst svg {
-  animation: burst 0.45s var(--spring);
+  animation: burst var(--motion-slow) var(--spring);
 }
 @keyframes burst {
   0% {
@@ -2004,12 +2009,17 @@ html {
 }
 button {
   transition:
-    transform var(--fast) ease,
-    background-color var(--fast) ease,
-    color var(--fast) ease;
+    transform var(--motion-fast) var(--ease),
+    background-color var(--motion-fast) var(--ease),
+    color var(--motion-fast) var(--ease);
 }
 button:not(:disabled):active {
-  transform: scale(0.98);
+  transform: scale(0.97);
+}
+@media (prefers-reduced-motion: reduce) {
+  button:not(:disabled):active {
+    transform: none;
+  }
 }
 .navmini {
   display: none;
@@ -2231,7 +2241,7 @@ dialog.drawer::backdrop {
 .daycard h2 {
   font-size: var(--text-4xl);
   margin: 6px 0;
-  animation: dayFlip 0.6s var(--spring) both;
+  animation: dayFlip var(--motion-slow) var(--spring) both;
 }
 .daycard p {
   color: var(--dim);
@@ -2506,7 +2516,7 @@ dialog.online-intro[open] {
   place-items: center;
   color: var(--fg);
   background: var(--bg);
-  animation: introOut 250ms var(--ease) 1.2s both;
+  animation: introOut var(--motion-base) var(--ease) 1.2s both;
 }
 
 dialog.online-intro::backdrop {

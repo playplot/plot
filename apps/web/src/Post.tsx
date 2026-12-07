@@ -3,7 +3,7 @@ import { Fragment } from 'react';
 import { useNavigate } from 'react-router';
 import { motion } from 'motion/react';
 import { bond, dayAt, today, verifiedPlayer, who, type Post } from '@alter/core';
-import { Badge, Icon, MentionText, Person, handleOf, nameOf, num, pathOf } from './ui';
+import { Badge, Icon, MentionText, Person, easeOut, handleOf, motionTime, nameOf, num, pathOf } from './ui';
 import { safePhoto, starOf } from './photos';
 import { OutcomeBody, ago, postMenu } from './sheets';
 import { commit, say, useWorldVersion, world } from './store';
@@ -37,7 +37,7 @@ function Control({ p, action }: { p: Post; action: Action }) {
         style={{ display: 'inline-flex' }}
         initial={on ? { scale: 0.84 } : false}
         animate={{ scale: 1 }}
-        transition={{ duration: 0.2, ease: [0.2, 0.8, 0.2, 1] }}
+        transition={{ duration: motionTime.base, ease: easeOut }}
       >
         <Icon n={action} w={18} />
       </motion.span>

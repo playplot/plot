@@ -62,6 +62,10 @@ export const Logo = () => (
 );
 
 export const num = (n: number) => Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(n);
+/** Motion timings in seconds, the same three steps as --motion-fast / -base / -slow in styles.css. */
+export const motionTime = { fast: 0.14, base: 0.24, slow: 0.42 } as const;
+export const easeOut = [0.2, 0.8, 0.2, 1] as const;
+
 export const Bar = ({ n, label }: { n: number; label?: string }) => (
   <div
     className="bar"
@@ -90,8 +94,8 @@ export function Count({ n }: { n: number }) {
     }
     if (from.current === n) return;
     const c = animate(from.current, n, {
-      duration: 0.26,
-      ease: 'easeOut',
+      duration: motionTime.base,
+      ease: easeOut,
       onUpdate: (x) => {
         from.current = Math.round(x);
         setShown(from.current);
