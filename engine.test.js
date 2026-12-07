@@ -131,3 +131,9 @@ test('you can answer a commenter under your own post and they reply',()=>{
  const last=p.replies.at(-1);assert.equal(last[0],a);assert.ok(last[1].length>0);
  assert.equal(p.replies.at(-2)[0],-1);
 });
+test('stars have a story photo that is not their avatar, and covers for every field',()=>{
+ const {celebs,starStory,starCovers}=require('./celebs');
+ for(const c of celebs)if(starStory[c[0]])assert.notEqual(starStory[c[0]],c[4],c[0]);
+ for(const k of ['music','sport','city','creators'])assert.ok(starCovers[k].length>=4,k);
+ assert.ok(Object.keys(starStory).length>=40);
+});

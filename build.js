@@ -2,12 +2,11 @@ const fs=require('node:fs'),http=require('node:http');
 const read=f=>fs.readFileSync(f,'utf8');
 fs.mkdirSync('dist',{recursive:true});
 const embeddedPhoto=file=>'data:image/jpeg;base64,'+fs.readFileSync('assets/'+file).toString('base64');
-const npcPhotos=Object.fromEntries(['back','hair','lips','gym','nature'].map(k=>[k,embeddedPhoto('avatar-'+k+'.jpg')]));
 const celebrityPhotos={'Cristiano Ronaldo':embeddedPhoto('ronaldo.jpg')};
 for(const [name,file] of [['Lionel Messi','avatar-messi.jpg'],['Taylor Swift','avatar-taylor.jpg'],['Zendaya','avatar-zendaya.jpg']]){
  if(fs.existsSync('assets/'+file))celebrityPhotos[name]=embeddedPhoto(file);
 }
-const photoData='const celebrityPhotos='+JSON.stringify(celebrityPhotos)+',npcPhotos='+JSON.stringify(npcPhotos)+',alterCover='+JSON.stringify(embeddedPhoto('ronaldo-cover.jpg'))+';';
+const photoData='const celebrityPhotos='+JSON.stringify(celebrityPhotos)+',alterCover='+JSON.stringify(embeddedPhoto('ronaldo-cover.jpg'))+';';
 let html=read('index.html').replace('/*css*/',()=>read('style.css')).replace('/*js*/',()=>[photoData,...['celebs.js','engine.js','app.js'].map(read)].join('\n'));
 fs.writeFileSync('dist/ALTER.html',html);
 // Install as an app (served page only): manifest, icon and a service worker that keeps the last page for offline starts.

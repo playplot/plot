@@ -2,7 +2,7 @@
 
 Open ALTER.html in Chrome. The entire game runs offline. The same file in the same browser profile uses the same save when browser storage is available. Moving the file, private browsing or clearing site data may separate or remove saves. Use fictional details. This is a single-player game and its saves are plain browser data.
 
-Create your persona, then choose a world: Pop Stars, Hollywood, Football & Sports, K-pop, Tech & Creators, Arab Stars, Dubai, or make your own and pick which of 108 real stars are in it. Post, DM, start an event, and add more stars from Explore like following someone. Star photos come from Wikimedia Commons and need an internet connection; offline they show as a letter.
+Create your persona, then choose a world: Pop Stars, Hollywood, Football & Sports, K-pop, Tech & Creators, Arab Stars, or make your own and pick which of 108 real stars are in it. Post, DM, start an event, and add more stars from Explore like following someone. Photos (stars and made-up people) come from Wikimedia Commons and need npm run dev and an internet connection; the offline file shows a letter instead.
 
 ## Development
 

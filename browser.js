@@ -186,7 +186,7 @@ async function smoke(){
   click('advance:24');
   check(saved().time===1440,'Time advances offline');
   click('worlds');
-  click('begin:6');
+  click('begin:0');
   click('worlds');
   click('world:0');
   check(saved().time===1440,'World switch preserves progress');
