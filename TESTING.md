@@ -135,3 +135,5 @@ Contrast (text on bg / panel / raised; WCAG AA needs 4.5):
 - Before publishing: no Anthropic API key in any commit, no personal email in the history (every commit uses the GitHub noreply address), `.env` and the chat log were never committed, and the one Wi-Fi address in the docs was removed.
 - Not checked yet: the `Play online` workflow. It can only run once the repo is public and Pages is set to "GitHub Actions".
 - Published on 2026-12-08: the repo moved to `playplot/plot` and is public. The first `Play online` run failed because the offline build moved `PLOT.html` into a `dist/` folder that only existed after the hosted build; the build now creates it first (a clean `vite build --mode offline` works). CI passed and the next run deployed. https://playplot.github.io/plot/ opened in Chrome with the PLOT intro and "Tap to enter", then the "Create your persona" screen.
+
+- Ko-fi link in About (2026-12-08): npm test 33 + 9 passed, typecheck clean, lint clean, build ok (PLOT.html 1,501.92 kB), e2e 23 passed (E2E_PORT=4364).

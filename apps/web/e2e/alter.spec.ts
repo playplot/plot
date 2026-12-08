@@ -337,7 +337,7 @@ test('Arabic shows no English interface text', async ({ page }) => {
       const skip =
         'article, .row, .account, .notice .grow b, .bubble, .story, .who, .mention, .worldcard, .profile-top, .history, .rail h2, .goal-card h2, .profile h2, .profile-bio, .profile small[dir=ltr], .stories, .trend, #toast';
       const allow =
-        /^(PLOT|Claude|XP|Wikimedia|Commons|CREDITS|Google|Gemini|CC|BY|SA|Dubai|After|Hours|English|PM|AM|Sam|Test|npm|run|dev)$/; // Sam Test is the test player; npm run dev is a command.
+        /^(PLOT|Claude|XP|Wikimedia|Commons|CREDITS|Google|Gemini|Ko|fi|CC|BY|SA|Dubai|After|Hours|English|PM|AM|Sam|Test|npm|run|dev)$/; // Sam Test is the test player; npm run dev is a command.
       const words = new Set<string>();
       for (const el of document.querySelectorAll<HTMLElement>(
         'button, h2, h3, h4, label, small, .empty, p, summary, [aria-label], [placeholder], [title]',

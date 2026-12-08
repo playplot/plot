@@ -122,3 +122,5 @@ NPC defaults now use local real images chosen from the character bio or a stable
 - New `Play online` workflow: on every push to `main` it builds the offline `PLOT.html` and publishes it to GitHub Pages, so anyone can play free with built-in replies and no API cost; on every Release it attaches `PLOT.html`. It needs the repo public (or a paid plan) and Pages set to "GitHub Actions".
 - Links point to `playplot/plot`, the planned organization and repo name.
 - Public at https://github.com/playplot/plot (organization `playplot`, owner membership private). Free play at https://playplot.github.io/plot/, rebuilt on every push to `main`.
+
+- Settings > About PLOT now links to Ko-fi (ko-fi.com/playplot) so players can tip from inside the game. Arabic translation added; `Ko`/`fi` allowed in the Arabic e2e check as a brand name.
