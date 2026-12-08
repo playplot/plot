@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="apps/web/src/assets/plot-logo.webp" alt="PLOT" width="420">
+  <img src="docs/plot-banner.jpg" alt="PLOT: Live another life. Free at playplot.github.io/plot">
 </p>
 
 <p align="center"><b>Live another life.</b> A free life simulator in a social feed: become a rising star, post, DM 1,000+ stars, start drama, and watch the world remember you.</p>
@@ -8,6 +8,10 @@
   <a href="https://playplot.github.io/plot/"><b>▶ Play free in your browser</b></a> ·
   <a href="https://github.com/playplot/plot/releases/latest"><b>⬇ Download PLOT.html</b></a> ·
   <a href="#build-your-own-game-like-this">Build your own</a>
+</p>
+
+<p align="center">
+  <img src="docs/plot-demo.gif" alt="Playing PLOT: make a persona, pick Pop Stars, post, see the outcome, and wake up to Day 2 with stars reacting" width="330">
 </p>
 
 ---
