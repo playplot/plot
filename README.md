@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="apps/web/src/assets/plot-logo.webp" alt="PLOT" width="420">
+  <img src="docs/plot-banner.jpg" alt="PLOT: Live another life. Free at playplot.github.io/plot">
 </p>
 
 <p align="center"><b>Live another life.</b> A free life simulator in a social feed: become a rising star, post, DM 1,000+ stars, start drama, and watch the world remember you.</p>
