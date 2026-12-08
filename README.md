@@ -10,6 +10,10 @@
   <a href="#build-your-own-game-like-this">Build your own</a>
 </p>
 
+<p align="center">
+  <img src="docs/plot-demo.gif" alt="Playing PLOT: make a persona, pick Pop Stars, post, see the outcome, and wake up to Day 2 with stars reacting" width="330">
+</p>
+
 ---
 
 ## What is PLOT?
