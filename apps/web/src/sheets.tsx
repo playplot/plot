@@ -496,6 +496,11 @@ export function settings() {
       <ImportSave />
       <h4>{t('About PLOT')}</h4>
       <small>{t('Live another life. PLOT is a free, open-source fan simulation: what real people say here is written by the game or by AI, not by them, and they are not part of PLOT. Photos: Wikimedia Commons (see CREDITS.md). Intro music generated with Google Gemini.')}</small>
+      <small>
+        <a href="https://ko-fi.com/playplot" target="_blank" rel="noopener noreferrer">
+          {t('Support PLOT on Ko-fi')}
+        </a>
+      </small>
     </>,
     'settings',
   );
