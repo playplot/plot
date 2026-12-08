@@ -71,7 +71,7 @@ To make your own game from it: change the worlds and cast in `packages/core`, sw
 
 ## Support PLOT
 
-PLOT is free and stays free. If you enjoy it, you can support it on [GitHub Sponsors](https://github.com/sponsors/playplot) or [Ko-fi](https://ko-fi.com/playplot), star the repo, and share your best moments on TikTok.
+PLOT is free and stays free. If you enjoy it, you can support it on [Ko-fi](https://ko-fi.com/playplot), star the repo, and share your best moments on TikTok.
 
 ## Credits and disclaimer
 
